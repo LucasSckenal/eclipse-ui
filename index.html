@@ -441,6 +441,32 @@ body{overflow-x:clip}
 [data-eui="claro"] .modo-ilha .vit-capa{background:color-mix(in srgb,var(--eui-janela) 70%,transparent)}
 @media (prefers-reduced-motion:reduce){.modo-ilha .vit-ceu{transition:none}}
 
+/* ---- o catálogo: o início da vitrine ---- */
+.vitrine:not(.modo-catalogo) .cat{display:none}
+.modo-catalogo .vit-fixa{display:none}
+.cat{max-width:1240px;margin:0 auto;padding:72px clamp(16px,3vw,32px) 40px}
+.cat-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 4px 20px}
+.cat-cab .e-titulo{margin:0;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.03em}
+.cat-cab .e-fraco{margin:6px 0 0}
+.cat-ferr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cat-busca{display:flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;background:var(--eui-elevado);box-shadow:inset 0 0 0 1px var(--eui-fio);color:var(--eui-tinta-3);transition:box-shadow .2s}
+.cat-busca:focus-within{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--eui-tinta) 35%,transparent)}
+.cat-busca input{width:min(220px,46vw);border:0;background:none;color:var(--eui-tinta);font:14px var(--eui-fonte);outline:0}
+.cat-busca input::placeholder{color:var(--eui-tinta-3)}
+.cat-secoes{position:sticky;top:0;z-index:4;display:flex;gap:6px;flex-wrap:wrap;margin:0 -8px 8px;padding:12px 12px;background:linear-gradient(var(--eui-fundo) 70%,transparent)}
+.cat-secoes .e-chip.e-on{box-shadow:inset 0 0 0 1.5px var(--vit-c,var(--eui-tinta))}
+.cat-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px 16px}
+.cat-sec{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:26px 4px 0;font:600 20px var(--eui-fonte-titulo);letter-spacing:-.01em}
+.cat-sec::before{content:"";align-self:center;width:8px;height:8px;border-radius:50%;background:var(--vit-c)}
+.cat-sec small{font:400 14px var(--eui-fonte);color:var(--eui-tinta-2)}
+.cat-sec[hidden],.cat-mini[hidden]{display:none}
+.cat-grade .vit-mini-vista{height:calc(290px * var(--k,.6))}
+.cat-mini .vit-mini-vista{transition:box-shadow .25s,transform .35s var(--eui-mola)}
+.cat-nada{text-align:center;margin:40px 0}
+.cat-mini{--i:0;opacity:1;transform:none;font-size:14px;font-weight:500}
+.cat-mini .vit-mini-nome{padding:0 4px}
+@media (max-width:560px){.cat-secoes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 8px;padding:10px 16px}.cat-secoes>*{flex:none}.cat{padding-top:56px}.cat-grade{grid-template-columns:repeat(2,1fr);gap:14px 10px}.cat-busca{flex:1}.cat-busca input{width:100%}.cat-ferr{width:100%}}
+
 </style>
 </head>
 <body>
@@ -461,7 +487,7 @@ body{overflow-x:clip}
     <p>Componentes calmos para interfaces escuras.</p>
     <div class="acoes">
       <span class="instala"><span>&lt;link href="eclipse-ui.css"&gt;</span><button class="e-ic" data-copia="&lt;link rel=&quot;stylesheet&quot; href=&quot;eclipse-ui.css&quot;&gt;&#10;&lt;script src=&quot;eclipse-ui.js&quot;&gt;&lt;/script&gt;" aria-label="Copiar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></span>
-      <a class="e-bt" href="#tela">Ver as peças</a><a class="e-bt e-sec" href="#modelos">Ver os modelos</a><a class="e-bt e-sec" href="vidro.html">A lente</a>
+      <a class="e-bt" href="#catalogo">Ver as peças</a><a class="e-bt e-sec" href="#modelos">Ver os modelos</a><a class="e-bt e-sec" href="vidro.html">A lente</a>
     </div>
   </div>
   <span class="desce">role</span>
@@ -1093,20 +1119,30 @@ const vit = (() => {
   const toque = matchMedia('(pointer: coarse)').matches;
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const svg = (d, t = 24) => `<svg viewBox="0 0 24 24" width="${t}" height="${t}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  const querIlha = !toque && (new URLSearchParams(location.search).get('modo') === 'ilha' || (localStorage.getItem('eui-modo') === 'ilha' && new URLSearchParams(location.search).get('modo') !== 'fita'));
-  const el = document.createElement('main'); el.className = 'vitrine' + (toque ? ' toque' : '') + (querIlha ? ' modo-ilha' : ''); el.id = 'vitrine'; el.setAttribute('aria-label', 'As peças');
-  el.innerHTML = `<div class="vit-fixa">
+  const pedeModo = new URLSearchParams(location.search).get('modo');
+  const querIlha = !toque && (pedeModo === 'ilha' || (localStorage.getItem('eui-modo') === 'ilha' && pedeModo !== 'fita'));
+  const el = document.createElement('main'); el.className = 'vitrine' + (toque ? ' toque' : '') + (querIlha ? ' modo-ilha' : '') + (pedeModo === 'fita' || pedeModo === 'ilha' ? '' : ' modo-catalogo');
+  const noCatalogo = () => el.classList.contains('modo-catalogo'); el.id = 'vitrine'; el.setAttribute('aria-label', 'As peças');
+  el.innerHTML = `<section class="cat" id="catalogo" aria-labelledby="cat-t">
+    <header class="cat-cab"><div><h2 class="e-titulo" id="cat-t">As peças</h2><p class="e-fraco">${total} peças vivas. Clique numa para ver de perto, copiar o código e baixar o vídeo.</p></div>
+      <div class="cat-ferr"><label class="cat-busca"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="cat-q" placeholder="Procurar peça" aria-label="Procurar peça" autocomplete="off"></label><button class="e-bt e-sec e-pq" id="cat-monta">Montar</button><button class="e-bt e-sec e-pq" id="cat-fita">Ver uma a uma</button></div></header>
+    <div class="cat-secoes" id="cat-secoes" role="group" aria-label="Seções"></div>
+    <div class="cat-grade" id="cat-grade"></div>
+    <p class="cat-nada e-fraco" id="cat-nada" hidden>Nenhuma peça com esse nome.</p>
+  </section>
+  <div class="vit-fixa">
     <div class="vit-fundo"><div class="vit-ceu e-noite" aria-hidden="true"></div></div>
     <div class="vit-ilha"><div class="e-ilha" id="vit-ilha"><div class="e-curta"><eui-lua id="vit-lua" tamanho="24" sombra="0"></eui-lua><span id="vit-diz"></span></div><div class="e-aberta-dentro" style="width:290px"><p id="vit-fala" data-dica="${toque ? 'Deslize para o lado. O <> mostra o código.' : 'Role ou use ← →. C vira o cartão. Esc mostra todas.'}" style="margin:0;color:#D1D1D6;font-size:14px;line-height:1.6">${toque ? 'Deslize para o lado. O &lt;&gt; mostra o código.' : 'Role ou use ← →. C vira o cartão. Esc mostra todas.'}</p></div></div></div>
     <div class="vit-num"><small id="vit-pos"></small><b id="vit-n"></b></div>
-    <div class="vit-acoes"><button class="e-bt e-sec e-pq" id="vit-tour" aria-label="Me mostra"><eui-lua tamanho="16" sombra="0.5"></eui-lua><span class="vit-rot">Me mostra</span></button><button class="e-bt e-sec e-pq" id="vit-monta-bt" aria-label="Montar">${svg('<rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 21h8M10 9h4M12 7v4"/>', 15)}<span class="vit-rot">Montar</span></button><p class="vit-dica">${toque ? 'Deslize para o lado.' : 'Setas andam. C mostra o código. P abre a página.'}</p>${toque ? '' : `<button class="e-bt e-sec e-pq" id="vit-modo" aria-pressed="${querIlha}" data-e-dica="Trocar o jeito de ver">${svg('<rect x="3" y="6" width="5" height="12" rx="1.5"/><rect x="9.5" y="4" width="5" height="16" rx="1.5"/><rect x="16" y="6" width="5" height="12" rx="1.5"/>', 15)}<span class="vit-rot">${querIlha ? 'Fita' : 'Ilha'}</span></button>`}<button class="e-ic" id="vit-todas" data-e-dica="Ver todas (Esc)" aria-label="Ver todas as peças">${svg('<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>', 16)}</button></div>
+    <div class="vit-acoes"><button class="e-bt e-sec e-pq" id="vit-tour" aria-label="Me mostra"><eui-lua tamanho="16" sombra="0.5"></eui-lua><span class="vit-rot">Me mostra</span></button><button class="e-bt e-sec e-pq" id="vit-monta-bt" aria-label="Montar">${svg('<rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 21h8M10 9h4M12 7v4"/>', 15)}<span class="vit-rot">Montar</span></button><p class="vit-dica">${toque ? 'Deslize para o lado.' : 'Setas andam. C mostra o código. P abre a página.'}</p>${toque ? '' : `<button class="e-bt e-sec e-pq" id="vit-modo" aria-pressed="${querIlha}" data-e-dica="Trocar o jeito de ver">${svg('<rect x="3" y="6" width="5" height="12" rx="1.5"/><rect x="9.5" y="4" width="5" height="16" rx="1.5"/><rect x="16" y="6" width="5" height="12" rx="1.5"/>', 15)}<span class="vit-rot">${querIlha ? 'Fita' : 'Ilha'}</span></button>`}<button class="e-bt e-sec e-pq" id="vit-cat">Catálogo</button><button class="e-ic" id="vit-todas" data-e-dica="Ver todas (Esc)" aria-label="Ver todas as peças">${svg('<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>', 16)}</button></div>
     <div class="vit-janela" id="vit-janela"><div class="vit-fita" id="vit-fita" role="region" aria-roledescription="fita" aria-label="As peças, uma por vez"></div></div>
     <div class="vit-tempo"><div class="e-andamento" id="vit-barra"><i></i></div><div class="vit-marcas" id="vit-marcas"></div></div>
     <div class="vit-dock"><div class="e-dock" id="vit-dock"></div></div>
     <p class="vit-sr" id="vit-sr" aria-live="polite"></p>
   </div>
   <div class="vit-geral" id="vit-geral" role="dialog" aria-modal="true" aria-label="Todas as peças" hidden><div class="vit-geral-cab"><b>Todas as peças</b><span class="e-fraco">Escolha uma.</span><button class="e-bt e-sec e-pq vit-geral-fecha" id="vit-geral-fecha">${svg('<path d="M6 6l12 12M18 6L6 18"/>', 14)}Fechar</button></div><div class="vit-geral-grade" id="vit-geral-grade"></div></div>`;
-  mains[0].before(el);
+  // o catálogo vem logo depois da abertura; a tela inteira fica depois dele
+  (document.getElementById('tela') || mains[0]).before(el);
   const fixa = el.querySelector('.vit-fixa'), janela = el.querySelector('#vit-janela'), fita = el.querySelector('#vit-fita'), marcas = el.querySelector('#vit-marcas'), dock = el.querySelector('#vit-dock');
   const quadros = [];
   const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -1139,6 +1175,7 @@ const vit = (() => {
   const c0 = () => centros[0], cN = () => centros[centros.length - 1];
   const curso = () => Math.max(1, el.offsetHeight - innerHeight);
   const mede = () => {
+    if (noCatalogo()) { el.style.height = ''; return; }
     if (!toque) fita.style.transform = 'none';
     centros = quadros.map(q => q.offsetLeft + q.offsetWidth / 2);
     el.style.height = toque ? '' : (cN() - c0()) + innerHeight + 'px';
@@ -1149,6 +1186,7 @@ const vit = (() => {
   const posicao = () => toque ? janela.scrollLeft + innerWidth / 2 : c0() + Math.max(0, Math.min(1, (scrollY - el.offsetTop) / curso())) * (cN() - c0());
   function anda() {
     pend = false;
+    if (noCatalogo()) return;
     const x = posicao(), p = Math.max(0, Math.min(1, (x - c0()) / (cN() - c0()))), ilha = el.classList.contains('modo-ilha');
     if (!toque) fita.style.transform = `translate3d(${(innerWidth / 2 - x).toFixed(1)}px,0,0)`;
     let perto = 0, melhor = 1e9;
@@ -1191,10 +1229,11 @@ const vit = (() => {
       { const ceu = el.querySelector('.vit-ceu'), t = si / Math.max(1, secoes.length - 1); ceu.style.setProperty('--e-lua-x', (89 - t * 78).toFixed(1) + '%'); ceu.style.setProperty('--e-lua-y', (40 + Math.sin(t * Math.PI * 2) * 12).toFixed(1) + '%'); }
       if (pronto && !calmo) { ilhaEl.classList.remove('vit-pulsa'); void ilhaEl.offsetWidth; ilhaEl.classList.add('vit-pulsa'); }
     }
-    if (pronto && !capa && naVitrine()) history.replaceState(null, '', '#p/' + q.dataset.slug);
+    if (pronto && !capa && naVitrine() && !noCatalogo()) history.replaceState(null, '', '#p/' + q.dataset.slug);
   }
   function ir(i, suave = true) {
     i = Math.max(0, Math.min(quadros.length - 1, i));
+    if (noCatalogo()) { const q = quadros[i]; if (q && q.classList.contains('peca')) abrePagina(q); else if (q) { const h = el.querySelector(`#cat-sec-${q.dataset.secao}`); (h || el.querySelector('#catalogo')).scrollIntoView({ behavior: suave && !calmo ? 'smooth' : 'instant', block: 'start' }); } return; }
     if (toque) { janela.scrollTo({ left: centros[i] - innerWidth / 2, behavior: suave && !calmo ? 'smooth' : 'instant' }); if (el.getBoundingClientRect().top !== 0) el.scrollIntoView({ behavior: suave ? 'smooth' : 'instant' }); return; }
     const p = (centros[i] - c0()) / (cN() - c0());
     scrollTo({ top: el.offsetTop + p * curso(), behavior: suave && !calmo ? 'smooth' : 'instant' });
@@ -1216,6 +1255,7 @@ const vit = (() => {
   const naVitrine = () => { const r = el.getBoundingClientRect(); return r.top <= 1 && r.bottom >= innerHeight - 1; };
   addEventListener('keydown', e => {
     if (e.defaultPrevented) return; // a peça (kanban, abas, lente, seletor 2D) já usou a tecla
+    if (noCatalogo()) return;
     if ((e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) || document.querySelector('dialog[open]')) return;
     if (!pg.hidden) return;
     if (geralAberta()) { if (e.key === 'Escape') { e.preventDefault(); fechaGeral(); } return; }
@@ -1336,7 +1376,8 @@ const vit = (() => {
     if (pg.hidden) return; const q = naPagina; devolve(); pg.querySelector('#pg-video-v').pause();
     pg.classList.remove('e-ve'); document.documentElement.style.overflow = '';
     setTimeout(() => { pg.hidden = true; }, calmo ? 0 : 280);
-    if (q) { ir(quadros.indexOf(q), false); history.replaceState(null, '', '#p/' + q.dataset.slug); }
+    if (q && noCatalogo()) { history.replaceState(null, '', '#catalogo'); const m = el.querySelector(`#cat-grade [data-slug="${q.dataset.slug}"]`); if (m) { pgFoco = m; m.scrollIntoView({ block: 'nearest' }); } }
+    else if (q) { ir(quadros.indexOf(q), false); history.replaceState(null, '', '#p/' + q.dataset.slug); }
     if (pgFoco && pgFoco.focus) pgFoco.focus({ preventScroll: true });
   }
   pg.querySelector('#pg-fecha').onclick = fechaPagina;
@@ -1346,6 +1387,7 @@ const vit = (() => {
   pg.querySelector('#pg-ant').onclick = () => vizinha(-1); pg.querySelector('#pg-prox').onclick = () => vizinha(1);
   pg.addEventListener('keydown', e => {
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); fechaPagina(); }
+    else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.defaultPrevented && !e.target.closest('input,textarea,select,[contenteditable],.pg-palco,pre')) { e.preventDefault(); vizinha(e.key === 'ArrowRight' ? 1 : -1); }
     else if (e.key === 'Tab') { const f = [...pg.querySelectorAll('button:not([disabled]),a[href],input,select,textarea,[tabindex="0"]')].filter(x => x.offsetParent); if (!f.length) return; const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
   });
   const daPagina = () => { const m = location.hash.match(/^#peca\/(.+)$/); return m ? quadros.find(q => q.dataset.slug === m[1] && q.classList.contains('peca')) : null; };
@@ -1391,12 +1433,48 @@ const vit = (() => {
   el.querySelector('#vit-todas').addEventListener('click', abreGeral);
   el.querySelector('#vit-geral-fecha').addEventListener('click', fechaGeral);
 
+  // ---- o catálogo: o início da vitrine. Cada peça numa miniatura; clicar abre a página dela ----
+  const semAcento = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  let catMontado = false, catSec = -1;
+  function montaCatalogo() {
+    if (catMontado) return; catMontado = true;
+    const cg = el.querySelector('#cat-grade'), cs = el.querySelector('#cat-secoes');
+    const chip = (rot, si) => { const b = document.createElement('button'); b.className = 'e-chip' + (si < 0 ? ' e-on' : ''); b.textContent = rot; b.dataset.sec = si; if (si >= 0) b.style.setProperty('--vit-c', secoes[si].cor); cs.appendChild(b); };
+    chip('Todas', -1); secoes.forEach((s, si) => chip(s.nome, si));
+    quadros.forEach(q => {
+      if (q.classList.contains('vit-fim')) return;
+      if (q.classList.contains('vit-capa')) { const h = document.createElement('h3'); h.className = 'cat-sec'; h.id = 'cat-sec-' + q.dataset.secao; h.dataset.sec = q.dataset.secao; h.style.setProperty('--vit-c', secoes[+q.dataset.secao].cor); h.innerHTML = `<span>${q.dataset.grupo}</span><small>${secoes[+q.dataset.secao].frase || ''}</small>`; cg.appendChild(h); return; }
+      const t = document.createElement('button'); t.className = 'vit-mini cat-mini'; t.dataset.slug = q.dataset.slug; t.dataset.sec = q.dataset.secao;
+      t.dataset.busca = semAcento(q.dataset.nome + ' ' + q.dataset.grupo + ' ' + ((q.querySelector('.pe .e-rotulo') || {}).textContent || ''));
+      const vista = document.createElement('span'); vista.className = 'vit-mini-vista'; vista.appendChild(clonaPalco(q.querySelector('.palco')));
+      const nome = document.createElement('span'); nome.className = 'vit-mini-nome'; nome.textContent = q.dataset.nome;
+      t.append(vista, nome); t.setAttribute('aria-label', q.dataset.nome + ', abrir a peça');
+      t.addEventListener('click', () => abrePagina(q));
+      cg.appendChild(t);
+    });
+    const filtra = () => {
+      const termo = semAcento(el.querySelector('#cat-q').value.trim()); let vistas = 0;
+      cg.querySelectorAll('.cat-mini').forEach(m => { const ok = (catSec < 0 || +m.dataset.sec === catSec) && (!termo || m.dataset.busca.includes(termo)); m.hidden = !ok; if (ok) vistas++; });
+      cg.querySelectorAll('.cat-sec').forEach(h => { h.hidden = ![...cg.querySelectorAll(`.cat-mini[data-sec="${h.dataset.sec}"]`)].some(m => !m.hidden); });
+      el.querySelector('#cat-nada').hidden = vistas > 0; ajustaCat();
+    };
+    el.querySelector('#cat-q').addEventListener('input', filtra);
+    cs.addEventListener('click', e => { const b = e.target.closest('[data-sec]'); if (!b) return; catSec = +b.dataset.sec; cs.querySelectorAll('.e-chip').forEach(x => x.classList.toggle('e-on', x === b)); filtra(); });
+    el.querySelector('#cat-monta').addEventListener('click', () => el.querySelector('#vit-monta-bt').click());
+    el.querySelector('#cat-fita').addEventListener('click', () => vaiFita(0));
+    ajustaCat(); addEventListener('resize', ajustaCat);
+  }
+  const ajustaCat = () => { const cg = el.querySelector('#cat-grade'), v = cg.querySelector('.cat-mini:not([hidden]) .vit-mini-vista'); if (!v) return; cg.style.setProperty('--k', Math.min(.62, (v.clientWidth - 12) / 420).toFixed(3)); };
+  // da fita para o catálogo e de volta
+  function vaiFita(i) { el.classList.remove('modo-catalogo'); requestAnimationFrame(() => { mede(); atual = -1; ir(i, false); anda(); el.querySelector('.vit-fixa').scrollIntoView({ block: 'start' }); }); }
+  el.querySelector('#vit-cat').addEventListener('click', () => { el.classList.add('modo-catalogo'); mede(); el.querySelector('#catalogo').scrollIntoView({ block: 'start' }); });
+
   // começa: todos os quadros com o conteúdo inerte, menos o do meio; o link direto leva até a peça
   quadros.forEach(q => { q.tabIndex = -1; [...q.children].forEach(c => c.inert = true); });
   const doLink = () => { const m = location.hash.match(/^#p\/(.+)$/); if (!m) return -1; return quadros.findIndex(q => q.dataset.slug === m[1]); };
-  const comeca = () => { mede(); const qp = daPagina(); if (qp) { pronto = true; ir(quadros.indexOf(qp), false); setTimeout(() => abrePagina(qp), 300); return; } const i = doLink(); if (i >= 0) { ir(i, false); requestAnimationFrame(() => { anda(); pronto = true; }); } else pronto = true; };
+  const comeca = () => { mede(); montaCatalogo(); const qp = daPagina(); if (noCatalogo()) { pronto = true; const i = doLink(); if (qp) abrePagina(qp); else if (i >= 0) abrePagina(quadros[i]); return; } if (qp) { pronto = true; ir(quadros.indexOf(qp), false); setTimeout(() => abrePagina(qp), 300); return; } const i = doLink(); if (i >= 0) { ir(i, false); requestAnimationFrame(() => { anda(); pronto = true; }); } else pronto = true; };
   requestAnimationFrame(comeca); addEventListener('load', mede);
-  addEventListener('hashchange', () => { const i = doLink(); if (i >= 0) { const longe = !naVitrine() || Math.abs(i - atual) > 12; ir(i, !longe); } });
+  addEventListener('hashchange', () => { const i = doLink(); if (i >= 0 && noCatalogo()) { abrePagina(quadros[i]); return; } if (i >= 0) { const longe = !naVitrine() || Math.abs(i - atual) > 12; ir(i, !longe); } });
   return { ir: q => ir(quadros.indexOf(q)), quadros: quadros.filter(q => q.classList.contains('peca')), todos: quadros, el, abreGeral, secoes, svg };
 })();
 
