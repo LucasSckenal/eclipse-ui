@@ -192,7 +192,7 @@ Traz o `SKILL.md` (regras e tokens), o `pecas.md` (as 94 peças: quando usar e o
 `confere.mjs`, que aponta classe ou função que não existe (`node confere.mjs pagina.html`).
 
 Depois de mudar a vitrine ou a lib, gere de novo: `node skill/gerar.mjs`. O "quando usar" de cada peça mora em `skill/quando.json`.
-Para instalar no Claude Code, copie `skill/eclipse-ui` para `~/.claude/skills/`.
+Para instalar no Claude Code, copie `skill/eclipse-ui` para `~/.claude/skills/`; depois disso o `gerar.mjs` atualiza a cópia instalada sozinho.
 
 ## Do seu jeito
 

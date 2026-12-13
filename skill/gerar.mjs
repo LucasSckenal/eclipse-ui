@@ -35,3 +35,6 @@ console.log(pecas.length, 'peças →', 'skill/eclipse-ui/pecas.md');
 fs.mkdirSync('skill/eclipse-ui/lib', { recursive: true });
 for (const f of ['eclipse-ui.css', 'eclipse-ui.js']) fs.copyFileSync(f, 'skill/eclipse-ui/lib/' + f);
 console.log('lib copiada para skill/eclipse-ui/lib');
+// se a skill já está instalada no Claude Code, ela é atualizada junto
+const casa = (await import('node:os')).homedir() + '/.claude/skills/eclipse-ui';
+if (fs.existsSync(casa)) { fs.cpSync('skill/eclipse-ui', casa, { recursive: true }); console.log('skill instalada atualizada:', casa); }
