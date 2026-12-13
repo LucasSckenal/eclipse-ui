@@ -1549,3 +1549,46 @@ eui-lua[olha] .e-lua-olho{translate:calc(var(--e-ox,0) * var(--t,40px) * .07) ca
 .e-avisos-lista>button.e-chegou{animation:e-chega-aviso .55s var(--eui-mola)}
 .e-sino>.e-conta.e-pula{animation:e-conta-pula .5s var(--eui-mola)}
 @keyframes e-conta-pula{40%{transform:scale(1.35)}}
+
+/* ---- 0.12, segunda rodada ---- */
+/* tecla apertada (atalho que acabou de rodar) e linha de atalho acesa */
+.e-tecla{transition:transform .15s,box-shadow .15s,background .2s,color .2s}
+.e-tecla.e-aperta{transform:translateY(1.5px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--eui-destaque) 60%,transparent);background:color-mix(in srgb,var(--eui-destaque) 22%,var(--eui-elevado));color:var(--eui-tinta)}
+.e-atalhos>li{padding:0 8px;margin:0 -8px;border-radius:calc(10px * var(--eui-arredonda));transition:background .25s,color .25s}
+.e-atalhos>li.e-on{background:var(--eui-toque);color:var(--eui-tinta)}
+.e-atalhos>li.e-on>:first-child{background:var(--eui-destaque);color:var(--eui-janela);transition:background .25s}
+
+/* limite: a barra enche ao chegar; e-quase fica âmbar */
+.e-limite>span>i>u{animation:e-limite-enche 1.1s var(--eui-curva) both}
+@keyframes e-limite-enche{from{width:0}}
+.e-limite.e-quase>span>i>u{background:var(--eui-alerta,#FF9F0A)}
+.e-limite>em{font:500 12px var(--eui-mono);font-style:normal;color:var(--eui-tinta-3);white-space:nowrap}
+.e-limite.e-cheio>em{color:var(--eui-perigo)}
+
+/* acordeão com ícone: <summary><svg/>Pergunta</summary> */
+.e-acordeao>summary>svg{flex:none;margin-right:-2px;color:var(--eui-tinta-3);transition:color .3s,transform .4s var(--eui-mola)}
+.e-acordeao>summary:has(>svg){justify-content:flex-start}
+.e-acordeao>summary:has(>svg)::after{margin-left:auto}
+.e-acordeao[open]>summary>svg{color:var(--eui-destaque);transform:scale(1.1)}
+.e-acordeao>summary{transition:color .25s}
+.e-acordeao:not([open])>summary:hover{color:var(--eui-tinta)}
+.e-acordeao>summary:has(>svg)~*{padding-left:28px}
+
+/* envios: a lista do que caiu na área de soltar, cada um com o seu andamento */
+.e-envios{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.e-envios>li{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:calc(12px * var(--eui-arredonda));background:var(--eui-elevado);box-shadow:inset 0 0 0 1px var(--eui-fio);font:13px var(--eui-fonte);animation:e-chega-aviso .5s var(--eui-mola)}
+.e-envios>li>svg{flex:none;color:var(--eui-tinta-2)}
+.e-envios>li>span{flex:1;min-width:0}
+.e-envios>li>span>b{display:flex;justify-content:space-between;gap:8px;font-weight:600;color:var(--eui-tinta)}
+.e-envios>li>span>b>small{font:500 11.5px var(--eui-mono);color:var(--eui-tinta-3)}
+.e-envios>li>span>i{display:block;height:3px;margin-top:7px;border-radius:2px;background:var(--eui-fio);overflow:hidden}
+.e-envios>li>span>i>u{display:block;height:100%;width:var(--e-p,0%);border-radius:inherit;background:var(--eui-destaque);transition:width .35s var(--eui-curva)}
+.e-envios>li.e-feito>span>i{opacity:0;transition:opacity .4s .3s}
+.e-envios>li.e-feito>svg{color:var(--eui-certo)}
+
+/* ações da mensagem: o botão confirma o que fez */
+.e-acoes-msg>button.e-ok{color:var(--eui-certo)}
+.e-acoes-msg>button svg{transition:transform .35s var(--eui-mola)}
+.e-acoes-msg>button.e-ok svg{transform:scale(1.15)}
+.e-acoes-msg>button.e-gira svg{animation:e-gira-uma .6s var(--eui-curva)}
+@keyframes e-gira-uma{to{transform:rotate(-360deg)}}

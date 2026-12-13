@@ -106,6 +106,10 @@ As peças comuns têm vida própria, sem nada a mais para escrever:
 | Etapas | `<ol class="e-etapas"><li class="e-feito"><i class="e-etapa e-feito"></i>Ler</li><li class="e-agora">…</li></ol>`: a linha enche até a etapa de agora |
 | Selo | `e-selo e-novo` (brilho que passa), `<span class="e-selo">Tarefas <b>3</b></span>` (número), selo com `e-avatar` dentro |
 | Gravando com onda | `<span class="e-gravando"><span>0:12</span><span class="e-ondas"><i></i>…</span><button aria-label="Parar"></button></span>` |
+| Envios | `<ul class="e-envios"><li><svg/><span><b>nome<small>2 MB</small></b><i><u style="--e-p:40%"></u></i></span></li></ul>`: o que caiu na área de soltar; `e-feito` quando acaba |
+| Limite com número | `<div class="e-limite e-quase">…<em>86%</em></div>` (`e-quase` âmbar, `e-cheio` vermelho; a barra enche ao chegar) |
+| Tecla apertada | `<kbd class="e-tecla e-aperta">`; numa lista `e-atalhos`, `li.e-on` acende a linha |
+| Acordeão com ícone | `<summary><svg/>Pergunta</summary>` |
 | Dica presa | `class="e-dica-on"` num elemento com `data-e-dica` mostra a dica sem o mouse |
 | Sino que recebe | `EclipseUI.sino(bt, lista).chega('Texto', 'Quem · agora')`: toca, sobe o número e põe o aviso no topo |
 | Kanban | `.e-kanban > section > header + .e-cartoes > .e-tarefa` (arrastar, evento `moveu`; pelo teclado, Espaço pega, as setas levam, Espaço solta e Esc desfaz) |

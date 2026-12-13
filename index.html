@@ -359,6 +359,43 @@ body{overflow-x:clip}
 .esq-troca.e-on>.esq-real{opacity:1;filter:none;transform:none}
 @media (prefers-reduced-motion:reduce){.solta-arquivo.e-anda{animation:none}}
 
+/* 0.12, segunda rodada */
+.sw-nota{margin-right:10px;font-size:12.5px;transition:opacity .3s}
+.sel-grafico{width:100%;max-width:360px}
+.sel-num{display:flex;align-items:baseline;gap:8px;margin-bottom:14px}
+.sel-num b{font:600 26px var(--eui-fonte-titulo);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sel-barras{display:flex;align-items:flex-end;gap:5px;height:110px}
+.sel-barras>i{flex:1;height:var(--h);min-height:4px;border-radius:5px 5px 3px 3px;background:color-mix(in srgb,var(--eui-tinta) 14%,transparent);transition:height .6s var(--eui-mola),background .3s}
+.sel-barras>i.e-on{background:var(--eui-destaque)}
+.abas-grade{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.abas-grade>span{aspect-ratio:16/10;border-radius:10px;background:var(--g);position:relative;display:grid;place-items:center;color:#fff;animation:abas-entra .45s var(--eui-mola) both;animation-delay:calc(var(--i) * 35ms)}
+.abas-grade>span>svg{filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+@keyframes abas-entra{from{opacity:0;transform:scale(.85) translateY(6px)}}
+.sb-arquivos{display:flex;align-items:center;gap:14px}
+.sb-arq{display:grid;justify-items:center;gap:6px;width:130px;padding:18px 10px 14px;border-radius:16px;background:var(--eui-elevado);box-shadow:inset 0 0 0 1px var(--eui-fio);transition:transform .4s var(--eui-mola)}
+.sb-arq:hover{transform:translateY(-4px) rotate(-1.5deg)}
+.sb-arq>svg{color:var(--e-cor)}
+.sb-arq b{font:600 12.5px var(--eui-mono)}
+.sb-arq small{color:var(--eui-tinta-3);font:12px var(--eui-mono)}
+.sb-mais{color:var(--eui-tinta-3);font:300 26px var(--eui-fonte)}
+.sb-zero{display:flex;gap:18px;color:var(--eui-tinta-2);font-size:13px}
+.sb-zero b{color:var(--eui-tinta);font:600 15px var(--eui-fonte-titulo);margin-right:4px}
+.seg-nota{display:flex;align-items:center;gap:12px;width:270px;padding:12px 14px;border-radius:14px;background:var(--eui-elevado);box-shadow:inset 0 0 0 1px var(--eui-fio);transition:opacity .5s,filter .5s,transform .6s var(--eui-curva)}
+.seg-nota>svg{flex:none;color:var(--eui-tinta-2)}
+.seg-nota b{display:block;font:600 13.5px var(--eui-fonte)}.seg-nota small{color:var(--eui-tinta-3);font-size:12px}
+.seg-nota.e-foi{opacity:0;filter:blur(8px);transform:scale(.9) translateY(-8px)}
+#segurar:not(.e-foi){--e-tremor:0}
+.gav-pre{position:relative;width:min(100%,380px);height:190px;border-radius:14px;overflow:hidden;background:var(--eui-fundo);box-shadow:inset 0 0 0 1px var(--eui-fio)}
+.gav-lista{display:grid;gap:10px;padding:18px}
+.gav-lista>i{height:26px;border-radius:8px;background:var(--eui-toque)}
+.gav-lista>i:first-child{background:color-mix(in srgb,var(--eui-destaque) 22%,var(--eui-toque))}
+.gav-painel{position:absolute;top:8px;right:8px;bottom:8px;width:46%;display:grid;align-content:start;gap:9px;padding:14px;border-radius:12px;background:var(--eui-janela);box-shadow:-16px 0 30px -18px rgba(0,0,0,.7),inset 0 0 0 1px var(--eui-fio);animation:gav-anda 4.5s var(--eui-curva) infinite}
+.gav-painel b{font:600 13px var(--eui-fonte)}
+.gav-painel>i{height:9px;border-radius:5px;background:var(--eui-toque)}
+.gav-painel>span{height:26px;margin-top:6px;border-radius:999px;background:var(--eui-destaque);opacity:.85}
+@keyframes gav-anda{0%,8%{transform:translateX(110%)}28%,72%{transform:none}92%,100%{transform:translateX(110%)}}
+@media (prefers-reduced-motion:reduce){.gav-painel{animation:none}}
+
 </style>
 </head>
 <body>
@@ -416,8 +453,10 @@ body{overflow-x:clip}
 
     <article class="peca e-luz e-cartao largo">
       <div class="palco"><div class="config">
-        <label class="e-linha" style="border-top:0">Wi-Fi<span class="e-fim"><label class="e-interruptor"><input type="checkbox" checked aria-label="Wi-Fi"><i></i></label></span></label>
-        <label class="e-linha">Não perturbe<span class="e-fim"><label class="e-interruptor"><input type="checkbox" aria-label="Não perturbe"><i></i></label></span></label>
+        <label class="e-linha" style="border-top:0"><span class="e-ic-linha" style="--e-cor:#FF9F0A"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14l-6 2v-2l6-4V5a2 2 0 014 0v5l6 4v2l-6-2v4l2 1.5V21l-4-1-4 1v-1.5L10 18z"/></svg></span>Modo avião<span class="e-fim"><label class="e-interruptor"><input type="checkbox" id="sw-aviao" aria-label="Modo avião"><i></i></label></span></label>
+        <label class="e-linha"><span class="e-ic-linha" style="--e-cor:#3A6FE0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0119 0M5.5 12.5a9.5 9.5 0 0113 0M9 16a4.5 4.5 0 016 0"/><circle cx="12" cy="19.5" r=".8" fill="currentColor"/></svg></span>Wi-Fi<span class="e-fim"><small class="e-fraco sw-nota" id="sw-rede">Casa</small><label class="e-interruptor"><input type="checkbox" checked id="sw-wifi" aria-label="Wi-Fi"><i></i></label></span></label>
+        <label class="e-linha"><span class="e-ic-linha" style="--e-cor:#3A6FE0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10-5 4V3l5 4L7 17"/></svg></span>Bluetooth<span class="e-fim"><label class="e-interruptor"><input type="checkbox" checked id="sw-bt" aria-label="Bluetooth"><i></i></label></span></label>
+        <label class="e-linha"><span class="e-ic-linha" style="--e-cor:#5E5CE6"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></span>Não perturbe<span class="e-fim"><label class="e-interruptor"><input type="checkbox" aria-label="Não perturbe"><i></i></label></span></label>
       </div></div>
       <div class="pe"><span class="e-rotulo">Interruptor</span><button class="e-ic" data-copia='&lt;label class="e-interruptor"&gt;&lt;input type="checkbox"&gt;&lt;i&gt;&lt;/i&gt;&lt;/label&gt;' data-e-dica="Copiar o código" aria-label="Copiar o código do interruptor"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
     </article>
@@ -430,7 +469,7 @@ body{overflow-x:clip}
     </article>
 
     <article class="peca e-luz e-cartao">
-      <div class="palco"><div class="e-seletor"><button class="e-on">Dia</button><button>Semana</button><button>Mês</button></div></div>
+      <div class="palco" style="flex-direction:column;gap:22px"><div class="e-seletor" id="sel-grafico"><button class="e-on">Dia</button><button>Semana</button><button>Mês</button></div><div class="sel-grafico" aria-hidden="true"><div class="sel-num"><b id="sel-total">4 h 10</b><span class="e-fraco" id="sel-quando">de foco hoje</span></div><div class="sel-barras" id="sel-barras"></div></div></div>
       <div class="pe"><span class="e-rotulo">Seletor</span><button class="e-ic" data-copia='&lt;div class="e-seletor"&gt;&#10;  &lt;button class="e-on"&gt;Dia&lt;/button&gt;&lt;button&gt;Semana&lt;/button&gt;&#10;&lt;/div&gt;' data-e-dica="Copiar o código" aria-label="Copiar o código do seletor"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
     </article>
 
@@ -526,17 +565,17 @@ body{overflow-x:clip}
     </article>
 
     <article class="peca e-luz e-cartao">
-      <div class="palco"><div class="e-soltar" id="soltar" style="width:100%"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span id="soltar-t">Solte aqui</span></div></div>
+      <div class="palco" style="flex-direction:column;align-items:stretch;gap:12px"><div class="e-soltar" id="soltar" style="width:100%;min-height:110px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span id="soltar-t">Solte aqui</span></div><ul class="e-envios" id="envios" aria-live="polite"></ul></div>
       <div class="pe"><span class="e-rotulo">Solte aqui</span><button class="e-ic" data-copia='&lt;div class="e-soltar"&gt;Solte aqui&lt;/div&gt;&#10;el.addEventListener("soltou", e =&gt; e.detail)' data-e-dica="Copiar o código" aria-label="Copiar o código do solte aqui"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
     </article>
 
     <article class="peca e-luz e-cartao">
-      <div class="palco"><div class="e-abas" style="width:100%"><button class="e-on">Tudo</button><button>Fotos</button><button>Vídeos</button></div></div>
+      <div class="palco" style="flex-direction:column;align-items:stretch;gap:16px"><div class="e-abas" id="abas-demo" style="width:100%"><button class="e-on">Tudo</button><button>Fotos</button><button>Vídeos</button></div><div class="abas-grade" id="abas-grade" aria-live="polite"></div></div>
       <div class="pe"><span class="e-rotulo">Abas</span><button class="e-ic" data-copia='&lt;div class="e-abas"&gt;&lt;button class="e-on"&gt;Tudo&lt;/button&gt;&lt;button&gt;Fotos&lt;/button&gt;&lt;/div&gt;' data-e-dica="Copiar o código" aria-label="Copiar o código das abas"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
     </article>
 
     <article class="peca e-luz e-cartao">
-      <div class="palco"><div style="width:100%"><details class="e-acordeao" style="border-top:0" open><summary>É grátis?</summary><p>Sim, MIT. Use onde quiser.</p></details><details class="e-acordeao"><summary>Precisa de framework?</summary><p>Não. CSS e um arquivo de JS.</p></details></div></div>
+      <div class="palco"><div style="width:100%"><details class="e-acordeao" style="border-top:0" open name="faq"><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 12.5l2 2 4-4.5"/></svg>É grátis?</summary><p>Sim, MIT. Use onde quiser.</p></details><details class="e-acordeao" name="faq"><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg>Precisa de framework?</summary><p>Não. CSS e um arquivo de JS.</p></details><details class="e-acordeao" name="faq"><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5l3 2"/></svg>Funciona no celular?</summary><p>Sim. Toque, arraste e teclado também.</p></details></div></div>
       <div class="pe"><span class="e-rotulo">Acordeão</span><button class="e-ic" data-copia='&lt;details class="e-acordeao"&gt;&lt;summary&gt;Pergunta&lt;/summary&gt;&lt;p&gt;Resposta&lt;/p&gt;&lt;/details&gt;' data-e-dica="Copiar o código" aria-label="Copiar o código do acordeão"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
     </article>
 
@@ -550,7 +589,7 @@ body{overflow-x:clip}
       <div class="pe"><span class="e-rotulo">Revelar ao rolar · role</span><button class="e-ic" data-copia="&lt;h2 data-e-revela=&quot;palavras&quot;&gt;Uma frase que sobe&lt;/h2&gt;&#10;&lt;p data-e-revela=&quot;sobe&quot;&gt;Desfocado, depois nítido.&lt;/p&gt;&#10;&lt;div data-e-revela=&quot;cortina&quot;&gt;…imagem ou cartão…&lt;/div&gt;&#10;&lt;ul data-e-revela=&quot;filhos&quot;&gt;&lt;li&gt;…&lt;/li&gt;&lt;li&gt;…&lt;/li&gt;&lt;/ul&gt;&#10;&lt;div data-e-rola style=&quot;transform:scale(calc(.9 + var(--e-rola) * .1))&quot;&gt;…&lt;/div&gt;" data-e-dica="Copiar o código" aria-label="Copiar o código: revelar ao rolar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
     </article>
     <article class="peca e-luz e-cartao">
-      <div class="palco"><span class="e-fraco" style="text-align:center">Tudo isso em<br><b style="color:var(--eui-tinta);font-size:22px">2 arquivos</b></span></div>
+      <div class="palco" style="flex-direction:column;gap:20px"><div class="sb-arquivos"><div class="sb-arq" style="--e-cor:#3A6FE0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><b>eclipse-ui.css</b><small id="sb-css">…</small></div><span class="sb-mais">+</span><div class="sb-arq" style="--e-cor:#FF9F0A"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><b>eclipse-ui.js</b><small id="sb-js">…</small></div></div><div class="sb-zero"><span><b>0</b> dependências</span><span><b>0</b> build</span><span><b>100</b> peças</span></div></div>
       <div class="pe"><span class="e-rotulo">Sem build</span></div>
     </article>
   </div>
@@ -599,7 +638,7 @@ body{overflow-x:clip}
     </article>
 
     <article class="peca e-luz e-cartao">
-      <div class="palco"><ul class="e-atalhos" style="width:100%"><li><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12V6.5a1.5 1.5 0 013 0V11M11 10.5V5a1.5 1.5 0 013 0v5.5M14 10.5V6.5a1.5 1.5 0 013 0v7c0 4-2.5 6.5-6 6.5-2.5 0-4-1.2-5.2-3L4 14.2a1.5 1.5 0 012.4-1.8L8 14"/></svg></span>Girar<kbd class="e-tecla">G</kbd></li><li><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></span>Procurar<kbd class="e-tecla">⌘K</kbd></li><li><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>Separar<kbd class="e-tecla">S</kbd></li></ul></div>
+      <div class="palco"><ul class="e-atalhos" id="atalhos" style="width:100%;max-width:300px"><li><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12V6.5a1.5 1.5 0 013 0V11M11 10.5V5a1.5 1.5 0 013 0v5.5M14 10.5V6.5a1.5 1.5 0 013 0v7c0 4-2.5 6.5-6 6.5-2.5 0-4-1.2-5.2-3L4 14.2a1.5 1.5 0 012.4-1.8L8 14"/></svg></span>Girar<kbd class="e-tecla">G</kbd></li><li><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></span>Procurar<kbd class="e-tecla">⌘K</kbd></li><li><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>Separar<kbd class="e-tecla">S</kbd></li></ul></div>
       <div class="pe"><span class="e-rotulo">Atalhos</span><button class="e-ic" data-copia='&lt;ul class="e-atalhos"&gt;&lt;li&gt;&lt;span&gt;ícone&lt;/span&gt;Girar&lt;kbd class="e-tecla"&gt;G&lt;/kbd&gt;&lt;/li&gt;&lt;/ul&gt;' data-e-dica="Copiar o código" aria-label="Copiar o código dos atalhos"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
     </article>
 
@@ -663,7 +702,7 @@ body{overflow-x:clip}
       <div class="pe"><span class="e-rotulo">Artefato e anexos</span><button class="e-ic" data-copia="&lt;button class=&quot;e-artefato&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;span&gt;&lt;b&gt;arquivo.md&lt;/b&gt;&lt;span&gt;Documento&lt;/span&gt;&lt;/span&gt;&lt;/button&gt;&#10;&lt;span class=&quot;e-anexo&quot;&gt;print.png&lt;button&gt;×&lt;/button&gt;&lt;/span&gt;" data-e-dica="Copiar o código" aria-label="Copiar o código: Artefato e anexos"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
     </article>
     <article class="peca e-luz e-cartao largo">
-      <div class="palco" style=""><div style="display:flex;flex-direction:column;align-items:center;gap:14px"><button class="e-segurar" id="segurar">Segure para apagar</button><span class="e-fraco" id="segurou">Segure 1 s.</span></div></div>
+      <div class="palco" style=""><div style="display:flex;flex-direction:column;align-items:center;gap:14px"><div class="seg-nota" id="seg-nota"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg><span><b>Rascunho velho</b><small>Editado há 3 meses · 2 páginas</small></span></div><button class="e-segurar" id="segurar">Segure para apagar</button><span class="e-fraco" id="segurou">Segure 1 s.</span></div></div>
       <div class="pe"><span class="e-rotulo">Segurar para apagar</span><button class="e-ic" data-copia="&lt;button class=&quot;e-segurar&quot;&gt;Segure para apagar&lt;/button&gt;&#10;el.addEventListener(&quot;segurou&quot;, …)" data-e-dica="Copiar o código" aria-label="Copiar o código: Segurar para apagar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
     </article>
     <article class="peca e-luz e-cartao largo">
@@ -679,7 +718,7 @@ body{overflow-x:clip}
       <div class="pe"><span class="e-rotulo">Kanban · arraste</span><button class="e-ic" data-copia="&lt;div class=&quot;e-kanban&quot;&gt;&lt;section&gt;&lt;header&gt;A fazer &lt;span&gt;&lt;/span&gt;&lt;/header&gt;&#10;  &lt;div class=&quot;e-cartoes&quot;&gt;&lt;article class=&quot;e-tarefa&quot;&gt;…&lt;/article&gt;&lt;/div&gt;&lt;/section&gt;&lt;/div&gt;" data-e-dica="Copiar o código" aria-label="Copiar o código: Kanban · arraste"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
     </article>
     <article class="peca e-luz e-cartao ">
-      <div class="palco" style=""><button class="e-bt e-sec" data-e-gaveta="gaveta">Abrir a gaveta</button></div>
+      <div class="palco" style="flex-direction:column;gap:16px"><div class="gav-pre" aria-hidden="true"><div class="gav-lista"><i></i><i></i><i></i><i></i></div><div class="gav-painel"><b>Detalhes</b><i></i><i></i><i style="width:60%"></i><span></span></div></div><button class="e-bt e-sec e-pq" data-e-gaveta="gaveta">Abrir a gaveta de verdade</button></div>
       <div class="pe"><span class="e-rotulo">Gaveta</span><button class="e-ic" data-copia="&lt;aside class=&quot;e-gaveta&quot; id=&quot;g&quot;&gt;…&lt;/aside&gt;&#10;&lt;button data-e-gaveta=&quot;g&quot;&gt;Abrir&lt;/button&gt;" data-e-dica="Copiar o código" aria-label="Copiar o código: Gaveta"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
     </article>
     <article class="peca e-luz e-cartao ">
@@ -691,7 +730,7 @@ body{overflow-x:clip}
       <div class="pe"><span class="e-rotulo">Ao vivo, fio, digitando, girando</span><button class="e-ic" data-copia="&lt;span class=&quot;e-ao-vivo&quot;&gt;3 agentes&lt;/span&gt;&#10;&lt;div class=&quot;e-fio&quot;&gt;&lt;/div&gt;&#10;&lt;span class=&quot;e-digitando&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&#10;&lt;span class=&quot;e-girando&quot;&gt;&lt;/span&gt;" data-e-dica="Copiar o código" aria-label="Copiar o código: Ao vivo, fio, digitando, girando"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
     </article>
     <article class="peca e-luz e-cartao cheio">
-      <div class="palco" style=""><div class="e-com-acoes" style="width:100%;max-width:320px"><div class="e-conversa"><div class="e-ela e-com-lua"><eui-lua></eui-lua><span>Pronto, o vidro voltou ao Dock.</span></div></div><div class="e-acoes-msg"><button aria-label="Copiar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button><button aria-label="Refazer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 11-2.3-5.7M20 4v4h-4"/></svg></button><button aria-label="Editar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div></div></div>
+      <div class="palco" style=""><div class="e-com-acoes" id="acoes-demo" style="width:100%;max-width:320px"><div class="e-conversa"><div class="e-ela e-com-lua"><eui-lua></eui-lua><span id="acoes-tx">Pronto, o vidro voltou ao Dock.</span></div></div><div class="e-acoes-msg"><button aria-label="Copiar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button><button aria-label="Refazer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 11-2.3-5.7M20 4v4h-4"/></svg></button><button aria-label="Editar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div></div></div>
       <div class="pe"><span class="e-rotulo">Ações da mensagem · passe o mouse</span><button class="e-ic" data-copia="&lt;div class=&quot;e-com-acoes&quot;&gt;…&lt;div class=&quot;e-acoes-msg&quot;&gt;&lt;button&gt;…&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;" data-e-dica="Copiar o código" aria-label="Copiar o código: Ações da mensagem · passe o mouse"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
     </article>
   </div>
@@ -774,7 +813,7 @@ body{overflow-x:clip}
       <div class="pe"><span class="e-rotulo">Uso por dia</span><button class="e-ic" data-copia="&lt;div class=&quot;e-uso&quot;&gt;&#10;  &lt;div class=&quot;e-uso-tot&quot;&gt;&lt;span&gt;&lt;b&gt;12,4 mil&lt;/b&gt;&lt;small&gt;hoje&lt;/small&gt;&lt;/span&gt;&lt;span&gt;&lt;b&gt;61 mil&lt;/b&gt;&lt;small&gt;na semana&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;&#10;  &lt;div class=&quot;e-pilhas&quot;&gt;&#10;    &lt;!-- um div por dia; --e-h é a altura da pilha (o dia mais cheio = 100%); cada i é uma série e --e-p é a parte dela na pilha (somam 100%) --&gt;&#10;    &lt;div&gt;&lt;span style=&quot;--i:0;--e-h:55%&quot;&gt;&lt;i style=&quot;--e-p:48%;--e-cor:#E8A33D&quot;&gt;&lt;/i&gt;&lt;i style=&quot;--e-p:52%;--e-cor:#64A8FF&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;small&gt;S&lt;/small&gt;&lt;/div&gt;&#10;    &lt;div class=&quot;e-hoje&quot;&gt;&lt;span style=&quot;--i:1;--e-h:90%&quot;&gt;&lt;i style=&quot;--e-p:60%;--e-cor:#E8A33D&quot;&gt;&lt;/i&gt;&lt;i style=&quot;--e-p:40%;--e-cor:#64A8FF&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;small&gt;T&lt;/small&gt;&lt;/div&gt;&#10;  &lt;/div&gt;&#10;  &lt;div class=&quot;e-legenda-pq&quot;&gt;&lt;span&gt;&lt;i style=&quot;--e-cor:#E8A33D&quot;&gt;&lt;/i&gt;Claude&lt;/span&gt;&lt;span&gt;&lt;i style=&quot;--e-cor:#64A8FF&quot;&gt;&lt;/i&gt;Gemini&lt;/span&gt;&lt;/div&gt;&#10;&lt;/div&gt;" data-e-dica="Copiar o código" aria-label="Copiar o código: Uso por dia"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
     </article>
     <article class="peca e-luz e-cartao ">
-      <div class="palco" style=""><div style="width:100%;max-width:340px"><div class="e-limite"><span><b>Claude</b><small>8 mil hoje de 20 mil</small><i><u style="--e-p:40%"></u></i></span></div><div class="e-limite e-cheio" style="border-bottom:0"><span><b>Gemini</b><small>Chegou no limite de hoje</small><i><u style="--e-p:100%"></u></i></span></div></div></div>
+      <div class="palco" style=""><div style="width:100%;max-width:340px"><div class="e-limite" style="padding-top:0"><span><b>Claude</b><small>8 mil hoje de 20 mil</small><i><u style="--e-p:40%"></u></i></span><em>40%</em></div><div class="e-limite e-quase"><span><b>Ayla</b><small>Quase no limite · volta às 18h</small><i><u style="--e-p:86%"></u></i></span><em>86%</em></div><div class="e-limite e-cheio" style="border-bottom:0"><span><b>Gemini</b><small>Chegou no limite de hoje</small><i><u style="--e-p:100%"></u></i></span><em>100%</em></div></div></div>
       <div class="pe"><span class="e-rotulo">Limite</span><button class="e-ic" data-copia="&lt;div class=&quot;e-limite&quot;&gt;&lt;span&gt;&lt;b&gt;Claude&lt;/b&gt;&lt;small&gt;8 mil de 20 mil&lt;/small&gt;&lt;i&gt;&lt;u style=&quot;--e-p:40%&quot;&gt;&lt;/u&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;" data-e-dica="Copiar o código" aria-label="Copiar o código: Limite"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
     </article>
     <article class="peca e-luz e-cartao largo">
@@ -1493,6 +1532,52 @@ $('#mostra-aviso').addEventListener('click', () => { const [t, x] = frasesPilha[
   setInterval(() => { if (!aVista($('#dicas')) || $('#dicas').matches(':hover')) { bs.forEach(b => b.classList.remove('e-dica-on')); return; } bs.forEach((b, i) => b.classList.toggle('e-dica-on', i === k % bs.length)); k++; }, 1600); })();
 // o esqueleto vira conteúdo e volta
 setInterval(() => { if (aVista($('#esq-troca'))) $('#esq-troca').classList.toggle('e-on'); }, 2400);
+// segunda rodada: interruptor que manda nos outros
+(() => { const av = $('#sw-aviao'), w = $('#sw-wifi'), bt = $('#sw-bt'), rede = $('#sw-rede'); let antes = null;
+  const nota = () => { rede.style.opacity = w.checked ? 1 : 0; };
+  av.addEventListener('change', () => { if (av.checked) { antes = [w.checked, bt.checked]; w.checked = bt.checked = false; } else if (antes) { [w.checked, bt.checked] = antes; } nota(); });
+  [w, bt].forEach(x => x.addEventListener('change', nota)); })();
+// o seletor muda o gráfico
+(() => { const dados = { Dia: { n: 12, tot: '4 h 10', q: 'de foco hoje' }, Semana: { n: 7, tot: '26 h', q: 'de foco na semana' }, 'Mês': { n: 30, tot: '98 h', q: 'de foco no mês' } };
+  const caixa = $('#sel-barras'); let sem = 3;
+  const acaso = () => (sem = (sem * 9301 + 49297) % 233280) / 233280;
+  const mostra = k => { const d = dados[k]; sem = k.length * 7; caixa.innerHTML = Array.from({ length: d.n }, (_, i) => `<i style="--h:${(18 + acaso() * 82).toFixed(0)}%" class="${i === d.n - 1 ? 'e-on' : ''}"></i>`).join(''); $('#sel-total').textContent = d.tot; $('#sel-quando').textContent = d.q; };
+  $('#sel-grafico').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const alt = [...caixa.children].map(x => x.style.getPropertyValue('--h')); mostra(b.textContent.trim()); [...caixa.children].forEach((x, i) => { const h = x.style.getPropertyValue('--h'); x.style.setProperty('--h', alt[i] || '4%'); requestAnimationFrame(() => requestAnimationFrame(() => x.style.setProperty('--h', h))); }); } });
+  mostra('Dia'); })();
+// as abas trocam o painel
+(() => { const foto = ['linear-gradient(135deg,#F6B26B,#C2563F)', 'linear-gradient(160deg,#7FD1FF,#0E5E8C)', 'linear-gradient(135deg,#3DDC97,#14523A)', 'linear-gradient(135deg,#FFD58F,#FF6B8A)', 'linear-gradient(160deg,#2B4C8C,#0B1330)', 'linear-gradient(135deg,#BFE8FF,#4AA8E0)'];
+  const play = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+  const itens = { Tudo: [[0], [1, 1], [2], [3], [4, 1], [5], [2, 1], [0]], Fotos: [[0], [2], [3], [5], [1], [4], [3], [0]], 'Vídeos': [[1, 1], [4, 1], [2, 1], [0, 1]] };
+  const g = $('#abas-grade');
+  const mostra = k => { g.innerHTML = itens[k].map(([c, v], i) => `<span style="--g:${foto[c]};--i:${i}">${v ? play : ''}</span>`).join(''); g.setAttribute('aria-label', k); };
+  $('#abas-demo').addEventListener('click', e => { const b = e.target.closest('button'); if (b) mostra(b.textContent.trim()); });
+  mostra('Tudo'); })();
+// solte aqui: o que cai vira uma lista que sobe
+(() => { const lista = $('#envios');
+  const envia = (nome, tam) => { const li = document.createElement('li'); li.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span><b>${nome}<small>${tam}</small></b><i><u></u></i></span>`;
+    lista.prepend(li); [...lista.children].slice(3).forEach(x => x.remove()); let p = 0; const u = li.querySelector('u');
+    const t = setInterval(() => { p = Math.min(100, p + 8 + Math.random() * 18); u.style.setProperty('--e-p', p + '%'); if (p >= 100) { clearInterval(t); li.classList.add('e-feito'); li.querySelector('svg').innerHTML = '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>'; } }, 180); };
+  $('#soltar').addEventListener('soltou', e => [...e.detail].forEach(f => envia(f.name, (f.size / 1048576).toFixed(1).replace('.', ',') + ' MB')));
+  const exemplo = [['prova-calculo.pdf', '2,4 MB'], ['foto-quadro.jpg', '3,1 MB'], ['notas.md', '12 KB']]; let k = 0;
+  setInterval(() => { if (aVista($('#soltar')) && !lista.matches(':hover')) { const [n, t] = exemplo[k++ % exemplo.length]; envia(n, t); } }, 3200); })();
+// sem build: o tamanho de verdade dos dois arquivos
+(async () => { const kb = async u => { try { const r = await fetch(u, { method: 'HEAD' }); const n = +r.headers.get('content-length'); if (n) return Math.round(n / 1024) + ' KB'; const t = await (await fetch(u)).text(); return Math.round(t.length / 1024) + ' KB'; } catch { return ''; } };
+  $('#sb-css').textContent = await kb('eclipse-ui.css'); $('#sb-js').textContent = await kb('eclipse-ui.js'); })();
+// atalhos: as teclas se apertam uma de cada vez
+(() => { const lis = [...document.querySelectorAll('#atalhos>li')]; let k = 0;
+  setInterval(() => { if (!aVista($('#atalhos'))) return; const li = lis[k++ % lis.length], t = li.querySelector('.e-tecla');
+    lis.forEach(x => x.classList.toggle('e-on', x === li)); t.classList.add('e-aperta'); setTimeout(() => t.classList.remove('e-aperta'), 260); }, 1500); })();
+// segurar: o cartão some de verdade
+$('#segurar').addEventListener('segurou', () => { $('#seg-nota').classList.add('e-foi'); setTimeout(() => $('#seg-nota').classList.remove('e-foi'), 1700); });
+// ações da mensagem: cada uma responde
+(() => { const bs = [...document.querySelectorAll('#acoes-demo .e-acoes-msg>button')], tx = $('#acoes-tx'), orig = tx.textContent;
+  const outra = ['Feito. O vidro do Dock voltou, com o brilho de antes.', 'Pronto, o Dock está de vidro outra vez.', orig]; let n = 0;
+  bs.forEach(b => b.addEventListener('click', async () => {
+    const q = b.getAttribute('aria-label');
+    if (q === 'Copiar') { const svg = b.innerHTML; await EclipseUI.copia(tx.textContent); b.classList.add('e-ok'); b.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'; setTimeout(() => { b.classList.remove('e-ok'); b.innerHTML = svg; }, 1400); }
+    else if (q === 'Refazer') { b.classList.remove('e-gira'); void b.offsetWidth; b.classList.add('e-gira'); const nova = outra[n++ % outra.length]; tx.textContent = ''; let i = 0; const t = setInterval(() => { tx.textContent = nova.slice(0, ++i); if (i >= nova.length) clearInterval(t); }, 18); }
+    else if (q === 'Editar') { tx.contentEditable = 'true'; tx.focus(); getSelection().selectAllChildren(tx); tx.addEventListener('blur', () => tx.removeAttribute('contenteditable'), { once: true }); }
+  })); })();
 // um arquivo chega sozinho na área de soltar
 (() => { const arq = document.querySelector('.solta-arquivo'), av = $('#aviso-soltar'), conv = document.querySelector('.solta-convite');
   setInterval(() => { if (!aVista($('#area-soltar')) || av.classList.contains('e-on')) return;
