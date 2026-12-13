@@ -134,10 +134,102 @@ eui-lua,.e-lua{position:relative;display:inline-block;flex:none;width:var(--t,40
 @keyframes e-eclipse{from{transform:translateX(110%)}to{transform:translateX(30%)}}
 @keyframes e-brilha{to{transform:scale(1.25) rotate(20deg)}}
 
+/* ---- marcar e opção: <label class="e-marca"><input type="checkbox"><i></i>Texto</label> (radio: redonda) ---- */
+.e-marca{display:inline-flex;align-items:center;gap:10px;cursor:pointer;color:var(--eui-tinta);font:14px var(--eui-fonte);position:relative}
+.e-marca input{position:absolute;opacity:0;width:20px;height:20px;margin:0;cursor:pointer}
+.e-marca i{position:relative;width:20px;height:20px;flex:none;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--eui-tinta-3);transition:background var(--eui-tempo-toque),box-shadow var(--eui-tempo-toque)}
+.e-marca input[type="radio"]+i{border-radius:50%}
+.e-marca i::after{content:"";position:absolute;left:6.5px;top:3px;width:5px;height:10px;border:solid var(--eui-tinta-no-destaque);border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform var(--eui-tempo-troca) var(--eui-mola)}
+.e-marca input[type="radio"]+i::after{left:6px;top:6px;width:8px;height:8px;border:0;border-radius:50%;background:var(--eui-tinta-no-destaque);transform:scale(0)}
+.e-marca input:checked+i{background:var(--eui-destaque);box-shadow:none}
+.e-marca input:checked+i::after{transform:rotate(45deg) scale(1)}
+.e-marca input[type="radio"]:checked+i::after{transform:scale(1)}
+.e-marca input:focus-visible+i{outline:2px solid var(--eui-tinta);outline-offset:3px}
+
+/* ---- deslizante: <input type="range" class="e-deslizante"> (o EclipseUI pinta o trilho) ---- */
+.e-deslizante{-webkit-appearance:none;appearance:none;width:100%;height:24px;background:none;cursor:pointer;--e-v:50%}
+.e-deslizante::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--eui-tinta) var(--e-v),var(--eui-toque) var(--e-v))}
+.e-deslizante::-moz-range-track{height:6px;border-radius:3px;background:var(--eui-toque)}
+.e-deslizante::-moz-range-progress{height:6px;border-radius:3px;background:var(--eui-tinta)}
+.e-deslizante::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.4);transition:transform var(--eui-tempo-troca) var(--eui-mola)}
+.e-deslizante::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+.e-deslizante:active::-webkit-slider-thumb{transform:scale(1.2)}
+.e-deslizante:focus-visible{outline:2px solid var(--eui-tinta);outline-offset:4px;border-radius:4px}
+
+/* ---- selo e ponto de estado ---- */
+.e-selo{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px;border-radius:999px;background:var(--eui-toque);color:var(--eui-tinta-2);font:600 11.5px var(--eui-fonte);white-space:nowrap}
+.e-selo.e-destaque{background:color-mix(in srgb,var(--eui-destaque) 18%,transparent);color:var(--eui-destaque)}
+.e-selo.e-perigo{background:color-mix(in srgb,var(--eui-perigo) 18%,transparent);color:var(--eui-perigo)}
+.e-ponto{position:relative;display:inline-block;width:8px;height:8px;flex:none;border-radius:50%;background:var(--eui-tinta-3)}
+.e-ponto.e-vivo{background:var(--eui-destaque)}
+.e-ponto.e-vivo::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:e-pulsa 1.8s var(--eui-curva) infinite}
+@keyframes e-pulsa{to{transform:scale(2.8);opacity:0}}
+
+/* ---- esqueleto: o lugar de algo que ainda vem ---- */
+.e-esqueleto{display:block;border-radius:8px;background:linear-gradient(90deg,var(--eui-toque) 25%,color-mix(in srgb,var(--eui-tinta) 12%,transparent) 50%,var(--eui-toque) 75%) 0 0/300% 100%;animation:e-brilho 1.6s linear infinite}
+@keyframes e-brilho{to{background-position:-300% 0}}
+
+/* ---- diálogo: <dialog class="e-dialogo"> (showModal) ---- */
+.e-dialogo{width:min(400px,calc(100vw - 32px));padding:24px;border:0;border-radius:var(--eui-canto-janela);background:var(--eui-janela);color:var(--eui-tinta);box-shadow:inset 0 0 0 1px var(--eui-fio),var(--eui-sombra);font:14px/1.5 var(--eui-fonte)}
+.e-dialogo[open]{animation:e-dialogo var(--eui-tempo-entrada) var(--eui-curva)}
+.e-dialogo::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(6px);animation:e-some-entra var(--eui-tempo-troca) ease}
+.e-dialogo .e-acoes{display:flex;justify-content:flex-end;gap:8px;margin-top:22px}
+@keyframes e-dialogo{from{opacity:0;transform:translateY(12px) scale(.96)}}
+@keyframes e-some-entra{from{opacity:0}}
+
+/* ---- menu: <div class="e-menu" popover id="m"> + <button popovertarget="m"> (o EclipseUI põe embaixo do botão) ---- */
+.e-menu{margin:0;min-width:190px;padding:6px;border:0;border-radius:14px;background:var(--eui-janela);color:var(--eui-tinta);box-shadow:inset 0 0 0 1px var(--eui-fio),var(--eui-sombra)}
+.e-menu:popover-open{animation:e-menu var(--eui-tempo-troca) var(--eui-curva)}
+.e-menu>button{display:flex;align-items:center;gap:10px;width:100%;height:34px;padding:0 10px;border:0;border-radius:8px;background:none;color:inherit;font:13.5px var(--eui-fonte);text-align:left;cursor:pointer}
+.e-menu>button:hover,.e-menu>button:focus-visible{background:var(--eui-toque);outline:0}
+.e-menu>button.e-perigo{color:var(--eui-perigo)}
+.e-menu>hr{height:1px;margin:5px 6px;border:0;background:var(--eui-fio)}
+@keyframes e-menu{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+
+/* ---- aviso: EclipseUI.aviso("Salvo") cai do alto como a ilha ---- */
+.e-avisos{position:fixed;left:50%;top:14px;z-index:1000;display:flex;flex-direction:column;align-items:center;gap:8px;transform:translateX(-50%);pointer-events:none}
+.e-aviso{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 8px 6px 10px;border-radius:999px;background:#000;color:#F5F5F7;font:500 13.5px var(--eui-fonte);box-shadow:0 14px 30px -12px rgba(0,0,0,.6);pointer-events:auto;animation:e-aviso var(--eui-tempo-entrada) var(--eui-mola)}
+.e-aviso>span{padding-right:8px}
+.e-aviso>button{height:30px;padding:0 13px;border:0;border-radius:999px;background:#2C2C2E;color:#F5F5F7;font:600 12.5px var(--eui-fonte);cursor:pointer}
+.e-aviso.e-sai{animation:e-aviso-sai var(--eui-tempo-troca) var(--eui-sai) forwards}
+@keyframes e-aviso{from{opacity:0;transform:translateY(-18px) scale(.7,.8)}}
+@keyframes e-aviso-sai{to{opacity:0;transform:translateY(-14px) scale(.85)}}
+
+/* ---- a ilha: um pílula preta que cresce até o conteúdo (EclipseUI.ilha(el)) ---- */
+.e-ilha{position:relative;display:inline-block;overflow:hidden;border-radius:calc(var(--e-a,44px) / 2);background:#000;color:#F5F5F7;width:var(--e-l,auto);height:var(--e-a,auto);transition:width var(--eui-tempo-entrada) var(--eui-mola),height var(--eui-tempo-entrada) var(--eui-mola),border-radius var(--eui-tempo-entrada) var(--eui-curva);cursor:pointer;font:14px var(--eui-fonte)}
+.e-ilha.e-aberta{border-radius:30px}
+.e-ilha>.e-curta,.e-ilha>.e-aberta-dentro{position:absolute;left:0;top:0;transition:opacity var(--eui-tempo-troca),filter var(--eui-tempo-troca)}
+.e-ilha>.e-curta{display:flex;align-items:center;gap:10px;height:44px;padding:0 16px 0 10px;white-space:nowrap}
+.e-ilha>.e-aberta-dentro{padding:20px 22px;opacity:0;filter:blur(6px);pointer-events:none}
+.e-ilha.e-aberta>.e-curta{opacity:0;filter:blur(6px);pointer-events:none}
+.e-ilha.e-aberta>.e-aberta-dentro{opacity:1;filter:none;pointer-events:auto;transition-delay:.12s}
+
+/* ---- passos: <ol class="e-passos"><li data-estado="feito|agora">…</li></ol> ---- */
+.e-passos{margin:0;padding:0;list-style:none}
+.e-passos>li{display:flex;align-items:center;gap:13px;height:40px;color:var(--eui-tinta-3);font:14px var(--eui-fonte);transition:color .4s}
+.e-passos>li::before{content:"";width:7px;height:7px;flex:none;margin:0 6px;border-radius:50%;background:currentColor;transition:transform .35s var(--eui-curva),background .3s}
+.e-passos>li[data-estado="agora"]{color:var(--eui-tinta)}
+.e-passos>li[data-estado="agora"]::before{animation:e-bate 1s ease-in-out infinite alternate}
+.e-passos>li[data-estado="feito"]{color:var(--eui-tinta-2)}
+.e-passos>li[data-estado="feito"]::before{width:19px;height:19px;margin:0;background:var(--eui-certo);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;animation:e-certo .45s var(--eui-mola)}
+.e-passos>li .e-fim{margin-left:auto;font-size:12.5px;font-variant-numeric:tabular-nums}
+@keyframes e-bate{to{transform:scale(1.6)}}
+@keyframes e-certo{from{transform:scale(.3);opacity:0}}
+
+/* ---- vazio: a lua dormindo e uma frase ---- */
+.e-vazio{display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px 16px;text-align:center;color:var(--eui-tinta-2);font:14px var(--eui-fonte)}
+[humor="dorme"] .e-lua-olho{height:10%;top:46%;background:none;border:max(1px,calc(var(--t,40px)*.028)) solid #fff;border-top:0;border-radius:0 0 50% 50%/0 0 100% 100%}
+[humor="dorme"]{animation:e-respira 3.6s ease-in-out infinite}
+@keyframes e-respira{50%{transform:translateY(-3px) scale(1.02)}}
+
+/* ---- ASCII: <eui-ascii forma="eclipse|lupa|engrenagem|onda|bussola|estrela" vivo> ---- */
+eui-ascii{display:inline-block;margin:0;font:700 calc(var(--t,180px) / 21)/1 var(--eui-mono);letter-spacing:.04em;white-space:pre;color:var(--eui-tinta);opacity:.62;user-select:none}
+eui-ascii[vivo]{opacity:.9}
+
 /* ---- o que nasce ---- */
 .e-nasce{animation:e-nasce var(--eui-tempo-entrada) var(--eui-curva) both}
 @keyframes e-nasce{from{opacity:0;transform:translateY(10px) scale(.98)}}
 
 @media (prefers-reduced-motion:reduce){
-  [class*="e-"],[class*="e-"]::after,[data-e-dica]::after,eui-lua *{transition-duration:.01ms!important;animation:none!important}
+  [class*="e-"],[class*="e-"]::after,[class*="e-"]::before,[data-e-dica]::after,eui-lua,eui-lua *{transition-duration:.01ms!important;animation:none!important}
 }

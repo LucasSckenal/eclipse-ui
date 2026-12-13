@@ -26,9 +26,20 @@ CSS puro, mais um elemento para a lua. Sem framework, sem build.
 | Superfícies | `e-cartao` · `e-janela` |
 | Texto | `e-titulo` · `e-rotulo` · `e-fraco` |
 | A lua | `<eui-lua tamanho="48" sombra="0.5" humor="feliz"></eui-lua>` |
+| Marcar e opção | `<label class="e-marca"><input type="checkbox"><i></i>Lembrar</label>` (radio também) |
+| Deslizante | `<input type="range" class="e-deslizante">` |
+| Selo e ponto | `<span class="e-selo e-destaque"><span class="e-ponto e-vivo"></span>Ao vivo</span>` |
+| Esqueleto | `<span class="e-esqueleto" style="height:12px"></span>` |
+| Diálogo | `<dialog class="e-dialogo">… <div class="e-acoes">…</div></dialog>` + `showModal()` |
+| Menu | `<button popovertarget="m">` + `<div class="e-menu" popover id="m"><button>…</button></div>` |
+| Aviso | `EclipseUI.aviso("Salvo", { acao: "Desfazer", aoClicar })`: cai do alto, como uma ilha |
+| Ilha | `<div class="e-ilha"><div class="e-curta">…</div><div class="e-aberta-dentro">…</div></div>`: cresce até o conteúdo no clique |
+| Passos | `<ol class="e-passos"><li data-estado="feito">…</li><li data-estado="agora">…</li></ol>` |
+| Vazio | `<div class="e-vazio"><eui-lua humor="dorme"></eui-lua>Nada por aqui ainda.</div>` |
+| ASCII | `<eui-ascii forma="eclipse" vivo></eui-ascii>`: eclipse, lupa, engrenagem, onda, bússola, estrela; trocar a forma embaralha de uma para a outra |
 
 A lua é o eclipse: `sombra` vai de 0 (coberta) a 1 (cheia), então ela também serve de andamento.
-`humor="pensa"` faz o eclipse passar sem parar (carregando); `humor="feliz"` fecha os olhos num sorriso.
+`humor="pensa"` faz o eclipse passar sem parar (carregando); `humor="feliz"` fecha os olhos num sorriso; `humor="dorme"` respira devagar.
 
 ## Do seu jeito
 
