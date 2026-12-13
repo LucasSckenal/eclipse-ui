@@ -14,7 +14,7 @@
   --eui-elevado-toque:#38383B;
   --eui-tinta:#F5F5F7;
   --eui-tinta-2:#A1A1A6;
-  --eui-tinta-3:#8E8E93;
+  --eui-tinta-3:#98989D;
   --eui-fio:rgba(255,255,255,.08);
   --eui-toque:rgba(255,255,255,.08);
   --eui-sombra:0 30px 70px -30px rgba(0,0,0,.9),0 8px 24px -12px rgba(0,0,0,.6);
@@ -45,7 +45,7 @@
   --eui-elevado-toque:#DEDEE4;
   --eui-tinta:#1D1D1F;
   --eui-tinta-2:#58585D;
-  --eui-tinta-3:#6E6E73;
+  --eui-tinta-3:#636368;
   --eui-fio:rgba(0,0,0,.08);
   --eui-toque:rgba(0,0,0,.06);
   --eui-sombra:0 24px 60px -28px rgba(0,0,0,.35),0 6px 18px -10px rgba(0,0,0,.18);
@@ -669,7 +669,7 @@ eui-fluxo .e-no.e-trabalhando{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(-
 .e-buscar .e-conta{min-width:54px;color:var(--eui-tinta-3);font:12px var(--eui-fonte);font-variant-numeric:tabular-nums;text-align:right}
 .e-buscar .e-ic{width:30px;height:30px;border-radius:calc(8px * var(--eui-arredonda))}
 .e-buscar .e-ic.e-on{background:var(--eui-toque);color:var(--eui-tinta)}
-.e-achado{background:color-mix(in srgb,#FFD60A 32%,transparent);color:inherit;border-radius:3px}
+.e-achado{background:color-mix(in srgb,#FFD60A 32%,transparent);color:var(--eui-tinta);border-radius:3px}
 .e-achado.e-atual{background:#FFD60A;color:#1C1C1F}
 
 /* ---- a Ayla no trecho escolhido: a pílula preta e a sugestão com Aceitar ---- */
@@ -1239,7 +1239,7 @@ eui-fluxo .e-no.e-trabalhando{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(-
 @keyframes e-anda-seta{50%{transform:translateX(3px)}}
 
 /* ---- enquanto você estava fora: o cartão que chega ---- */
-.e-chegada{width:min(440px,100%);padding:22px;border-radius:calc(22px * var(--eui-arredonda));background:#18181B;box-shadow:inset 0 0 0 1px var(--eui-fio),0 30px 80px rgba(0,0,0,.55)}
+.e-chegada{width:min(440px,100%);padding:22px;border-radius:calc(22px * var(--eui-arredonda));background:var(--eui-janela);box-shadow:inset 0 0 0 1px var(--eui-fio),0 30px 80px rgba(0,0,0,.55)}
 .e-chegada>b{display:block;font:600 19px var(--eui-fonte-titulo);color:var(--eui-tinta);letter-spacing:-.01em}
 .e-chegada>small{font:13px var(--eui-fonte);color:var(--eui-tinta-2)}
 .e-chegada>div{display:grid;margin:14px -8px 0}
@@ -1592,3 +1592,18 @@ eui-lua[olha] .e-lua-olho{translate:calc(var(--e-ox,0) * var(--t,40px) * .07) ca
 .e-acoes-msg>button.e-ok svg{transform:scale(1.15)}
 .e-acoes-msg>button.e-gira svg{animation:e-gira-uma .6s var(--eui-curva)}
 @keyframes e-gira-uma{to{transform:rotate(-360deg)}}
+
+/* ---- polish do ritual 3 ---- */
+[data-eui="claro"] .e-chegada>div>button:hover{background:rgba(0,0,0,.04)}
+/* a lua no claro: a estrela com as duas faces verdes e um aro fino na bola */
+[data-eui="claro"] .e-lua-estrela{background:linear-gradient(135deg,#2FBF84 0 50%,var(--eui-destaque) 50%)}
+[data-eui="claro"] .e-lua-bola{box-shadow:0 0 0 1px rgba(0,0,0,.14),0 calc(var(--t,40px)*.08) calc(var(--t,40px)*.25) -6px rgba(0,0,0,.3)}
+/* selos tingidos no claro: o texto um tom mais fundo (passa de 4,5:1) */
+[data-eui="claro"] .e-selo.e-destaque,[data-eui="claro"] .e-selo.e-novo{color:#0E6645}
+[data-eui="claro"] .e-selo.e-perigo,[data-eui="claro"] .e-selo.e-erro{color:#B00012}
+[data-eui="claro"] .e-selo.e-ligada{color:#0F6630}
+[data-eui="claro"] .e-mais{color:#11692F}
+/* avatar de cor: texto branco */
+.e-avatar[style*="background"]{color:#fff}
+.e-selo>b{font-size:11px}
+.e-selo>.e-avatar{width:18px;height:18px;font-size:9px}

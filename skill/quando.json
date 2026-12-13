@@ -49,7 +49,7 @@
   "segurar-para-apagar": "Apagar sem diálogo: segurar o botão confirma. Evento `segurou`.",
   "sino-e-avisos": "Notificações com contador e a lista que abre.",
   "integracao": "Um serviço conectado (Agenda, GitHub) com o estado: bom, atenção ou ruim.",
-  "kanban": "Tarefas em colunas, de arrastar. Evento `moveu`.",
+  "kanban": "Tarefas em colunas. Arraste, ou use Espaço e as setas; avisa quando um cartão muda de coluna.",
   "gaveta": "Painel lateral para detalhes, filtros ou código, sem sair da tela.",
   "seletor-2d": "Escolher duas coisas de uma vez num quadrado (esperto e rápido, curto e longo).",
   "ao-vivo-fio-digitando-girando": "Sinais pequenos: algo ao vivo, uma linha de carregamento, alguém digitando, girando.",

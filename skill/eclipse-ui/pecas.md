@@ -362,7 +362,7 @@ Anunciar uma novidade com ícone colorido; a alça é a pílula de arrastar no t
 
 ## Conversa com IA
 
-Conversas · Agentes ao vivo · Pronto para ver · Pedido com faísca · Opções em cartão · Lua de etapa · Mapa de fluxo · Métrica · Mudanças, diff e commit · Trilha na margem · Artefato e anexos · Segurar para apagar · Sino e avisos · Integração · Kanban · Gaveta · Seletor 2D · Ao vivo, fio, digitando, girando · Ações da mensagem
+Conversas · Agentes ao vivo · Pronto para ver · Pedido com faísca · Opções em cartão · Lua de etapa · Mapa de fluxo · Métrica · Mudanças, diff e commit · Trilha na margem · Artefato e anexos · Ao vivo, fio, digitando, girando · Ações da mensagem
 
 ### Conversas
 
@@ -474,67 +474,6 @@ Um arquivo gerado pela IA para abrir, e anexos de uma mensagem com tirar.
 <span class="e-anexo">print.png<button>×</button></span>
 ```
 
-### Segurar para apagar
-
-Apagar sem diálogo: segurar o botão confirma. Evento `segurou`.
-
-```html
-<button class="e-segurar">Segure para apagar</button>
-el.addEventListener("segurou", …)
-```
-
-### Sino e avisos
-
-Notificações com contador e a lista que abre.
-
-Na vitrine: clique.
-
-```html
-<button class="e-ic e-sino">…<span class="e-conta">2</span></button>
-<div class="e-avisos-lista"><button class="e-nova">Aviso<span>quando</span></button></div>
-```
-
-### Integração
-
-Um serviço conectado (Agenda, GitHub) com o estado: bom, atenção ou ruim.
-
-```html
-<div class="e-integracao" style="--e-cor:#4285F4">
-  <span class="e-ic-cor">…</span><b>Agenda<small>frase</small></b><i class="e-bom"></i>
-</div>
-```
-
-### Kanban
-
-Tarefas em colunas, de arrastar. Evento `moveu`.
-
-Na vitrine: arraste.
-
-```html
-<div class="e-kanban"><section><header>A fazer <span></span></header>
-  <div class="e-cartoes"><article class="e-tarefa">…</article></div></section></div>
-```
-
-### Gaveta
-
-Painel lateral para detalhes, filtros ou código, sem sair da tela.
-
-```html
-<aside class="e-gaveta" id="g">…</aside>
-<button data-e-gaveta="g">Abrir</button>
-```
-
-### Seletor 2D
-
-Escolher duas coisas de uma vez num quadrado (esperto e rápido, curto e longo).
-
-Na vitrine: arraste.
-
-```html
-<div class="e-seletor2d"></div>
-el.addEventListener("mudou", e => e.detail.x)
-```
-
 ### Ao vivo, fio, digitando, girando
 
 Sinais pequenos: algo ao vivo, uma linha de carregamento, alguém digitando, girando.
@@ -558,7 +497,7 @@ Na vitrine: passe o mouse.
 
 ## Área de trabalho
 
-Dock · Aura da Ayla · Centro de Controle · Portal · Camadas em 3D · Galáxia do Cérebro · Alt+Tab · Bolha do timer
+Dock · Aura da Ayla · Centro de Controle · Portal · Camadas em 3D · Galáxia do Cérebro · Alt+Tab · Bolha do timer · Kanban · Gaveta · Seletor 2D · Integração · Sino e avisos · Segurar para apagar
 
 ### Dock
 
@@ -648,6 +587,67 @@ Na vitrine: clique.
 
 ```html
 <button class="e-bolha-tempo" data-segundos="300"><b></b><small>Pausa</small></button>
+```
+
+### Kanban
+
+Tarefas em colunas. Arraste, ou use Espaço e as setas; avisa quando um cartão muda de coluna.
+
+Na vitrine: arraste, ou Espaço e setas.
+
+```html
+<div class="e-kanban"><section><header>A fazer <span></span></header>
+  <div class="e-cartoes"><article class="e-tarefa">…</article></div></section></div>
+```
+
+### Gaveta
+
+Painel lateral para detalhes, filtros ou código, sem sair da tela.
+
+```html
+<aside class="e-gaveta" id="g">…</aside>
+<button data-e-gaveta="g">Abrir</button>
+```
+
+### Seletor 2D
+
+Escolher duas coisas de uma vez num quadrado (esperto e rápido, curto e longo).
+
+Na vitrine: arraste.
+
+```html
+<div class="e-seletor2d"></div>
+el.addEventListener("mudou", e => e.detail.x)
+```
+
+### Integração
+
+Um serviço conectado (Agenda, GitHub) com o estado: bom, atenção ou ruim.
+
+```html
+<div class="e-integracao" style="--e-cor:#4285F4">
+  <span class="e-ic-cor">…</span><b>Agenda<small>frase</small></b><i class="e-bom"></i>
+</div>
+```
+
+### Sino e avisos
+
+Notificações com contador e a lista que abre.
+
+Na vitrine: clique.
+
+```html
+<button class="e-ic e-sino">…<span class="e-conta">2</span></button>
+<div class="e-avisos-lista"><button class="e-nova">Aviso<span>quando</span></button></div>
+```
+
+### Segurar para apagar
+
+Apagar sem diálogo: segurar o botão confirma. Evento `segurou`.
+
+```html
+<button class="e-segurar">Segure para apagar</button>
+el.addEventListener("segurou", …)
 ```
 
 ## Agentes

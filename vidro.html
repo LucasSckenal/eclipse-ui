@@ -26,7 +26,7 @@
   .titulo { position: absolute; z-index: 1; left: 0; right: 0; top: 50%; translate: 0 -58%; margin: 0; padding: 0 24px; text-align: center; color: #fff; font: 700 clamp(56px, 11vw, 168px)/.9 var(--eui-fonte-titulo); letter-spacing: -.05em; text-shadow: 0 10px 60px rgba(0,0,0,.35); pointer-events: none; }
   .sub { position: absolute; z-index: 1; left: 0; right: 0; top: calc(50% + clamp(44px, 7vw, 104px)); margin: 0; padding: 0 24px; text-align: center; color: rgba(255,255,255,.82); font-size: clamp(15px, 1.5vw, 18px); pointer-events: none; }
 
-  .cena .e-lente { width: var(--tam, 220px); height: var(--tam, 220px); left: 58%; top: 18%; transition: scale .3s var(--eui-mola), width .35s var(--eui-mola), height .35s var(--eui-mola); }
+  .cena .e-lente { width: var(--tam, 220px); height: var(--tam, 220px); left: calc(50% - var(--tam, 220px) / 2); top: calc(50% - var(--tam, 220px) * .75); transition: scale .3s var(--eui-mola), width .35s var(--eui-mola), height .35s var(--eui-mola); }
 
   /* a barra de baixo: as fotos nas abas de vidro */
   .baixo { position: absolute; z-index: 4; left: 0; right: 0; bottom: 22px; display: flex; justify-content: center; padding: 0 12px; }
@@ -205,8 +205,10 @@
   (function anda(t) {
     if (!passeia) return;
     if (!document.hidden) {
-      const s = (t - t0) / 1000, W = cena.clientWidth - lente.offsetWidth, H = cena.clientHeight - lente.offsetHeight;
-      const x = W * (.5 + .36 * Math.sin(s * .32)), y = H * (.42 + .2 * Math.sin(s * .5 + 1));
+      // o passeio fica fora do painel de ajustes (no computador ele está por cima da cena) e começa sobre o título
+      const aj = document.getElementById('ajustes'), lado = getComputedStyle(aj).position === 'absolute' ? aj.offsetWidth + 40 : 0;
+      const s = (t - t0) / 1000, W = cena.clientWidth - lente.offsetWidth - lado, H = cena.clientHeight - lente.offsetHeight;
+      const x = W * (.5 + .4 * Math.sin(s * .32)), y = H * (.42 + .2 * Math.sin(s * .5));
       lente.style.left = x + 'px'; lente.style.top = y + 'px';
     }
     requestAnimationFrame(anda);
