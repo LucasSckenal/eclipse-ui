@@ -170,6 +170,23 @@ As peças comuns têm vida própria, sem nada a mais para escrever:
 A lua é o eclipse: `sombra` vai de 0 (coberta) a 1 (cheia), então ela também serve de andamento.
 `humor="pensa"` faz o eclipse passar sem parar (carregando); `humor="feliz"` fecha os olhos num sorriso; `humor="dorme"` respira devagar.
 
+### Vidro líquido
+
+Vidro que entorta o que está atrás na borda, como uma lente. No Chrome a refração é de verdade (um mapa SVG no `backdrop-filter`); nos outros navegadores fica o vidro fosco com o brilho.
+
+| Peça | Como |
+| --- | --- |
+| Vidro em qualquer caixa | `<div class="e-liquido">` (ou `EclipseUI.liquido(el, { borda, forca })`) |
+| Fundo vivo | `<div class="e-aurora">`: manchas de cor que se mexem devagar, para o vidro ter o que entortar |
+| Lente | `<div class="e-lente">` dentro de algo com `position:relative`: arraste ou use as setas |
+| Abas de vidro | `<nav class="e-abas-vidro"><button class="e-on"><svg/>Início</button>…</nav>`: a gota desliza e estica |
+| Interruptor de vidro | `<label class="e-interruptor-vidro"><input type="checkbox"><b></b><i></i></label>` |
+| Deslizante de vidro | `<label class="e-desliza-vidro"><input type="range"></label>` |
+
+## Modelos
+
+Páginas inteiras em `modelos/`: Painel do agente, Chat com IA, Projeto, Meu dia, Ajustes e Entrar. Copie uma (ou use Copiar a página na vitrine), ponha `eclipse-ui.css` e `eclipse-ui.js` na mesma pasta e troque `../eclipse-ui` por `eclipse-ui`.
+
 ## Para montar o seu app
 
 | Peça | Como usar |
@@ -183,6 +200,8 @@ A lua é o eclipse: `sombra` vai de 0 (coberta) a 1 (cheia), então ela também 
 | Som | `EclipseUI.som.ligar(true)`: as peças fazem som (clique, certinho, erro, aviso), feito na hora pelo navegador. Começa desligado |
 | Copiar | `await EclipseUI.copia(texto)`: devolve `true` só quando copiou de verdade (tem plano B para http e permissão negada) |
 | Coreografia | `EclipseUI.coreografia(container, { de: 'baixo', passo: 45 })`: os filhos entram um depois do outro (de baixo, de cima, dos lados ou de perto). Parado para quem pede menos movimento |
+| Revelar ao rolar | `data-e-revela="palavras|sobe|cortina|inclina|filhos"` (com `data-e-revela-sempre` repete) e `data-e-rola`, que dá `--e-rola` de 0 a 1 para efeitos presos à rolagem. `EclipseUI.revela()` liga o que entrou depois |
+| Link | `<a class="e-link">` (ou `<button class="e-link">`) |
 | Dormir | `class="e-dorme"` num container: o que está dentro para de se mexer (animações, ondas, ASCII, galáxia) |
 | Testes | abra `testes.html`: ela monta a vitrine escondida e confere cada peça sozinha |
 

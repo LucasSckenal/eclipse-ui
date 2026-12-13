@@ -50,6 +50,7 @@
     .coluna { padding: 28px 20px; }
     .rodape { padding: 0 12px 12px; }
   }
+  body{overflow-x:clip} /* a gaveta fora da tela não alarga a página */
 </style>
 </head>
 <body>
@@ -78,7 +79,7 @@
       </button>
       <h1 id="titulo">Plano de estudos</h1>
       <button class="e-ic" data-e-tema data-e-dica="Claro ou escuro">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
       </button>
     </header>
 

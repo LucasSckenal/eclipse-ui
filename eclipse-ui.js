@@ -62,6 +62,7 @@
         por(b); el.dispatchEvent(new CustomEvent('escolheu', { detail: b.textContent.trim() }));
       }));
       requestAnimationFrame(() => por(bts.find(b => b.classList.contains('e-on')) || bts[0]));
+      new ResizeObserver(() => { const b = bts.find(x => x.classList.contains('e-on')) || bts[0]; if (b && b.offsetWidth) { atual = null; por(b); } }).observe(el);
     },
   };
   // um aviso que cai do alto, como a ilha; some sozinho (ou no clique da ação)
@@ -216,6 +217,7 @@
       e.preventDefault(); const b = bts[(k + bts.length) % bts.length]; b.focus(); b.click();
     });
     requestAnimationFrame(() => por(bts.find(b => b.classList.contains('e-on')) || bts[0]));
+      new ResizeObserver(() => { const b = bts.find(x => x.classList.contains('e-on')) || bts[0]; if (b && b.offsetWidth) { atual = null; por(b); } }).observe(el);
   };
   // ---- número: o − e o + ----
   EclipseUI.numero = el => {
@@ -254,7 +256,7 @@
   // ---- dígitos que rolam: cada casa é uma fita de 0 a 9 ----
   class EuiDigitos extends HTMLElement {
     static get observedAttributes() { return ['valor']; }
-    connectedCallback() { this.setAttribute('role', 'timer'); this.atualizar(); }
+    connectedCallback() { if (!this.hasAttribute('role')) this.setAttribute('role', 'img'); this.atualizar(); }
     attributeChangedCallback() { if (this.isConnected) this.atualizar(); }
     atualizar() {
       const v = this.getAttribute('valor') || '0';
@@ -263,7 +265,7 @@
       if (casas.length !== v.length || casas.some((c, i) => (c.dataset.n === undefined) !== !/\d/.test(v[i]))) {
         this.innerHTML = [...v].map(ch => /\d/.test(ch) ? '<span class="e-casa" data-n><span>' + '0123456789'.split('').map(d => '<b>' + d + '</b>').join('') + '</span></span>' : '<span class="e-casa"><span><b>' + ch + '</b></span></span>').join('');
       }
-      [...this.children].forEach((c, i) => { if (/\d/.test(v[i])) c.firstChild.style.transform = `translateY(-${v[i]}em)`; });
+      [...this.children].forEach((c, i) => { c.setAttribute('aria-hidden', 'true'); if (/\d/.test(v[i])) c.firstChild.style.transform = `translateY(-${v[i]}em)`; });
     }
   }
   if (!customElements.get('eui-digitos')) customElements.define('eui-digitos', EuiDigitos);
@@ -398,12 +400,16 @@
     const solta = () => { cancelAnimationFrame(raf); if (!el.classList.contains('e-foi')) el.style.setProperty('--e-p', 0); };
     const anda = () => { const f = Math.min(1, (performance.now() - t0) / ms); el.style.setProperty('--e-p', f); if (f >= 1) { el.classList.add('e-foi'); el.dispatchEvent(new CustomEvent('segurou')); } else raf = requestAnimationFrame(anda); };
     el.addEventListener('pointerdown', () => { if (el.classList.contains('e-foi')) return; t0 = performance.now(); anda(); });
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => el.addEventListener(ev, solta));
+    ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(ev => el.addEventListener(ev, solta));
+    el.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && !el.classList.contains('e-foi')) { e.preventDefault(); t0 = performance.now(); anda(); } });
+    el.addEventListener('keyup', e => { if (e.key === 'Enter' || e.key === ' ') solta(); });
   };
   // ---- kanban: arrastar os cartões entre as colunas (evento "moveu" na coluna que recebe) ----
   EclipseUI.kanban = el => {
     let pega = null;
-    el.querySelectorAll('.e-tarefa').forEach(t => { t.draggable = true; t.addEventListener('dragstart', () => { pega = t; t.classList.add('e-arrastando'); }); t.addEventListener('dragend', () => { t.classList.remove('e-arrastando'); el.querySelectorAll('section').forEach(s => s.classList.remove('e-alvo')); }); });
+    const liga = t => { if (t._eLigada) return; t._eLigada = true; t.draggable = true; t.addEventListener('dragstart', () => { pega = t; t.classList.add('e-arrastando'); }); t.addEventListener('dragend', () => { t.classList.remove('e-arrastando'); el.querySelectorAll('section').forEach(s => s.classList.remove('e-alvo')); }); };
+    el.querySelectorAll('.e-tarefa').forEach(liga);
+    if (el._eKanban) return el._eKanban;
     el.querySelectorAll(':scope > section').forEach(sec => {
       sec.addEventListener('dragover', e => { e.preventDefault(); sec.classList.add('e-alvo'); });
       sec.addEventListener('dragleave', e => { if (!sec.contains(e.relatedTarget)) sec.classList.remove('e-alvo'); });
@@ -411,6 +417,7 @@
     });
     const conta = () => el.querySelectorAll(':scope > section').forEach(s => { const n = s.querySelector('header span'); if (n) n.textContent = s.querySelectorAll('.e-tarefa').length; });
     conta();
+    return (el._eKanban = { liga: t => { liga(t); conta(); }, conta });
   };
   // ---- gaveta: abre do lado direito; Esc e clique fora fecham ----
   EclipseUI.gaveta = el => {
@@ -818,7 +825,7 @@
   EclipseUI.tema = (ev, qual) => {
     const r = document.documentElement, novo = qual || (r.dataset.eui === 'claro' ? 'escuro' : 'claro');
     const troca = () => { r.dataset.eui = novo; };
-    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { troca(); return novo; }
+    if (!document.startViewTransition || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) { troca(); return novo; }
     const x = ev ? ev.clientX : innerWidth - 40, y = ev ? ev.clientY : 40, raio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     r.classList.add('e-trocando-tema');
     const vt = document.startViewTransition(troca);
@@ -944,6 +951,135 @@
     };
   })();
 
+  // ---- vidro líquido: uma lente que entorta o que está atrás (borda que refrata, brilho na quina) ----
+  // EclipseUI.liquido(el, { borda: 0.22, forca: 1, desfoque: 0.6 }). No Chrome a refração é de verdade (SVG no backdrop-filter);
+  // nos outros navegadores fica o vidro fosco com o brilho, sem a lente.
+  const lenteReal = !!(window.chrome || (navigator.userAgentData && navigator.userAgentData.brands || []).some(b => /Chromium/.test(b.brand))) && CSS.supports('backdrop-filter', 'blur(1px)');
+  let nLente = 0;
+  const svgLentes = () => {
+    let s = document.getElementById('e-lentes');
+    if (!s) { s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.id = 'e-lentes'; s.setAttribute('aria-hidden', 'true'); s.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden'; document.body.appendChild(s); }
+    return s;
+  };
+  // o mapa: cada pixel diz para onde olhar. No miolo, reto; na borda, puxa para dentro (curva de uma lente de vidro)
+  const mapaLente = (w, h, raio, borda) => {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d'), img = g.createImageData(w, h), d = img.data;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      // distância até a borda de um retângulo de cantos redondos, e a direção para fora
+      const px = x + .5 - w / 2, py = y + .5 - h / 2, qx = Math.abs(px) - (w / 2 - raio), qy = Math.abs(py) - (h / 2 - raio);
+      let nx, ny, dist;
+      if (qx > 0 && qy > 0) { const l = Math.hypot(qx, qy) || 1; nx = qx / l * Math.sign(px); ny = qy / l * Math.sign(py); dist = raio - l; }
+      else if (qx > qy) { nx = Math.sign(px); ny = 0; dist = -qx + raio; } else { nx = 0; ny = Math.sign(py); dist = -qy + raio; }
+      const t = Math.max(0, Math.min(1, dist / borda)), u = 1 - t, m = t >= 1 ? 0 : 1 - Math.sqrt(Math.max(0, 1 - u * u)); // perfil de um arco: reto no miolo, curva só na borda
+      const i = (y * w + x) * 4; d[i] = 128 - nx * m * 127; d[i + 1] = 128 - ny * m * 127; d[i + 2] = 128; d[i + 3] = 255;
+    }
+    g.putImageData(img, 0, 0); return c.toDataURL();
+  };
+  EclipseUI.liquido = (el, { borda = .22, forca = 1, desfoque = .6 } = {}) => {
+    el.classList.add('e-liquido');
+    if (!lenteReal) { el.classList.add('e-liquido-simples'); return el; }
+    if (!el._eLente) {
+      const id = 'e-lente-' + (++nLente), f = document.createElementNS('http://www.w3.org/2000/svg', 'filter');
+      f.id = id; f.setAttribute('color-interpolation-filters', 'sRGB'); f.setAttribute('filterUnits', 'userSpaceOnUse'); f.setAttribute('primitiveUnits', 'userSpaceOnUse');
+      f.innerHTML = '<feImage result="m" preserveAspectRatio="none"/><feDisplacementMap in="SourceGraphic" in2="m" xChannelSelector="R" yChannelSelector="G"/>';
+      svgLentes().appendChild(f); el._eLente = f;
+      let tm; new ResizeObserver(() => { clearTimeout(tm); tm = setTimeout(() => EclipseUI.liquido(el, { borda, forca, desfoque }), 60); }).observe(el);
+    }
+    const w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight); if (!w || !h) return el;
+    const raio = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, w / 2, h / 2), b = Math.max(4, Math.min(w, h) * borda);
+    const f = el._eLente, im = f.firstElementChild, dm = im.nextElementSibling;
+    if (el._eTam !== w + 'x' + h) { el._eTam = w + 'x' + h; im.setAttribute('href', mapaLente(w, h, raio, b)); }
+    ['x', 'y'].forEach(k => { f.setAttribute(k, 0); im.setAttribute(k, 0); }); f.setAttribute('width', w); f.setAttribute('height', h); im.setAttribute('width', w); im.setAttribute('height', h);
+    dm.setAttribute('scale', (b * 1.6 * forca).toFixed(1));
+    el.style.setProperty('--e-lente', `url(#${f.id}) blur(${desfoque}px)`);
+    return el;
+  };
+  // abas de vidro: a lente desliza até a aba escolhida, estica no caminho e aumenta o ícone que passa por baixo
+  EclipseUI.abasVidro = el => {
+    const bts = [...el.querySelectorAll(':scope > button')];
+    let p = el.querySelector(':scope > .e-gota-vidro'); if (!p) { p = document.createElement('i'); p.className = 'e-gota-vidro'; p.setAttribute('aria-hidden', 'true'); el.appendChild(p); }
+    el.setAttribute('role', 'tablist');
+    const vai = (b, anima = true) => {
+      const r = b.getBoundingClientRect(), r0 = el.getBoundingClientRect(), x = r.left - r0.left, larg = r.width;
+      const antes = parseFloat(p.style.getPropertyValue('--x')) || x, dist = Math.abs(x - antes);
+      p.style.width = larg + 'px'; p.style.setProperty('--x', x + 'px');
+      if (anima && dist > 2 && !matchMedia('(prefers-reduced-motion: reduce)').matches) p.animate([{ scale: '1 1' }, { scale: `${1 + Math.min(.45, dist / 300)} .86` }, { scale: '1 1' }], { duration: 520, easing: 'cubic-bezier(.3,1.4,.45,1)' });
+      bts.forEach(x => { const on = x === b; x.classList.toggle('e-on', on); x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; x.setAttribute('role', 'tab'); });
+    };
+    bts.forEach(b => b.addEventListener('click', () => { vai(b); el.dispatchEvent(new CustomEvent('escolheu', { detail: b.textContent.trim() || b.getAttribute('aria-label') })); }));
+    el.addEventListener('keydown', e => { const i = bts.indexOf(document.activeElement); const k = { ArrowRight: i + 1, ArrowLeft: i - 1 }[e.key]; if (i < 0 || k === undefined) return; e.preventDefault(); const b = bts[(k + bts.length) % bts.length]; b.focus(); b.click(); });
+    requestAnimationFrame(() => { vai(bts.find(b => b.classList.contains('e-on')) || bts[0], false); EclipseUI.liquido(p, { borda: .45, forca: .7 }); });
+    new ResizeObserver(() => vai(bts.find(b => b.classList.contains('e-on')) || bts[0], false)).observe(el);
+  };
+  // lente que se arrasta: passa por cima de qualquer coisa e aumenta o que está embaixo
+  EclipseUI.lente = el => {
+    EclipseUI.liquido(el, { borda: .28, forca: 1.1, desfoque: .15 });
+    el.style.touchAction = 'none'; el.tabIndex = 0; el.setAttribute('role', 'slider'); el.setAttribute('aria-label', el.getAttribute('aria-label') || 'Lente: arraste ou use as setas');
+    const pai = el.offsetParent || el.parentElement;
+    const poe = (x, y) => { const mx = pai.clientWidth - el.offsetWidth, my = pai.clientHeight - el.offsetHeight; el.style.left = Math.max(0, Math.min(mx, x)) + 'px'; el.style.top = Math.max(0, Math.min(my, y)) + 'px'; };
+    el.addEventListener('pointerdown', e => {
+      e.preventDefault(); el.setPointerCapture(e.pointerId); el.classList.add('e-pega');
+      const x0 = e.clientX - el.offsetLeft, y0 = e.clientY - el.offsetTop;
+      const anda = ev => poe(ev.clientX - x0, ev.clientY - y0);
+      const solta = () => { el.classList.remove('e-pega'); el.removeEventListener('pointermove', anda); el.removeEventListener('pointerup', solta); el.removeEventListener('pointercancel', solta); };
+      el.addEventListener('pointermove', anda); el.addEventListener('pointerup', solta); el.addEventListener('pointercancel', solta);
+    });
+    el.addEventListener('keydown', e => { const d = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[e.key]; if (!d) return; e.preventDefault(); poe(el.offsetLeft + d[0], el.offsetTop + d[1]); });
+  };
+  // deslizante de vidro: a bolinha é uma lente que aumenta o trilho embaixo dela
+  EclipseUI.deslizanteVidro = rotulo => {
+    const inp = rotulo.querySelector('input[type=range]'); let g = rotulo.querySelector(':scope > .e-gota-vidro');
+    if (!g) { g = document.createElement('i'); g.className = 'e-gota-vidro'; g.setAttribute('aria-hidden', 'true'); rotulo.appendChild(g); }
+    const pinta = () => { const v = (inp.value - (inp.min || 0)) / ((inp.max || 100) - (inp.min || 0)); rotulo.style.setProperty('--e-v', v); };
+    inp.addEventListener('input', pinta); pinta();
+    ['pointerdown', 'pointerup', 'pointercancel', 'blur'].forEach(t => inp.addEventListener(t, () => rotulo.classList.toggle('e-pega', t === 'pointerdown')));
+    requestAnimationFrame(() => EclipseUI.liquido(g, { borda: .45, forca: 1, desfoque: .15 }));
+  };
+  // interruptor de vidro: a bolinha vira uma gota de vidro que estica enquanto aperta
+  EclipseUI.interruptorVidro = rotulo => { const g = rotulo.querySelector(':scope > i'); if (g) requestAnimationFrame(() => EclipseUI.liquido(g, { borda: .45, forca: 1, desfoque: .15 })); };
+
+  // ---- revelar ao rolar: data-e-revela="sobe|palavras|cortina|inclina|filhos" (data-e-revela-sempre repete ao voltar) ----
+  // e data-e-rola, que escreve --e-rola (0 quando entra embaixo, 1 quando sai em cima) para efeitos presos à rolagem
+  let olhoRevela = null; const rolam = new Set(); let rolaPend = false;
+  const quebraPalavras = el => {
+    let n = 0;
+    const anda = no => [...no.childNodes].forEach(c => {
+      if (c.nodeType === 3) {
+        const f = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(p => {
+          if (!p) return; if (/^\s+$/.test(p)) { f.appendChild(document.createTextNode(p)); return; }
+          const w = document.createElement('span'); w.className = 'e-palavra'; const i = document.createElement('span'); i.textContent = p; i.style.setProperty('--i', n++); w.appendChild(i); f.appendChild(w);
+        });
+        c.replaceWith(f);
+      } else if (c.nodeType === 1 && !c.classList.contains('e-palavra')) anda(c);
+    });
+    if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+    anda(el);
+  };
+  const rola = () => { rolaPend = false; const h = innerHeight; rolam.forEach(el => { const r = el.getBoundingClientRect(); el.style.setProperty('--e-rola', Math.max(0, Math.min(1, (h - r.top) / (h + r.height))).toFixed(4)); }); };
+  EclipseUI.revela = (raiz = document) => {
+    document.documentElement.classList.add('e-revela-pronto');
+    const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // a cortina fechada tem área zero (o observador conta o clip-path), então ela é vista pelo pai
+    if (!olhoRevela) olhoRevela = new IntersectionObserver(es => es.forEach(e => {
+      (e.target._eRevela || []).forEach(el => {
+        if (e.isIntersecting) { el.classList.add('e-revelado'); if (!el.hasAttribute('data-e-revela-sempre')) { e.target._eRevela = e.target._eRevela.filter(x => x !== el); if (!e.target._eRevela.length) olhoRevela.unobserve(e.target); } }
+        else if (el.hasAttribute('data-e-revela-sempre') && e.boundingClientRect.top > 0) el.classList.remove('e-revelado');
+      });
+    }), { threshold: .15, rootMargin: '0px 0px -8% 0px' });
+    const olha = el => { const alvo = el.dataset.eRevela === 'cortina' && el.parentElement ? el.parentElement : el; (alvo._eRevela = alvo._eRevela || []).push(el); olhoRevela.observe(alvo); };
+    raiz.querySelectorAll('[data-e-revela]:not([data-e-revela-ligado])').forEach(el => {
+      el.setAttribute('data-e-revela-ligado', ''); const modo = el.dataset.eRevela;
+      if (modo === 'palavras') quebraPalavras(el);
+      if (modo === 'filhos') [...el.children].forEach((c, i) => c.style.setProperty('--i', i));
+      if (calmo) el.classList.add('e-revelado'); else olha(el);
+    });
+    raiz.querySelectorAll('[data-e-rola]').forEach(el => rolam.add(el));
+    if (rolam.size && !EclipseUI.revela._ligado) { EclipseUI.revela._ligado = true; addEventListener('scroll', () => { if (!rolaPend) { rolaPend = true; requestAnimationFrame(rola); } }, { passive: true }); addEventListener('resize', rola); }
+    rola();
+  };
+
   window.EclipseUI = EclipseUI;
   const comecar = () => {
     document.querySelectorAll('.e-seletor').forEach(EclipseUI.seletor);
@@ -980,6 +1116,12 @@
     document.querySelectorAll('.e-bolha-tempo').forEach(EclipseUI.bolhaTempo);
     document.querySelectorAll('.e-indice').forEach(EclipseUI.indice);
     document.querySelectorAll('[data-e-tema]').forEach(b => b.addEventListener('click', e => EclipseUI.tema(e)));
+    if (document.querySelector('[data-e-revela],[data-e-rola]')) EclipseUI.revela();
+    document.querySelectorAll('.e-liquido:not(.e-gota-vidro)').forEach(el => EclipseUI.liquido(el));
+    document.querySelectorAll('.e-abas-vidro').forEach(EclipseUI.abasVidro);
+    document.querySelectorAll('.e-lente').forEach(EclipseUI.lente);
+    document.querySelectorAll('.e-desliza-vidro').forEach(EclipseUI.deslizanteVidro);
+    document.querySelectorAll('.e-interruptor-vidro').forEach(EclipseUI.interruptorVidro);
     // botão só de ícone com dica e sem nome: a dica vira o nome para o leitor de tela
     document.querySelectorAll('button[data-e-dica]:not([aria-label]):not([aria-labelledby])').forEach(b => { if (!b.textContent.trim()) b.setAttribute('aria-label', b.dataset.eDica); });
   };

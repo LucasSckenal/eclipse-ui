@@ -92,5 +92,11 @@
   "nota-da-ayla-horas-e-faixa": "Uma frase da Ayla em destaque; previsão por hora; uma faixa de tempo num dia.",
   "mes-calendario": "Mês de calendário com hoje e dias que têm algo.",
   "disco-limpeza": "Quanto ocupa cada tipo de coisa num total (disco, orçamento).",
-  "codigo-e-arvore-ancora": "Árvore de arquivos e código com linhas novas marcadas."
+  "codigo-e-arvore-ancora": "Árvore de arquivos e código com linhas novas marcadas.",
+  "lente": "Um momento de encanto: uma lente de vidro que se arrasta (ou anda com as setas) e entorta o que passa por baixo. Fica melhor sobre algo colorido (`e-aurora`). Refração de verdade no Chrome; nos outros, vidro fosco.",
+  "abas-de-vidro": "Barra de navegação de app (3 a 5 destinos) flutuando sobre conteúdo: a gota de vidro desliza até a aba e estica no caminho. Setas trocam.",
+  "interruptor-e-deslizante-de-vidro": "Controles de um painel rápido (Wi-Fi, volume, brilho) sobre fundo vivo: a bolinha é uma gota de vidro que aumenta o trilho embaixo.",
+  "aviso-de-vidro": "Um aviso ou cartão que flutua sobre foto, vídeo ou fundo vivo. `e-liquido` em qualquer caixa vira vidro.",
+  "tocando-no-vidro": "Um mini player ou barra de controle que fica por cima do conteúdo, em vidro.",
+  "revelar-ao-rolar": "Páginas que se leem rolando (landing, portfólio, documentação): títulos sobem palavra por palavra, imagens abrem como cortina, listas chegam em sequência. Use poucos por tela e só no que importa. `data-e-rola` dá o progresso da rolagem para efeitos presos a ela. Quem pede menos movimento vê tudo parado."
 }

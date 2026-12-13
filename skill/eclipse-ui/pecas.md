@@ -1,4 +1,4 @@
-# As 94 peças da Eclipse UI
+# As 100 peças da Eclipse UI
 
 Gerado por `node skill/gerar.mjs` a partir da vitrine. Não edite à mão: mude `index.html` ou `skill/quando.json` e gere de novo.
 
@@ -6,7 +6,7 @@ Cada peça: quando usar, o que precisa de JS e o código mínimo.
 
 ## O básico
 
-Botão · Interruptor · A lua · Seletor · Andamento · Ícone e dica · Lista · Campo que sobe e chip · Ilha e passos · Aviso · ASCII · Vazio · Diálogo · Menu · Selo · Deslizante e marcar · Esqueleto · Órbita · Gota · Tocando e onda · Dígitos e anel · Solte aqui · Abas · Acordeão · Avatar, teclas, número e escolha · Sem build
+Botão · Interruptor · A lua · Seletor · Andamento · Ícone e dica · Lista · Campo que sobe e chip · Ilha e passos · Aviso · ASCII · Vazio · Diálogo · Menu · Selo · Deslizante e marcar · Esqueleto · Órbita · Gota · Tocando e onda · Dígitos e anel · Solte aqui · Abas · Acordeão · Avatar, teclas, número e escolha · Revelar ao rolar · Sem build
 
 ### Botão
 
@@ -234,6 +234,20 @@ Avatar e grupo de pessoas; tecla de atalho escrita; campo de número com − e +
 <kbd class="e-tecla">Ctrl</kbd>
 <div class="e-numero"><button>−</button><input type="number"><button>+</button></div>
 <span class="e-escolha"><select>…</select></span>
+```
+
+### Revelar ao rolar
+
+Páginas que se leem rolando (landing, portfólio, documentação): títulos sobem palavra por palavra, imagens abrem como cortina, listas chegam em sequência. Use poucos por tela e só no que importa. `data-e-rola` dá o progresso da rolagem para efeitos presos a ela. Quem pede menos movimento vê tudo parado.
+
+Na vitrine: role.
+
+```html
+<h2 data-e-revela="palavras">Uma frase que sobe</h2>
+<p data-e-revela="sobe">Desfocado, depois nítido.</p>
+<div data-e-revela="cortina">…imagem ou cartão…</div>
+<ul data-e-revela="filhos"><li>…</li><li>…</li></ul>
+<div data-e-rola style="transform:scale(calc(.9 + var(--e-rola) * .1))">…</div>
 ```
 
 ### Sem build
@@ -945,4 +959,63 @@ Quanto ocupa cada tipo de coisa num total (disco, orçamento).
 ```html
 <ul class="e-arvore"><li class="e-pasta">src</li><li style="--e-n:1" class="e-on">dock.rs</li></ul>
 <pre class="e-codigo"><span><span class="k">fn</span> …</span><span class="e-nova">…</span></pre>
+```
+
+## Vidro líquido
+
+Lente · Abas de vidro · Interruptor e deslizante de vidro · Aviso de vidro · Tocando no vidro
+
+### Lente
+
+Um momento de encanto: uma lente de vidro que se arrasta (ou anda com as setas) e entorta o que passa por baixo. Fica melhor sobre algo colorido (`e-aurora`). Refração de verdade no Chrome; nos outros, vidro fosco.
+
+Na vitrine: arraste.
+
+```html
+<div class="e-aurora" style="position:relative">
+  …o seu conteúdo…
+  <div class="e-lente"></div>
+</div>
+```
+
+### Abas de vidro
+
+Barra de navegação de app (3 a 5 destinos) flutuando sobre conteúdo: a gota de vidro desliza até a aba e estica no caminho. Setas trocam.
+
+Na vitrine: clique.
+
+```html
+<nav class="e-abas-vidro">
+  <button class="e-on"><svg>…</svg>Início</button>
+  <button><svg>…</svg>Buscar</button>
+</nav>
+```
+
+### Interruptor e deslizante de vidro
+
+Controles de um painel rápido (Wi-Fi, volume, brilho) sobre fundo vivo: a bolinha é uma gota de vidro que aumenta o trilho embaixo.
+
+```html
+<label class="e-interruptor-vidro"><input type="checkbox"><b></b><i></i></label>
+<label class="e-desliza-vidro"><input type="range"></label>
+```
+
+### Aviso de vidro
+
+Um aviso ou cartão que flutua sobre foto, vídeo ou fundo vivo. `e-liquido` em qualquer caixa vira vidro. Precisa do `eclipse-ui.js`.
+
+```html
+<div class="e-liquido" style="border-radius:22px;padding:14px 16px">
+  <eui-lua humor="feliz"></eui-lua> Sua prova é amanhã às 8h.
+</div>
+```
+
+### Tocando no vidro
+
+Um mini player ou barra de controle que fica por cima do conteúdo, em vidro.
+
+```html
+<div class="e-liquido" style="border-radius:999px;padding:8px 10px">
+  …capa, título, <span class="e-barras"><i></i><i></i><i></i><i></i></span>, botão…
+</div>
 ```

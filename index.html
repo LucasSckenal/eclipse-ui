@@ -94,6 +94,9 @@ a{color:inherit}
 .tela{max-width:1120px;margin:0 auto;padding:40px 24px 120px}
 .tela>header{margin:0 6px 26px}
 .tela>header .e-fraco{margin:6px 0 0}
+.mesa-rola{perspective:1600px}
+.mesa-rola>.mesa{transform-origin:50% 0;transform:rotateX(calc((1 - min(1, var(--e-rola,1) * 2.2)) * 22deg)) scale(calc(.88 + min(1, var(--e-rola,1) * 2.2) * .12));opacity:calc(.35 + min(1, var(--e-rola,1) * 2.2) * .65);will-change:transform}
+@media (prefers-reduced-motion:reduce){.mesa-rola>.mesa{transform:none;opacity:1}}
 .mesa{position:relative;aspect-ratio:16/10;border-radius:calc(26px * var(--eui-arredonda));overflow:hidden;isolation:isolate;background:radial-gradient(120% 80% at 18% 0%,color-mix(in srgb,var(--eui-destaque) 22%,transparent),transparent 55%),radial-gradient(90% 70% at 100% 100%,rgba(100,168,255,.18),transparent 60%),linear-gradient(160deg,#17171B,#0B0B0D);box-shadow:inset 0 0 0 1px var(--eui-fio),var(--eui-sombra)}
 .mesa::after{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px;mask:radial-gradient(80% 70% at 50% 40%,#000,transparent)}
 .mesa-ilha{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:3}
@@ -163,6 +166,20 @@ a{color:inherit}
 .vit-mini-vista>.palco{position:absolute;left:50%;top:50%;width:420px;height:290px;margin:-145px 0 0 -210px;transform:scale(.56);display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;pointer-events:none}
 .vit-mini:hover,.vit-mini:focus-visible{color:var(--eui-tinta);outline:0}
 .vit-mini:hover .vit-mini-vista,.vit-mini:focus-visible .vit-mini-vista{transform:translateY(-3px);box-shadow:inset 0 0 0 1px var(--eui-fio),0 0 0 2px var(--eui-destaque)}
+.revela-demo{width:100%;height:100%;max-height:100%;overflow-y:auto;padding:24px 26px 60px;scrollbar-width:thin;display:grid;gap:18px;align-content:start}
+.revela-demo>.e-rotulo{margin:0;padding-bottom:40vh}
+.revela-demo h3{margin:0;font:600 30px/1.05 var(--eui-fonte-titulo);letter-spacing:-.03em}
+.revela-demo p{margin:0}
+.revela-demo ul{display:flex;gap:8px;flex-wrap:wrap;margin:0;padding:0;list-style:none}.revela-demo li{padding:6px 12px;border-radius:999px;background:var(--eui-elevado);font-size:13px}
+.revela-cartao{display:grid;place-items:center;height:140px;border-radius:var(--eui-canto-cartao);background:radial-gradient(90% 90% at 30% 20%,color-mix(in srgb,var(--eui-destaque) 30%,transparent),transparent 70%),var(--eui-elevado);font:600 18px var(--eui-fonte-titulo)}
+.vidro-demo{position:relative;width:100%;height:100%;min-height:260px;border-radius:inherit}
+.vidro-grade{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 23px,color-mix(in srgb,var(--eui-tinta) 12%,transparent) 23px 24px),repeating-linear-gradient(0deg,transparent 0 23px,color-mix(in srgb,var(--eui-tinta) 12%,transparent) 23px 24px)}
+.vidro-texto{position:absolute;inset:0;display:grid;place-items:center;margin:0;font:700 clamp(44px,6vw,64px)/.95 var(--eui-fonte-titulo);letter-spacing:-.04em;text-align:center;pointer-events:none}
+.vidro-aviso{display:flex;align-items:center;gap:12px;max-width:340px;padding:12px 12px 12px 14px;border-radius:24px}
+.vidro-aviso b{display:block;font:600 14px var(--eui-fonte)}.vidro-aviso small{display:block;color:var(--eui-tinta-2);font-size:12.5px;line-height:1.4}
+.vidro-player{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 8px;border-radius:999px}
+.vidro-player b{display:block;font:600 13px var(--eui-fonte)}.vidro-player small{color:var(--eui-tinta-2);font-size:12px}
+.vidro-capa{width:40px;height:40px;border-radius:50%;background:conic-gradient(from 200deg,#3DDC97,#64A8FF,#FF9F0A,#3DDC97)}
 .vit-mini-vista .e-conversa>*,.monta-conteudo .e-conversa>*{animation:none}
 .vit-mini.vit-aqui .vit-mini-vista{box-shadow:inset 0 0 0 1px var(--eui-fio),0 0 0 2px var(--eui-tinta)}
 /* no celular: a fita desliza com o dedo e para em cada peça */
@@ -216,6 +233,7 @@ a{color:inherit}
 .pg-lado p code{font:13px var(--eui-mono);padding:1px 5px;border-radius:5px;background:var(--eui-elevado)}
 .pg-lado .e-selo{justify-self:start}
 .pg-lado pre{max-height:320px;font-size:12.5px}
+.pg-lado pre>span{white-space:pre-wrap;overflow-wrap:anywhere}
 .pg-acoes{display:flex;gap:8px;flex-wrap:wrap}
 @media (max-width:860px){.pg-corpo{grid-template-columns:1fr}.pg-palco{min-height:300px}.pg-lado pre>span{white-space:pre-wrap;overflow-wrap:anywhere}}
 .vit-monta{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;gap:18px;padding:28px clamp(16px,3vw,40px);background:color-mix(in srgb,var(--eui-fundo) 90%,transparent);backdrop-filter:blur(22px);opacity:0;transition:opacity .3s}
@@ -253,16 +271,20 @@ a{color:inherit}
 .modelos>header{margin:0 6px 22px}.modelos>header .e-fraco{margin:6px 0 0}
 .mod-barra{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 16px}
 .mod-quadro{padding:0;overflow:hidden}
-.mod-topo{display:flex;align-items:center;gap:14px;height:42px;padding:0 16px;border-bottom:1px solid var(--eui-fio)}
+.mod-topo{display:flex;align-items:center;gap:14px;min-height:52px;padding:8px 10px 8px 16px;border-bottom:1px solid var(--eui-fio)}
+.mod-topo .mod-acoes{margin-left:auto}
+.mod-pontos{display:flex;gap:6px}.mod-pontos i{width:10px;height:10px;border-radius:50%;background:var(--eui-elevado-toque)}
+.mod-frase{margin:14px 6px 0;max-width:62ch}
 .mod-end{font:12px var(--eui-mono);color:var(--eui-tinta-3)}
 .mod-palco{display:flex;justify-content:center;background:var(--eui-fundo)}
-.mod-palco iframe{display:block;width:100%;height:min(76vh,720px);border:0;background:var(--eui-fundo);transition:width .5s var(--eui-curva)}
+.mod-palco iframe{display:block;width:100%;height:min(720px,calc(100svh - 300px));min-height:420px;border:0;background:var(--eui-fundo);transition:width .5s var(--eui-curva)}
 .mod-palco.celular iframe{width:390px;height:min(80vh,780px);border-inline:1px solid var(--eui-fio)}
 .mod-pe{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:16px 6px 0}
 .mod-pe p{margin:0;max-width:56ch}
 .mod-acoes{display:flex;gap:8px;flex-wrap:wrap}
 .mod-acoes a{text-decoration:none}
-@media (max-width:760px){.mod-barra .e-abas{max-width:100%;overflow-x:auto;scrollbar-width:none}.mod-barra .e-seletor{display:none}.mod-palco iframe{height:70vh}}
+#mod-abas>button{white-space:nowrap}
+@media (max-width:760px){.mod-barra .e-abas{max-width:100%;overflow-x:auto;scrollbar-width:none;mask:linear-gradient(90deg,#000 85%,transparent)}.mod-barra .e-seletor{display:none}.mod-palco iframe{height:70vh}.mod-pontos,.mod-end{display:none}.mod-topo .mod-acoes{margin:0 auto}}
 .comecar,.mudou{max-width:1120px;margin:0 auto;padding:80px 24px 40px}
 .comecar>header,.mudou>header{margin:0 6px 26px}
 .comecar>header .e-fraco,.mudou>header .e-fraco{margin:6px 0 0}
@@ -327,7 +349,7 @@ body{overflow-x:clip}
     <p>Componentes calmos para interfaces escuras.</p>
     <div class="acoes">
       <span class="instala"><span>&lt;link href="eclipse-ui.css"&gt;</span><button class="e-ic" data-copia="&lt;link rel=&quot;stylesheet&quot; href=&quot;eclipse-ui.css&quot;&gt;&#10;&lt;script src=&quot;eclipse-ui.js&quot;&gt;&lt;/script&gt;" aria-label="Copiar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></span>
-      <a class="e-bt" href="#tela">Ver as peças</a>
+      <a class="e-bt" href="#tela">Ver as peças</a><a class="e-bt e-sec" href="#modelos">Ver os modelos</a>
     </div>
   </div>
   <span class="desce">role</span>
@@ -335,8 +357,8 @@ body{overflow-x:clip}
 </section>
 
 <section class="tela" id="tela">
-  <header><h2 class="e-titulo">Uma tela inteira.</h2><p class="e-fraco">Nada aqui é imagem: cada pedaço é uma peça da lib.</p></header>
-  <div class="mesa" id="mesa">
+  <header><h2 class="e-titulo" data-e-revela="palavras">Uma tela inteira.</h2><p class="e-fraco" data-e-revela="sobe" style="--e-atraso:.25s">Nada aqui é imagem: cada pedaço é uma peça da lib.</p></header>
+  <div class="mesa-rola" data-e-rola><div class="mesa" id="mesa">
     <div class="mesa-ilha"><div class="e-ilha" id="mesa-ilha"><div class="e-curta"><eui-lua tamanho="24" humor="pensa" id="mesa-lua"></eui-lua><span id="mesa-diz">Eclipse · trabalhando</span></div><div class="e-aberta-dentro" style="width:300px"><p class="e-titulo" style="font-size:16px;color:#F5F5F7;margin:0 0 6px">Trocar o vidro do Dock</p><p style="margin:0;color:#A1A1A6;font-size:13px">Ele lê, muda e testa sozinho. Só pergunta antes de apagar.</p></div></div></div>
     <div class="e-aura mesa-jan" id="mesa-aura" data-estado="pensando">
       <div class="e-janela mesa-dentro">
@@ -350,7 +372,7 @@ body{overflow-x:clip}
       <div class="e-janela" style="display:flex;align-items:center;gap:14px"><eui-anel id="mesa-anel" valor="0" texto="0%" tamanho="46"></eui-anel><div><b style="font:600 13px var(--eui-fonte)">Testes</b><p class="e-fraco" style="margin:2px 0 0;font-size:12.5px" id="mesa-testes">Esperando a mudança</p></div></div>
     </div>
     <div class="mesa-dock"><div class="e-dock" id="mesa-dock-el"><button data-nome="Notas" aria-label="Notas" style="--e-fundo:linear-gradient(160deg,#F5C451,#D89A1E)" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h8l3 3v13H7z"/><path d="M10 11h5M10 15h3"/></svg></button><button data-nome="Vela" aria-label="Vela" style="--e-fundo:linear-gradient(160deg,#4A4A50,#1C1C1F)" class="e-aberto"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 5v11l4-2.5"/></svg></button><button data-nome="Música" aria-label="Música" style="--e-fundo:linear-gradient(160deg,#FF6B8A,#C2304F)" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button><button data-nome="Eclipse" aria-label="Eclipse" style="--e-fundo:linear-gradient(160deg,#2A2A2E,#0E0E10)" class="e-aberto"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6" fill="currentColor" stroke="none"/><circle cx="15" cy="11" r="5.2" fill="#0E0E10" stroke="none"/></svg></button><button data-nome="Farol" aria-label="Farol" style="--e-fundo:linear-gradient(160deg,#64A8FF,#2F6BD9)" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 21l1-12h2l1 12M8 9h8M12 3v3"/><path d="M5 6l3 1.5M19 6l-3 1.5"/></svg></button><hr><button data-nome="Calculadora" aria-label="Calculadora" style="--e-fundo:linear-gradient(160deg,#FF9F0A,#C76E00)" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg></button><button data-nome="Ajustes" aria-label="Ajustes" style="--e-fundo:linear-gradient(160deg,#8E8E93,#4A4A4F)" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></button></div></div>
-  </div>
+  </div></div>
 </section>
 
 <section class="pecas" id="pecas">
@@ -493,6 +515,10 @@ body{overflow-x:clip}
       <div class="pe"><span class="e-rotulo">Avatar, teclas, número e escolha</span><button class="e-ic" data-copia='&lt;span class="e-avatares"&gt;&lt;span class="e-avatar"&gt;LS&lt;/span&gt;&lt;/span&gt;&#10;&lt;kbd class="e-tecla"&gt;Ctrl&lt;/kbd&gt;&#10;&lt;div class="e-numero"&gt;&lt;button&gt;−&lt;/button&gt;&lt;input type="number"&gt;&lt;button&gt;+&lt;/button&gt;&lt;/div&gt;&#10;&lt;span class="e-escolha"&gt;&lt;select&gt;…&lt;/select&gt;&lt;/span&gt;' data-e-dica="Copiar o código" aria-label="Copiar o código dos pequenos"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
     </article>
 
+    <article class="peca e-luz e-cartao largo">
+      <div class="palco" style="padding:0"><div class="revela-demo" tabindex="0" aria-label="Role aqui dentro"><p class="e-rotulo">Role aqui dentro</p><h3 data-e-revela="palavras" data-e-revela-sempre>Cada coisa chega na sua hora.</h3><p class="e-fraco" data-e-revela="sobe" data-e-revela-sempre>Desfocado, depois nítido.</p><div><div class="revela-cartao" data-e-revela="cortina" data-e-revela-sempre><eui-lua tamanho="44" humor="feliz"></eui-lua></div></div><ul data-e-revela="filhos" data-e-revela-sempre><li>Palavras</li><li>Cortina</li><li>Inclina</li><li>Filhos</li></ul><div class="revela-cartao revela-inclina" data-e-revela="inclina" data-e-revela-sempre>Inclina</div></div></div>
+      <div class="pe"><span class="e-rotulo">Revelar ao rolar · role</span><button class="e-ic" data-copia="&lt;h2 data-e-revela=&quot;palavras&quot;&gt;Uma frase que sobe&lt;/h2&gt;&#10;&lt;p data-e-revela=&quot;sobe&quot;&gt;Desfocado, depois nítido.&lt;/p&gt;&#10;&lt;div data-e-revela=&quot;cortina&quot;&gt;…imagem ou cartão…&lt;/div&gt;&#10;&lt;ul data-e-revela=&quot;filhos&quot;&gt;&lt;li&gt;…&lt;/li&gt;&lt;li&gt;…&lt;/li&gt;&lt;/ul&gt;&#10;&lt;div data-e-rola style=&quot;transform:scale(calc(.9 + var(--e-rola) * .1))&quot;&gt;…&lt;/div&gt;" data-e-dica="Copiar o código" aria-label="Copiar o código: revelar ao rolar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
+    </article>
     <article class="peca e-luz e-cartao">
       <div class="palco"><span class="e-fraco" style="text-align:center">Tudo isso em<br><b style="color:var(--eui-tinta);font-size:22px">2 arquivos</b></span></div>
       <div class="pe"><span class="e-rotulo">Sem build</span></div>
@@ -821,17 +847,43 @@ body{overflow-x:clip}
     </article>
   </div>
 </section>
+
+<section class="pecas" id="vidro-liquido" style="padding-top:0">
+  <header><h2 class="e-titulo">Vidro líquido</h2></header>
+  <div class="grade">
+    <article class="peca e-luz e-cartao largo">
+      <div class="palco" style="padding:0"><div class="e-aurora vidro-demo"><div class="vidro-grade"></div><p class="vidro-texto">Calma<br>que passa</p><div class="e-lente" style="left:34%;top:22%"></div></div></div>
+      <div class="pe"><span class="e-rotulo">Lente · arraste</span><button class="e-ic" data-copia="&lt;div class=&quot;e-aurora&quot; style=&quot;position:relative&quot;&gt;&#10;  …o seu conteúdo…&#10;  &lt;div class=&quot;e-lente&quot;&gt;&lt;/div&gt;&#10;&lt;/div&gt;" data-e-dica="Copiar o código" aria-label="Copiar o código: lente"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
+    </article>
+    <article class="peca e-luz e-cartao largo">
+      <div class="palco" style="padding:0"><div class="e-aurora vidro-demo" style="display:grid;place-items:end center;padding-bottom:28px"><nav class="e-abas-vidro" aria-label="Navegação"><button class="e-on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>Início</button><button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg>Buscar</button><button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Criar</button><button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Você</button></nav></div></div>
+      <div class="pe"><span class="e-rotulo">Abas de vidro · clique</span><button class="e-ic" data-copia="&lt;nav class=&quot;e-abas-vidro&quot;&gt;&#10;  &lt;button class=&quot;e-on&quot;&gt;&lt;svg&gt;…&lt;/svg&gt;Início&lt;/button&gt;&#10;  &lt;button&gt;&lt;svg&gt;…&lt;/svg&gt;Buscar&lt;/button&gt;&#10;&lt;/nav&gt;" data-e-dica="Copiar o código" aria-label="Copiar o código: abas de vidro"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
+    </article>
+    <article class="peca e-luz e-cartao">
+      <div class="palco" style="padding:0"><div class="e-aurora vidro-demo" style="display:grid;place-items:center;gap:26px;align-content:center"><label class="e-interruptor-vidro"><input type="checkbox" checked aria-label="Wi-Fi"><b></b><i></i></label><label class="e-desliza-vidro" style="width:240px"><input type="range" value="62" aria-label="Volume"></label></div></div>
+      <div class="pe"><span class="e-rotulo">Interruptor e deslizante de vidro</span><button class="e-ic" data-copia="&lt;label class=&quot;e-interruptor-vidro&quot;&gt;&lt;input type=&quot;checkbox&quot;&gt;&lt;b&gt;&lt;/b&gt;&lt;i&gt;&lt;/i&gt;&lt;/label&gt;&#10;&lt;label class=&quot;e-desliza-vidro&quot;&gt;&lt;input type=&quot;range&quot;&gt;&lt;/label&gt;" data-e-dica="Copiar o código" aria-label="Copiar o código: interruptor e deslizante de vidro"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
+    </article>
+    <article class="peca e-luz e-cartao largo">
+      <div class="palco" style="padding:0"><div class="e-aurora vidro-demo" style="display:grid;place-items:center"><div class="e-liquido vidro-aviso"><eui-lua tamanho="34" humor="feliz"></eui-lua><span><b>Ayla</b><small>Sua prova é amanhã às 8h. Separei o resumo.</small></span><button class="e-bt e-sec e-pq">Abrir</button></div></div></div>
+      <div class="pe"><span class="e-rotulo">Aviso de vidro</span><button class="e-ic" data-copia="&lt;div class=&quot;e-liquido&quot; style=&quot;border-radius:22px;padding:14px 16px&quot;&gt;&#10;  &lt;eui-lua humor=&quot;feliz&quot;&gt;&lt;/eui-lua&gt; Sua prova é amanhã às 8h.&#10;&lt;/div&gt;" data-e-dica="Copiar o código" aria-label="Copiar o código: aviso de vidro"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
+    </article>
+    <article class="peca e-luz e-cartao largo">
+      <div class="palco" style="padding:0"><div class="e-aurora vidro-demo" style="display:grid;place-items:center"><div class="e-liquido vidro-player"><span class="vidro-capa"></span><span><b>Maré alta</b><small>Lua Nova</small></span><span class="e-barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button class="e-ic" aria-label="Pausar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button></div></div></div>
+      <div class="pe"><span class="e-rotulo">Tocando no vidro</span><button class="e-ic" data-copia="&lt;div class=&quot;e-liquido&quot; style=&quot;border-radius:999px;padding:8px 10px&quot;&gt;&#10;  …capa, título, &lt;span class=&quot;e-barras&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;, botão…&#10;&lt;/div&gt;" data-e-dica="Copiar o código" aria-label="Copiar o código: tocando no vidro"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
+    </article>
+  </div>
+</section>
 <aside class="e-gaveta" id="gaveta"><p class="e-rotulo">Detalhe</p><h3 class="e-titulo" style="margin:8px 0 6px">Vidro do Dock</h3><p class="e-fraco">A gaveta entra pela direita com mola. Esc ou clique fora fecha.</p><ol class="e-trilha" style="margin-top:18px"><li class="e-feito">lendo dock.rs</li><li class="e-agora">escrevendo</li><li>testando</li></ol></aside>
 
 <div class="vit-monta" id="vit-monta" role="dialog" aria-modal="true" aria-label="Montar uma tela" hidden>
-  <div class="monta-cab"><b>Monte a sua tela</b><span class="e-fraco">Arraste as peças para a mesa, ou comece de um modelo.</span><span class="monta-acoes"><button class="e-bt e-sec e-pq" id="monta-limpa">Limpar</button><button class="e-bt e-destaque e-pq" id="monta-copia">Copiar a tela</button><button class="e-ic" id="monta-fecha" aria-label="Fechar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
-  <div class="monta-modelos" id="monta-modelos" role="group" aria-label="Modelos prontos"></div>
+  <div class="monta-cab"><b>Monte a sua tela</b><span class="e-fraco">Arraste as peças para a mesa, ou comece de uma ideia.</span><span class="monta-acoes"><button class="e-bt e-sec e-pq" id="monta-limpa">Limpar</button><button class="e-bt e-destaque e-pq" id="monta-copia">Copiar a tela</button><button class="e-ic" id="monta-fecha" aria-label="Fechar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
+  <div class="monta-modelos" id="monta-modelos" role="group" aria-label="Ideias de tela"></div>
   <div class="monta-corpo"><div class="monta-lista" id="monta-lista"></div><div class="monta-mesa e-janela" id="monta-mesa"><p class="monta-vazia">Solte uma peça aqui.</p></div></div>
 </div>
 
 <section class="comecar" id="comecar">
-  <header><h2 class="e-titulo">Começar</h2><p class="e-fraco">Três passos. Nenhum build.</p></header>
-  <ol class="passos3">
+  <header><h2 class="e-titulo" data-e-revela="palavras">Começar</h2><p class="e-fraco" data-e-revela="sobe" style="--e-atraso:.2s">Três passos. Nenhum build.</p></header>
+  <ol class="passos3" data-e-revela="filhos">
     <li class="e-cartao"><span class="num3">1</span><h3>Baixe</h3><p class="e-fraco">Dois arquivos, nada mais.</p><div class="linha3"><a class="e-bt e-sec e-pq" href="eclipse-ui.css" download>eclipse-ui.css</a><a class="e-bt e-sec e-pq" href="eclipse-ui.js" download>eclipse-ui.js</a></div></li>
     <li class="e-cartao"><span class="num3">2</span><h3>Ligue</h3><p class="e-fraco">No &lt;head&gt; da sua página.</p><pre class="e-codigo" id="passo2"></pre></li>
     <li class="e-cartao"><span class="num3">3</span><h3>Use</h3><p class="e-fraco">A primeira peça já funciona.</p><pre class="e-codigo" id="passo3"></pre><div class="linha3 ao-vivo"><button class="e-bt e-destaque" id="bt-primeira" data-e-estados>Salvar</button><eui-lua tamanho="34" sombra="0.6"></eui-lua></div></li>
@@ -839,21 +891,21 @@ body{overflow-x:clip}
 </section>
 
 <section class="modelos" id="modelos">
-  <header><h2 class="e-titulo">Modelos</h2><p class="e-fraco">Páginas inteiras, prontas. Copie, ponha os dois arquivos ao lado e use.</p></header>
-  <div class="mod-barra">
+  <header><h2 class="e-titulo" data-e-revela="palavras">Modelos</h2><p class="e-fraco" data-e-revela="sobe" style="--e-atraso:.2s">Páginas inteiras, prontas. Copie, ponha os dois arquivos ao lado e use.</p></header>
+  <div class="mod-barra" data-e-revela="sobe" style="--e-atraso:.3s">
     <div class="e-abas" id="mod-abas" aria-label="Escolha um modelo"><button class="e-on" data-mod="painel-do-agente">Painel do agente</button><button data-mod="chat">Chat com IA</button><button data-mod="projeto">Projeto</button><button data-mod="meu-dia">Meu dia</button><button data-mod="ajustes">Ajustes</button><button data-mod="entrar">Entrar</button></div>
     <div class="e-seletor" id="mod-tela" aria-label="Tamanho da tela"><button class="e-on" data-w="">Computador</button><button data-w="390">Celular</button></div>
   </div>
-  <div class="mod-quadro e-janela" id="mod-quadro">
-    <div class="mod-topo"><span class="e-janela-pilula" aria-hidden="true"><button tabindex="-1"></button><button tabindex="-1"></button><button tabindex="-1"></button></span><span class="mod-end" id="mod-end">modelos/painel-do-agente.html</span></div>
+  <div class="mod-quadro e-janela" id="mod-quadro" data-e-revela="cortina" style="--e-atraso:.35s">
+    <div class="mod-topo"><span class="mod-pontos" aria-hidden="true"><i></i><i></i><i></i></span><span class="mod-end" id="mod-end">modelos/painel-do-agente.html</span><span class="mod-acoes"><button class="e-bt e-destaque e-pq" id="mod-copia">Copiar a página</button><a class="e-bt e-sec e-pq" id="mod-baixa" download>Baixar</a><a class="e-bt e-sec e-pq" id="mod-abre" target="_blank" rel="noopener">Abrir</a></span></div>
     <div class="mod-palco"><iframe id="mod-frame" title="Modelo: Painel do agente" loading="lazy"></iframe></div>
   </div>
-  <div class="mod-pe"><p class="e-fraco" id="mod-frase"></p><span class="mod-acoes"><button class="e-bt e-destaque e-pq" id="mod-copia">Copiar a página</button><a class="e-bt e-sec e-pq" id="mod-baixa" download>Baixar</a><a class="e-bt e-sec e-pq" id="mod-abre" target="_blank" rel="noopener">Abrir</a></span></div>
+  <p class="e-fraco mod-frase" id="mod-frase"></p>
 </section>
 
 <section class="mudou" id="mudou">
-  <header><h2 class="e-titulo">O que mudou</h2><p class="e-fraco">Cada novidade leva até a peça, viva.</p></header>
-  <div class="versoes">
+  <header><h2 class="e-titulo" data-e-revela="palavras">O que mudou</h2><p class="e-fraco" data-e-revela="sobe" style="--e-atraso:.2s">Cada novidade leva até a peça, viva.</p></header>
+  <div class="versoes" data-e-revela="filhos">
     <article><span class="ver">0.9</span><div><h3>A Ayla mostra a vitrine</h3><p class="e-fraco">Tour sozinho, montar uma tela, claro e escuro lado a lado, som opcional, React e Vue no verso.</p><div class="chips3"><button class="e-chip" data-faz="tour">Me mostra</button><button class="e-chip" data-faz="monta">Montar</button><button class="e-chip" data-faz="som">Som</button></div></div></article>
     <article><span class="ver">0.8</span><div><h3>A lib vira produto</h3><p class="e-fraco">A entrada do eclipse, a fita, a visão geral, o estúdio e Ctrl K.</p><div class="chips3"><button class="e-chip" data-faz="todas">Ver todas</button><button class="e-chip" data-faz="estudio">Estúdio</button><button class="e-chip" data-faz="busca">Ctrl K</button></div></div></article>
     <article><span class="ver">0.7</span><div><h3>O agente e a Ilha ao vivo</h3><p class="e-fraco">O trilho com a lua, a pergunta, as permissões, o Dock, o portal e as camadas.</p><div class="chips3"><a class="e-chip" href="#p/trilho-do-agente">Trilho</a><a class="e-chip" href="#p/pergunta-do-agente">Pergunta</a><a class="e-chip" href="#p/dock">Dock</a><a class="e-chip" href="#p/camadas-em-3d">Camadas</a></div></div></article>
@@ -861,7 +913,7 @@ body{overflow-x:clip}
   </div>
 </section>
 
-<section class="tokens" id="tokens">
+<section class="tokens" id="tokens" data-e-revela="filhos">
   <div class="e-cartao"><span class="e-rotulo">Cores</span><p class="e-fraco" style="margin:6px 0 0">Neutras, e uma só que chama.</p>
     <div class="cores"><span style="background:var(--eui-fundo)"></span><span style="background:var(--eui-janela)"></span><span style="background:var(--eui-elevado)"></span><span style="background:var(--eui-tinta-2)"></span><span style="background:var(--eui-tinta)"></span><span style="background:var(--eui-destaque)"></span></div></div>
   <div class="e-cartao"><span class="e-rotulo">Movimento</span><p class="e-fraco" style="margin:6px 0 0">Três curvas para tudo.</p>
@@ -902,6 +954,7 @@ const clonaPalco = palco => {
   const c = palco ? palco.cloneNode(true) : document.createElement('div');
   c.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); c.removeAttribute('id'); c.inert = true;
   ['margin', 'width', 'max-width'].forEach(k => c.style.removeProperty(k)); // a miniatura centraliza o palco sozinha
+  c.querySelectorAll('[data-e-revela]').forEach(x => x.classList.add('e-revelado')); // na miniatura, tudo já à vista
   if (palco) { const de = palco.querySelectorAll('canvas'), para = c.querySelectorAll('canvas'); de.forEach((o, k) => { try { const d = para[k]; d.width = o.width; d.height = o.height; d.getContext('2d').drawImage(o, 0, 0); } catch {} }); }
   return c;
 };
@@ -914,6 +967,7 @@ const vit = (() => {
     'do-eclipse': { cor: '#C9C9CE', fundo: '#2A2A2E,#0E0E10', frase: 'Para conversar com quem trabalha por você.', ic: '<circle cx="12" cy="12" r="6.5" fill="currentColor" stroke="none"/>' },
     'da-ilha-viva': { cor: '#FF9F0A', fundo: '#64A8FF,#2F6FD6', frase: 'Dock, portal, camadas: o que faz parecer vivo.', ic: '<path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="3.2"/>' },
     'o-agente': { cor: '#FF6B8A', fundo: '#3DDC97,#1FA572', frase: 'Ver, deixar e acompanhar um agente.', ic: '<path d="M5 7h3M5 12h3M5 17h3"/><circle cx="12" cy="7" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="17" r="1.3"/><path d="M15 7h4M15 12h4M15 17h3"/>' },
+    'vidro-liquido': { cor: '#7FD1FF', fundo: '#BFE8FF,#4AA8E0', frase: 'Lentes de verdade: o que está atrás entorta na borda.', ic: '<path d="M12 3.5c3 4 6 7.2 6 10.5a6 6 0 01-12 0c0-3.3 3-6.5 6-10.5z"/>' },
     'dos-apps': { cor: '#F5C451', fundo: '#F5C451,#D89A1E', frase: 'Abas, mês, carrossel, calculadora e mais.', ic: '<path d="M7 4h8l3 3v13H7z"/><path d="M10 11h5M10 15h3"/>' }
   };
   const secoes = mains.map(m => ({ id: m.id, nome: m.querySelector('h2').textContent.trim(), pecas: [...m.querySelectorAll('.peca')], ...(info[m.id] || {}) }));
@@ -1034,7 +1088,7 @@ const vit = (() => {
     if (e.key === 'ArrowRight') { e.preventDefault(); ir(atual + 1); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); ir(atual - 1); }
     else if ((e.key === 'p' || e.key === 'P') && !e.ctrlKey && !e.metaKey && !e.altKey && quadros[atual] && quadros[atual].classList.contains('peca')) { e.preventDefault(); abrePagina(quadros[atual]); }
-    else if ((e.key === 'c' || e.key === 'C') && !e.ctrlKey && !e.metaKey && !e.altKey && quadros[atual] && quadros[atual].classList.contains('peca')) { e.preventDefault(); vira(quadros[atual]); }
+    else if ((e.key === 'c' || e.key === 'C') && !e.ctrlKey && !e.metaKey && !e.altKey && quadros[atual]) { e.preventDefault(); if (quadros[atual].classList.contains('peca')) vira(quadros[atual]); else EclipseUI.toast('O C vira o cartão de uma peça. Ande até uma.'); }
     else if (e.key === 'Escape' && !document.querySelector('.e-gaveta.e-aberta')) { e.preventDefault(); abreGeral(); }
   });
   // clicar num quadro de lado traz ele para o meio; dois cliques no fundo do quadro do meio vira o cartão
@@ -1461,6 +1515,8 @@ $('#bt-portal').onclick = () => EclipseUI.portal($('#foto-portal'), $('#portal-a
   new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !comecou) { comecou = true; comeca(); } else if (e.isIntersecting && fase === 'anda') anda(); }), { threshold: .3 }).observe($('#mesa'));
 })();
 
+EclipseUI.revela();
+
 // ---- modelos: páginas inteiras para copiar e usar ----
 (() => {
   const frases = {
@@ -1606,7 +1662,7 @@ const tour = (() => {
   }
   function poe(i, x, y, quieto) {
     const q = vit.quadros[i], p = q.querySelector('.palco').cloneNode(true);
-    p.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); p.removeAttribute('id'); p.classList.remove('palco');
+    p.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); p.removeAttribute('id'); p.classList.remove('palco'); p.querySelectorAll('[data-e-revela]').forEach(x => x.classList.add('e-revelado'));
     const w = document.createElement('div'); w.className = 'monta-peca'; w.dataset.i = i; w.style.zIndex = ++z;
     w.innerHTML = `<button class="monta-tira" aria-label="Tirar ${q.dataset.nome}">${svgI('<path d="M6 6l12 12M18 6L6 18"/>', 12)}</button>`;
     p.className = 'monta-conteudo'; w.appendChild(p); mesa.appendChild(w);
@@ -1638,7 +1694,7 @@ const tour = (() => {
   // ---- modelos prontos: telas inteiras para a pessoa ter ideias (colunas de peças, cada uma empilhada) ----
   const modelos = [
     { nome: 'Painel do agente', frase: 'O que ele faz, o que pede e quanto já usou.', cols: [['trilho-do-agente', 'pergunta-do-agente', 'limite'], ['o-que-ele-pode-fazer']] },
-    { nome: 'Chat com IA', frase: 'A lista de conversas e a conversa aberta.', cols: [['conversas', 'agentes-ao-vivo'], ['conversa-escrever-e-brilho', 'acoes-da-mensagem']] },
+    { nome: 'Chat com IA', frase: 'A lista de conversas e a conversa aberta.', cols: [['conversas', 'agentes-ao-vivo'], ['acoes-da-mensagem', 'conversa-escrever-e-brilho']] },
     { nome: 'Meu dia', frase: 'Hora, mês, a frase da Ayla e o que falta.', cols: [['digitos-e-anel', 'mes-calendario'], ['nota-da-ayla-horas-e-faixa', 'lista']] },
     { nome: 'Música', frase: 'O que toca, os destaques e o que continuar.', cols: [['tocando-e-onda', 'cartao-de-midia'], ['carrossel-farol']] },
     { nome: 'Ajustes', frase: 'Controles rápidos e as preferências.', cols: [['centro-de-controle'], ['seletor', 'interruptor', 'deslizante-e-marcar']] },
@@ -1668,7 +1724,7 @@ const tour = (() => {
     EclipseUI.toast(`${m.nome} · <b>${novas.length} peças</b>`, antes.length ? 'Desfazer' : '', () => { novas.forEach(w => w.remove()); antes.forEach(w => mesa.appendChild(w)); mesa.classList.toggle('tem', antes.length > 0); });
   }
   const caixaModelos = $('#monta-modelos');
-  caixaModelos.innerHTML = '<span class="e-rotulo">Modelos</span>';
+  caixaModelos.innerHTML = '<span class="e-rotulo">Ideias</span>';
   modelos.forEach(m => { const b = document.createElement('button'); b.className = 'e-chip'; b.textContent = m.nome; b.title = m.frase; b.onclick = () => usaModelo(m, b); caixaModelos.appendChild(b); });
   $('#monta-limpa').onclick = () => {
     const ps = [...mesa.querySelectorAll('.monta-peca')]; if (!ps.length) return;

@@ -49,8 +49,10 @@
   --eui-fio:rgba(0,0,0,.08);
   --eui-toque:rgba(0,0,0,.06);
   --eui-sombra:0 24px 60px -28px rgba(0,0,0,.35),0 6px 18px -10px rgba(0,0,0,.18);
-  --eui-destaque:#1FA572;
+  --eui-destaque:#147D56;
   --eui-tinta-no-destaque:#FFFFFF;
+  --eui-certo:#178A40;
+  --eui-perigo:#D70015;
   --eui-lua-sombra:#1D1D1F;
 }
 
@@ -787,7 +789,7 @@ eui-fluxo .e-no.e-trabalhando{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(-
 .e-mes>button{position:relative;aspect-ratio:1;border:0;border-radius:50%;background:none;color:inherit;font:inherit;cursor:pointer;transition:background var(--eui-tempo-toque)}
 .e-mes>button:hover{background:var(--eui-toque)}
 .e-mes>button.e-fora{color:var(--eui-tinta-3)}
-.e-mes>button.e-hoje{background:var(--eui-perigo-fundo);color:#fff;font-weight:600}
+.e-mes>button.e-hoje{background:var(--eui-destaque);color:var(--eui-tinta-no-destaque);font-weight:600}
 .e-mes>button.e-tem::after{content:"";position:absolute;left:50%;bottom:4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--eui-tinta-2)}
 .e-mes>button.e-on{box-shadow:inset 0 0 0 1.5px var(--eui-tinta)}
 
@@ -905,7 +907,7 @@ eui-fluxo .e-no.e-trabalhando{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(-
 .e-chip:active{transform:scale(.94)}.e-chip{transition:background .25s,color .25s,transform .3s var(--eui-mola)}
 
 /* ---- dica: nasce com mola de perto do que aponta ---- */
-[data-e-dica]::after{transform:translate(-50%,-6px) scale(.85);transform-origin:50% 0;filter:blur(2px);transition:opacity .18s,transform .4s var(--eui-mola),filter .25s;box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
+[data-e-dica]::after{transform:translate(-50%,-6px) scale(0);transform-origin:50% 0;filter:blur(2px);transition:opacity .18s,transform .4s var(--eui-mola),filter .25s;box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
 [data-e-dica]:hover::after,[data-e-dica]:focus-visible::after{transform:translate(-50%,0) scale(1);filter:none}
 
 /* ---- menu: os itens chegam em cascata, com ícone e atalho ---- */
@@ -1325,7 +1327,7 @@ eui-galaxia>span{position:absolute;padding:4px 9px;border-radius:calc(8px * var(
 .e-alttab>button.e-on>span{transform:scale(1.05)}
 
 /* ---- bolha do timer: o anel que esvazia e o tempo; pulsa no fim ---- */
-.e-bolha-tempo{--e-p:1;position:relative;width:var(--e-t,92px);aspect-ratio:1;display:grid;place-items:center;border:0;border-radius:50%;background:radial-gradient(circle at 35% 28%,#2E2E33,#141416);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 14px 30px -10px rgba(0,0,0,.7);color:var(--eui-tinta);font:500 20px var(--eui-fonte);font-variant-numeric:tabular-nums;cursor:pointer}
+.e-bolha-tempo{color-scheme:dark;--e-p:1;position:relative;width:var(--e-t,92px);aspect-ratio:1;display:grid;place-items:center;border:0;border-radius:50%;background:radial-gradient(circle at 35% 28%,#2E2E33,#141416);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 14px 30px -10px rgba(0,0,0,.7);color:var(--eui-tinta);font:500 20px var(--eui-fonte);font-variant-numeric:tabular-nums;cursor:pointer}
 .e-bolha-tempo::before{content:"";position:absolute;inset:5px;border-radius:50%;background:conic-gradient(var(--e-cor,var(--eui-destaque)) calc(var(--e-p) * 360deg),rgba(255,255,255,.08) 0);-webkit-mask:radial-gradient(closest-side,transparent 86%,#000 88%);mask:radial-gradient(closest-side,transparent 86%,#000 88%)}
 .e-bolha-tempo>small{position:absolute;bottom:22%;font:500 11px var(--eui-fonte);color:var(--eui-tinta-3);text-transform:uppercase;letter-spacing:.08em}
 .e-bolha-tempo.e-fim{animation:e-bolha-pulsa .9s var(--eui-mola) 3}
@@ -1374,6 +1376,59 @@ eui-lua[olha] .e-lua-olho{translate:calc(var(--e-ox,0) * var(--t,40px) * .07) ca
 /* dormir: dentro de .e-dorme as peças vivas param (animações, ondas, ASCII, galáxia) */
 .e-dorme,.e-dorme *,.e-dorme *::before,.e-dorme *::after{animation-play-state:paused!important}
 
+/* ---- vidro líquido: <div class="e-liquido"> (EclipseUI.liquido liga a lente; sem JS fica o vidro fosco) ---- */
+.e-liquido{position:relative;isolation:isolate;background:color-mix(in srgb,var(--eui-janela) 8%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter:var(--e-lente,blur(14px)) saturate(1.7) brightness(1.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 1px rgba(255,255,255,.14),inset 0 0 0 .5px rgba(255,255,255,.24),0 12px 32px -14px rgba(0,0,0,.55)}
+.e-liquido::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 70% at 18% 0%,rgba(255,255,255,.2),transparent 55%),radial-gradient(90% 60% at 100% 100%,rgba(255,255,255,.08),transparent 60%)}
+.e-liquido.e-liquido-simples{backdrop-filter:blur(14px) saturate(1.8)}
+[data-eui="claro"] .e-liquido{background:color-mix(in srgb,#fff 22%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 .5px rgba(0,0,0,.08),0 12px 30px -14px rgba(0,0,0,.28)}
+/* aurora: um fundo que se mexe devagar, para o vidro ter o que entortar */
+.e-aurora{position:relative;overflow:hidden;background:var(--eui-fundo)}
+.e-aurora::before,.e-aurora::after{content:"";position:absolute;inset:-30%;pointer-events:none;background:radial-gradient(30% 34% at 28% 34%,color-mix(in srgb,var(--eui-destaque) 70%,transparent),transparent 70%),radial-gradient(26% 30% at 72% 62%,rgba(100,168,255,.7),transparent 70%),radial-gradient(22% 26% at 52% 22%,rgba(255,159,10,.55),transparent 70%);filter:blur(28px);animation:e-aurora 18s ease-in-out infinite alternate}
+.e-aurora::after{background:radial-gradient(24% 28% at 70% 30%,rgba(255,107,138,.45),transparent 70%),radial-gradient(28% 30% at 30% 74%,rgba(61,220,151,.45),transparent 70%);animation-duration:24s;animation-direction:alternate-reverse}
+.e-aurora>*{position:relative;z-index:1}
+@keyframes e-aurora{50%{transform:translate(6%,-5%) rotate(8deg) scale(1.08)}100%{transform:translate(-5%,6%) rotate(-6deg)}}
+/* abas de vidro: <nav class="e-abas-vidro"><button class="e-on"><svg/>Início</button>…</nav> */
+.e-abas-vidro{position:relative;display:inline-flex;gap:2px;padding:5px;border-radius:999px;background:color-mix(in srgb,var(--eui-janela) 50%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 0 0 .5px var(--eui-fio),inset 0 1px 0 rgba(255,255,255,.12),var(--eui-sombra)}
+.e-abas-vidro>button{display:grid;place-items:center;gap:3px;min-width:68px;height:54px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--eui-tinta-2);font:600 11px var(--eui-fonte);cursor:pointer;transition:color .3s}
+.e-abas-vidro>button svg{width:22px;height:22px}
+.e-abas-vidro>button.e-on{color:var(--eui-tinta)}
+.e-abas-vidro>button:focus-visible{outline:2px solid var(--eui-tinta);outline-offset:-3px}
+.e-gota-vidro{position:absolute;left:0;top:5px;bottom:5px;z-index:2;border-radius:999px;pointer-events:none;transform:translateX(var(--x,0));transition:transform .6s var(--eui-mola),width .45s var(--eui-curva),scale .25s var(--eui-mola)}
+/* lente que se arrasta: <div class="e-lente"></div> dentro de algo com position:relative */
+.e-lente{position:absolute;left:24px;top:24px;z-index:3;width:150px;height:150px;border-radius:50%;cursor:grab;transition:scale .3s var(--eui-mola)}
+.e-lente.e-pega{cursor:grabbing;scale:1.06}
+.e-lente:focus-visible{outline:2px solid var(--eui-tinta);outline-offset:4px}
+/* interruptor de vidro: <label class="e-interruptor-vidro"><input type="checkbox"><b></b><i></i></label> */
+.e-interruptor-vidro{position:relative;display:inline-block;width:66px;height:30px;flex:none}
+.e-interruptor-vidro>input{position:absolute;inset:-6px;z-index:3;margin:0;opacity:0;cursor:pointer}
+.e-interruptor-vidro>b{position:absolute;inset:0;border-radius:999px;background:var(--eui-elevado-toque);transition:background .35s}
+.e-interruptor-vidro>input:checked~b{background:var(--eui-destaque)}
+.e-interruptor-vidro>input:focus-visible~b{outline:2px solid var(--eui-tinta);outline-offset:4px}
+.e-interruptor-vidro>i{position:absolute;left:-3px;top:-6px;z-index:2;width:44px;height:42px;border-radius:999px;transition:transform .55s var(--eui-mola),scale .3s var(--eui-mola)}
+.e-interruptor-vidro>input:checked~i{transform:translateX(25px)}
+.e-interruptor-vidro>input:active~i{scale:1.2 .9}
+/* deslizante de vidro: <label class="e-desliza-vidro"><input type="range"></label> */
+.e-desliza-vidro{--e-v:.5;position:relative;display:block;height:40px;min-width:160px}
+.e-desliza-vidro>input{position:absolute;inset:0;z-index:3;width:100%;margin:0;opacity:0;cursor:pointer}
+.e-desliza-vidro::before,.e-desliza-vidro::after{content:"";position:absolute;left:0;top:50%;height:6px;margin-top:-3px;border-radius:3px}
+.e-desliza-vidro::before{right:0;background:var(--eui-toque)}
+.e-desliza-vidro::after{width:calc(var(--e-v) * 100%);background:var(--eui-destaque)}
+.e-desliza-vidro>.e-gota-vidro{top:50%;bottom:auto;left:calc(var(--e-v) * (100% - 46px));width:46px;height:32px;margin-top:-16px;transform:none}
+.e-desliza-vidro.e-pega>.e-gota-vidro{scale:1.25}
+.e-desliza-vidro:has(input:focus-visible)>.e-gota-vidro{outline:2px solid var(--eui-tinta);outline-offset:3px}
+
+/* ---- revelar ao rolar: data-e-revela="sobe|palavras|cortina|inclina|filhos" (só esconde depois que o JS liga) ---- */
+.e-revela-pronto [data-e-revela]{transition:opacity .9s var(--eui-curva),transform 1.15s var(--eui-curva),filter .9s var(--eui-curva),clip-path 1.2s var(--eui-curva);transition-delay:var(--e-atraso,0s)}
+.e-revela-pronto [data-e-revela="sobe"]:not(.e-revelado){opacity:0;transform:translateY(42px);filter:blur(10px)}
+.e-revela-pronto [data-e-revela="inclina"]:not(.e-revelado){opacity:0;transform:perspective(1400px) rotateX(16deg) scale(.92) translateY(40px)}
+.e-revela-pronto [data-e-revela="cortina"]{clip-path:inset(0 0 0 0 round var(--eui-canto-cartao))}
+.e-revela-pronto [data-e-revela="cortina"]:not(.e-revelado){clip-path:inset(0 0 100% 0 round var(--eui-canto-cartao));transform:scale(1.05)}
+.e-palavra{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.e-palavra>span{display:inline-block;transition:transform 1s var(--eui-curva),opacity .7s var(--eui-curva);transition-delay:calc(var(--e-atraso,0s) + var(--i,0) * 55ms)}
+.e-revela-pronto [data-e-revela="palavras"]:not(.e-revelado) .e-palavra>span{opacity:0;transform:translateY(108%) rotate(5deg)}
+.e-revela-pronto [data-e-revela="filhos"]>*{transition:opacity .8s var(--eui-curva),transform 1s var(--eui-curva),filter .8s var(--eui-curva);transition-delay:calc(var(--e-atraso,0s) + var(--i,0) * 85ms)}
+.e-revela-pronto [data-e-revela="filhos"]:not(.e-revelado)>*{opacity:0;transform:translateY(30px);filter:blur(6px)}
+
 /* ---- o que nasce ---- */
 
 .e-nasce{animation:e-nasce var(--eui-tempo-entrada) var(--eui-curva) both}
@@ -1382,3 +1437,13 @@ eui-lua[olha] .e-lua-olho{translate:calc(var(--e-ox,0) * var(--t,40px) * .07) ca
 @media (prefers-reduced-motion:reduce){
   [class*="e-"],[class*="e-"]::after,[class*="e-"]::before,eui-fluxo *,[data-e-dica]::after,eui-lua,eui-lua *,eui-gota *,eui-digitos *,eui-orbita *,.e-barras>i{transition-duration:.01ms!important;animation:none!important}
 }
+
+/* ---- 0.10: o que os modelos pediram ---- */
+[class*="e-"][hidden],[data-e-revela][hidden]{display:none!important}
+[data-eui="claro"] .e-bolha-tempo{--eui-tinta:#F5F5F7;--eui-tinta-2:#A1A1A6;--eui-tinta-3:#8E8E93}
+.e-linha.e-on,.e-linha[aria-current]{background:var(--eui-toque);border-radius:var(--eui-canto-controle)}
+.e-avisos-lista>button>span>span,.e-avisos-lista>button small{display:block}
+/* link: <a class="e-link"> ou <button class="e-link"> */
+.e-link{display:inline;padding:0;border:0;background:none;color:var(--eui-tinta);font:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--eui-tinta) 35%,transparent);text-underline-offset:3px;cursor:pointer;transition:text-decoration-color .2s}
+.e-link:hover{text-decoration-color:currentColor}
+.e-link:focus-visible{outline:2px solid var(--eui-tinta);outline-offset:3px;border-radius:3px}
