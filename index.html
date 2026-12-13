@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eclipse UI</title>
+<meta name="description" content="Componentes calmos para interfaces escuras. CSS puro e um elemento para a lua.">
+<link rel="stylesheet" href="eclipse-ui.css">
+<style>
+*{box-sizing:border-box}
+html{background:var(--eui-fundo);color:var(--eui-tinta);scroll-behavior:smooth;transition:background .5s var(--eui-curva)}
+body{margin:0;font:15px/1.5 var(--eui-fonte);-webkit-font-smoothing:antialiased}
+::selection{background:var(--eui-destaque);color:var(--eui-tinta-no-destaque)}
+a{color:inherit}
+
+/* o canto de cima: tema e cor */
+.canto{position:fixed;top:18px;right:20px;z-index:10;display:flex;align-items:center;gap:6px;padding:5px;border-radius:999px;background:color-mix(in srgb,var(--eui-janela) 72%,transparent);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px var(--eui-fio)}
+.cor{width:28px;height:28px;border:0;border-radius:50%;background:none;display:grid;place-items:center;cursor:pointer}
+.cor::before{content:"";width:13px;height:13px;border-radius:50%;background:var(--c);transition:transform .3s var(--eui-mola),box-shadow .3s}
+.cor:hover::before{transform:scale(1.2)}
+.cor[aria-pressed="true"]::before{box-shadow:0 0 0 2px var(--eui-janela),0 0 0 3.5px var(--c)}
+.canto .e-ic{width:28px;height:28px}
+
+/* o começo: a lua grande e uma frase */
+.abre{min-height:100svh;display:grid;place-items:center;text-align:center;padding:80px 24px 60px}
+.abre eui-lua{--t:min(220px,46vw)}
+.abre h1{margin:44px 0 10px;font:600 clamp(40px,7vw,76px)/1 var(--eui-fonte-titulo);letter-spacing:-.035em}
+.abre p{margin:0 auto;max-width:26ch;color:var(--eui-tinta-2);font-size:clamp(16px,2vw,19px)}
+.acoes{margin-top:34px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.instala{display:inline-flex;align-items:center;gap:12px;height:38px;padding:0 6px 0 16px;border-radius:999px;background:var(--eui-elevado);font:12.5px var(--eui-mono);color:var(--eui-tinta-2)}
+.instala .e-ic{width:28px;height:28px}
+.desce{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);color:var(--eui-tinta-3);font:600 10.5px var(--eui-mono);letter-spacing:.12em;text-transform:uppercase;animation:desce 2.4s var(--eui-curva) infinite}
+@keyframes desce{50%{transform:translate(-50%,6px);opacity:.5}}
+
+/* as peças: uma grade de cartões vivos */
+.pecas{max-width:1120px;margin:0 auto;padding:40px 24px 120px}
+.pecas>header{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin:0 6px 26px}
+.grade{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.peca{position:relative;grid-column:span 2;min-height:250px;padding:22px;display:flex;flex-direction:column;opacity:0;transform:translateY(18px);transition:opacity .7s var(--eui-curva),transform .9s var(--eui-curva)}
+.peca.ve{opacity:1;transform:none}
+.peca.largo{grid-column:span 3}.peca.mais{grid-column:span 4}
+.peca .palco{flex:1;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:18px 0}
+.peca .pe{display:flex;align-items:center;justify-content:space-between}
+.peca .pe .e-ic{width:30px;height:30px}
+.config{width:100%;max-width:330px}
+.config .e-linha{min-height:48px}
+.lista{width:100%;max-width:360px}
+.envio{width:100%;max-width:300px;display:flex;align-items:center;gap:16px}
+.envio .e-andamento{flex:1}
+.luas{gap:22px!important}
+@media (max-width:860px){.grade{grid-template-columns:1fr 1fr}.peca,.peca.largo,.peca.mais{grid-column:span 2}}
+
+/* os tokens */
+.tokens{max-width:1120px;margin:0 auto;padding:0 24px 120px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tokens .e-cartao{padding:22px}
+.cores{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.cores span{width:42px;height:42px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--eui-fio)}
+.curvas{margin-top:18px;display:grid;gap:12px}
+.curva{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:12px;font:12px var(--eui-mono);color:var(--eui-tinta-2)}
+.trilho{position:relative;height:14px}
+.trilho::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;border-radius:1px;background:var(--eui-toque)}
+.trilho i{position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--eui-tinta)}
+.tokens:hover .trilho i,.tokens.anda .trilho i{left:calc(100% - 14px);transition:left 1.1s var(--t)}
+@media (max-width:860px){.tokens{grid-template-columns:1fr}}
+
+footer{padding:40px 24px 60px;text-align:center;color:var(--eui-tinta-3);font-size:13px}
+footer eui-lua{--t:22px;margin-right:8px}
+.copiado{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:opacity .25s,transform .45s var(--eui-mola);z-index:20}
+.copiado.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.peca{opacity:1;transform:none}.desce{animation:none}}
+</style>
+</head>
+<body>
+<div class="canto" aria-label="Tema e cor">
+  <button class="cor" style="--c:#3DDC97" aria-pressed="true" aria-label="Verde"></button>
+  <button class="cor" style="--c:#64A8FF" aria-pressed="false" aria-label="Azul"></button>
+  <button class="cor" style="--c:#FF9F0A" aria-pressed="false" aria-label="Laranja"></button>
+  <button class="cor" style="--c:#F5F5F7" aria-pressed="false" aria-label="Branco"></button>
+  <button class="e-ic" id="tema" data-e-dica="Claro ou escuro" aria-label="Trocar entre claro e escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg></button>
+</div>
+
+<section class="abre">
+  <div>
+    <eui-lua id="lua-grande" tamanho="220" sombra="0"></eui-lua>
+    <h1>Eclipse UI</h1>
+    <p>Componentes calmos para interfaces escuras.</p>
+    <div class="acoes">
+      <span class="instala"><span>&lt;link href="eclipse-ui.css"&gt;</span><button class="e-ic" data-copia="&lt;link rel=&quot;stylesheet&quot; href=&quot;eclipse-ui.css&quot;&gt;&#10;&lt;script src=&quot;eclipse-ui.js&quot;&gt;&lt;/script&gt;" aria-label="Copiar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></span>
+      <a class="e-bt" href="#pecas">Ver as peças</a>
+    </div>
+  </div>
+  <span class="desce">role</span>
+</section>
+
+<main class="pecas" id="pecas">
+  <header><h2 class="e-titulo">As peças</h2></header>
+  <div class="grade">
+
+    <article class="peca e-cartao largo">
+      <div class="palco"><button class="e-bt e-destaque">Salvar</button><button class="e-bt e-sec">Cancelar</button><button class="e-bt e-perigo e-pq">Apagar</button></div>
+      <div class="pe"><span class="e-rotulo">Botão</span><button class="e-ic" data-copia='&lt;button class="e-bt e-destaque"&gt;Salvar&lt;/button&gt;&#10;&lt;button class="e-bt e-sec"&gt;Cancelar&lt;/button&gt;' data-e-dica="Copiar o código" aria-label="Copiar o código do botão"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
+    </article>
+
+    <article class="peca e-cartao largo">
+      <div class="palco"><div class="config">
+        <label class="e-linha" style="border-top:0">Wi-Fi<span class="e-fim"><label class="e-interruptor"><input type="checkbox" checked aria-label="Wi-Fi"><i></i></label></span></label>
+        <label class="e-linha">Não perturbe<span class="e-fim"><label class="e-interruptor"><input type="checkbox" aria-label="Não perturbe"><i></i></label></span></label>
+      </div></div>
+      <div class="pe"><span class="e-rotulo">Interruptor</span><button class="e-ic" data-copia='&lt;label class="e-interruptor"&gt;&lt;input type="checkbox"&gt;&lt;i&gt;&lt;/i&gt;&lt;/label&gt;' data-e-dica="Copiar o código" aria-label="Copiar o código do interruptor"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
+    </article>
+
+    <article class="peca e-cartao mais">
+      <div class="palco luas" id="luas">
+        <eui-lua tamanho="64" sombra="0"></eui-lua><eui-lua tamanho="64" sombra="0.5"></eui-lua><eui-lua tamanho="64" humor="pensa"></eui-lua><eui-lua tamanho="64" humor="feliz"></eui-lua>
+      </div>
+      <div class="pe"><span class="e-rotulo">A lua · a sombra é o andamento</span><button class="e-ic" data-copia='&lt;eui-lua tamanho="48" sombra="0.5"&gt;&lt;/eui-lua&gt;&#10;&lt;eui-lua humor="pensa"&gt;&lt;/eui-lua&gt;&#10;&lt;eui-lua humor="feliz"&gt;&lt;/eui-lua&gt;' data-e-dica="Copiar o código" aria-label="Copiar o código da lua"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
+    </article>
+
+    <article class="peca e-cartao">
+      <div class="palco"><div class="e-seletor"><button class="e-on">Dia</button><button>Semana</button><button>Mês</button></div></div>
+      <div class="pe"><span class="e-rotulo">Seletor</span><button class="e-ic" data-copia='&lt;div class="e-seletor"&gt;&#10;  &lt;button class="e-on"&gt;Dia&lt;/button&gt;&lt;button&gt;Semana&lt;/button&gt;&#10;&lt;/div&gt;' data-e-dica="Copiar o código" aria-label="Copiar o código do seletor"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
+    </article>
+
+    <article class="peca e-cartao largo">
+      <div class="palco"><div class="envio"><eui-lua id="lua-envio" tamanho="34" sombra="0"></eui-lua><div class="e-andamento" id="barra"><i></i></div></div></div>
+      <div class="pe"><span class="e-rotulo">Andamento</span><button class="e-ic" data-copia='&lt;div class="e-andamento" id="barra"&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&#10;&lt;script&gt;EclipseUI.andamento(barra, 0.6)&lt;/script&gt;' data-e-dica="Copiar o código" aria-label="Copiar o código do andamento"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
+    </article>
+
+    <article class="peca e-cartao largo">
+      <div class="palco"><button class="e-ic" data-e-dica="Cortar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6L20 18M8.6 16.4L20 6"/></svg></button><button class="e-ic e-on" data-e-dica="Microfone"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3"/></svg></button><button class="e-ic" data-e-dica="Novo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+      <div class="pe"><span class="e-rotulo">Ícone e dica</span><button class="e-ic" data-copia='&lt;button class="e-ic" data-e-dica="Cortar"&gt;…&lt;/button&gt;' data-e-dica="Copiar o código" aria-label="Copiar o código do ícone"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
+    </article>
+
+    <article class="peca e-cartao largo">
+      <div class="palco"><div class="lista">
+        <button class="e-linha" style="border-top:0">Revisar derivadas<span class="e-fim">hoje</span></button>
+        <button class="e-linha">Mandar o capítulo 2<span class="e-fim">sexta</span></button>
+        <button class="e-linha">Gravar o vídeo<span class="e-fim">sábado</span></button>
+      </div></div>
+      <div class="pe"><span class="e-rotulo">Lista</span><button class="e-ic" data-copia='&lt;button class="e-linha"&gt;Revisar derivadas&lt;span class="e-fim"&gt;hoje&lt;/span&gt;&lt;/button&gt;' data-e-dica="Copiar o código" aria-label="Copiar o código da lista"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
+    </article>
+
+    <article class="peca e-cartao largo">
+      <div class="palco" style="flex-direction:column;gap:14px"><input class="e-campo" placeholder="Procurar" aria-label="Procurar" style="width:100%;max-width:300px"><div style="display:flex;gap:6px"><button class="e-chip e-on">Tudo</button><button class="e-chip">Fotos</button><button class="e-chip">Vídeos</button></div></div>
+      <div class="pe"><span class="e-rotulo">Campo e chip</span><button class="e-ic" data-copia='&lt;input class="e-campo" placeholder="Procurar"&gt;&#10;&lt;button class="e-chip e-on"&gt;Tudo&lt;/button&gt;' data-e-dica="Copiar o código" aria-label="Copiar o código do campo"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
+    </article>
+  </div>
+</main>
+
+<section class="tokens" id="tokens">
+  <div class="e-cartao"><span class="e-rotulo">Cores</span><p class="e-fraco" style="margin:6px 0 0">Neutras, e uma só que chama.</p>
+    <div class="cores"><span style="background:var(--eui-fundo)"></span><span style="background:var(--eui-janela)"></span><span style="background:var(--eui-elevado)"></span><span style="background:var(--eui-tinta-2)"></span><span style="background:var(--eui-tinta)"></span><span style="background:var(--eui-destaque)"></span></div></div>
+  <div class="e-cartao"><span class="e-rotulo">Movimento</span><p class="e-fraco" style="margin:6px 0 0">Três curvas para tudo.</p>
+    <div class="curvas"><div class="curva">curva<span class="trilho"><i style="--t:var(--eui-curva)"></i></span></div><div class="curva">mola<span class="trilho"><i style="--t:var(--eui-mola)"></i></span></div><div class="curva">sai<span class="trilho"><i style="--t:var(--eui-sai)"></i></span></div></div></div>
+</section>
+
+<footer><eui-lua sombra="1"></eui-lua>MIT · Lucas Sckenal</footer>
+<div class="copiado e-bt e-pq" id="copiado" aria-live="polite">Copiado</div>
+
+<script src="eclipse-ui.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+// a lua grande: a sombra sai conforme você desce, e ela sorri no fim
+const grande = $('#lua-grande');
+let olhou = false;
+function rolou() {
+  const f = Math.min(1, scrollY / (innerHeight * .7));
+  grande.setAttribute('sombra', f.toFixed(3));
+  grande.setAttribute('humor', f >= 1 ? 'feliz' : '');
+}
+addEventListener('scroll', rolou, { passive: true });
+// ao abrir: o eclipse passa uma vez, sozinho
+setTimeout(() => { if (scrollY < 10) { grande.setAttribute('sombra', '1'); setTimeout(() => { if (scrollY < 10) grande.setAttribute('sombra', '0'); }, 1700); } }, 600);
+
+// as peças nascem quando aparecem
+const ve = new IntersectionObserver(es => es.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('ve'), (i % 3) * 70); ve.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.peca').forEach(p => ve.observe(p));
+new IntersectionObserver(es => es.forEach(e => $('#tokens').classList.toggle('anda', e.isIntersecting)), { threshold: .6 }).observe($('#tokens'));
+
+// o andamento e a lua juntos, em volta
+const barra = $('#barra'), envio = $('#lua-envio');
+let p = 0;
+setInterval(() => {
+  p = p >= 1.25 ? 0 : p + .05;
+  const f = Math.min(1, p);
+  EclipseUI.andamento(barra, f); envio.setAttribute('sombra', f); envio.setAttribute('humor', p >= 1 ? 'feliz' : '');
+}, 160);
+
+// copiar o código
+document.querySelectorAll('[data-copia]').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copia); } catch (e) { }
+  const c = $('#copiado'); c.classList.add('on'); clearTimeout(c.t); c.t = setTimeout(() => c.classList.remove('on'), 1400);
+}));
+
+// tema e cor
+$('#tema').onclick = () => { const r = document.documentElement; r.dataset.eui = r.dataset.eui === 'claro' ? 'escuro' : 'claro'; };
+document.querySelectorAll('.cor').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.cor').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const c = getComputedStyle(b).getPropertyValue('--c').trim();
+  document.documentElement.style.setProperty('--eui-destaque', c);
+  document.documentElement.style.setProperty('--eui-tinta-no-destaque', c === '#F5F5F7' ? '#111113' : '#08130E');
+});
+</script>
+</body>
+</html>

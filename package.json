@@ -1,0 +1,11 @@
+{
+  "name": "eclipse-ui",
+  "version": "0.1.0",
+  "description": "Componentes calmos para interfaces escuras. CSS puro e um elemento para a lua.",
+  "style": "eclipse-ui.css",
+  "main": "eclipse-ui.js",
+  "files": ["eclipse-ui.css", "eclipse-ui.js", "README.md", "LICENSE"],
+  "keywords": ["css", "ui", "components", "dark", "web-components", "design-system"],
+  "author": "Lucas Sckenal",
+  "license": "MIT"
+}
