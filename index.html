@@ -21,7 +21,23 @@ a{color:inherit}
 .cor[aria-pressed="true"]::before{box-shadow:0 0 0 2px var(--eui-janela),0 0 0 3.5px var(--c)}
 .canto .e-ic{width:28px;height:28px}
 
-/* o começo: a lua grande e uma frase */
+/* o começo: um eclipse total */
+:root{--pagina:var(--eui-fundo)}
+.abre{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(120% 90% at 50% 38%,#0B0B10,#030304 70%);color:var(--eui-tinta)}
+.abre::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22vh;z-index:-1;background:linear-gradient(transparent,var(--pagina));pointer-events:none}
+.ceu{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.abre eui-lua{opacity:0;transform:scale(.9);transition:opacity 1.6s var(--eui-curva),transform 2.6s var(--eui-curva)}
+.abre.a1 eui-lua{opacity:1;transform:none}
+.abre .e-lua-estrela{transform:scale(0) rotate(-120deg)}
+.abre.a3 .e-lua-estrela{animation:diamante 1.4s var(--eui-curva) forwards}
+@keyframes diamante{0%{transform:scale(0) rotate(-120deg);filter:brightness(3)}30%{transform:scale(1.9) rotate(15deg);filter:brightness(2.2)}100%{transform:none;filter:none}}
+.abre h1 span{display:inline-block;opacity:0;transform:translateY(.32em);filter:blur(12px);transition:opacity .9s var(--eui-curva),transform 1.1s var(--eui-curva),filter 1s var(--eui-curva);transition-delay:calc(var(--i) * 55ms)}
+.abre.a4 h1 span{opacity:1;transform:none;filter:none}
+.abre h1~*,.abre .desce{opacity:0;translate:0 14px;transition:opacity 1s var(--eui-curva) .55s,translate 1.2s var(--eui-curva) .55s}
+.abre h1~.acoes{transition-delay:.75s}
+.abre.a4 h1~*,.abre.a4 .desce{opacity:1;translate:0 0}
+.abre.a4 .desce{transition-delay:1.6s}
+
 .abre{min-height:100svh;display:grid;place-items:center;text-align:center;padding:80px 24px 60px}
 .abre eui-lua{--t:min(220px,46vw)}
 .abre h1{margin:44px 0 10px;font:600 clamp(40px,7vw,76px)/1 var(--eui-fonte-titulo);letter-spacing:-.035em}
@@ -117,7 +133,7 @@ footer{padding:40px 24px 60px;text-align:center;color:var(--eui-tinta-3);font-si
 footer eui-lua{--t:22px;margin-right:8px}
 .copiado{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:opacity .25s,transform .45s var(--eui-mola);z-index:20}
 .copiado.on{opacity:1;transform:translate(-50%,0)}
-@media (prefers-reduced-motion:reduce){.peca{opacity:1;transform:none}.desce{animation:none}}
+@media (prefers-reduced-motion:reduce){.peca{opacity:1;transform:none}.desce{animation:none}.abre *{transition:none!important;animation:none!important}.abre .e-lua-estrela{transform:none}}
 </style>
 </head>
 <body>
@@ -131,10 +147,11 @@ footer eui-lua{--t:22px;margin-right:8px}
   <a href="#tela">Uma tela</a><a href="#pecas">As peças</a><a href="#da-ilha">Da Ilha</a><a href="#do-eclipse">Do Eclipse</a><a href="#da-ilha-viva">Ao vivo</a><a href="#o-agente">O agente</a><a href="#dos-apps">Dos apps</a><a href="#tokens">Tokens</a>
 </nav></div>
 
-<section class="abre">
+<section class="abre" id="abre" data-eui="escuro">
+  <canvas class="ceu" id="ceu" aria-hidden="true"></canvas>
   <div>
-    <eui-lua id="lua-grande" tamanho="220" sombra="0" olha></eui-lua>
-    <h1>Eclipse UI</h1>
+    <eui-lua id="lua-grande" tamanho="220" sombra="0" humor="dorme" olha></eui-lua>
+    <h1 aria-label="Eclipse UI"><span aria-hidden="true" style="--i:0">E</span><span aria-hidden="true" style="--i:1">c</span><span aria-hidden="true" style="--i:2">l</span><span aria-hidden="true" style="--i:3">i</span><span aria-hidden="true" style="--i:4">p</span><span aria-hidden="true" style="--i:5">s</span><span aria-hidden="true" style="--i:6">e</span><span aria-hidden="true" style="--i:7">&nbsp;</span><span aria-hidden="true" style="--i:8">U</span><span aria-hidden="true" style="--i:9">I</span></h1>
     <p>Componentes calmos para interfaces escuras.</p>
     <div class="acoes">
       <span class="instala"><span>&lt;link href="eclipse-ui.css"&gt;</span><button class="e-ic" data-copia="&lt;link rel=&quot;stylesheet&quot; href=&quot;eclipse-ui.css&quot;&gt;&#10;&lt;script src=&quot;eclipse-ui.js&quot;&gt;&lt;/script&gt;" aria-label="Copiar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></span>
@@ -669,17 +686,110 @@ footer eui-lua{--t:22px;margin-right:8px}
 <script src="eclipse-ui.js"></script>
 <script>
 const $ = s => document.querySelector(s);
-// a lua grande: a sombra sai conforme você desce, e ela sorri no fim
-const grande = $('#lua-grande');
-let olhou = false;
+// ======== a entrada: um eclipse total ========
+const grande = $('#lua-grande'), abre = $('#abre'), ceu = $('#ceu'), cx2 = ceu.getContext('2d');
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let pronta = false, luz = 0, alvoLuz = 0, pulso = 0, flash = -1, rolado = 0, mx = innerWidth / 2, my = innerHeight * .4, tom = '#3DDC97', quadro = 0, vivo = true;
+// estrelas com semente: sempre o mesmo céu
+let semente = 7; const rnd = () => (semente = (semente * 16807) % 2147483647) / 2147483647;
+const estrelas = Array.from({ length: 190 }, () => ({ x: rnd(), y: rnd(), r: .4 + rnd() * 1.1, z: .2 + rnd() * .8, f: rnd() * 6.28, v: .5 + rnd() * 1.5 }));
+const raios = Array.from({ length: 170 }, (_, k) => ({ a: k / 170 * Math.PI * 2 + (rnd() - .5) * .03, p1: rnd() * 6.28, p2: rnd() * 6.28, p3: rnd() * 6.28, w: .6 + rnd() * 1.1 }));
+let dpr = 1, W = 0, H = 0;
+const mede = () => { dpr = Math.min(2, devicePixelRatio || 1); W = abre.clientWidth; H = abre.clientHeight; ceu.width = W * dpr; ceu.height = H * dpr; };
+new ResizeObserver(mede).observe(abre); mede();
+const rgb = c => { const n = parseInt(c.replace('#', '').slice(0, 6), 16); return [n >> 16, n >> 8 & 255, n & 255]; };
+function desenha(ms) {
+  if (!vivo || document.hidden) return requestAnimationFrame(desenha);
+  const t = ms / 1000, c = cx2;
+  if (quadro++ % 40 === 0) { const v = getComputedStyle(document.documentElement).getPropertyValue('--eui-destaque').trim(); if (/^#[0-9a-f]{6}/i.test(v)) tom = v; }
+  luz += (alvoLuz - luz) * .045; pulso *= .94;
+  const I = Math.max(0, (luz + pulso) * (1 - rolado));
+  c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+  // o céu
+  const px = (mx / innerWidth - .5), py = (my / innerHeight - .5);
+  for (const e of estrelas) {
+    const a = (.25 + .75 * (.5 + .5 * Math.sin(t * e.v + e.f))) * Math.min(1, .35 + luz);
+    c.globalAlpha = a * (1 - rolado * .6); c.fillStyle = '#fff';
+    c.beginPath(); c.arc(e.x * W - px * e.z * 26, e.y * H - py * e.z * 18, e.r, 0, 6.283); c.fill();
+  }
+  c.globalAlpha = 1;
+  // onde a lua está
+  const rl = grande.getBoundingClientRect(), ra = abre.getBoundingClientRect();
+  const X = rl.left - ra.left + rl.width / 2, Y = rl.top - ra.top + rl.height / 2, R = rl.width / 2;
+  if (I > .003 && R > 0) {
+    const [r, g, b] = rgb(tom), am = Math.atan2(my - (ra.top + Y), mx - (ra.left + X));
+    c.globalCompositeOperation = 'lighter';
+    // o brilho largo
+    const gl = c.createRadialGradient(X, Y, R * .96, X, Y, R * 3.4);
+    gl.addColorStop(0, `rgba(255,255,255,${.85 * I})`); gl.addColorStop(.07, `rgba(225,240,255,${.38 * I})`);
+    gl.addColorStop(.28, `rgba(${r},${g},${b},${.13 * I})`); gl.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = gl; c.beginPath(); c.arc(X, Y, R * 3.4, 0, 6.283); c.fill();
+    // a coroa: fios de luz que ondulam e se inclinam para o mouse
+    for (const q of raios) {
+      const n = .5 + .5 * (Math.sin(q.a * 3 + q.p1 + t * .17) * .5 + Math.sin(q.a * 7 + q.p2 - t * .23) * .3 + Math.sin(q.a * 13 + q.p3 + t * .41) * .2);
+      const lean = 1 + .55 * Math.max(0, Math.cos(q.a - am));
+      const L = R * (.18 + 1.5 * n * n) * lean * (.6 + .4 * Math.min(1, I));
+      const ca = Math.cos(q.a), sa = Math.sin(q.a), x0 = X + ca * R * .97, y0 = Y + sa * R * .97, x1 = X + ca * (R + L), y1 = Y + sa * (R + L);
+      const gr = c.createLinearGradient(x0, y0, x1, y1);
+      gr.addColorStop(0, `rgba(255,255,255,${.5 * I})`); gr.addColorStop(.35, `rgba(${(r + 255) >> 1},${(g + 255) >> 1},${(b + 255) >> 1},${.16 * I})`); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      c.strokeStyle = gr; c.lineWidth = q.w; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
+    }
+    // a borda acesa
+    c.shadowColor = '#fff'; c.shadowBlur = 22; c.strokeStyle = `rgba(255,255,255,${.9 * I})`; c.lineWidth = 2;
+    c.beginPath(); c.arc(X, Y, R * .985, 0, 6.283); c.stroke(); c.shadowBlur = 0;
+    c.globalCompositeOperation = 'source-over';
+  }
+  // o anel de diamante: a estrela estoura em luz
+  if (flash >= 0) {
+    const k = (t - flash) / 1.4;
+    if (k > 1) flash = -1;
+    else {
+      const sx = X + R * .86, sy = Y - R * .88, a = k < .12 ? k / .12 : Math.pow(1 - (k - .12) / .88, 2);
+      c.globalCompositeOperation = 'lighter';
+      const fg = c.createRadialGradient(sx, sy, 0, sx, sy, R * 1.6);
+      fg.addColorStop(0, `rgba(255,255,255,${a})`); fg.addColorStop(.12, `rgba(220,255,240,${.55 * a})`); fg.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = fg; c.beginPath(); c.arc(sx, sy, R * 1.6, 0, 6.283); c.fill();
+      const fs = c.createLinearGradient(sx - W * .45, sy, sx + W * .45, sy);
+      fs.addColorStop(0, 'rgba(0,0,0,0)'); fs.addColorStop(.5, `rgba(255,255,255,${.5 * a})`); fs.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = fs; c.fillRect(sx - W * .45, sy - 1.2, W * .9, 2.4);
+      c.globalCompositeOperation = 'source-over';
+    }
+  }
+  requestAnimationFrame(desenha);
+}
+new IntersectionObserver(es => { vivo = es[0].isIntersecting; }).observe(abre);
+addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+
+// a abertura, em atos
+const atos = [];
+const ato = (ms, f) => atos.push(setTimeout(f, ms));
+function termina() {
+  if (pronta) return; pronta = true; atos.forEach(clearTimeout);
+  abre.classList.add('a1', 'a2', 'a3', 'a4'); grande.removeAttribute('humor'); alvoLuz = 1;
+}
+if (calmo) { luz = 1; termina(); }
+else {
+  ato(250, () => { abre.classList.add('a1'); alvoLuz = .45; });
+  ato(1500, () => { abre.classList.add('a2'); grande.removeAttribute('humor'); });
+  ato(2150, () => { abre.classList.add('a3'); flash = performance.now() / 1000; alvoLuz = 1; pulso = .6; });
+  ato(2550, () => { abre.classList.add('a4'); pronta = true; });
+  ['wheel', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, termina, { once: true, passive: true }));
+}
+// clicar no céu: a coroa pulsa e a lua sorri
+abre.addEventListener('pointerdown', e => {
+  if (!pronta) return termina();
+  if (e.target.closest('a,button,input')) return;
+  pulso = .7; grande.setAttribute('humor', 'feliz'); clearTimeout(grande._s); grande._s = setTimeout(() => rolado < 1 && grande.removeAttribute('humor'), 900);
+});
+// rolar: a sombra sai, a lua acende e a coroa some
 function rolou() {
-  const f = Math.min(1, scrollY / (innerHeight * .7));
-  grande.setAttribute('sombra', f.toFixed(3));
-  grande.setAttribute('humor', f >= 1 ? 'feliz' : '');
+  rolado = Math.min(1, scrollY / (innerHeight * .7));
+  if (!pronta) return;
+  grande.setAttribute('sombra', rolado.toFixed(3));
+  if (rolado >= 1) grande.setAttribute('humor', 'feliz'); else if (grande.getAttribute('humor') === 'feliz' && !grande._s) grande.removeAttribute('humor');
 }
 addEventListener('scroll', rolou, { passive: true });
-// ao abrir: o eclipse passa uma vez, sozinho
-setTimeout(() => { if (scrollY < 10) { grande.setAttribute('sombra', '1'); setTimeout(() => { if (scrollY < 10) grande.setAttribute('sombra', '0'); }, 1700); } }, 600);
+requestAnimationFrame(desenha);
 
 // as peças nascem quando aparecem
 const ve = new IntersectionObserver(es => es.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('ve'), (i % 3) * 70); ve.unobserve(e.target); } }), { threshold: .15 });
