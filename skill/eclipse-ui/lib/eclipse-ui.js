@@ -454,6 +454,31 @@
         if (alvo) alvo.focus();
       }
     });
+    // no toque: segurar o cartão um instante pega; o dedo leva; soltar deixa na coluna de baixo
+    let toque = null;
+    el.addEventListener('pointerdown', e => {
+      const t = e.target.closest('.e-tarefa'); if (!t || e.pointerType === 'mouse' || !el.contains(t)) return;
+      const x0 = e.clientX, y0 = e.clientY;
+      toque = { t, x0, y0, pegou: false, tm: setTimeout(() => { if (!toque) return; toque.pegou = true; t.classList.add('e-pega-tec', 'e-arrastando'); navigator.vibrate && navigator.vibrate(12); fala.textContent = `Pegou ${nomeT(t)}.`; }, 380) };
+    });
+    const alvoToque = (x, y) => { const d = document.elementFromPoint(x, y); return d && d.closest('.e-kanban > section') && el.contains(d) ? d.closest('.e-kanban > section') : null; };
+    el.addEventListener('pointermove', e => {
+      if (!toque) return;
+      if (!toque.pegou) { if (Math.hypot(e.clientX - toque.x0, e.clientY - toque.y0) > 8) { clearTimeout(toque.tm); toque = null; } return; }
+      e.stopPropagation(); toque.t.style.translate = `${e.clientX - toque.x0}px ${e.clientY - toque.y0}px`;
+      const s = alvoToque(e.clientX, e.clientY); el.querySelectorAll(':scope > section').forEach(x => x.classList.toggle('e-alvo', x === s));
+    });
+    const fimToque = e => {
+      if (!toque) return; clearTimeout(toque.tm); const { t, pegou } = toque; toque = null; if (!pegou) return;
+      e.stopPropagation(); t.style.translate = ''; t.classList.remove('e-pega-tec', 'e-arrastando');
+      const s = alvoToque(e.clientX, e.clientY); el.querySelectorAll(':scope > section').forEach(x => x.classList.remove('e-alvo'));
+      if (s && s !== t.closest('section')) { s.querySelector('.e-cartoes').appendChild(t); conta(); s.dispatchEvent(new CustomEvent('moveu', { detail: t })); }
+      fala.textContent = `${nomeT(t)} ficou em ${onde(t)}.`;
+    };
+    el.addEventListener('pointerup', fimToque); el.addEventListener('pointercancel', fimToque);
+    // enquanto leva o cartão, a página não rola
+    el.addEventListener('touchmove', e => { if (toque && toque.pegou) e.preventDefault(); }, { passive: false });
+    el.addEventListener('contextmenu', e => { if (e.target.closest('.e-tarefa')) e.preventDefault(); });
     el.addEventListener('focusout', e => { if (teclado && !movendo && e.target === teclado.t && !el.contains(e.relatedTarget)) solta(false); });
     return (el._eKanban = { liga: t => { liga(t); conta(); }, conta });
   };

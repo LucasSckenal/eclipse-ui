@@ -187,6 +187,7 @@ Vidro que entorta o que está atrás na borda, como uma lente. No Chrome a refra
 | Peça | Como |
 | --- | --- |
 | Vidro em qualquer caixa | `<div class="e-liquido">` (ou `EclipseUI.liquido(el, { borda, forca, desfoque })`). Sem JS: `data-e-borda`, `data-e-forca` e `data-e-desfoque` (em px; suba para 10 a 18 numa barra com texto passando por baixo) |
+| Céu da lua | `<div class="e-noite">`: estrelas e o eclipse com a coroa (no claro, o amanhecer); `--e-lua-x` e `--e-lua-y` mudam o lugar do eclipse. É o fundo da Ayla para o vidro |
 | Fundo vivo | `<div class="e-aurora">`: manchas de cor que se mexem devagar, para o vidro ter o que entortar |
 | Lente | `<div class="e-lente">` dentro de algo com `position:relative`: arraste ou use as setas |
 | Abas de vidro | `<nav class="e-abas-vidro"><button class="e-on"><svg/>Início</button>…</nav>`: a gota desliza e estica |
@@ -194,6 +195,21 @@ Vidro que entorta o que está atrás na borda, como uma lente. No Chrome a refra
 | Deslizante de vidro | `<label class="e-desliza-vidro"><input type="range"></label>` |
 
 A página [vidro.html](vidro.html) mostra a lente sobre fotos (ou uma foto sua, que não sai do computador), com os ajustes ao vivo e o código para copiar.
+
+## Com npm e TypeScript
+
+O pacote já está pronto (`package.json` com `exports`, `style` e `types`), mas ainda não foi publicado. Quando for:
+
+```bash
+npm install eclipse-ui
+```
+
+```js
+import 'eclipse-ui';            // liga as peças sozinho
+import 'eclipse-ui/eclipse-ui.css';
+```
+
+Os tipos (`eclipse-ui.d.ts`) cobrem o `EclipseUI` global, os elementos `eui-*` e os eventos (`moveu`, `escolheu`, `segurou`…). Em TypeScript: `import type { EclipseUI } from 'eclipse-ui'`.
 
 ## Vídeos das peças
 

@@ -165,8 +165,8 @@ a{color:inherit}
 .vit-geral-sec{grid-column:1/-1;margin:18px 0 0;color:var(--vit-c)}
 .vit-mini{display:grid;gap:8px;padding:0;border:0;background:none;color:var(--eui-tinta-2);font:12.5px var(--eui-fonte);text-align:left;cursor:pointer;opacity:0;transform:translateY(14px) scale(.96);transition:opacity .4s calc(var(--i) * 18ms),transform .6s var(--eui-mola) calc(var(--i) * 18ms),color .2s}
 .vit-geral.e-ve .vit-mini{opacity:1;transform:none}
-.vit-mini-vista{position:relative;display:block;height:160px;border-radius:var(--eui-canto-cartao);background:var(--eui-janela);box-shadow:inset 0 0 0 1px var(--eui-fio);overflow:hidden;transition:box-shadow .25s,transform .35s var(--eui-mola)}
-.vit-mini-vista>.palco{position:absolute;left:50%;top:50%;width:420px;height:290px;margin:-145px 0 0 -210px;transform:scale(.56);display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;pointer-events:none}
+.vit-mini-vista{position:relative;display:block;height:calc(290px * var(--k,.56));border-radius:var(--eui-canto-cartao);background:var(--eui-janela);box-shadow:inset 0 0 0 1px var(--eui-fio);overflow:hidden;transition:box-shadow .25s,transform .35s var(--eui-mola)}
+.vit-mini-vista>.palco{position:absolute;left:50%;top:50%;width:420px;height:290px;margin:-145px 0 0 -210px;transform:scale(var(--k,.56));display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;pointer-events:none}
 .vit-mini:hover,.vit-mini:focus-visible{color:var(--eui-tinta);outline:0}
 .vit-mini:hover .vit-mini-vista,.vit-mini:focus-visible .vit-mini-vista{transform:translateY(-3px);box-shadow:inset 0 0 0 1px var(--eui-fio),0 0 0 2px var(--eui-destaque)}
 .palco:has(>.revela-demo){position:relative}
@@ -203,6 +203,13 @@ a{color:inherit}
 .vit-marcas{position:relative;height:26px;margin-top:10px}
 .vit-marcas>button{position:absolute;top:0;transform:translateX(-50%);border:0;background:none;padding:4px 0;cursor:pointer;color:var(--eui-tinta-3);white-space:nowrap;transition:color .25s}
 .vit-marcas>button:first-child{transform:none}.vit-marcas>button:hover,.vit-marcas>button.e-on{color:var(--eui-tinta)}
+/* as seções já estão no Dock: aqui ficam só marquinhas na linha do tempo, com o nome no mouse */
+.vit-marcas{height:14px;margin-top:6px}
+.vit-marcas>button{width:18px;height:18px;padding:0;font-size:0;display:grid;place-items:center}
+.vit-marcas>button::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;transition:transform .3s var(--eui-mola)}
+.vit-marcas>button:first-child{transform:translateX(-6px)}
+.vit-marcas>button.e-on::before,.vit-marcas>button:hover::before{transform:scale(1.5)}
+.vit-marcas>button[data-e-dica]::after{top:auto;bottom:calc(100% + 8px);font-size:11.5px}
 .vit-dock{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3}
 @media (max-width:760px){.vit-ilha{top:72px;max-width:calc(100vw - 32px)}.vit-num{top:128px;max-width:calc(100vw - 190px);gap:6px}.vit-num b{font-size:22px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.vit-acoes{top:132px;gap:6px}.vit-rot{display:none}.vit-acoes .e-bt.e-pq{width:36px;padding:0}.vit-acoes .e-bt eui-lua{margin:0}.vit-verso pre>span{white-space:pre-wrap;overflow-wrap:anywhere}.canto .e-ic{width:34px;height:34px}.vit-dica,.vit-marcas{display:none}.vit-tempo{bottom:96px}.vit-dock .e-dock{transform:scale(.78);transform-origin:50% 100%}}
 
@@ -239,6 +246,7 @@ a{color:inherit}
 .pg-lado pre{max-height:320px;font-size:12.5px}
 .pg-lado pre>span{white-space:pre-wrap;overflow-wrap:anywhere}
 .pg-acoes{display:flex;gap:8px;flex-wrap:wrap}
+.pg-video video{display:block;width:100%;max-width:420px;border-radius:14px;background:var(--eui-fundo);box-shadow:inset 0 0 0 1px var(--eui-fio)}
 @media (max-width:860px){.pg-corpo{grid-template-columns:1fr}.pg-palco{min-height:300px}.pg-lado pre>span{white-space:pre-wrap;overflow-wrap:anywhere}}
 .vit-monta{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;gap:18px;padding:28px clamp(16px,3vw,40px);background:color-mix(in srgb,var(--eui-fundo) 90%,transparent);backdrop-filter:blur(22px);opacity:0;transition:opacity .3s}
 .vit-monta.e-ve{opacity:1}
@@ -398,6 +406,15 @@ body{overflow-x:clip}
 .gav-painel>span{height:26px;margin-top:6px;border-radius:999px;background:var(--eui-destaque);opacity:.85}
 @keyframes gav-anda{0%,8%{transform:translateX(110%)}28%,72%{transform:none}92%,100%{transform:translateX(110%)}}
 @media (prefers-reduced-motion:reduce){.gav-painel{animation:none}}
+
+.fim-noite{margin-top:40px;padding-bottom:60px;-webkit-mask-image:linear-gradient(transparent,#000 12%);mask-image:linear-gradient(transparent,#000 12%)}
+.fim-noite .comecar{padding-top:110px}
+.fim-noite .comecar>header{position:relative}
+.fim-titulo{font-size:clamp(56px,9vw,120px)!important;letter-spacing:-.05em;line-height:.95;color:#fff}
+.fim-noite .comecar>header .e-fraco{color:rgba(255,255,255,.78)}
+.fim-lente{width:150px;height:150px;left:clamp(120px,22vw,320px);top:-10px}
+[data-eui="claro"] .fim-titulo{color:var(--eui-tinta)}
+[data-eui="claro"] .fim-noite .comecar>header .e-fraco{color:var(--eui-tinta-2)}
 
 </style>
 </head>
@@ -954,14 +971,6 @@ body{overflow-x:clip}
   <div class="monta-corpo"><div class="monta-lista" id="monta-lista"></div><div class="monta-mesa e-janela" id="monta-mesa"><p class="monta-vazia">Solte uma peça aqui.</p></div></div>
 </div>
 
-<section class="comecar" id="comecar">
-  <header><h2 class="e-titulo" data-e-revela="palavras">Começar</h2><p class="e-fraco" data-e-revela="sobe" style="--e-atraso:.2s">Três passos. Nenhum build.</p></header>
-  <ol class="passos3" data-e-revela="filhos">
-    <li class="e-cartao"><span class="num3">1</span><h3>Baixe</h3><p class="e-fraco">Dois arquivos, nada mais.</p><div class="linha3"><a class="e-bt e-sec e-pq" href="eclipse-ui.css" download>eclipse-ui.css</a><a class="e-bt e-sec e-pq" href="eclipse-ui.js" download>eclipse-ui.js</a></div></li>
-    <li class="e-cartao"><span class="num3">2</span><h3>Ligue</h3><p class="e-fraco">No &lt;head&gt; da sua página.</p><pre class="e-codigo" id="passo2"></pre></li>
-    <li class="e-cartao"><span class="num3">3</span><h3>Use</h3><p class="e-fraco">A primeira peça já funciona.</p><pre class="e-codigo" id="passo3"></pre><div class="linha3 ao-vivo"><button class="e-bt e-destaque" id="bt-primeira" data-e-estados>Salvar</button><eui-lua tamanho="34" sombra="0.6"></eui-lua></div></li>
-  </ol>
-</section>
 
 <section class="modelos" id="modelos">
   <header><h2 class="e-titulo" data-e-revela="palavras">Modelos</h2><p class="e-fraco" data-e-revela="sobe" style="--e-atraso:.2s">Páginas inteiras, prontas. Copie, ponha os dois arquivos ao lado e use.</p></header>
@@ -996,6 +1005,14 @@ body{overflow-x:clip}
     <div class="curvas"><div class="curva">curva<span class="trilho"><i style="--t:var(--eui-curva)"></i></span></div><div class="curva">mola<span class="trilho"><i style="--t:var(--eui-mola)"></i></span></div><div class="curva">sai<span class="trilho"><i style="--t:var(--eui-sai)"></i></span></div></div></div>
 </section>
 
+<div class="fim-noite e-noite" style="--e-lua-x:82%;--e-lua-y:24%"><section class="comecar" id="comecar">
+  <header><div class="e-lente fim-lente" aria-label="Lente: arraste ou use as setas"></div><h2 class="e-titulo fim-titulo" data-e-revela="palavras">Começar</h2><p class="e-fraco" data-e-revela="sobe" style="--e-atraso:.2s">Três passos. Nenhum build.</p></header>
+  <ol class="passos3" data-e-revela="filhos">
+    <li class="e-cartao"><span class="num3">1</span><h3>Baixe</h3><p class="e-fraco">Dois arquivos, nada mais.</p><div class="linha3"><a class="e-bt e-sec e-pq" href="eclipse-ui.css" download>eclipse-ui.css</a><a class="e-bt e-sec e-pq" href="eclipse-ui.js" download>eclipse-ui.js</a></div></li>
+    <li class="e-cartao"><span class="num3">2</span><h3>Ligue</h3><p class="e-fraco">No &lt;head&gt; da sua página.</p><pre class="e-codigo" id="passo2"></pre></li>
+    <li class="e-cartao"><span class="num3">3</span><h3>Use</h3><p class="e-fraco">A primeira peça já funciona.</p><pre class="e-codigo" id="passo3"></pre><div class="linha3 ao-vivo"><button class="e-bt e-destaque" id="bt-primeira" data-e-estados>Salvar</button><eui-lua tamanho="34" sombra="0.6"></eui-lua></div></li>
+  </ol>
+</section></div>
 <footer><eui-lua sombra="1"></eui-lua>MIT · Lucas Sckenal</footer>
 <div class="copiado e-bt e-pq" id="copiado" aria-live="polite">Copiado</div>
 
@@ -1082,7 +1099,7 @@ const vit = (() => {
     const b = document.createElement('button'); b.dataset.nome = s.nome; b.setAttribute('aria-label', 'Ir para ' + s.nome);
     b.style.setProperty('--e-fundo', `linear-gradient(160deg,${s.fundo || '#3A3A3E,#1E1E21'})`); b.innerHTML = svg(s.ic || '');
     b.addEventListener('click', () => ir(s.inicio)); dock.appendChild(b);
-    const m = document.createElement('button'); m.className = 'e-rotulo'; m.textContent = s.nome; m.addEventListener('click', () => ir(s.inicio)); marcas.appendChild(m);
+    const m = document.createElement('button'); m.className = 'e-rotulo'; m.textContent = s.nome; m.dataset.eDica = s.nome; m.addEventListener('click', () => ir(s.inicio)); marcas.appendChild(m);
   });
   // o fecho: depois da última peça, a Ayla feliz leva para o começo de verdade
   const fim = document.createElement('article'); fim.className = 'vit-capa vit-fim'; fim.dataset.secao = secoes.length - 1; fim.dataset.grupo = 'Fim'; fim.dataset.nome = 'Fim';
@@ -1244,6 +1261,7 @@ const vit = (() => {
   pg.innerHTML = `<div class="pg-cab"><span class="e-rotulo" id="pg-onde"></span><h2 id="pg-nome"></h2><button class="e-ic" id="pg-fecha" data-e-dica="Fechar (Esc)" aria-label="Fechar a página">${svg('<path d="M6 6l12 12M18 6L6 18"/>', 16)}</button></div>
     <div class="pg-corpo"><div class="pg-palco e-janela" id="pg-palco"></div>
       <div class="pg-lado"><section><span class="e-rotulo">Quando usar</span><p id="pg-quando"></p><p class="e-fraco" id="pg-dica"></p><span class="e-selo" id="pg-js" hidden>Precisa do eclipse-ui.js</span></section>
+        <section class="pg-video" id="pg-video-caixa" hidden><span class="e-rotulo">O vídeo</span><video id="pg-video-v" muted loop playsinline preload="none" aria-label="Vídeo curto da peça"></video></section>
         <section><div class="vit-jeitos" id="pg-jeitos"><button class="e-chip e-on" data-j="html">HTML</button><button class="e-chip" data-j="react">React</button><button class="e-chip" data-j="vue">Vue</button></div><pre class="e-codigo" id="pg-cod"></pre>
           <div class="pg-acoes"><button class="e-bt e-destaque e-pq" id="pg-copia">Copiar o código</button><button class="e-bt e-sec e-pq" id="pg-ant">Anterior</button><button class="e-bt e-sec e-pq" id="pg-prox">Próxima</button><a class="e-bt e-sec e-pq" id="pg-video" download>Baixar o vídeo</a></div></section></div></div>`;
   document.body.appendChild(pg);
@@ -1266,14 +1284,15 @@ const vit = (() => {
     pg.querySelector('#pg-js').hidden = !/EclipseUI\.|<script|<eui-/.test(cod);
     pg.querySelector('#pg-cod').innerHTML = EclipseUI.colore(pgCodigo());
     const l = pecas(), k = l.indexOf(q); pg.querySelector('#pg-ant').disabled = k <= 0; pg.querySelector('#pg-prox').disabled = k >= l.length - 1;
-    { const v = pg.querySelector('#pg-video'), u = 'video/pecas/' + q.dataset.slug + '.mp4'; v.href = u; v.download = 'eclipse-ui-' + q.dataset.slug + '.mp4'; v.hidden = true; fetch(u, { method: 'HEAD' }).then(r => { v.hidden = !r.ok; }).catch(() => {}); }
+    { const v = pg.querySelector('#pg-video'), u = 'video/pecas/' + q.dataset.slug + '.mp4', cx = pg.querySelector('#pg-video-caixa'), vid = pg.querySelector('#pg-video-v'); v.href = u; v.download = 'eclipse-ui-' + q.dataset.slug + '.mp4'; v.hidden = true; cx.hidden = true; vid.pause(); vid.removeAttribute('src');
+      fetch(u, { method: 'HEAD' }).then(r => { v.hidden = !r.ok; cx.hidden = !r.ok; if (r.ok) { vid.src = u; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) vid.play().catch(() => {}); else vid.controls = true; } }).catch(() => {}); }
     if (pg.hidden) { pg.hidden = false; document.documentElement.style.overflow = 'hidden'; requestAnimationFrame(() => pg.classList.add('e-ve')); }
     EclipseUI.coreografia(pg.querySelectorAll('.pg-cab, .pg-palco, .pg-lado > section'), { passo: 60 });
     history.replaceState(null, '', '#peca/' + q.dataset.slug);
     pg.querySelector('#pg-fecha').focus();
   }
   function fechaPagina() {
-    if (pg.hidden) return; const q = naPagina; devolve();
+    if (pg.hidden) return; const q = naPagina; devolve(); pg.querySelector('#pg-video-v').pause();
     pg.classList.remove('e-ve'); document.documentElement.style.overflow = '';
     setTimeout(() => { pg.hidden = true; }, calmo ? 0 : 280);
     if (q) { ir(quadros.indexOf(q), false); history.replaceState(null, '', '#p/' + q.dataset.slug); }
@@ -1312,10 +1331,13 @@ const vit = (() => {
       grade.appendChild(t);
     });
   }
+  // a miniatura cabe na caixa que tiver (no celular a coluna é estreita): a escala sai da largura medida
+  const ajustaMinis = () => { const v = grade.querySelector('.vit-mini-vista'); if (!v) return; const k = Math.min(.56, (v.clientWidth - 12) / 420); grade.style.setProperty('--k', k.toFixed(3)); };
+  addEventListener('resize', () => { if (!geral.hidden) ajustaMinis(); });
   function abreGeral() {
     if (!montada) monta();
     focoAntes = document.activeElement; geral.hidden = false; document.documentElement.style.overflow = 'hidden';
-    requestAnimationFrame(() => geral.classList.add('e-ve'));
+    ajustaMinis(); requestAnimationFrame(() => geral.classList.add('e-ve'));
     const q = quadros[atual]; const alvo = q && q.dataset.n ? grade.querySelectorAll('.vit-mini')[q.dataset.n - 1] : null;
     if (alvo) { alvo.scrollIntoView({ block: 'center' }); alvo.focus({ preventScroll: true }); alvo.classList.add('vit-aqui'); }
   }
@@ -1845,10 +1867,13 @@ const tour = (() => {
   const modelos = [
     { nome: 'Painel do agente', frase: 'O que ele faz, o que pede e quanto já usou.', cols: [['trilho-do-agente', 'pergunta-do-agente', 'limite'], ['o-que-ele-pode-fazer']] },
     { nome: 'Chat com IA', frase: 'A lista de conversas e a conversa aberta.', cols: [['conversas', 'agentes-ao-vivo'], ['acoes-da-mensagem', 'conversa-escrever-e-brilho']] },
-    { nome: 'Meu dia', frase: 'Hora, mês, a frase da Ayla e o que falta.', cols: [['digitos-e-anel', 'mes-calendario'], ['nota-da-ayla-horas-e-faixa', 'lista']] },
-    { nome: 'Música', frase: 'O que toca, os destaques e o que continuar.', cols: [['tocando-e-onda', 'cartao-de-midia'], ['carrossel-farol']] },
-    { nome: 'Ajustes', frase: 'Controles rápidos e as preferências.', cols: [['centro-de-controle'], ['seletor', 'interruptor', 'deslizante-e-marcar']] },
     { nome: 'Projeto', frase: 'As tarefas, o número que importa e os avisos.', cols: [['kanban'], ['metrica', 'sino-e-avisos', 'mudancas-diff-e-commit']] },
+    { nome: 'Meu dia', frase: 'Hora, mês, a frase da Ayla e o que falta.', cols: [['digitos-e-anel', 'mes-calendario'], ['nota-da-ayla-horas-e-faixa', 'lista']] },
+    { nome: 'Ajustes', frase: 'Controles rápidos e as preferências.', cols: [['centro-de-controle'], ['seletor', 'interruptor', 'deslizante-e-marcar']] },
+    { nome: 'Entrar', frase: 'A lua olhando, o campo que sobe e o botão que confirma.', cols: [['a-lua', 'campo-que-sobe-e-chip'], ['botao']] },
+    { nome: 'Produto', frase: 'O app vivo no vidro e o convite.', cols: [['abas-de-vidro'], ['aviso-de-vidro', 'tocando-no-vidro']] },
+    { nome: 'Preços', frase: 'Mensal ou anual, os números e as perguntas.', cols: [['seletor', 'digitos-e-anel'], ['acordeao']] },
+    { nome: 'Perfil', frase: 'Quem é, o nível e as horas da semana.', cols: [['avatar-teclas-numero-e-escolha', 'nivel-e-conquistas'], ['uso-por-dia']] },
   ];
   const porSlug = slug => vit.quadros.findIndex(q => q.dataset.slug === slug);
   function usaModelo(m, bt) {

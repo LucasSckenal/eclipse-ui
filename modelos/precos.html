@@ -12,7 +12,7 @@
   body { margin: 0; font: 14px/1.5 var(--eui-fonte); overflow-x: clip; }
   * { box-sizing: border-box; }
 
-  /* a aurora fica atrás do topo e some antes da tabela; discreta, só para o vidro ter o que entortar */
+  /* o céu da lua fica atrás do topo e some antes da tabela; discreta, só para o vidro ter o que entortar */
   .ceu { position: absolute; inset: 0 0 auto; height: 1040px; z-index: 0; opacity: .42; pointer-events: none;
          -webkit-mask-image: linear-gradient(#000 30%, transparent 92%); mask-image: linear-gradient(#000 30%, transparent 92%); }
   [data-eui="claro"] .ceu { opacity: .38; }
@@ -127,7 +127,7 @@
 </style>
 </head>
 <body>
-<div class="e-aurora ceu" aria-hidden="true"></div>
+<div class="e-noite ceu" aria-hidden="true"></div>
 
 <div class="pagina">
   <header class="barra">

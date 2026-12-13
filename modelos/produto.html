@@ -26,9 +26,9 @@
   .topo nav a:focus-visible, .marca:focus-visible { outline: 2px solid var(--eui-destaque); outline-offset: 4px; border-radius: 6px; }
   .topo .lado { display: flex; align-items: center; gap: 10px; margin-left: auto; }
 
-  /* ---- herói: a aurora atrás, um véu do lado do texto para ler bem ---- */
+  /* ---- herói: o céu da lua atrás, um véu do lado do texto para ler bem ---- */
   .heroi { padding-bottom: 120px; }
-  /* o véu fica por cima dos dois brilhos da aurora (::before e ::after), o conteúdo por cima dele */
+  /* o véu fica por cima das estrelas e do eclipse (::before e ::after), o conteúdo por cima dele */
   .heroi > .veu { position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background:
       linear-gradient(90deg, var(--eui-fundo) 8%, color-mix(in srgb, var(--eui-fundo) 78%, transparent) 38%, transparent 68%),
@@ -97,7 +97,7 @@
   .ciclos span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .ciclos .feito span { color: var(--eui-tinta-2); }
 
-  /* chamada final: a aurora de novo, com o convite no vidro */
+  /* chamada final: o céu da lua de novo, com o convite no vidro */
   .final { margin-top: 160px; border-radius: calc(var(--eui-canto-janela) * 2); }
   .final-dentro { display: grid; place-items: center; padding: 110px 24px; }
   .convite { display: grid; justify-items: center; gap: 16px; width: 100%; max-width: 520px; padding: 48px 40px 40px; border-radius: 32px; text-align: center; background: color-mix(in srgb, var(--eui-janela) 45%, transparent); }
@@ -151,7 +151,7 @@
 <body>
 
 <!-- ============ herói ============ -->
-<header class="heroi e-aurora">
+<header class="heroi e-noite">
   <div class="veu"></div>
   <div class="largura">
     <div class="topo">
@@ -303,7 +303,7 @@
 
   <!-- ============ chamada final ============ -->
   <div class="largura">
-    <section class="final e-aurora" aria-labelledby="final-titulo">
+    <section class="final e-noite" style="--e-lua-x:50%;--e-lua-y:30%" aria-labelledby="final-titulo">
       <div class="final-dentro">
         <div class="convite e-liquido" data-e-revela="sobe">
           <eui-lua tamanho="64" humor="feliz"></eui-lua>
