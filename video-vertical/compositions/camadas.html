@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #c-palco { position: absolute; inset: 0; }
+    .kick { position: absolute; left: 0; right: 0; top: 560px; text-align: center; font: 600 24px "JetBrains Mono", monospace; letter-spacing: .22em; color: #6E6E73; }
+    #c-cena { position: absolute; left: 540px; top: 1080px; width: 540px; height: 405px; margin: -202px 0 0 -270px; perspective: 1800px; }
+    #c-pilha { position: absolute; inset: 0; transform-style: preserve-3d; }
+    .c-capa { position: absolute; inset: 0; border-radius: 28px; background: rgba(255,255,255,.025); box-shadow: inset 0 0 0 2px rgba(255,255,255,.12); }
+    .c-capa b { position: absolute; right: calc(100% + 26px); top: 50%; margin-top: -16px; font: 600 26px "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: #A1A1A6; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="camadas" data-width="1080" data-height="1920">
+    <div id="c-palco" class="clip" data-start="0" data-duration="3" data-track-index="2" data-layout-allow-overflow data-layout-allow-overlap>
+      <p class="kick" id="c-kick">CAMADAS</p>
+      <div id="c-cena"><div id="c-pilha"><i class="c-capa" id="c-i0"><svg viewBox="0 0 400 300" width="100%" height="100%"><circle cx="200" cy="150" r="92" fill="none" stroke="#6E6E73" stroke-width="2" stroke-dasharray="6 7"/><path d="M150 110 Q200 70 250 112" fill="none" stroke="#4A4A4F" stroke-width="2" stroke-dasharray="4 6"/></svg><b id="c-n0">Esboço</b></i><i class="c-capa" id="c-i1"><svg viewBox="0 0 400 300" width="100%" height="100%"><circle cx="200" cy="150" r="90" fill="none" stroke="#F5F5F7" stroke-width="3"/></svg><b id="c-n1">Linha</b></i><i class="c-capa" id="c-i2"><svg viewBox="0 0 400 300" width="100%" height="100%"><circle cx="200" cy="150" r="88" fill="#F6F6F8"/></svg><b id="c-n2">Cor</b></i><i class="c-capa" id="c-i3"><svg viewBox="0 0 400 300" width="100%" height="100%"><clipPath id="c-cl"><circle cx="200" cy="150" r="88"/></clipPath><circle cx="306" cy="150" r="88" fill="#0E0E10" clip-path="url(#c-cl)"/><rect x="146" y="146" width="24" height="9" rx="4.5" fill="#1C1C1F"/><rect x="180" y="146" width="24" height="9" rx="4.5" fill="#1C1C1F"/></svg><b id="c-n3">Sombra</b></i><i class="c-capa" id="c-i4"><svg viewBox="0 0 400 300" width="100%" height="100%"><circle cx="172" cy="118" r="40" fill="url(#c-brilho)"/><defs><radialGradient id="c-brilho"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><path d="M296 54 L301 71 L318 76 L301 81 L296 98 L291 81 L274 76 L291 71 Z" fill="#3DDC97"/></svg><b id="c-n4">Luz</b></i></div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const capas = [0, 1, 2, 3, 4].map(i => "#c-i" + i), nomes = [0, 1, 2, 3, 4].map(i => "#c-n" + i);
+    tl.fromTo("#c-kick", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.05);
+    // em pé: as cinco camadas juntas fazem a lua; depois deitam e se separam
+    tl.fromTo("#c-cena", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }, 0);
+    tl.set(nomes, { opacity: 0 }, 0);
+    tl.set(capas, { z: 0 }, 0);
+    tl.fromTo("#c-pilha", { rotationX: 0, rotationZ: 0 }, { rotationX: 54, rotationZ: -32, duration: 0.9, ease: "back.out(1.1)" }, 0.6);
+    capas.forEach((c, i) => tl.to(c, { z: i * 72, duration: 0.9, ease: "back.out(1.2)" }, 0.66 + i * 0.05));
+    tl.to(nomes, { opacity: 1, duration: 0.3, ease: "power2.out", stagger: 0.06 }, 1.2);
+    // volta a se juntar e sai
+    tl.to("#c-pilha", { rotationX: 0, rotationZ: 0, duration: 0.55, ease: "power3.inOut" }, 2.2);
+    capas.forEach((c, i) => tl.to(c, { z: 0, duration: 0.55, ease: "power3.inOut" }, 2.2));
+    tl.to(nomes, { opacity: 0, duration: 0.15 }, 2.2);
+    tl.to(["#c-cena", "#c-kick"], { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 2.76);
+    window.__timelines["camadas"] = tl;
+  </script>
+</template>

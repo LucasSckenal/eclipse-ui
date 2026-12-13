@@ -1,0 +1,80 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #g-palco { position: absolute; inset: 0; }
+    .kick { position: absolute; left: 0; right: 0; top: 520px; text-align: center; font: 600 24px "JetBrains Mono", monospace; letter-spacing: .22em; color: #6E6E73; }
+    #g-trilho { position: absolute; left: 540px; top: 700px; width: 400px; margin-left: -200px; transform-origin: 50% 0; }
+    #g-trilho .e-atividade > li > i { box-shadow: 0 0 0 4px #0E0E10; }
+    #g-trilho .e-atividade > li > p { color: #A1A1A6; }
+    #g-trilho .e-atividade > li.g-agora > p { color: #F5F5F7; }
+    #g-lua { position: absolute; left: 96.5px; top: 7.5px; width: 15px; height: 15px; --t: 15px; }
+    #g-lua .e-lua-sombra { transform: none; background: #0E0E10; }
+    #g-lua .e-lua-olho { display: none; }
+    #g-perg { position: absolute; left: 540px; top: 1190px; width: 330px; margin-left: -165px; transform-origin: 50% 0; }
+    #g-perg > p { position: relative; }
+    #g-ok { position: absolute; inset: 0; padding: 10px 12px; border-radius: 12px; background: #13261D; box-shadow: inset 0 0 0 1px rgba(61,220,151,.35); color: #F5F5F7; font: 500 13.5px/1.45 "Inter", sans-serif; display: flex; align-items: center; gap: 8px; }
+    #g-ok svg { flex: none; }
+    .g-cursor { position: absolute; left: 0; top: 0; width: 64px; height: 74px; }
+  </style>
+  <div id="root" data-composition-id="agente" data-width="1080" data-height="1920">
+    <div id="g-palco" class="clip" data-start="0" data-duration="5" data-track-index="2" data-layout-allow-overflow data-layout-allow-overlap>
+      <p class="kick" id="g-kick">O AGENTE</p>
+      <div id="g-trilho">
+        <ol class="e-atividade" style="position:relative">
+          <li id="g-l0"><span>Read</span><i></i><p><code>index.html</code></p></li>
+          <li id="g-l1"><span>Grep</span><i></i><p>"e-bt" em 3 arquivos</p></li>
+          <li id="g-l2"><span>Edit</span><i></i><p>Mudando o vidro do Dock</p></li>
+          <li id="g-l3"><span>Bash</span><i id="g-d3"></i><p>Apagando a pasta build</p></li>
+          <li id="g-l4"><span>Write</span><i></i><p>README.md</p></li>
+          <span id="g-lua" class="e-lua"><span class="e-lua-bola"><span class="e-lua-sombra" id="g-sombra"></span></span><span class="e-lua-estrela" id="g-estrela"></span></span>
+        </ol>
+      </div>
+      <div class="e-pergunta" id="g-perg"><p>Posso apagar a pasta <b>build</b>?<small>Ela tem 1,2 GB e volta no próximo teste.</small><span id="g-ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Permitido. Ele continua.</span></p><div id="g-bts"><button>Negar</button><button class="e-sim" id="g-sim">Permitir</button></div></div>
+      <svg class="g-cursor" id="g-cursor" viewBox="0 0 26 30"><path d="M3 2v21l5.6-5 3.6 8.4 4-1.8-3.6-8.2H20z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const S = 2.3, linha = 30;
+    tl.set("#g-trilho", { scale: S }, 0);
+    tl.set("#g-perg", { scale: 2.6 }, 0);
+    tl.fromTo("#g-kick", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.05);
+    ["#g-l0", "#g-l1", "#g-l2", "#g-l3", "#g-l4"].forEach(l => tl.set(l, { opacity: 0 }, 0));
+    tl.set("#g-ok", { opacity: 0 }, 0);
+    tl.set("#g-perg", { opacity: 0 }, 0);
+    // cada ferramenta entra; a lua desce até a linha de agora
+    const t = [0.15, 0.6, 1.05, 1.5];
+    t.forEach((tt, i) => {
+      tl.fromTo("#g-l" + i, { opacity: 0, y: 8, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.38, ease: "expo.out" }, tt);
+      tl.to("#g-lua", { y: i * linha, duration: 0.32, ease: "back.out(1.4)" }, tt);
+      if (i) tl.set("#g-l" + (i - 1), { className: "" }, tt);
+      tl.set("#g-l" + i, { className: "g-agora" }, tt);
+    });
+    tl.fromTo("#g-lua", { scale: 0 }, { scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 0.15);
+    // a sombra passa sem parar sobre a lua pequena (quatro voltas)
+    tl.fromTo("#g-sombra", { xPercent: -110 }, { xPercent: 110, duration: 0.9, ease: "power1.inOut", repeat: 4 }, 0.15);
+    tl.fromTo("#g-estrela", { scale: 0.6, rotation: 0 }, { scale: 1.15, rotation: 45, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: 9 }, 0.15);
+    // a pergunta chega: a lua vira o ponto laranja de espera
+    tl.to("#g-lua", { scale: 0, duration: 0.2, ease: "power3.in" }, 1.95);
+    tl.set("#g-d3", { backgroundColor: "#FF9F0A" }, 2.0);
+    tl.fromTo("#g-perg", { opacity: 0, y: 30, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 2.0);
+    // o cursor aperta Permitir
+    tl.fromTo("#g-cursor", { x: 1150, y: 1900 }, { x: 760, y: 1500, duration: 0.5, ease: "power3.out" }, 2.45);
+    tl.to("#g-cursor", { scale: 0.86, duration: 0.07, ease: "power2.in", yoyo: true, repeat: 1, transformOrigin: "10% 10%" }, 2.98);
+    tl.to("#g-sim", { scale: 0.94, duration: 0.07, yoyo: true, repeat: 1 }, 2.98);
+    tl.to("#g-bts", { opacity: 0, height: 0, duration: 0.3, ease: "power3.inOut" }, 3.12);
+    tl.to("#g-ok", { opacity: 1, duration: 0.25, ease: "power2.out" }, 3.12);
+    tl.to("#g-cursor", { x: 1150, y: 1950, duration: 0.4, ease: "power3.in" }, 3.2);
+    // ele continua: o ponto fica verde e a última linha entra com a lua
+    tl.set("#g-d3", { backgroundColor: "#6E6E73" }, 3.35);
+    tl.fromTo("#g-l4", { opacity: 0, y: 8, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.38, ease: "expo.out" }, 3.4);
+    tl.set("#g-l3", { className: "" }, 3.4);
+    tl.set("#g-l4", { className: "g-agora" }, 3.4);
+    tl.set("#g-lua", { y: 4 * linha }, 3.4);
+    tl.to("#g-lua", { scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 3.4);
+    tl.fromTo("#g-sombra", { xPercent: -110 }, { xPercent: 110, duration: 0.9, ease: "power1.inOut", immediateRender: false }, 3.4);
+    // tudo sai em desfoque
+    tl.to(["#g-trilho", "#g-perg", "#g-kick"], { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power3.in" }, 4.7);
+    window.__timelines["agente"] = tl;
+  </script>
+</template>

@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #x-palco { position: absolute; inset: 0; }
+    .kick { position: absolute; left: 0; right: 0; top: 470px; text-align: center; font: 600 24px "JetBrains Mono", monospace; letter-spacing: .22em; color: #6E6E73; }
+    #x-tela { position: absolute; left: 0; top: 560px; width: 1080px; height: 800px; }
+    #x-nome { position: absolute; left: 0; top: 0; translate: -50% -150%; padding: 10px 20px; border-radius: 14px; background: rgba(30,30,33,.92); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); font: 500 28px "Inter", sans-serif; color: #F5F5F7; white-space: nowrap; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="galaxia" data-width="1080" data-height="1920">
+    <div id="x-palco" class="clip" data-start="0" data-duration="2.6" data-track-index="2" data-layout-allow-overflow data-layout-allow-overlap>
+      <p class="kick" id="x-kick">CÉREBRO</p>
+      <canvas id="x-tela" width="1080" height="800"></canvas>
+      <span id="x-nome">Cálculo</span>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // a mesma conta em todo quadro: sementes fixas, posição só do tempo
+    let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    const N = 60, P = [...Array(N)].map((_, i) => ({ a: rnd() * 6.283, r: 0.08 + Math.pow(rnd(), 0.7) * 0.44, v: (0.08 + rnd() * 0.16) * (rnd() < 0.5 ? -1 : 1), t: i < 14 ? 5 + rnd() * 3 : 2 + rnd() * 2.2, f: rnd() * 6.283, d: rnd() * 0.7 }));
+    const L = []; P.forEach((p, i) => { for (let k = 0; k < 2; k++) { const j = Math.floor(rnd() * N); if (j !== i) L.push([i, j, rnd() * 0.5]); } });
+    const ALVO = 3, cv = document.getElementById("x-tela"), ctx = cv.getContext("2d"), nome = document.getElementById("x-nome");
+    const W = 1080, H = 800, cx = W / 2, cy = H / 2;
+    const desenha = t => {
+      ctx.clearRect(0, 0, W, H);
+      const pos = P.map(p => { const a = p.a + p.v * t; return [cx + Math.cos(a) * p.r * W * 0.95, cy + Math.sin(a) * p.r * H * 0.9]; });
+      const luz = Math.max(0, Math.min(1, (t - 1.2) / 0.3)) * (1 - Math.max(0, Math.min(1, (t - 2.25) / 0.2)));
+      L.forEach(([i, j, dl]) => {
+        const k = Math.max(0, Math.min(1, (t - 0.35 - dl) / 0.5)); if (!k) return;
+        const on = (i === ALVO || j === ALVO) && luz > 0;
+        ctx.strokeStyle = on ? `rgba(61,220,151,${0.25 + 0.6 * luz})` : `rgba(255,255,255,${0.08 * k})`; ctx.lineWidth = on ? 2.4 : 1.4;
+        const a = pos[i], b = pos[j]; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k); ctx.stroke();
+      });
+      pos.forEach((q, i) => {
+        const p = P[i], k = Math.max(0, Math.min(1, (t - p.d * 0.6) / 0.35)); if (!k) return;
+        const on = i === ALVO && luz > 0, br = 0.65 + 0.35 * Math.sin(t * 3 + p.f), r = p.t * k * (on ? 1 + 0.7 * luz : 1);
+        const g = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], r * 5); g.addColorStop(0, on ? `rgba(61,220,151,${0.6 + 0.4 * luz})` : `rgba(255,255,255,${0.32 * br * k})`); g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q[0], q[1], r * 5, 0, 6.283); ctx.fill();
+        ctx.fillStyle = on ? "#fff" : `rgba(245,245,247,${(0.55 + 0.45 * br) * k})`; ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, 6.283); ctx.fill();
+      });
+      nome.style.left = pos[ALVO][0] + "px"; nome.style.top = (560 + pos[ALVO][1] - P[ALVO].t * 2) + "px"; nome.style.opacity = luz;
+    };
+    const px = { t: 0 };
+    tl.fromTo(px, { t: 0 }, { t: 2.6, duration: 2.6, ease: "none", onUpdate: () => desenha(px.t) }, 0);
+    tl.fromTo("#x-kick", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.05);
+    tl.to(["#x-tela", "#x-kick"], { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 2.36);
+    window.__timelines["galaxia"] = tl;
+  </script>
+</template>

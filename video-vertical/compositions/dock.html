@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #d-palco { position: absolute; inset: 0; }
+    .kick { position: absolute; left: 0; right: 0; top: 700px; text-align: center; font: 600 24px "JetBrains Mono", monospace; letter-spacing: .22em; color: #6E6E73; }
+    #d-ancora { position: absolute; left: 540px; top: 1060px; width: 0; height: 0; }
+    #d-escala { position: absolute; left: 0; top: 0; }
+    #d-dock { position: absolute; left: 0; top: 0; translate: -50% -100%; }
+    #d-dock > button { translate: 0 var(--e-y, 0px); }
+    #d-dock > button::before { display: none; }
+    #d-nome { position: absolute; left: 0; top: 0; translate: -50% 0; padding: 10px 20px; border-radius: 14px; background: rgba(30,30,33,.92); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); font: 500 26px "Inter", sans-serif; color: #F5F5F7; white-space: nowrap; }
+    .d-cursor { position: absolute; left: 0; top: 0; width: 64px; height: 74px; }
+  </style>
+  <div id="root" data-composition-id="dock" data-width="1080" data-height="1920">
+    <div id="d-palco" class="clip" data-start="0" data-duration="3.6" data-track-index="2" data-layout-allow-overflow data-layout-allow-overlap>
+      <p class="kick" id="d-kick">DOCK</p>
+      <div id="d-ancora"><div id="d-escala"><div class="e-dock" id="d-dock"><button id="d-b0" data-nome="Notas" class="" style="--e-fundo:linear-gradient(160deg,#F5C451,#D89A1E)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h8l3 3v13H7z"/><path d="M10 11h5M10 15h3"/></svg></button><button id="d-b1" data-nome="Vela" class="e-aberto" style="--e-fundo:linear-gradient(160deg,#4A4A50,#1C1C1F)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 5v11l4-2.5"/></svg></button><button id="d-b2" data-nome="Música" class="" style="--e-fundo:linear-gradient(160deg,#FF6B8A,#C2304F)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button><button id="d-b3" data-nome="Eclipse" class="" style="--e-fundo:linear-gradient(160deg,#2A2A2E,#0E0E10)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6" fill="currentColor" stroke="none"/><circle cx="15" cy="11" r="5.2" fill="#0E0E10" stroke="none"/></svg></button><button id="d-b4" data-nome="Farol" class="" style="--e-fundo:linear-gradient(160deg,#64A8FF,#2F6BD9)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 21l1-12h2l1 12M8 9h8M12 3v3"/><path d="M5 6l3 1.5M19 6l-3 1.5"/></svg></button><hr><button id="d-b5" data-nome="Calculadora" class="" style="--e-fundo:linear-gradient(160deg,#FF9F0A,#C76E00)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg></button><button id="d-b6" data-nome="Ajustes" class="" style="--e-fundo:linear-gradient(160deg,#8E8E93,#4A4A4F)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></button></div></div></div>
+      <span id="d-nome">Notas</span>
+      <svg class="d-cursor" id="d-cursor" viewBox="0 0 26 30"><path d="M3 2v21l5.6-5 3.6 8.4 4-1.8-3.6-8.2H20z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const ESC = 1.85, N = 7;
+    // os centros (em px do Dock, sem crescer): 10 de borda, 50 de ícone, 8 de vão; o traço depois do Farol soma 13
+    const base = [...Array(N)].map((_, i) => 10 + i * 58 + 25 + (i > 4 ? 13 : 0));
+    const W = 10 + N * 58 - 8 + 13 + 10;
+    tl.set("#d-escala", { scale: ESC, transformOrigin: "0 0" }, 0);
+    tl.fromTo("#d-ancora", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 0);
+    tl.fromTo("#d-kick", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.05);
+    tl.set("#d-nome", { opacity: 0 }, 0);
+    // o mouse passa da esquerda para a direita e volta até o Eclipse; cada ícone cresce pela distância
+    const m = { x: -40 };
+    const nomes = ['Notas', 'Vela', 'Música', 'Eclipse', 'Farol', 'Calculadora', 'Ajustes'];
+    const aplica = () => {
+      let perto = 0, dmin = 1e9;
+      base.forEach((c, i) => { const d = Math.abs(m.x - c); if (d < dmin) { dmin = d; perto = i; } const z = 1 + 0.55 * Math.max(0, Math.cos(Math.min(1, d / 150) * Math.PI / 2)); document.getElementById("d-b" + i).style.setProperty("--e-z", z.toFixed(3)); });
+      const sx = 540 + (m.x - W / 2) * ESC;
+      document.getElementById("d-cursor").style.transform = `translate(${sx - 6}px, ${1040}px)`;
+      const nm = document.getElementById("d-nome"); nm.textContent = nomes[perto]; nm.style.left = (540 + (base[perto] - W / 2) * ESC) + "px"; nm.style.top = (1060 - 68 * ESC - 150) + "px";
+    };
+    tl.fromTo(m, { x: -40 }, { x: -40, duration: 0.35, ease: "none", onUpdate: aplica }, 0);
+    tl.fromTo(m, { x: -40 }, { x: W + 30, duration: 1.4, ease: "power1.inOut", onUpdate: aplica }, 0.35);
+    tl.to(m, { x: base[3], duration: 0.55, ease: "power2.inOut", onUpdate: aplica }, 1.75);
+    tl.to("#d-nome", { opacity: 1, duration: 0.2 }, 0.5);
+    // o clique no Eclipse: pula duas vezes e acende o ponto
+    tl.to("#d-cursor", { scale: 0.86, duration: 0.07, yoyo: true, repeat: 1, transformOrigin: "10% 10%" }, 2.32);
+    tl.fromTo("#d-b3", { "--e-y": "0px" }, { keyframes: { "--e-y": ["0px", "-20px", "0px", "-9px", "0px"] }, duration: 0.85, ease: "none" }, 2.4);
+    tl.set("#d-b3", { className: "e-aberto" }, 3.1);
+    tl.to("#d-nome", { opacity: 0, duration: 0.2 }, 3.0);
+    tl.to(["#d-ancora", "#d-kick"], { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power3.in" }, 3.3);
+    window.__timelines["dock"] = tl;
+  </script>
+</template>
