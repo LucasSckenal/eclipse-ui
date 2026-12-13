@@ -1467,3 +1467,85 @@ eui-lua[olha] .e-lua-olho{translate:calc(var(--e-ox,0) * var(--t,40px) * .07) ca
 .e-link{display:inline;padding:0;border:0;background:none;color:var(--eui-tinta);font:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--eui-tinta) 35%,transparent);text-underline-offset:3px;cursor:pointer;transition:text-decoration-color .2s}
 .e-link:hover{text-decoration-color:currentColor}
 .e-link:focus-visible{outline:2px solid var(--eui-tinta);outline-offset:3px;border-radius:3px}
+
+/* ---- 0.12: peças simples com mais vida ---- */
+/* pilha de avisos: <ul class="e-pilha-avisos"><li><eui-lua></eui-lua><span><b>Título</b>Texto</span><small>agora</small><button data-e-tira aria-label="Tirar"></button></li>…</ul>
+   juntos parecem um maço; com o mouse (ou o foco) se abrem em lista */
+.e-pilha-avisos{--e-g:10px;position:relative;display:grid;width:min(340px,100%);margin:0;padding:0;list-style:none}
+.e-pilha-avisos>li{grid-area:1/1;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:calc(20px * var(--eui-arredonda));background:color-mix(in srgb,var(--eui-elevado) 92%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px var(--eui-fio),0 14px 30px -16px rgba(0,0,0,.6);color:var(--eui-tinta);font:13px/1.35 var(--eui-fonte);transform-origin:50% 0;transition:transform .55s var(--eui-mola),opacity .35s,filter .35s}
+.e-pilha-avisos>li>span{flex:1;min-width:0;color:var(--eui-tinta-2)}
+.e-pilha-avisos>li>span>b{display:block;color:var(--eui-tinta);font-weight:600}
+.e-pilha-avisos>li>small{align-self:flex-start;color:var(--eui-tinta-3);font-size:11.5px;white-space:nowrap}
+.e-pilha-avisos>li>[data-e-tira]{position:absolute;left:-6px;top:-6px;width:22px;height:22px;border:0;border-radius:50%;background:var(--eui-elevado-toque);box-shadow:0 0 0 1px var(--eui-fio);cursor:pointer;opacity:0;transform:scale(.6);transition:opacity .2s,transform .3s var(--eui-mola)}
+.e-pilha-avisos>li>[data-e-tira]::before,.e-pilha-avisos>li>[data-e-tira]::after{content:"";position:absolute;left:6px;right:6px;top:10px;height:1.6px;border-radius:1px;background:var(--eui-tinta-2);transform:rotate(45deg)}
+.e-pilha-avisos>li>[data-e-tira]::after{transform:rotate(-45deg)}
+.e-pilha-avisos>li:hover>[data-e-tira],.e-pilha-avisos>li>[data-e-tira]:focus-visible{opacity:1;transform:none}
+.e-pilha-avisos>li:nth-child(1){z-index:3}
+.e-pilha-avisos>li:nth-child(2){z-index:2;transform:translateY(var(--e-g)) scale(.94);filter:brightness(.82)}
+.e-pilha-avisos>li:nth-child(3){z-index:1;transform:translateY(calc(var(--e-g) * 2)) scale(.88);filter:brightness(.68)}
+.e-pilha-avisos>li:nth-child(n+4){opacity:0;transform:translateY(calc(var(--e-g) * 2)) scale(.84);pointer-events:none}
+.e-pilha-avisos>li:nth-child(n+2)>*{opacity:0;transition:opacity .3s}
+.e-pilha-avisos:is(:hover,:focus-within,.e-aberta){gap:8px}
+.e-pilha-avisos:is(:hover,:focus-within,.e-aberta)>li{grid-area:auto;transform:none;filter:none;opacity:1;pointer-events:auto}
+.e-pilha-avisos:is(:hover,:focus-within,.e-aberta)>li>:not([data-e-tira]){opacity:1}
+.e-pilha-avisos>li.e-sai{opacity:0;transform:translateX(40px) scale(.96)}
+.e-pilha-avisos>li.e-chega{animation:e-chega-aviso .6s var(--eui-mola)}
+@keyframes e-chega-aviso{from{opacity:0;transform:translateY(-18px) scale(.96)}}
+
+/* etapas: <ol class="e-etapas"><li class="e-feito"><i class="e-etapa e-feito"></i>Ler</li><li class="e-agora"><i class="e-etapa e-trabalhando"></i>Escrever</li><li><i class="e-etapa"></i>Testar</li></ol> */
+.e-etapas{display:flex;margin:0;padding:0;list-style:none;counter-reset:e-et}
+.e-etapas>li{position:relative;flex:1;display:grid;justify-items:center;gap:10px;min-width:0;color:var(--eui-tinta-3);font:500 12.5px var(--eui-fonte);text-align:center;transition:color .4s}
+.e-etapas>li>.e-etapa{width:26px;height:26px;z-index:1;transition:transform .5s var(--eui-mola)}
+.e-etapas>li::before,.e-etapas>li::after{content:"";position:absolute;top:12px;left:calc(-50% + 20px);right:calc(50% + 20px);height:2px;border-radius:1px;background:var(--eui-fio)}
+.e-etapas>li::after{background:var(--eui-destaque);transform:scaleX(0);transform-origin:0 50%;transition:transform .7s var(--eui-curva)}
+.e-etapas>li:first-child::before,.e-etapas>li:first-child::after{display:none}
+.e-etapas>li:is(.e-feito,.e-agora,.e-erro)::after{transform:none}
+.e-etapas>li:is(.e-feito,.e-agora){color:var(--eui-tinta-2)}
+.e-etapas>li.e-agora{color:var(--eui-tinta)}
+.e-etapas>li.e-agora>.e-etapa{transform:scale(1.18);box-shadow:0 0 0 4px color-mix(in srgb,var(--eui-destaque) 22%,transparent),0 0 18px color-mix(in srgb,var(--eui-destaque) 45%,transparent)}
+.e-etapas>li.e-erro{color:var(--eui-perigo)}
+.e-etapas>li.e-erro::after{background:var(--eui-perigo)}
+
+/* dica presa: mostra a dica sem o mouse (para apresentar ou guiar) */
+[data-e-dica].e-dica-on::after{opacity:.96;transform:translate(-50%,0) scale(1);filter:none;transition-delay:0s}
+
+/* selo com brilho que passa (algo novo) e selo com número */
+.e-selo.e-novo{position:relative;overflow:hidden;background:color-mix(in srgb,var(--eui-destaque) 16%,transparent);color:var(--eui-destaque)}
+.e-selo.e-novo::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%) -150% 0/250% 100% no-repeat;animation:e-selo-brilho 2.8s ease-in-out infinite}
+@keyframes e-selo-brilho{60%,100%{background-position:150% 0}}
+.e-selo>b{min-width:18px;height:16px;margin-right:-5px;padding:0 5px;border-radius:999px;background:var(--eui-tinta-2);color:var(--eui-janela);font:700 10.5px/16px var(--eui-fonte);text-align:center}
+.e-selo.e-destaque>b,.e-selo.e-novo>b{background:var(--eui-destaque)}
+.e-selo.e-perigo>b,.e-selo.e-erro>b{background:var(--eui-perigo);color:#fff}
+.e-selo:has(>b)::before{display:none}
+.e-selo>.e-avatar{width:16px;height:16px;margin-left:-5px;font-size:8px;box-shadow:none}
+.e-selo:has(>.e-avatar)::before{display:none}
+
+/* gravando com a onda viva: <span class="e-gravando"><span>0:12</span><span class="e-ondas" aria-hidden="true"><i></i>…</span><button aria-label="Parar"></button></span> */
+.e-gravando>.e-ondas{display:flex;align-items:center;gap:2.5px;height:22px}
+.e-gravando>.e-ondas>i{width:3px;height:100%;border-radius:2px;background:#F5F5F7;transform:scaleY(.2);animation:e-onda-viva .9s ease-in-out infinite alternate}
+.e-gravando>.e-ondas>i:nth-child(3n){animation-duration:.7s}.e-gravando>.e-ondas>i:nth-child(3n+1){animation-duration:1.1s;animation-delay:-.4s}.e-gravando>.e-ondas>i:nth-child(4n){animation-delay:-.2s}.e-gravando>.e-ondas>i:nth-child(5n){animation-duration:.6s;animation-delay:-.5s}
+@keyframes e-onda-viva{to{transform:scaleY(1)}}
+.e-gravando{animation:e-grava-entra .5s var(--eui-mola)}
+@keyframes e-grava-entra{from{opacity:0;transform:scale(.6);filter:blur(4px)}}
+
+/* disco: as partes crescem ao chegar e a do mouse se destaca */
+.e-disco{height:14px}
+.e-disco>i{transform-origin:0 50%;animation:e-disco-entra .9s var(--eui-curva) both;transition:filter .25s,transform .35s var(--eui-mola)}
+.e-disco>i:nth-child(2){animation-delay:.08s}.e-disco>i:nth-child(3){animation-delay:.16s}.e-disco>i:nth-child(4){animation-delay:.24s}
+@keyframes e-disco-entra{from{transform:scaleX(0)}}
+.e-disco:hover>i:not(:hover){filter:saturate(.4) brightness(.7)}
+.e-disco>i:hover{transform:scaleY(1.35)}
+.e-disco{overflow:visible}
+.e-disco>i:first-child{border-radius:calc(6px * var(--eui-arredonda)) 0 0 calc(6px * var(--eui-arredonda))}
+.e-disco>i:last-child{border-radius:0 calc(6px * var(--eui-arredonda)) calc(6px * var(--eui-arredonda)) 0}
+
+/* cartão de mídia com título por cima: <span class="e-midia"><b class="e-midia-nome">Nome</b>…</span> */
+.e-midia>.e-midia-nome{position:absolute;left:12px;right:12px;bottom:18px;color:#fff;font:700 15px/1.1 var(--eui-fonte-titulo);letter-spacing:-.01em;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.e-midia>.e-midia-nome small{display:block;margin-top:3px;font:500 11px var(--eui-fonte);opacity:.8}
+.e-midia::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(transparent 45%,rgba(0,0,0,.55));pointer-events:none}
+
+/* sino: o aviso novo entra deslizando e o número pula */
+.e-avisos-lista:not([hidden]){animation:e-menu var(--eui-tempo-troca) var(--eui-curva)}
+.e-avisos-lista>button.e-chegou{animation:e-chega-aviso .55s var(--eui-mola)}
+.e-sino>.e-conta.e-pula{animation:e-conta-pula .5s var(--eui-mola)}
+@keyframes e-conta-pula{40%{transform:scale(1.35)}}

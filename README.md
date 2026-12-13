@@ -102,6 +102,12 @@ As peças comuns têm vida própria, sem nada a mais para escrever:
 | Segurar para apagar | `<button class="e-segurar">`: evento `segurou` |
 | Sino e avisos | `<button class="e-ic e-sino">…<span class="e-conta">2</span></button>` + `.e-avisos-lista` (`EclipseUI.sino(b, lista)`) |
 | Integração | `<div class="e-integracao" style="--e-cor:#4285F4">…<i class="e-bom|e-atencao|e-ruim"></i></div>` |
+| Pilha de avisos | `<ul class="e-pilha-avisos"><li><eui-lua></eui-lua><span><b>Título</b>Texto</span><small>agora</small><button data-e-tira aria-label="Tirar"></button></li></ul>`: um maço que abre com o mouse; `EclipseUI.pilha(ul).poe({ titulo, texto })` |
+| Etapas | `<ol class="e-etapas"><li class="e-feito"><i class="e-etapa e-feito"></i>Ler</li><li class="e-agora">…</li></ol>`: a linha enche até a etapa de agora |
+| Selo | `e-selo e-novo` (brilho que passa), `<span class="e-selo">Tarefas <b>3</b></span>` (número), selo com `e-avatar` dentro |
+| Gravando com onda | `<span class="e-gravando"><span>0:12</span><span class="e-ondas"><i></i>…</span><button aria-label="Parar"></button></span>` |
+| Dica presa | `class="e-dica-on"` num elemento com `data-e-dica` mostra a dica sem o mouse |
+| Sino que recebe | `EclipseUI.sino(bt, lista).chega('Texto', 'Quem · agora')`: toca, sobe o número e põe o aviso no topo |
 | Kanban | `.e-kanban > section > header + .e-cartoes > .e-tarefa` (arrastar, evento `moveu`; pelo teclado, Espaço pega, as setas levam, Espaço solta e Esc desfaz) |
 | Gaveta | `<aside class="e-gaveta" id="g">` + `<button data-e-gaveta="g">` |
 | Seletor 2D | `<div class="e-seletor2d">`: evento `mudou` com `{x, y}` |

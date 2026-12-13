@@ -95,6 +95,7 @@ Funções mais usadas:
 - Revelar ao rolar: `data-e-revela="palavras|sobe|cortina|inclina|filhos"` nos elementos (a lib liga sozinha; para o que entrou depois, `EclipseUI.revela()`). `data-e-rola` escreve `--e-rola` (0 a 1) para efeitos presos à rolagem. Poucos por tela: títulos (palavras), imagens (cortina), listas (filhos).
 - Vidro líquido: `e-liquido` em qualquer caixa sobre algo colorido (`e-aurora` é um fundo vivo pronto). Peças: `e-lente`, `e-abas-vidro`, `e-interruptor-vidro`, `e-desliza-vidro`. Refração de verdade só no Chrome; nos outros, vidro fosco. Vidro sobre fundo liso não aparece: precisa de cor atrás. Numa barra presa no alto com texto passando por baixo, ponha `data-e-desfoque="16"` e um fundo meio opaco (`color-mix(in srgb, var(--eui-fundo) 50%, transparent)`), senão as letras de baixo brigam com as de cima.
 - Link: `<a class="e-link">`.
+- Vários avisos juntos: `e-pilha-avisos` (maço que abre no mouse; `EclipseUI.pilha(ul).poe({...})`). Progresso em passos com nome: `e-etapas`. Sino que recebe aviso: `EclipseUI.sino(bt, lista).chega(texto, quem)`. Gravando com onda viva: `.e-ondas` dentro de `.e-gravando`.
 - Lista com certinho: `<ul class="e-checks"><li>Inclui</li><li class="e-nao">Não inclui</li></ul>`.
 - Avatar grande (perfil): `e-avatar e-gd` (72px). Texto só para leitor de tela: `e-so-leitor`.
 - Abas de vidro só com texto (sem svg): a altura baixa sozinha para 40px.

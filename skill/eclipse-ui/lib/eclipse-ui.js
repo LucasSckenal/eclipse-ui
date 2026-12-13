@@ -476,12 +476,39 @@
   };
   // ---- sino: toca e abre a lista ----
   EclipseUI.sino = (b, lista) => {
-    b.addEventListener('click', () => { b.classList.remove('e-toca'); void b.offsetWidth; b.classList.add('e-toca'); lista.hidden = !lista.hidden; const c = b.querySelector('.e-conta'); if (c && !lista.hidden) c.remove(); });
+    const toca = () => { b.classList.remove('e-toca'); void b.offsetWidth; b.classList.add('e-toca'); };
+    b.addEventListener('click', () => { toca(); lista.hidden = !lista.hidden; const c = b.querySelector('.e-conta'); if (c && !lista.hidden) c.remove(); });
+    const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    // chega('Texto', 'Quem · agora'): o sino toca, o número sobe e o aviso entra no topo da lista
+    const chega = (texto, quem = 'agora', max = 6) => {
+      toca();
+      const it = document.createElement('button'); it.className = 'e-nova e-chegou'; it.innerHTML = `${esc(texto)}<span>${esc(quem)}</span>`;
+      lista.prepend(it); [...lista.children].slice(max).forEach(x => x.remove());
+      if (lista.hidden) { let c = b.querySelector('.e-conta'); if (!c) { c = document.createElement('span'); c.className = 'e-conta'; c.textContent = '0'; b.appendChild(c); } c.textContent = +c.textContent + 1; c.classList.remove('e-pula'); void c.offsetWidth; c.classList.add('e-pula'); }
+      return it;
+    };
+    return { chega };
   };
   // ---- ir ao fim: aparece quando a lista rola para cima ----
   EclipseUI.irFim = (rola, bt) => {
     const ve = () => { bt.hidden = rola.scrollHeight - rola.scrollTop - rola.clientHeight < 40; };
     rola.addEventListener('scroll', ve, { passive: true }); bt.addEventListener('click', () => rola.scrollTo({ top: rola.scrollHeight, behavior: 'smooth' })); ve();
+  };
+
+  // ---- pilha de avisos: juntos num maço, abrem com o mouse, o foco ou um toque; data-e-tira tira um ----
+  EclipseUI.pilha = el => {
+    if (el._ePilha) return el._ePilha;
+    const tira = li => { li.classList.add('e-sai'); setTimeout(() => li.remove(), 380); };
+    el.addEventListener('click', e => { const t = e.target.closest('[data-e-tira]'); if (t) { e.stopPropagation(); tira(t.closest('li')); return; } el.classList.toggle('e-aberta'); });
+    document.addEventListener('pointerdown', e => { if (!el.contains(e.target)) el.classList.remove('e-aberta'); });
+    const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    // poe({ titulo, texto, quando, icone }): o aviso novo chega por cima
+    const poe = ({ titulo = '', texto = '', quando = 'agora', icone = '<eui-lua tamanho="30"></eui-lua>' } = {}) => {
+      const li = document.createElement('li'); li.className = 'e-chega';
+      li.innerHTML = `${icone}<span><b>${esc(titulo)}</b>${esc(texto)}</span><small>${esc(quando)}</small><button data-e-tira aria-label="Tirar o aviso"></button>`;
+      el.prepend(li); li.addEventListener('animationend', () => li.classList.remove('e-chega'), { once: true }); return li;
+    };
+    return (el._ePilha = { poe, tira });
   };
 
   // ---- mapa de fluxo: liga cada nó aos da coluna seguinte com curvas; a gota anda pelo caminho aceso ----
@@ -1136,6 +1163,7 @@
     document.querySelectorAll('.e-pronto').forEach(EclipseUI.pronto);
     document.querySelectorAll('.e-segurar').forEach(b => EclipseUI.segurar(b));
     document.querySelectorAll('.e-kanban').forEach(EclipseUI.kanban);
+    document.querySelectorAll('.e-pilha-avisos').forEach(EclipseUI.pilha);
     document.querySelectorAll('.e-gaveta[id]').forEach(EclipseUI.gaveta);
     document.querySelectorAll('.e-seletor2d').forEach(EclipseUI.seletor2d);
     document.querySelectorAll('.e-docs').forEach(EclipseUI.docs);

@@ -98,10 +98,17 @@ Na vitrine: clique nela.
 
 ### Aviso
 
-Confirmar que algo deu certo, sem interromper (Salvo, Copiado), com uma ação opcional como Desfazer. Cai do alto como a ilha. Precisa do `eclipse-ui.js`.
+Confirmar que algo deu certo, sem interromper (Salvo, Copiado), com uma ação opcional como Desfazer. Cai do alto como a ilha.
+
+Na vitrine: passe o mouse na pilha. Precisa do `eclipse-ui.js`.
 
 ```html
 EclipseUI.aviso("Salvo", { acao: "Desfazer", aoClicar: () => desfazer() })
+
+<ul class="e-pilha-avisos">
+  <li><eui-lua></eui-lua><span><b>Resumo pronto</b>Três provas.</span><small>agora</small><button data-e-tira aria-label="Tirar"></button></li>
+</ul>
+EclipseUI.pilha(ul).poe({ titulo: "Backup feito", texto: "142 arquivos" })
 ```
 
 ### ASCII
@@ -314,7 +321,8 @@ Na vitrine: clique.
 
 ```html
 <button class="e-gravar"></button>
-<span class="e-gravando">0:12<button></button></span>
+<span class="e-gravando"><span>0:12</span>
+  <span class="e-ondas"><i></i>…</span><button aria-label="Parar"></button></span>
 ```
 
 ### Linha do tempo
@@ -409,7 +417,11 @@ Escolher entre 2 a 4 modos com título e frase (Rápido, Cuidadoso).
 O estado de uma etapa numa lista: trabalhando, feito ou erro.
 
 ```html
-<i class="e-etapa e-trabalhando"></i>  (e-feito, e-erro)
+<ol class="e-etapas">
+  <li class="e-feito"><i class="e-etapa e-feito"></i>Ler</li>
+  <li class="e-agora"><i class="e-etapa e-trabalhando"></i>Escrever</li>
+  <li><i class="e-etapa"></i>Testar</li>
+</ol>
 ```
 
 ### Mapa de fluxo
