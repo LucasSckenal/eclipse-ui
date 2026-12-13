@@ -185,6 +185,15 @@ A lua é o eclipse: `sombra` vai de 0 (coberta) a 1 (cheia), então ela também 
 | Dormir | `class="e-dorme"` num container: o que está dentro para de se mexer (animações, ondas, ASCII, galáxia) |
 | Testes | abra `testes.html`: ela monta a vitrine escondida e confere cada peça sozinha |
 
+## Para agentes
+
+A pasta `skill/eclipse-ui` é uma skill: ensina um agente (o Claude, por exemplo) a montar telas só com as peças da lib.
+Traz o `SKILL.md` (regras e tokens), o `pecas.md` (as 94 peças: quando usar e o código), a lib em `lib/` e o
+`confere.mjs`, que aponta classe ou função que não existe (`node confere.mjs pagina.html`).
+
+Depois de mudar a vitrine ou a lib, gere de novo: `node skill/gerar.mjs`. O "quando usar" de cada peça mora em `skill/quando.json`.
+Para instalar no Claude Code, copie `skill/eclipse-ui` para `~/.claude/skills/`.
+
 ## Do seu jeito
 
 Tudo vem de variáveis. Troque no seu `:root` (ou só dentro de um container):

@@ -1,0 +1,945 @@
+/*!
+ * Eclipse UI · a parte que precisa de código
+ * MIT · Lucas Sckenal
+ *
+ * <eui-lua tamanho="48" sombra="0.5" humor="feliz|pensa"></eui-lua>
+ *   sombra: 0 é a lua coberta pelo eclipse, 1 é a lua cheia (use como andamento)
+ * EclipseUI.andamento(el, 0.6)   a barra .e-andamento
+ * EclipseUI.seletor(el)          a pílula que desliza no .e-seletor
+ * EclipseUI.aviso("Salvo", { acao: "Desfazer", aoClicar, duracao })
+ * EclipseUI.ilha(el)             a pílula preta que cresce até o conteúdo (clique abre e fecha)
+ * <eui-ascii forma="lupa" vivo></eui-ascii>   o desenho em caracteres que se transforma
+ * <eui-anel valor="0.6" texto="60%">   <eui-digitos valor="12:04">   <eui-orbita valores="0.3,0.7,1">
+ * <eui-onda barras="48" vivo>   <eui-gota> (o + que pinga as ações)
+ * EclipseUI.abas(el) · EclipseUI.numero(el) · EclipseUI.soltar(el)  (todos ligam sozinhos ao carregar)
+ * EclipseUI.busca(el)            a paleta: filtra enquanto digita, ↑ ↓ e Enter (evento "escolheu")
+ * <eui-tempo duracao="20" pedacos="0,6;9,14;16,20">   a linha do tempo em pedaços, com a agulha
+ */
+(() => {
+  class EuiLua extends HTMLElement {
+    static get observedAttributes() { return ['tamanho', 'sombra', 'humor']; }
+    connectedCallback() {
+      if (!this.firstChild) {
+        this.setAttribute('aria-hidden', 'true');
+        this.innerHTML = '<span class="e-lua-bola"><span class="e-lua-sombra"></span><span class="e-lua-olho e-e"></span><span class="e-lua-olho e-d"></span></span><span class="e-lua-estrela"></span>';
+      }
+      this.atualizar();
+      // pisca de vez em quando, cada lua no seu ritmo
+      const pisca = () => {
+        if (!this.isConnected) return;
+        if (this.getAttribute('humor') !== 'feliz') { this.classList.add('e-lua-pisca'); setTimeout(() => this.classList.remove('e-lua-pisca'), 140); }
+        this._pisca = setTimeout(pisca, 3500 + Math.random() * 3500);
+      };
+      clearTimeout(this._pisca);
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) this._pisca = setTimeout(pisca, 1500 + Math.random() * 3000);
+    }
+    disconnectedCallback() { clearTimeout(this._pisca); }
+    attributeChangedCallback() { this.atualizar(); }
+    atualizar() {
+      const t = parseFloat(this.getAttribute('tamanho')); if (t > 0) this.style.setProperty('--t', t + 'px');
+      const s = this.getAttribute('sombra');
+      const f = s === null ? 1 : Math.max(0, Math.min(1, parseFloat(s) || 0));
+      this.style.setProperty('--e-sombra', Math.round(10 + f * 100) + '%');
+    }
+  }
+  if (!customElements.get('eui-lua')) customElements.define('eui-lua', EuiLua);
+
+  const EclipseUI = {
+    andamento(el, f) { el.style.setProperty('--e-p', Math.max(0, Math.min(1, f))); },
+    // a pílula do seletor desliza até o botão escolhido; clicar troca e avisa com o evento "escolheu"
+    seletor(el) {
+      let p = el.querySelector('.e-pilula');
+      if (!p) { p = document.createElement('span'); p.className = 'e-pilula'; el.prepend(p); }
+      const bts = [...el.querySelectorAll(':scope > button')];
+      let atual = null;
+      const por = b => {
+        const fim = () => { p.style.width = b.offsetWidth + 'px'; p.style.transform = `translateX(${b.offsetLeft - 3}px)`; };
+        if (atual && atual !== b) { const l = Math.min(atual.offsetLeft, b.offsetLeft), r = Math.max(atual.offsetLeft + atual.offsetWidth, b.offsetLeft + b.offsetWidth); p.style.width = (r - l) + 'px'; p.style.transform = `translateX(${l - 3}px)`; setTimeout(fim, 130); } else fim();
+        atual = b;
+      };
+      bts.forEach(b => b.addEventListener('click', () => {
+        bts.forEach(x => { x.classList.toggle('e-on', x === b); x.setAttribute('aria-pressed', x === b); });
+        por(b); el.dispatchEvent(new CustomEvent('escolheu', { detail: b.textContent.trim() }));
+      }));
+      requestAnimationFrame(() => por(bts.find(b => b.classList.contains('e-on')) || bts[0]));
+    },
+  };
+  // um aviso que cai do alto, como a ilha; some sozinho (ou no clique da ação)
+  EclipseUI.aviso = (texto, { acao, aoClicar, duracao = 3200 } = {}) => {
+    let caixa = document.querySelector('.e-avisos');
+    if (!caixa) { caixa = document.createElement('div'); caixa.className = 'e-avisos'; caixa.setAttribute('aria-live', 'polite'); document.body.appendChild(caixa); }
+    const a = document.createElement('div'); a.className = 'e-aviso';
+    const lua = document.createElement('eui-lua'); lua.setAttribute('tamanho', '26'); lua.setAttribute('humor', 'feliz');
+    const t = document.createElement('span'); t.textContent = texto;
+    a.append(lua, t);
+    const sai = () => { if (a.classList.contains('e-sai')) return; a.classList.add('e-sai'); setTimeout(() => a.remove(), 400); };
+    if (acao) { const b = document.createElement('button'); b.textContent = acao; b.onclick = () => { aoClicar && aoClicar(); sai(); }; a.appendChild(b); }
+    a.style.setProperty('--e-dura', duracao / 1000 + 's');
+    caixa.appendChild(a);
+    // o tempo para enquanto o mouse está em cima
+    let resta = duracao, t0 = performance.now(), tm = setTimeout(sai, resta);
+    a.addEventListener('pointerenter', () => { clearTimeout(tm); resta -= performance.now() - t0; });
+    a.addEventListener('pointerleave', () => { t0 = performance.now(); tm = setTimeout(sai, Math.max(400, resta)); });
+    // arrastar para o lado tira
+    let x0 = null;
+    a.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; x0 = e.clientX; a.setPointerCapture(e.pointerId); a.style.transition = 'none'; });
+    a.addEventListener('pointermove', e => { if (x0 === null) return; const dx = e.clientX - x0; a.style.transform = `translateX(${dx}px)`; a.style.opacity = 1 - Math.min(.8, Math.abs(dx) / 200); });
+    a.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; a.style.transition = ''; if (Math.abs(dx) > 70) { a.style.transform = `translateX(${Math.sign(dx) * 400}px)`; a.style.opacity = 0; setTimeout(() => a.remove(), 300); } else { a.style.transform = ''; a.style.opacity = ''; } });
+    return sai;
+  };
+  // o menu (popover) aparece logo embaixo do botão que abriu
+  EclipseUI.menu = m => {
+    m.addEventListener('toggle', e => {
+      if (e.newState !== 'open') return;
+      const b = document.querySelector(`[popovertarget="${m.id}"]`); if (!b) return;
+      const r = b.getBoundingClientRect(), w = m.offsetWidth;
+      m.style.position = 'fixed'; m.style.inset = 'auto';
+      m.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
+      m.style.top = (r.bottom + 8) + 'px';
+    });
+    m.addEventListener('click', e => { if (e.target.closest('button')) m.hidePopover(); });
+  };
+  // o deslizante pinta o trilho até onde está
+  EclipseUI.deslizante = d => {
+    const caixa = d.closest('.e-desliza'), bolha = caixa && caixa.querySelector('.e-bolha');
+    const p = () => { const f = (d.value - d.min) / ((d.max || 100) - d.min); d.style.setProperty('--e-v', f * 100 + '%'); if (caixa) caixa.style.setProperty('--e-v', `calc(${f * 100}% + ${(0.5 - f) * 20}px)`); if (bolha) bolha.textContent = (d.dataset.prefixo || '') + d.value + (d.dataset.sufixo || ''); };
+    d.addEventListener('input', p); p();
+  };
+  // a ilha: mede o que tem dentro e cresce até lá
+  EclipseUI.ilha = el => {
+    const curta = el.querySelector('.e-curta'), aberta = el.querySelector('.e-aberta-dentro');
+    const medir = () => {
+      const f = el.classList.contains('e-aberta') ? aberta : curta;
+      el.style.setProperty('--e-l', f.scrollWidth + 'px'); el.style.setProperty('--e-a', f.scrollHeight + 'px');
+    };
+    el.setAttribute('role', 'button'); el.tabIndex = 0;
+    const troca = () => { el.classList.toggle('e-aberta'); el.setAttribute('aria-expanded', el.classList.contains('e-aberta')); medir(); };
+    el.addEventListener('click', e => { if (!e.target.closest('button,a,input')) troca(); });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); troca(); } });
+    medir();
+    // o texto mudou: a ilha cresce ou encolhe junto
+    new MutationObserver(() => requestAnimationFrame(medir)).observe(el, { childList: true, subtree: true, characterData: true });
+    return { abrir() { if (!el.classList.contains('e-aberta')) troca(); }, fechar() { if (el.classList.contains('e-aberta')) troca(); }, medir };
+  };
+
+  // ---- o desenho em caracteres: cada forma é uma função de brilho; a troca vem do centro, embaralhando ----
+  const RAMPA = ' .,:;-=+*#%@', COLS = 34, ROWS = 18, ASP = (COLS * 6.02) / (ROWS * 10);
+  const sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const faixa = (d, w) => 1 - sm(w * 0.55, w, Math.abs(d));
+  const seg = (u, v, ax, ay, bx, by) => { const px = u - ax, py = v - ay, dx = bx - ax, dy = by - ay; const h = Math.max(0, Math.min(1, (px * dx + py * dy) / (dx * dx + dy * dy))); return Math.hypot(px - dx * h, py - dy * h); };
+  const FORMAS = {
+    eclipse(u, v) { const d = Math.hypot(u, v); if (d < 0.5) return 0.06 * (1 - d * 2); const a = Math.atan2(v, u); const r = 0.55 + 0.45 * Math.sin(a * 9) * Math.sin(a * 5 + 1); return Math.exp(-(((d - 0.53) / 0.06) ** 2)) + 0.7 * Math.exp(-(d - 0.53) / 0.22) * r; },
+    lupa(u, v) { const d = Math.hypot(u + 0.14, v + 0.14); let b = faixa(d - 0.42, 0.1); b = Math.max(b, faixa(seg(u, v, 0.17, 0.17, 0.7, 0.7), 0.12)); if (d < 0.36) b = Math.max(b, 0.16 * (1 - d / 0.36), Math.hypot(u + 0.3, v + 0.3) < 0.09 ? 0.55 : 0); return b; },
+    engrenagem(u, v) { const d = Math.hypot(u, v), a = Math.atan2(v, u); const R = 0.56 + 0.11 * sm(-0.25, 0.25, Math.sin(a * 8)); if (d > R || d < 0.18) return 0; return 0.55 + 0.45 * (d / R) * (0.6 - 0.4 * v); },
+    onda(u, v) { let b = 0; for (let k = 0; k < 3; k++) { const y = -0.38 + k * 0.38 + 0.13 * Math.sin(u * 4.2 + k * 1.4); b = Math.max(b, faixa(v - y, 0.09) * (1 - 0.22 * k)); } return b * (1 - sm(0.7, 1, Math.abs(u) / ASP)); },
+    bussola(u, v) { const d = Math.hypot(u, v); let b = faixa(d - 0.62, 0.06); const a = Math.atan2(v, u); if (Math.abs(d - 0.5) < 0.05 && Math.abs(Math.sin(a * 4)) < 0.25) b = Math.max(b, 0.6); const n = Math.abs(u) / 0.13 + Math.abs(v) / 0.48; if (n < 1) b = Math.max(b, v < 0 ? 1 : 0.45); return b; },
+    estrela(u, v) { const s = Math.pow(Math.pow(Math.abs(u) / 0.78, 0.5) + Math.pow(Math.abs(v) / 0.78, 0.5), 2); return s < 1 ? 0.62 + 0.5 * (1 - s) : 0.4 * Math.exp(-(s - 1) / 0.3); },
+  };
+  const cache = {};
+  const grade = nome => cache[nome] || (cache[nome] = (() => {
+    const f = FORMAS[nome] || FORMAS.eclipse, out = [];
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      const u = ((c + 0.5) / COLS * 2 - 1) * ASP, v = (r + 0.5) / ROWS * 2 - 1;
+      let b = f(u, v) * (0.82 + 0.18 * -v);
+      const h = Math.sin(c * 12.9898 + r * 78.233) * 43758.5453; if (b > 0.04) b += (h - Math.floor(h) - 0.5) * 0.12;
+      out.push(Math.max(0, Math.min(RAMPA.length - 1, Math.round(b * (RAMPA.length - 1)))));
+    }
+    return out;
+  })());
+  class EuiAscii extends HTMLElement {
+    static get observedAttributes() { return ['forma', 'vivo']; }
+    connectedCallback() { this.setAttribute('aria-hidden', 'true'); this.de = this.para = this.getAttribute('forma') || 'eclipse'; this.troca = 0; this.atrasos(); this.anda(); }
+    disconnectedCallback() { clearInterval(this.rel); this.rel = 0; }
+    attributeChangedCallback(n) {
+      if (!this.isConnected) return;
+      if (n === 'forma') { const f = this.getAttribute('forma') || 'eclipse'; if (f !== this.para) { this.de = this.para; this.para = f; this.troca = Date.now(); this.atrasos(); } }
+      this.anda();
+    }
+    atrasos() { this.at = []; for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) this.at.push(Math.hypot((c / COLS - 0.5) * ASP, r / ROWS - 0.5) * 900 + Math.random() * 300); }
+    texto() {
+      const A = grade(this.de), B = grade(this.para), el = Date.now() - this.troca, tick = Math.floor(Date.now() / 140), vivo = this.hasAttribute('vivo');
+      let t = '', parado = true;
+      for (let i = 0; i < A.length; i++) {
+        let k;
+        if (el < this.at[i]) { k = A[i]; parado = false; }
+        else if (el < this.at[i] + 200) { k = (A[i] || B[i]) ? 1 + Math.floor(Math.random() * (RAMPA.length - 1)) : 0; parado = false; }
+        else k = B[i];
+        if (vivo && k > 1) { const h = Math.sin(i * 91.7 + tick * 13.1) * 9999; if (h - Math.floor(h) < 0.03) k += h * 7 % 2 > 1 ? 1 : -1; }
+        t += RAMPA[Math.max(0, Math.min(RAMPA.length - 1, k))];
+        if (i % COLS === COLS - 1) t += '\n';
+      }
+      return [t, parado];
+    }
+    anda() {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { this.troca = 0; this.textContent = this.texto()[0]; return; }
+      if (this.rel) return;
+      const passo = () => { if (this.closest('.e-dorme')) return; const [t, parado] = this.texto(); this.textContent = t; if (parado && !this.hasAttribute('vivo')) { clearInterval(this.rel); this.rel = 0; } };
+      passo(); this.rel = setInterval(passo, 90);
+    }
+  }
+  if (!customElements.get('eui-ascii')) customElements.define('eui-ascii', EuiAscii);
+
+  // ---- abas: o traço desliza até a escolhida ----
+  EclipseUI.abas = el => {
+    let t = el.querySelector('.e-traco'); if (!t) { t = document.createElement('span'); t.className = 'e-traco'; el.appendChild(t); }
+    const bts = [...el.querySelectorAll(':scope > button')];
+    let atual = null;
+    const por = b => {
+      const fim = () => { t.style.width = b.offsetWidth + 'px'; t.style.transform = `translateX(${b.offsetLeft}px)`; };
+      if (atual && atual !== b) { const l = Math.min(atual.offsetLeft, b.offsetLeft), r = Math.max(atual.offsetLeft + atual.offsetWidth, b.offsetLeft + b.offsetWidth); t.style.width = (r - l) + 'px'; t.style.transform = `translateX(${l}px)`; setTimeout(fim, 130); } else fim();
+      atual = b;
+    };
+    bts.forEach(b => { b.setAttribute('role', 'tab'); b.addEventListener('click', () => { bts.forEach(x => { x.classList.toggle('e-on', x === b); x.setAttribute('aria-selected', x === b); }); por(b); el.dispatchEvent(new CustomEvent('escolheu', { detail: b.textContent.trim() })); }); });
+    el.setAttribute('role', 'tablist');
+    requestAnimationFrame(() => por(bts.find(b => b.classList.contains('e-on')) || bts[0]));
+  };
+  // ---- número: o − e o + ----
+  EclipseUI.numero = el => {
+    const [menos, mais] = el.querySelectorAll(':scope > button'), i = el.querySelector('input');
+    const passo = d => { const v = (parseFloat(i.value) || 0) + d * (parseFloat(i.step) || 1); const mn = i.min === '' ? -Infinity : +i.min, mx = i.max === '' ? Infinity : +i.max; const novo = Math.max(mn, Math.min(mx, v)); if (novo == i.value) { el.classList.remove('e-treme-n'); return; } i.value = novo; i.classList.remove('e-sobe', 'e-desce'); void i.offsetWidth; i.classList.add(d > 0 ? 'e-sobe' : 'e-desce'); i.dispatchEvent(new Event('input', { bubbles: true })); };
+    menos.setAttribute('aria-label', 'Menos'); mais.setAttribute('aria-label', 'Mais');
+    menos.onclick = () => passo(-1); mais.onclick = () => passo(1);
+  };
+  // ---- solte aqui: avisa com "soltou" (detail: os arquivos) ----
+  EclipseUI.soltar = el => {
+    let n = 0;
+    el.addEventListener('dragenter', e => { e.preventDefault(); n++; el.classList.add('e-em-cima'); });
+    el.addEventListener('dragover', e => e.preventDefault());
+    el.addEventListener('dragleave', () => { if (--n <= 0) { n = 0; el.classList.remove('e-em-cima'); } });
+    el.addEventListener('drop', e => { e.preventDefault(); n = 0; el.classList.remove('e-em-cima'); el.classList.remove('e-soltou'); void el.offsetWidth; el.classList.add('e-soltou'); el.dispatchEvent(new CustomEvent('soltou', { detail: [...(e.dataTransfer && e.dataTransfer.files || [])] })); });
+  };
+
+  // ---- anel de andamento ----
+  class EuiAnel extends HTMLElement {
+    static get observedAttributes() { return ['valor', 'texto', 'tamanho']; }
+    connectedCallback() {
+      if (!this.querySelector('svg')) this.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="e-fundo" cx="50" cy="50" r="44" pathLength="100"/><circle class="e-cheio" cx="50" cy="50" r="44" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><span></span>';
+      this.setAttribute('role', 'progressbar'); this.atualizar();
+    }
+    attributeChangedCallback() { if (this.isConnected) this.atualizar(); }
+    atualizar() {
+      const v = Math.max(0, Math.min(1, parseFloat(this.getAttribute('valor')) || 0)), t = parseFloat(this.getAttribute('tamanho'));
+      if (t > 0) this.style.setProperty('--t', t + 'px');
+      const c = this.querySelector('.e-cheio'); if (c) requestAnimationFrame(() => c.setAttribute('stroke-dashoffset', String(100 - v * 100)));
+      const s = this.querySelector('span'); if (s) s.textContent = this.getAttribute('texto') ?? '';
+      this.setAttribute('aria-valuenow', Math.round(v * 100));
+    }
+  }
+  if (!customElements.get('eui-anel')) customElements.define('eui-anel', EuiAnel);
+
+  // ---- dígitos que rolam: cada casa é uma fita de 0 a 9 ----
+  class EuiDigitos extends HTMLElement {
+    static get observedAttributes() { return ['valor']; }
+    connectedCallback() { this.setAttribute('role', 'timer'); this.atualizar(); }
+    attributeChangedCallback() { if (this.isConnected) this.atualizar(); }
+    atualizar() {
+      const v = this.getAttribute('valor') || '0';
+      this.setAttribute('aria-label', v);
+      const casas = [...this.children];
+      if (casas.length !== v.length || casas.some((c, i) => (c.dataset.n === undefined) !== !/\d/.test(v[i]))) {
+        this.innerHTML = [...v].map(ch => /\d/.test(ch) ? '<span class="e-casa" data-n><span>' + '0123456789'.split('').map(d => '<b>' + d + '</b>').join('') + '</span></span>' : '<span class="e-casa"><span><b>' + ch + '</b></span></span>').join('');
+      }
+      [...this.children].forEach((c, i) => { if (/\d/.test(v[i])) c.firstChild.style.transform = `translateY(-${v[i]}em)`; });
+    }
+  }
+  if (!customElements.get('eui-digitos')) customElements.define('eui-digitos', EuiDigitos);
+
+  // ---- órbita: uma volta para cada agente, a lua no meio (a sombra é a média) ----
+  class EuiOrbita extends HTMLElement {
+    static get observedAttributes() { return ['valores']; }
+    connectedCallback() { this.atualizar(); }
+    attributeChangedCallback() { if (this.isConnected) this.atualizar(); }
+    atualizar() {
+      const v = (this.getAttribute('valores') || '0').split(',').map(x => Math.max(0, Math.min(1, parseFloat(x) || 0)));
+      if (!this.querySelector('svg') || this.querySelectorAll('.e-volta').length !== v.length) {
+        const R = v.map((_, i) => 26 + i * (22 / Math.max(1, v.length - 1 || 1)));
+        this.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true">' + v.map((_, i) => `<circle class="e-trilha" cx="50" cy="50" r="${R[i]}"/><circle class="e-volta" cx="50" cy="50" r="${R[i]}" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(${-90 + i * 120} 50 50)"/>`).join('') + '</svg><eui-lua></eui-lua>';
+      }
+      const lua = this.querySelector('eui-lua'), t = this.getBoundingClientRect().width || 200;
+      lua.setAttribute('tamanho', Math.round(t * 0.3));
+      const media = v.reduce((a, b) => a + b, 0) / v.length;
+      lua.setAttribute('sombra', media.toFixed(3)); lua.setAttribute('humor', media >= 1 ? 'feliz' : '');
+      this.querySelectorAll('.e-volta').forEach((c, i) => { c.setAttribute('stroke-dashoffset', String(100 - v[i] * 100)); c.classList.toggle('e-pronto', v[i] >= 1); });
+    }
+  }
+  if (!customElements.get('eui-orbita')) customElements.define('eui-orbita', EuiOrbita);
+
+  // ---- onda do som: barras que respiram (vivo) ou o desenho parado de valores ----
+  class EuiOnda extends HTMLElement {
+    static get observedAttributes() { return ['vivo', 'valores']; }
+    connectedCallback() { this.setAttribute('aria-hidden', 'true'); const n = parseInt(this.getAttribute('barras')) || 40; if (!this.children.length) this.innerHTML = '<i></i>'.repeat(n); this.anda(); }
+    disconnectedCallback() { clearInterval(this.rel); this.rel = 0; }
+    attributeChangedCallback() { if (this.isConnected) this.anda(); }
+    anda() {
+      const bs = [...this.children], vals = (this.getAttribute('valores') || '').split(',').map(parseFloat).filter(x => !isNaN(x));
+      const pinta = t => bs.forEach((b, i) => { const v = vals.length ? vals[i % vals.length] : .2 + .8 * Math.abs(Math.sin(t * 5 + i * 1.3) * Math.sin(t * 2.1 + i * .5)); b.style.height = Math.max(6, v * 100) + '%'; });
+      clearInterval(this.rel); this.rel = 0;
+      if (this.hasAttribute('vivo') && !matchMedia('(prefers-reduced-motion: reduce)').matches) this.rel = setInterval(() => { if (!this.closest('.e-dorme')) pinta(performance.now() / 1000); }, 90);
+      pinta(1.7);
+    }
+  }
+  if (!customElements.get('eui-onda')) customElements.define('eui-onda', EuiOnda);
+
+  // ---- gota: o + que pinga as ações (filtro líquido); cada botão filho é uma ação ----
+  class EuiGota extends HTMLElement {
+    connectedCallback() {
+      if (this._pronta) return; this._pronta = true;
+      if (!document.getElementById('e-goo')) {
+        const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('width', '0'); s.setAttribute('height', '0'); s.style.position = 'absolute';
+        s.innerHTML = '<filter id="e-goo"><feGaussianBlur in="SourceGraphic" stdDeviation="9"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter>';
+        document.body.appendChild(s);
+      }
+      const acoes = [...this.querySelectorAll(':scope > button')];
+      const mais = document.createElement('button'); mais.className = 'e-gota-mais'; mais.setAttribute('aria-label', 'Ações'); mais.setAttribute('aria-expanded', 'false');
+      mais.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+      const mancha = document.createElement('span'); mancha.className = 'e-gota-mancha'; mancha.setAttribute('aria-hidden', 'true');
+      mancha.innerHTML = '<i></i>' + acoes.map(() => '<i></i>').join('');
+      this.prepend(mancha); this.appendChild(mais);
+      const ang = this.getAttribute('para') === 'baixo' ? 90 : -90, n = acoes.length;
+      const pos = i => { const a = (ang + (i - (n - 1) / 2) * 50) * Math.PI / 180; return [Math.cos(a) * 92, Math.sin(a) * 92]; };
+      const gotas = [...mancha.children].slice(1);
+      const troca = abre => {
+        this.classList.toggle('e-aberta', abre); mais.setAttribute('aria-expanded', abre);
+        acoes.forEach((b, i) => { const [x, y] = abre ? pos(i) : [0, 0]; const tr = `translate(${x}px,${y}px)`; b.style.transform = tr; gotas[i].style.transform = tr; gotas[i].style.transitionDelay = b.style.transitionDelay = (abre ? i * 50 : 0) + 'ms'; b.tabIndex = abre ? 0 : -1; });
+      };
+      mais.onclick = () => troca(!this.classList.contains('e-aberta'));
+      acoes.forEach(b => b.addEventListener('click', () => troca(false)));
+      document.addEventListener('click', e => { if (!this.contains(e.target)) troca(false); });
+      troca(false);
+    }
+  }
+  if (!customElements.get('eui-gota')) customElements.define('eui-gota', EuiGota);
+
+  // ---- a paleta de busca: filtra os resultados, ↑ ↓ andam, Enter escolhe ----
+  EclipseUI.busca = el => {
+    const inp = el.querySelector('input'), bts = [...el.querySelectorAll('.e-resultados > button')];
+    const sem = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    let cur = 0;
+    const vis = () => bts.filter(b => !b.hidden);
+    const marca = () => { const v = vis(); cur = Math.max(0, Math.min(v.length - 1, cur)); bts.forEach(b => b.classList.toggle('e-on', b === v[cur])); };
+    inp.addEventListener('input', () => { const q = sem(inp.value.trim()); bts.forEach(b => b.hidden = !!q && !sem(b.textContent + ' ' + (b.dataset.palavras || '')).includes(q)); cur = 0; marca(); });
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); cur += e.key === 'ArrowDown' ? 1 : -1; marca(); const v = vis()[cur]; v && v.scrollIntoView({ block: 'nearest' }); }
+      else if (e.key === 'Enter') { const v = vis()[cur]; if (v) v.click(); }
+    });
+    bts.forEach(b => { b.addEventListener('click', () => el.dispatchEvent(new CustomEvent('escolheu', { detail: b.textContent.trim() }))); b.addEventListener('mouseenter', () => { cur = vis().indexOf(b); marca(); }); });
+    marca();
+  };
+
+  // ---- a linha do tempo em pedaços: a onda dentro de cada um, clicar escolhe e leva a agulha ----
+  class EuiTempo extends HTMLElement {
+    static get observedAttributes() { return ['pedacos', 'duracao', 'posicao']; }
+    connectedCallback() {
+      if (!this._pronta) {
+        this._pronta = true; this.tabIndex = 0; this.setAttribute('role', 'slider');
+        this.addEventListener('pointerdown', e => { this.setPointerCapture(e.pointerId); this.leva(e); this._pega = true; });
+        this.addEventListener('pointermove', e => { if (this._pega) this.leva(e); });
+        this.addEventListener('pointerup', () => { this._pega = false; });
+        this.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); this.posicao = this.posicao + (e.key === 'ArrowRight' ? .5 : -.5); } });
+      }
+      this.monta();
+    }
+    attributeChangedCallback(n) { if (!this.isConnected) return; if (n === 'posicao') this.agulha(); else this.monta(); }
+    get pedacos() { return (this.getAttribute('pedacos') || '0,10').split(';').map(p => p.split(',').map(Number)).filter(p => p.length === 2 && p[1] > p[0]); }
+    get duracao() { return this.pedacos.reduce((t, [a, b]) => t + b - a, 0) || 1; }
+    get posicao() { return parseFloat(this.getAttribute('posicao')) || 0; }
+    set posicao(v) { this.setAttribute('posicao', Math.max(0, Math.min(this.duracao, v)).toFixed(2)); this.dispatchEvent(new CustomEvent('mudou', { detail: this.posicao })); }
+    monta() {
+      const ps = this.pedacos, T = this.duracao;
+      const onda = (a, n) => Array.from({ length: n }, (_, i) => { const t = a + i * 0.25; return Math.max(.12, Math.abs(Math.sin(t * 1.7) * Math.cos(t * .6))); });
+      this.innerHTML = '<div class="e-pedacos">' + ps.map(([a, b], i) => `<div class="e-pedaco" data-i="${i}" style="flex:${b - a} 1 0">` + onda(a, Math.max(2, Math.round((b - a) / T * 120))).map(h => `<u style="height:${Math.round(h * 30)}px"></u>`).join('') + '</div>').join('') + '</div><span class="e-agulha"></span>';
+      this.agulha();
+    }
+    agulha() { const T = this.duracao, a = this.querySelector('.e-agulha'); if (a) a.style.left = (this.posicao / T * 100) + '%'; this.setAttribute('aria-valuenow', this.posicao); this.setAttribute('aria-valuemax', T); }
+    leva(e) {
+      const r = this.getBoundingClientRect(); this.posicao = (e.clientX - r.left) / r.width * this.duracao;
+      const p = e.target.closest('.e-pedaco'); if (p) { this.querySelectorAll('.e-pedaco').forEach(x => x.classList.toggle('e-on', x === p)); this.dispatchEvent(new CustomEvent('escolheu', { detail: +p.dataset.i })); }
+    }
+  }
+  if (!customElements.get('eui-tempo')) customElements.define('eui-tempo', EuiTempo);
+
+  // ---- pronto para ver: Ajustar abre o campo, Aceitar some com o cartão (eventos "aceitou", "ajustou", "descartou") ----
+  EclipseUI.pronto = el => {
+    el.querySelectorAll('[data-e]').forEach(b => b.addEventListener('click', () => {
+      const o = b.dataset.e;
+      if (o === 'ajustar') { el.classList.toggle('e-ajustando'); const i = el.querySelector('.e-ajuste input'); if (i && el.classList.contains('e-ajustando')) setTimeout(() => i.focus(), 200); return; }
+      el.classList.add('e-aceito'); el.dispatchEvent(new CustomEvent(o === 'aceitar' ? 'aceitou' : 'descartou'));
+    }));
+    const i = el.querySelector('.e-ajuste input');
+    if (i) i.addEventListener('keydown', e => { if (e.key === 'Enter' && i.value.trim()) { el.dispatchEvent(new CustomEvent('ajustou', { detail: i.value.trim() })); i.value = ''; el.classList.remove('e-ajustando'); } });
+  };
+  // ---- segurar para apagar: segura 0,9 s e solta o evento "segurou" ----
+  EclipseUI.segurar = (el, ms = 900) => {
+    let t0 = 0, raf = 0;
+    const solta = () => { cancelAnimationFrame(raf); if (!el.classList.contains('e-foi')) el.style.setProperty('--e-p', 0); };
+    const anda = () => { const f = Math.min(1, (performance.now() - t0) / ms); el.style.setProperty('--e-p', f); if (f >= 1) { el.classList.add('e-foi'); el.dispatchEvent(new CustomEvent('segurou')); } else raf = requestAnimationFrame(anda); };
+    el.addEventListener('pointerdown', () => { if (el.classList.contains('e-foi')) return; t0 = performance.now(); anda(); });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => el.addEventListener(ev, solta));
+  };
+  // ---- kanban: arrastar os cartões entre as colunas (evento "moveu" na coluna que recebe) ----
+  EclipseUI.kanban = el => {
+    let pega = null;
+    el.querySelectorAll('.e-tarefa').forEach(t => { t.draggable = true; t.addEventListener('dragstart', () => { pega = t; t.classList.add('e-arrastando'); }); t.addEventListener('dragend', () => { t.classList.remove('e-arrastando'); el.querySelectorAll('section').forEach(s => s.classList.remove('e-alvo')); }); });
+    el.querySelectorAll(':scope > section').forEach(sec => {
+      sec.addEventListener('dragover', e => { e.preventDefault(); sec.classList.add('e-alvo'); });
+      sec.addEventListener('dragleave', e => { if (!sec.contains(e.relatedTarget)) sec.classList.remove('e-alvo'); });
+      sec.addEventListener('drop', e => { e.preventDefault(); sec.classList.remove('e-alvo'); if (!pega) return; sec.querySelector('.e-cartoes').appendChild(pega); conta(); sec.dispatchEvent(new CustomEvent('moveu', { detail: pega })); });
+    });
+    const conta = () => el.querySelectorAll(':scope > section').forEach(s => { const n = s.querySelector('header span'); if (n) n.textContent = s.querySelectorAll('.e-tarefa').length; });
+    conta();
+  };
+  // ---- gaveta: abre do lado direito; Esc e clique fora fecham ----
+  EclipseUI.gaveta = el => {
+    const fecha = () => el.classList.remove('e-aberta');
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') fecha(); });
+    document.addEventListener('pointerdown', e => { if (el.classList.contains('e-aberta') && !el.contains(e.target) && !e.target.closest('[data-e-gaveta]')) fecha(); });
+    document.querySelectorAll(`[data-e-gaveta="${el.id}"]`).forEach(b => b.addEventListener('click', () => el.classList.toggle('e-aberta')));
+    return { abrir: () => el.classList.add('e-aberta'), fechar: fecha };
+  };
+  // ---- seletor 2D: a bola anda nos dois eixos (evento "mudou" com {x, y} de 0 a 1) ----
+  EclipseUI.seletor2d = el => {
+    ['e-h', 'e-v', 'e-bola'].forEach(c => { if (!el.querySelector('.' + c)) { const s = document.createElement('span'); s.className = c; el.appendChild(s); } });
+    const leva = e => { const r = el.getBoundingClientRect(), x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)); el.style.setProperty('--e-x', x * 100 + '%'); el.style.setProperty('--e-y', y * 100 + '%'); el.dispatchEvent(new CustomEvent('mudou', { detail: { x, y } })); };
+    let pega = false;
+    el.addEventListener('pointerdown', e => { pega = true; el.setPointerCapture(e.pointerId); leva(e); });
+    el.addEventListener('pointermove', e => { if (pega) leva(e); });
+    el.addEventListener('pointerup', () => { pega = false; });
+  };
+  // ---- sino: toca e abre a lista ----
+  EclipseUI.sino = (b, lista) => {
+    b.addEventListener('click', () => { b.classList.remove('e-toca'); void b.offsetWidth; b.classList.add('e-toca'); lista.hidden = !lista.hidden; const c = b.querySelector('.e-conta'); if (c && !lista.hidden) c.remove(); });
+  };
+  // ---- ir ao fim: aparece quando a lista rola para cima ----
+  EclipseUI.irFim = (rola, bt) => {
+    const ve = () => { bt.hidden = rola.scrollHeight - rola.scrollTop - rola.clientHeight < 40; };
+    rola.addEventListener('scroll', ve, { passive: true }); bt.addEventListener('click', () => rola.scrollTo({ top: rola.scrollHeight, behavior: 'smooth' })); ve();
+  };
+
+  // ---- mapa de fluxo: liga cada nó aos da coluna seguinte com curvas; a gota anda pelo caminho aceso ----
+  class EuiFluxo extends HTMLElement {
+    connectedCallback() { requestAnimationFrame(() => this.desenha()); if (!this._ro) { this._ro = new ResizeObserver(() => this.desenha()); this._ro.observe(this); } }
+    disconnectedCallback() { this._ro && this._ro.disconnect(); this._ro = null; }
+    desenha() {
+      let svg = this.querySelector(':scope > svg');
+      if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); this.prepend(svg); }
+      const R = this.getBoundingClientRect(), cols = [...this.querySelectorAll('.e-coluna')];
+      let h = '';
+      for (let c = 0; c < cols.length - 1; c++) {
+        const de = [...cols[c].querySelectorAll('.e-no')], para = [...cols[c + 1].querySelectorAll('.e-no')];
+        de.forEach(a => para.forEach(b => {
+          const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+          const x1 = ra.right - R.left, y1 = ra.top + ra.height / 2 - R.top, x2 = rb.left - R.left, y2 = rb.top + rb.height / 2 - R.top, m = (x1 + x2) / 2;
+          const d = `M${x1},${y1} C${m},${y1} ${m},${y2} ${x2},${y2}`;
+          const aceso = a.classList.contains('e-feito') && (b.classList.contains('e-trabalhando') || b.classList.contains('e-feito'));
+          h += `<path d="${d}" class="${aceso ? 'e-luz' : ''}"/>`;
+          if (aceso && b.classList.contains('e-trabalhando')) h += `<circle r="3.5"><animateMotion dur="1.6s" repeatCount="indefinite" path="${d}"/></circle>`;
+        }));
+      }
+      svg.innerHTML = h;
+    }
+  }
+  if (!customElements.get('eui-fluxo')) customElements.define('eui-fluxo', EuiFluxo);
+
+  // ---- abas de documento: clicar escolhe, o × fecha (eventos "escolheu" e "fechou") ----
+  EclipseUI.docs = el => {
+    el.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b || !el.contains(b)) return;
+      if (e.target.tagName === 'I') { const prox = b.nextElementSibling || b.previousElementSibling; const era = b.classList.contains('e-on'); b.remove(); if (era && prox) prox.classList.add('e-on'); el.dispatchEvent(new CustomEvent('fechou', { detail: b.textContent.trim() })); return; }
+      el.querySelectorAll(':scope > button').forEach(x => x.classList.toggle('e-on', x === b)); el.dispatchEvent(new CustomEvent('escolheu', { detail: b.textContent.trim() }));
+    });
+  };
+  // ---- buscar: marca o que achou no texto e anda com Enter (e Shift+Enter) ----
+  EclipseUI.buscar = (barra, alvo) => {
+    const inp = barra.querySelector('input'), conta = barra.querySelector('.e-conta'), orig = alvo.textContent;
+    let cur = 0;
+    const pinta = () => {
+      const q = inp.value; alvo.textContent = orig; if (!q) { if (conta) conta.textContent = ''; return; }
+      const partes = orig.split(q), n = partes.length - 1; cur = n ? ((cur % n) + n) % n : 0;
+      alvo.innerHTML = ''; partes.forEach((t, i) => { alvo.append(t); if (i < n) { const m = document.createElement('mark'); m.className = 'e-achado' + (i === cur ? ' e-atual' : ''); m.textContent = q; alvo.append(m); } });
+      if (conta) conta.textContent = n ? `${cur + 1} de ${n}` : 'nada';
+    };
+    inp.addEventListener('input', () => { cur = 0; pinta(); });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); cur += e.shiftKey ? -1 : 1; pinta(); } });
+  };
+  // ---- carrossel: os pontos trocam, e ele anda sozinho a cada 5 s (para no toque) ----
+  EclipseUI.carrossel = (el, ms = 5000) => {
+    const sl = [...el.querySelectorAll('.e-slides > article')]; let pts = el.querySelector('.e-pontos');
+    if (!pts) { pts = document.createElement('div'); pts.className = 'e-pontos'; el.appendChild(pts); }
+    pts.innerHTML = sl.map((_, i) => `<button aria-label="Destaque ${i + 1}"></button>`).join('');
+    let i = Math.max(0, sl.findIndex(s => s.classList.contains('e-on'))), t = 0, parado = false;
+    const vai = n => { i = (n + sl.length) % sl.length; sl.forEach((s, k) => s.classList.toggle('e-on', k === i)); [...pts.children].forEach((p, k) => p.classList.toggle('e-on', k === i)); };
+    [...pts.children].forEach((p, k) => p.onclick = () => vai(k));
+    el.addEventListener('pointerenter', () => parado = true); el.addEventListener('pointerleave', () => parado = false);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) t = setInterval(() => { if (!parado && el.isConnected) vai(i + 1); }, ms);
+    vai(i);
+    return { ir: vai };
+  };
+  // ---- calculadora: as teclas fazem a conta de verdade (sem eval: + − × ÷ e %) ----
+  EclipseUI.calculadora = el => {
+    const conta = el.querySelector('.e-conta'), previa = el.querySelector('.e-previa'), fita = el.querySelector('.e-fita');
+    let s = '';
+    const fmt = n => Number.isFinite(n) ? (Math.round(n * 1e10) / 1e10).toLocaleString('pt-BR', { maximumFractionDigits: 10 }) : 'Erro';
+    const calcula = t => {
+      const tk = t.replace(/,/g, '.').match(/\d*\.?\d+%?|[+\-×÷]/g); if (!tk) return NaN;
+      const num = x => x.endsWith('%') ? parseFloat(x) / 100 : parseFloat(x);
+      const pilha = []; let op = '+', i = 0;
+      if (tk[0] === '-') { tk.splice(0, 2, '-' + tk[1]); }
+      for (; i < tk.length; i++) {
+        const x = tk[i];
+        if ('+-×÷'.includes(x) && x.length === 1) { op = x; continue; }
+        const v = num(x);
+        if (op === '+') pilha.push(v); else if (op === '-') pilha.push(-v); else if (op === '×') pilha.push(pilha.pop() * v); else pilha.push(pilha.pop() / v);
+      }
+      return pilha.reduce((a, b) => a + b, 0);
+    };
+    const mostra = () => { conta.innerHTML = (s || '0').replace(/[+\-×÷]/g, m => `<span class="e-op">${m}</span>`); const r = calcula(s); previa.textContent = /[+\-×÷%]/.test(s.slice(1)) && Number.isFinite(r) ? fmt(r) : ''; };
+    el.querySelectorAll('.e-teclas > button').forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.k ?? b.textContent.trim();
+      if (k === 'AC') s = ''; else if (k === '⌫') s = s.slice(0, -1);
+      else if (k === '=') { const r = calcula(s); if (fita && s) { const l = document.createElement('span'); l.textContent = `${s} = ${fmt(r)}`; fita.appendChild(l); while (fita.children.length > 3) fita.firstChild.remove(); } s = Number.isFinite(r) ? fmt(r).replace(/\./g, '') : ''; }
+      else if (k === '±') s = s.startsWith('-') ? s.slice(1) : '-' + s;
+      else s += k;
+      mostra();
+    }));
+    mostra();
+  };
+
+  // ---- a luz que segue o mouse (.e-bt e qualquer .e-luz) ----
+  document.addEventListener('pointermove', e => {
+    const el = e.target.closest && e.target.closest('.e-bt, .e-luz'); if (!el) return;
+    const r = el.getBoundingClientRect(); el.style.setProperty('--e-mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--e-my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+  // ---- botão com estados: carregar(), pronto(), falhar() e voltar() ----
+  EclipseUI.botao = b => {
+    if (!b.querySelector('.e-bt-tx')) {
+      const tx = document.createElement('span'); tx.className = 'e-bt-tx'; while (b.firstChild) tx.appendChild(b.firstChild); b.appendChild(tx);
+      b.insertAdjacentHTML('beforeend', '<span class="e-bt-carga" aria-hidden="true"></span><span class="e-bt-ok" aria-hidden="true"></span>');
+    }
+    const limpa = () => b.classList.remove('e-carregando', 'e-feito', 'e-falhou');
+    return {
+      carregar() { limpa(); b.classList.add('e-carregando'); b.setAttribute('aria-busy', 'true'); },
+      pronto(ms = 1600) { limpa(); b.removeAttribute('aria-busy'); b.classList.add('e-feito'); EclipseUI.som && EclipseUI.som.toca('certo'); if (ms) setTimeout(limpa, ms); },
+      falhar() { limpa(); b.removeAttribute('aria-busy'); void b.offsetWidth; b.classList.add('e-falhou'); EclipseUI.som && EclipseUI.som.toca('erro'); setTimeout(limpa, 500); },
+      voltar: limpa,
+    };
+  };
+  // ---- o realce que desliza entre os itens de um container ----
+  EclipseUI.deslize = (el, sel = ':scope > button, :scope > .e-linha, :scope > a') => {
+    if (el.querySelector(':scope > .e-realce')) return;
+    el.setAttribute('data-e-deslize', '');
+    const r = document.createElement('span'); r.className = 'e-realce'; el.prepend(r);
+    let primeira = true;
+    el.addEventListener('pointerover', e => {
+      const it = e.target.closest(sel.split(',').map(x => x.trim().replace(':scope > ', '')).join(','));
+      if (!it || it.parentElement !== el || it.hidden) return;
+      if (primeira) { r.style.transition = 'none'; requestAnimationFrame(() => { r.style.transition = ''; }); primeira = false; }
+      r.style.width = it.offsetWidth + 'px'; r.style.height = it.offsetHeight + 'px'; r.style.transform = `translate(${it.offsetLeft}px, ${it.offsetTop}px)`; r.classList.add('e-ve');
+    });
+    el.addEventListener('pointerleave', () => { r.classList.remove('e-ve'); primeira = true; });
+  };
+
+  // ---- trilho de atividade: passo('Bash', 'Rodando os testes'), feito(), erro(), espera() ----
+  EclipseUI.atividade = (ol, max = 7) => {
+    const atual = () => ol.querySelector(':scope > li.e-rodando');
+    const passo = (rot, tx) => {
+      const a = atual(); if (a) a.classList.remove('e-rodando');
+      const li = document.createElement('li'); li.className = 'e-rodando e-novo';
+      li.innerHTML = '<span></span><i></i><p></p>'; li.children[0].textContent = rot; li.children[2].textContent = tx;
+      ol.appendChild(li); setTimeout(() => li.classList.remove('e-novo'), 600);
+      const vivos = [...ol.children].filter(x => !x.classList.contains('e-saindo'));
+      if (vivos.length > max) { const v = vivos[0]; v.classList.add('e-saindo'); setTimeout(() => v.remove(), 360); }
+      return li;
+    };
+    const muda = c => { const a = atual(); if (a) { a.classList.remove('e-rodando'); if (c) a.classList.add(c); } };
+    return { passo, feito: () => muda(''), erro: () => muda('e-erro'), espera: () => muda('e-espera') };
+  };
+  // ---- permissões: a linha inteira liga e desliga, e o contador de cada grupo rola ----
+  EclipseUI.permissoes = sec => {
+    const conta = sec.querySelector(':scope > header > small');
+    const caixas = [...sec.querySelectorAll('.e-perm input[type=checkbox]')];
+    let antes = -1;
+    const atual = () => {
+      const n = caixas.filter(c => c.checked).length;
+      sec.querySelectorAll('.e-perm').forEach(p => p.classList.toggle('e-on', p.querySelector('input').checked));
+      if (conta) {
+        if (!conta.querySelector('em')) conta.innerHTML = '<em></em>&nbsp;de ' + caixas.length;
+        const em = conta.querySelector('em'); em.textContent = n;
+        if (antes >= 0 && n !== antes) { em.classList.remove('e-sobe', 'e-desce'); void em.offsetWidth; em.classList.add(n > antes ? 'e-sobe' : 'e-desce'); }
+      }
+      antes = n;
+    };
+    sec.addEventListener('click', e => {
+      const p = e.target.closest('.e-perm'); if (!p || e.target.closest('label')) return;
+      const c = p.querySelector('input'); c.checked = !c.checked; c.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    sec.addEventListener('change', atual); atual();
+  };
+  // ---- hora: a roda, as setas ou arrastar mudam; os números rolam ----
+  EclipseUI.hora = el => {
+    let [h, m] = (el.dataset.valor || '09:00').split(':').map(Number);
+    const passoMin = +(el.dataset.passo || 5);
+    if (!el.querySelector('.e-h')) el.innerHTML = '<span class="e-h"><b></b></span>:<span class="e-m"><b></b></span><small></small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>';
+    const H = el.querySelector('.e-h'), M = el.querySelector('.e-m'), S = el.querySelector('small');
+    const rola = (x, c) => { x.classList.remove('e-sobe', 'e-desce'); void x.offsetWidth; x.classList.add(c); };
+    const mostra = (d) => {
+      const h12 = ((h + 11) % 12) + 1, hs = String(h12).padStart(2, '0'), ms = String(m).padStart(2, '0');
+      if (H.textContent !== hs) { H.firstChild.textContent = hs; if (d) rola(H, d > 0 ? 'e-sobe' : 'e-desce'); }
+      if (M.textContent !== ms) { M.firstChild.textContent = ms; if (d) rola(M, d > 0 ? 'e-sobe' : 'e-desce'); }
+      S.textContent = h < 12 ? 'AM' : 'PM';
+      el.dataset.valor = String(h).padStart(2, '0') + ':' + ms;
+      el.setAttribute('aria-label', 'Hora: ' + el.dataset.valor);
+    };
+    const anda = d => { let t = (h * 60 + m + d * passoMin + 1440) % 1440; h = Math.floor(t / 60); m = t % 60; mostra(d); el.dispatchEvent(new CustomEvent('mudou', { detail: el.dataset.valor })); };
+    el.tabIndex = 0;
+    el.addEventListener('wheel', e => { e.preventDefault(); anda(e.deltaY < 0 ? 1 : -1); }, { passive: false });
+    el.addEventListener('keydown', e => { if (e.key === 'ArrowUp') { e.preventDefault(); anda(1); } if (e.key === 'ArrowDown') { e.preventDefault(); anda(-1); } });
+    let y0 = null;
+    el.addEventListener('pointerdown', e => { y0 = e.clientY; el.setPointerCapture(e.pointerId); });
+    el.addEventListener('pointermove', e => { if (y0 === null) return; const d = Math.trunc((y0 - e.clientY) / 12); if (d) { anda(d > 0 ? 1 : -1); y0 = e.clientY; } });
+    el.addEventListener('pointerup', () => { y0 = null; });
+    mostra(0);
+  };
+  // ---- dias da semana: cada um liga e desliga ----
+  EclipseUI.dias = el => el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; b.classList.toggle('e-on'); b.setAttribute('aria-pressed', b.classList.contains('e-on')); el.dispatchEvent(new CustomEvent('mudou', { detail: [...el.children].map(x => x.classList.contains('e-on')) })); });
+
+  // ---- pergunta do agente: o botão responde, e a caixa vira o recado ----
+  EclipseUI.pergunta = el => el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.parentElement.parentElement !== el || el.classList.contains('e-respondida')) return;
+    const p = el.querySelector(':scope > p'); el.classList.add('e-respondida');
+    p.innerHTML = (b.dataset.depois || (b.classList.contains('e-sim') ? 'Permitido. Ele continua.' : 'Negado. Ele segue sem isso.'));
+    el.dispatchEvent(new CustomEvent('respondeu', { detail: b.dataset.v || b.textContent }));
+  });
+  // ---- histórico: abre um por vez ----
+  EclipseUI.historico = el => el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || !b.parentElement || b.parentElement.parentElement !== el) return;
+    const d = b.parentElement, ab = !d.classList.contains('e-aberto');
+    el.querySelectorAll(':scope > div.e-aberto').forEach(x => x.classList.remove('e-aberto'));
+    d.classList.toggle('e-aberto', ab); b.setAttribute('aria-expanded', ab);
+  });
+  // ---- jeitos: escolher troca a frase de exemplo ----
+  EclipseUI.jeitos = el => {
+    const ex = el.nextElementSibling && el.nextElementSibling.matches('.e-exemplo') ? el.nextElementSibling.querySelector('p') : null;
+    el.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      el.querySelectorAll('button').forEach(x => { x.classList.toggle('e-on', x === b); x.setAttribute('aria-checked', x === b); });
+      if (ex && b.dataset.exemplo) { ex.textContent = b.dataset.exemplo; ex.classList.remove('e-troca'); void ex.offsetWidth; ex.classList.add('e-troca'); }
+      el.dispatchEvent(new CustomEvent('mudou', { detail: b.dataset.v || b.textContent }));
+    });
+  };
+  // ---- copiar: devolve true só quando copiou de verdade (http, permissão negada e navegador velho caem no plano B) ----
+  EclipseUI.copia = async texto => {
+    try { await navigator.clipboard.writeText(texto); return true; } catch {}
+    const t = document.createElement('textarea'); t.value = texto; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(t); t.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch {}
+    t.remove(); return ok;
+  };
+  // ---- toast: EclipseUI.toast('Salvo <b>agora</b>', 'Mostrar', () => …) ----
+  EclipseUI.toast = (html, botao, acao, ms = 4200) => {
+    let t = document.querySelector('.e-toast[data-e-sozinho]');
+    if (!t) { t = document.createElement('div'); t.className = 'e-toast'; t.dataset.eSozinho = ''; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.innerHTML = '<span></span>'; t.firstChild.innerHTML = html;
+    if (botao) { const b = document.createElement('button'); b.textContent = botao; b.onclick = () => { t.classList.remove('e-ve'); acao && acao(); }; t.appendChild(b); }
+    requestAnimationFrame(() => t.classList.add('e-ve')); EclipseUI.som && EclipseUI.som.toca('pop');
+    clearTimeout(t._tm); t._tm = setTimeout(() => t.classList.remove('e-ve'), ms);
+  };
+  // ---- fila: o × tira a mensagem ----
+  EclipseUI.fila = el => el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const s = b.parentElement; s.classList.add('e-saindo'); setTimeout(() => s.remove(), 300); });
+  // ---- solte aqui: liga quando um arquivo entra na área ----
+  EclipseUI.soltar = (area, aviso) => {
+    let n = 0;
+    area.addEventListener('dragenter', e => { e.preventDefault(); n++; aviso.classList.add('e-on'); });
+    area.addEventListener('dragover', e => { e.preventDefault(); aviso.classList.add('e-perto'); });
+    area.addEventListener('dragleave', () => { if (--n <= 0) { n = 0; aviso.classList.remove('e-on', 'e-perto'); } });
+    area.addEventListener('drop', e => { e.preventDefault(); n = 0; aviso.classList.remove('e-on', 'e-perto'); area.dispatchEvent(new CustomEvent('soltou', { detail: e.dataTransfer.files })); });
+  };
+  // ---- escolhas simples: membros (vários) e cores (uma) ----
+  EclipseUI.escolha = (el, varias) => el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.parentElement !== el) return;
+    if (varias) b.classList.toggle('e-on'); else el.querySelectorAll(':scope > button').forEach(x => x.classList.toggle('e-on', x === b));
+    el.dispatchEvent(new CustomEvent('mudou', { detail: [...el.querySelectorAll(':scope > .e-on')].map(x => x.dataset.v || x.textContent.trim()) }));
+  });
+  // ---- fala: o botão de ouvir lê a frase (voz do navegador) ----
+  EclipseUI.fala = el => { const b = el.querySelector('button'); if (!b) return; b.addEventListener('click', () => {
+    const s = window.speechSynthesis; if (!s) return; s.cancel();
+    const u = new SpeechSynthesisUtterance(el.querySelector('span').textContent); u.lang = document.documentElement.lang || 'pt-BR';
+    u.onend = u.onerror = () => el.classList.remove('e-falando'); el.classList.add('e-falando'); s.speak(u);
+  }); };
+
+  // ---- Dock: cresce perto do mouse; o clique faz pular e acende o ponto ----
+  EclipseUI.dock = (el, max = 1.55, alcance = 150) => {
+    const itens = [...el.querySelectorAll(':scope > button')];
+    let raf = 0, mx = null, base = null, x0 = 0;
+    // os centros de quando tudo está pequeno: medir de novo a cada quadro faria o Dock tremer
+    const mede = () => { x0 = 0; base = itens.map(b => { const r = b.getBoundingClientRect(); return r.left + r.width / 2; }); };
+    const desenha = () => { raf = 0; itens.forEach((b, i) => { let z = 1; if (mx !== null && base) { const d = Math.abs(mx - (x0 + base[i])); z = 1 + (max - 1) * Math.max(0, Math.cos(Math.min(1, d / alcance) * Math.PI / 2)); } b.style.setProperty('--e-z', z.toFixed(3)); }); };
+    el.addEventListener('pointerenter', () => { if (!base || mx === null) mede(); });
+    el.addEventListener('pointermove', e => { if (!base) mede(); mx = e.clientX; if (!raf) raf = requestAnimationFrame(desenha); });
+    el.addEventListener('pointerleave', () => { mx = null; base = null; if (!raf) raf = requestAnimationFrame(desenha); });
+    el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.parentElement !== el) return; if (!b.classList.contains('e-aberto')) { b.classList.remove('e-pulando'); void b.offsetWidth; b.classList.add('e-pulando'); setTimeout(() => { b.classList.remove('e-pulando'); b.classList.add('e-aberto'); }, 900); } else b.classList.remove('e-aberto'); });
+  };
+  // ---- Centro de Controle: os círculos e blocos ligam; as barras se arrastam ----
+  EclipseUI.centro = el => {
+    el.addEventListener('click', e => { const r = e.target.closest('.e-redondo, button.e-bloco:not(.e-grade-2)'); if (!r) return; r.classList.toggle('e-on'); r.setAttribute('aria-pressed', r.classList.contains('e-on')); });
+    el.querySelectorAll('.e-barra-cc').forEach(b => {
+      const larga = b.classList.contains('e-larga');
+      const poe = e => { const r = b.getBoundingClientRect(); const v = larga ? (e.clientX - r.left) / r.width : 1 - (e.clientY - r.top) / r.height; const p = Math.max(0, Math.min(1, v)); b.style.setProperty('--e-v', p * 100 + '%'); b.setAttribute('aria-valuenow', Math.round(p * 100)); b.dispatchEvent(new CustomEvent('mudou', { detail: p })); };
+      b.setAttribute('role', 'slider'); b.tabIndex = 0;
+      b.addEventListener('pointerdown', e => { b.setPointerCapture(e.pointerId); poe(e); b.onpointermove = poe; });
+      b.addEventListener('pointerup', () => { b.onpointermove = null; });
+      b.addEventListener('keydown', e => { const v = parseFloat(b.style.getPropertyValue('--e-v')) || 50; const d = { ArrowUp: 5, ArrowRight: 5, ArrowDown: -5, ArrowLeft: -5 }[e.key]; if (d) { e.preventDefault(); b.style.setProperty('--e-v', Math.max(0, Math.min(100, v + d)) + '%'); } });
+    });
+  };
+  // ---- portal: leva um elemento de um anel ao outro (uma cópia voa; o original fica) ----
+  EclipseUI.portal = (coisa, de, para) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve();
+    const r = coisa.getBoundingClientRect(), a = de.getBoundingClientRect(), b = para.getBoundingClientRect();
+    const c = coisa.cloneNode(true); Object.assign(c.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', margin: 0, zIndex: 999, pointerEvents: 'none' });
+    document.body.appendChild(c);
+    const ax = a.left + a.width / 2 - (r.left + r.width / 2), ay = a.top + a.height / 2 - (r.top + r.height / 2);
+    const bx = b.left + b.width / 2 - (r.left + r.width / 2), by = b.top + b.height / 2 - (r.top + r.height / 2);
+    de.classList.remove('e-engole'); void de.offsetWidth; de.classList.add('e-engole');
+    const ida = c.animate([{ transform: 'none', opacity: 1, filter: 'blur(0)' }, { transform: `translate(${ax}px,${ay}px) scale(.08) rotate(220deg)`, opacity: .2, filter: 'blur(4px)' }], { duration: 620, easing: 'cubic-bezier(.55,0,.75,.2)', fill: 'forwards' });
+    return ida.finished.then(() => {
+      para.classList.remove('e-engole'); void para.offsetWidth; para.classList.add('e-engole');
+      return c.animate([{ transform: `translate(${bx}px,${by}px) scale(.08) rotate(-200deg)`, opacity: .2, filter: 'blur(4px)' }, { transform: `translate(${bx}px,${by - r.height * .9}px) scale(1.06) rotate(-4deg)`, opacity: 1, filter: 'blur(0)', offset: .75 }, { transform: `translate(${bx}px,${by - r.height * .8}px) scale(1) rotate(0)`, opacity: 1, filter: 'blur(0)' }], { duration: 760, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'forwards' }).finished;
+    }).then(() => c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, delay: 700, fill: 'forwards' }).finished).then(() => c.remove());
+  };
+  // ---- Alt+Tab: setas, Tab ou o mouse andam com o anel ----
+  EclipseUI.alttab = el => {
+    const bs = () => [...el.querySelectorAll(':scope > button')];
+    const vai = b => { bs().forEach(x => x.classList.toggle('e-on', x === b)); el.dispatchEvent(new CustomEvent('mudou', { detail: b.textContent.trim() })); };
+    el.addEventListener('pointerover', e => { const b = e.target.closest('button'); if (b && b.parentElement === el) vai(b); });
+    el.addEventListener('keydown', e => { const l = bs(), i = l.findIndex(x => x.classList.contains('e-on')); const d = e.key === 'ArrowRight' || (e.key === 'Tab' && !e.shiftKey) ? 1 : e.key === 'ArrowLeft' || (e.key === 'Tab' && e.shiftKey) ? -1 : 0; if (d) { e.preventDefault(); const n = l[(i + d + l.length) % l.length]; vai(n); n.focus(); } });
+  };
+  // ---- bolha do timer: clique começa e pausa; o anel esvazia ----
+  EclipseUI.bolhaTempo = el => {
+    const total = +(el.dataset.segundos || 60); let resta = total, t = null, ult = 0;
+    const tx = el.querySelector('b') || el.appendChild(document.createElement('b'));
+    const mostra = () => { const s = Math.ceil(resta); tx.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); el.style.setProperty('--e-p', (resta / total).toFixed(4)); };
+    const passo = agora => { resta = Math.max(0, resta - (agora - ult) / 1000); ult = agora; mostra(); if (resta <= 0) { t = null; el.classList.add('e-fim'); el.dispatchEvent(new Event('acabou')); return; } t = requestAnimationFrame(passo); };
+    el.addEventListener('click', () => { if (t) { cancelAnimationFrame(t); t = null; el.classList.add('e-pausa'); return; } if (resta <= 0) { resta = total; el.classList.remove('e-fim'); } el.classList.remove('e-pausa'); ult = performance.now(); t = requestAnimationFrame(passo); });
+    mostra();
+  };
+  // ---- <eui-galaxia>: as notas como estrelas, ligadas; parada quando fora da tela ----
+  class EuiGalaxia extends HTMLElement {
+    connectedCallback() {
+      if (this._c) return;
+      const c = this._c = document.createElement('canvas'), dica = document.createElement('span'); this.append(c, dica);
+      const nomes = (this.getAttribute('nomes') || 'Cálculo,Derivadas,Prova,Ilha,Ayla,Vela,Dock,Vidro,Site,KERN,Cliente,TCC,Ideias,Canal,Nico,Música,Notas,Cérebro').split(',');
+      let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+      const n = +(this.getAttribute('quantas') || 46);
+      const P = [...Array(n)].map((_, i) => ({ a: rnd() * 6.283, r: .12 + Math.pow(rnd(), .7) * .4, v: (.00008 + rnd() * .00018) * (rnd() < .5 ? -1 : 1), t: i < nomes.length ? 1.9 + rnd() * 1.4 : .8 + rnd() * .9, nome: nomes[i] || '', f: rnd() * 6.283 }));
+      const L = []; P.forEach((p, i) => { for (let k = 0; k < 2; k++) { const j = Math.floor(rnd() * n); if (j !== i) L.push([i, j]); } });
+      const ctx = c.getContext('2d'); let w = 0, h = 0, dpr = 1, mx = -1e3, my = -1e3, raf = 0, vivo = false, t0 = performance.now();
+      const tam = () => { dpr = Math.min(2, devicePixelRatio || 1); w = this.clientWidth; h = this.clientHeight; c.width = w * dpr; c.height = h * dpr; };
+      const cor = getComputedStyle(this).getPropertyValue('--eui-destaque').trim() || '#3DDC97';
+      const quadro = agora => {
+        raf = 0; const dt = agora - t0; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+        const cx = w / 2, cy = h / 2;
+        const pos = P.map(p => { const a = p.a + p.v * dt; return [cx + Math.cos(a) * p.r * w * .92, cy + Math.sin(a) * p.r * h * 1.55]; });
+        let perto = -1, dmin = 26; pos.forEach((q, i) => { const d = Math.hypot(q[0] - mx, q[1] - my); if (d < dmin) { dmin = d; perto = i; } });
+        L.forEach(([i, j]) => { const on = i === perto || j === perto; ctx.strokeStyle = on ? cor : 'rgba(255,255,255,.07)'; ctx.globalAlpha = on ? .8 : 1; ctx.lineWidth = on ? 1.2 : 1; ctx.beginPath(); ctx.moveTo(...pos[i]); ctx.lineTo(...pos[j]); ctx.stroke(); });
+        ctx.globalAlpha = 1;
+        pos.forEach((q, i) => { const p = P[i], on = i === perto, br = .65 + .35 * Math.sin(dt * .002 + p.f); const r = p.t * (on ? 1.8 : 1);
+          const g = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], r * 5); g.addColorStop(0, on ? cor : `rgba(255,255,255,${.35 * br})`); g.addColorStop(1, 'transparent'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q[0], q[1], r * 5, 0, 6.283); ctx.fill();
+          ctx.fillStyle = on ? '#fff' : `rgba(245,245,247,${.55 + .45 * br})`; ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, 6.283); ctx.fill(); });
+        if (perto >= 0 && P[perto].nome) { dica.textContent = P[perto].nome; dica.style.left = pos[perto][0] + 'px'; dica.style.top = pos[perto][1] + 'px'; dica.style.opacity = 1; } else dica.style.opacity = 0;
+        if (vivo && !matchMedia('(prefers-reduced-motion: reduce)').matches) raf = requestAnimationFrame(quadro);
+      };
+      tam(); new ResizeObserver(() => { tam(); if (!raf) raf = requestAnimationFrame(quadro); }).observe(this);
+      new IntersectionObserver(es => { vivo = es[0].isIntersecting && !this.closest('.e-dorme'); if (vivo && !raf) raf = requestAnimationFrame(quadro); }).observe(this);
+      this.addEventListener('pointermove', e => { const r = this.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; if (!raf) raf = requestAnimationFrame(quadro); });
+      this.addEventListener('pointerleave', () => { mx = my = -1e3; });
+      raf = requestAnimationFrame(quadro);
+    }
+  }
+  if (!customElements.get('eui-galaxia')) customElements.define('eui-galaxia', EuiGalaxia);
+
+  // ======== 0.8: a lib vira produto ========
+  // ---- a lua olha: <eui-lua olha> segue o mouse com os olhos ----
+  (() => {
+    let px = innerWidth / 2, py = innerHeight / 2, pend = false;
+    const anda = () => {
+      pend = false;
+      document.querySelectorAll('eui-lua[olha]').forEach(l => {
+        const r = l.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+        const dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height / 2), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 420);
+        l.style.setProperty('--e-ox', (dx / d * k).toFixed(3)); l.style.setProperty('--e-oy', (dy / d * k).toFixed(3));
+      });
+    };
+    addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; if (!pend) { pend = true; requestAnimationFrame(anda); } }, { passive: true });
+  })();
+
+  // ---- tema: troca claro/escuro abrindo em círculo de onde foi o clique ----
+  // EclipseUI.tema(evento) ou EclipseUI.tema(null, 'claro')
+  EclipseUI.tema = (ev, qual) => {
+    const r = document.documentElement, novo = qual || (r.dataset.eui === 'claro' ? 'escuro' : 'claro');
+    const troca = () => { r.dataset.eui = novo; };
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { troca(); return novo; }
+    const x = ev ? ev.clientX : innerWidth - 40, y = ev ? ev.clientY : 40, raio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    r.classList.add('e-trocando-tema');
+    const vt = document.startViewTransition(troca);
+    vt.ready.then(() => r.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${raio}px at ${x}px ${y}px)`] }, { duration: 650, easing: 'cubic-bezier(.16,1,.3,1)', pseudoElement: '::view-transition-new(root)' }));
+    vt.finished.finally(() => r.classList.remove('e-trocando-tema'));
+    return novo;
+  };
+
+  // ---- código colorido: EclipseUI.colore(texto) devolve as linhas para um <pre class="e-codigo"> ----
+  EclipseUI.colore = texto => {
+    const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const linha = l => {
+      let o = '', i = 0;
+      const re = /(<!--.*?-->|\/\/.*$)|(<\/?[a-zA-Z][\w-]*|\/?>)|("[^"]*"|'[^']*'|`[^`]*`)|(\b(?:const|let|var|new|return|await|async|function|if|else|for|of|import|from|=>)\b)|(\b\d+(?:\.\d+)?\b)|([\w-]+(?==))/g;
+      let m;
+      while ((m = re.exec(l))) {
+        o += esc(l.slice(i, m.index));
+        const [t] = m, c = m[1] ? 'c' : m[2] ? 't' : m[3] ? 's' : m[4] ? 'k' : m[5] ? 'n' : 'a';
+        o += `<i class="${c}">${esc(t)}</i>`; i = m.index + t.length;
+      }
+      return `<span>${o + esc(l.slice(i))}</span>`;
+    };
+    return texto.split('\n').map(linha).join('');
+  };
+
+  // ---- comandos (⌘K): EclipseUI.comandos([{ nome, grupo, palavras, acao, cor, icone, dica }]) ----
+  EclipseUI.comandos = (itens, { tecla = 'k', dica = 'Procurar' } = {}) => {
+    const d = document.createElement('dialog'); d.className = 'e-comandos';
+    d.innerHTML = `<div class="e-busca e-janela" data-e-sozinho><label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input placeholder="${dica}" aria-label="${dica}"><kbd class="e-tecla">Esc</kbd></label><div class="e-resultados" role="listbox"></div><p class="e-comandos-nada">Nada com esse nome.</p></div>`;
+    document.body.appendChild(d);
+    const inp = d.querySelector('input'), res = d.querySelector('.e-resultados');
+    const tira = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    let grupo = null;
+    itens.forEach((it, n) => {
+      if (it.grupo && it.grupo !== grupo) { grupo = it.grupo; const p = document.createElement('p'); p.className = 'e-rotulo'; p.textContent = grupo; p.dataset.grupo = grupo; res.appendChild(p); }
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'option'); b.dataset.n = n; b.dataset.grupo = it.grupo || '';
+      if (it.cor) b.style.setProperty('--e-cor', it.cor);
+      b.innerHTML = `<span>${it.icone || ''}</span><span></span>${it.dica ? '<small></small>' : ''}`;
+      b.children[1].textContent = it.nome; if (it.dica) b.querySelector('small').textContent = it.dica;
+      b._chave = tira(it.nome + ' ' + (it.palavras || '') + ' ' + (it.grupo || ''));
+      b.onclick = () => { fecha(); it.acao && it.acao(it); };
+      res.appendChild(b);
+    });
+    const bts = [...res.querySelectorAll('button')];
+    let sel = 0;
+    const visiveis = () => bts.filter(b => !b.hidden);
+    const marca = i => { const v = visiveis(); v.forEach(b => b.classList.remove('e-on')); if (!v.length) return; sel = (i + v.length) % v.length; v[sel].classList.add('e-on'); v[sel].scrollIntoView({ block: 'nearest' }); };
+    const filtra = () => {
+      const q = tira(inp.value).trim().split(/\s+/).filter(Boolean);
+      bts.forEach(b => b.hidden = !q.every(w => b._chave.includes(w)));
+      res.querySelectorAll('p[data-grupo]').forEach(p => p.hidden = !bts.some(b => !b.hidden && b.dataset.grupo === p.dataset.grupo));
+      d.classList.toggle('e-vazia', !visiveis().length);
+      marca(0);
+    };
+    inp.addEventListener('input', filtra);
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); marca(sel + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); marca(sel - 1); }
+      else if (e.key === 'Enter') { e.preventDefault(); const b = visiveis()[sel]; b && b.click(); }
+    });
+    const abre = () => { if (d.open) return; inp.value = ''; filtra(); d.showModal(); requestAnimationFrame(() => d.classList.add('e-ve')); inp.focus(); };
+    const fecha = () => { d.classList.remove('e-ve'); setTimeout(() => d.open && d.close(), 220); };
+    d.addEventListener('cancel', e => { e.preventDefault(); fecha(); });
+    d.addEventListener('pointerdown', e => { if (e.target === d) fecha(); });
+    document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === tecla) { e.preventDefault(); d.open ? fecha() : abre(); } });
+    return { abrir: abre, fechar: fecha, el: d };
+  };
+
+  // ---- índice: <nav class="e-indice"><a href="#x">…</a></nav>, a marca segue a seção que está na tela ----
+  EclipseUI.indice = nav => {
+    const as = [...nav.querySelectorAll('a[href^="#"]')];
+    let m = nav.querySelector('.e-marca-indice'); if (!m) { m = document.createElement('span'); m.className = 'e-marca-indice'; nav.prepend(m); }
+    const liga = a => { as.forEach(x => x.classList.toggle('e-on', x === a)); if (!a) { m.style.opacity = 0; return; } m.style.opacity = 1; m.style.transform = `translateY(${a.offsetTop}px)`; m.style.height = a.offsetHeight + 'px'; };
+    const alvos = as.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const olha = () => {
+      const meio = innerHeight * .35; let atual = null;
+      alvos.forEach((s, i) => { const r = s.getBoundingClientRect(); if (r.top <= meio && r.bottom > meio) atual = as[i]; });
+      liga(atual); nav.classList.toggle('e-ve', !!atual || scrollY > innerHeight * .6);
+    };
+    let pend = false;
+    addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(() => { pend = false; olha(); }); } }, { passive: true });
+    addEventListener('resize', olha); olha();
+  };
+
+  // ---- som: desligado até alguém ligar; tudo feito na hora pelo navegador (nada baixado) ----
+  // EclipseUI.som.ligar(true) · EclipseUI.som.toca('clique' | 'certo' | 'erro' | 'tique' | 'pop' | 'sopro' | 'brilho')
+  EclipseUI.som = (() => {
+    let ctx = null, ligado = false;
+    try { ligado = localStorage.getItem('eui-som') === '1'; } catch {}
+    const ac = () => { if (!ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ctx = new C(); } if (ctx.state === 'suspended') ctx.resume(); return ctx; };
+    const tom = (f, d, tipo = 'sine', g = .08, f2) => {
+      const c = ac(); if (!c) return; const t = c.currentTime, o = c.createOscillator(), v = c.createGain();
+      o.type = tipo; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+      v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + .006); v.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(v).connect(c.destination); o.start(t); o.stop(t + d + .02);
+    };
+    const ruido = (d, g = .05, de = 600, ate = 3000) => {
+      const c = ac(); if (!c) return; const t = c.currentTime, n = Math.floor(c.sampleRate * d), b = c.createBuffer(1, n, c.sampleRate), x = b.getChannelData(0);
+      for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n);
+      const s = c.createBufferSource(), f = c.createBiquadFilter(), v = c.createGain(); s.buffer = b; f.type = 'bandpass'; f.Q.value = .8;
+      f.frequency.setValueAtTime(de, t); f.frequency.exponentialRampToValueAtTime(ate, t + d); v.gain.value = g;
+      s.connect(f).connect(v).connect(c.destination); s.start(t);
+    };
+    const sons = {
+      clique: () => tom(2400, .035, 'triangle', .05),
+      tique: () => tom(3200, .03, 'sine', .035),
+      pop: () => tom(520, .14, 'sine', .09, 900),
+      certo: () => { tom(988, .25, 'sine', .06); setTimeout(() => tom(1319, .32, 'sine', .05), 90); },
+      erro: () => tom(220, .22, 'triangle', .07, 150),
+      sopro: () => ruido(.35, .05),
+      brilho: () => [1568, 2093, 2637].forEach((f, i) => setTimeout(() => tom(f, .5, 'sine', .03), i * 60))
+    };
+    const toca = nome => { if (ligado && sons[nome]) try { sons[nome](); } catch {} };
+    // as peças falam sozinhas quando o som está ligado
+    document.addEventListener('click', e => {
+      if (!ligado || !e.target.closest) return;
+      if (e.target.closest('.e-bt,.e-ic,.e-chip,.e-seletor>button,.e-abas button,.e-dock>button,.e-resultados>button')) toca('clique');
+    }, true);
+    document.addEventListener('change', e => { if (ligado && e.target.matches && e.target.matches('.e-interruptor input,.e-marca input')) toca('tique'); }, true);
+    return {
+      toca, get ligado() { return ligado; },
+      ligar(v = true) { ligado = !!v; try { localStorage.setItem('eui-som', ligado ? '1' : '0'); } catch {} if (ligado) { ac(); toca('pop'); } document.dispatchEvent(new CustomEvent('eui-som', { detail: ligado })); return ligado; }
+    };
+  })();
+
+  window.EclipseUI = EclipseUI;
+  const comecar = () => {
+    document.querySelectorAll('.e-seletor').forEach(EclipseUI.seletor);
+    document.querySelectorAll('.e-menu[popover][id]').forEach(EclipseUI.menu);
+    document.querySelectorAll('.e-deslizante').forEach(EclipseUI.deslizante);
+    document.querySelectorAll('.e-ilha').forEach(EclipseUI.ilha);
+    document.querySelectorAll('.e-abas').forEach(EclipseUI.abas);
+    document.querySelectorAll('.e-numero').forEach(EclipseUI.numero);
+    document.querySelectorAll('.e-soltar').forEach(EclipseUI.soltar);
+    document.querySelectorAll('.e-busca:not([data-e-sozinho])').forEach(EclipseUI.busca);
+    document.querySelectorAll('.e-pronto').forEach(EclipseUI.pronto);
+    document.querySelectorAll('.e-segurar').forEach(b => EclipseUI.segurar(b));
+    document.querySelectorAll('.e-kanban').forEach(EclipseUI.kanban);
+    document.querySelectorAll('.e-gaveta[id]').forEach(EclipseUI.gaveta);
+    document.querySelectorAll('.e-seletor2d').forEach(EclipseUI.seletor2d);
+    document.querySelectorAll('.e-docs').forEach(EclipseUI.docs);
+    document.querySelectorAll('.e-carrossel').forEach(c => EclipseUI.carrossel(c));
+    document.querySelectorAll('.e-calc').forEach(EclipseUI.calculadora);
+    document.querySelectorAll('[data-e-deslize], .e-menu, .e-resultados, .e-avisos-lista').forEach(el => EclipseUI.deslize(el));
+    document.querySelectorAll('[data-e-estados]').forEach(EclipseUI.botao);
+    document.querySelectorAll('.e-permissoes').forEach(EclipseUI.permissoes);
+    document.querySelectorAll('.e-hora').forEach(EclipseUI.hora);
+    document.querySelectorAll('.e-dias').forEach(EclipseUI.dias);
+    document.querySelectorAll('.e-pergunta').forEach(EclipseUI.pergunta);
+    document.querySelectorAll('.e-historico').forEach(EclipseUI.historico);
+    document.querySelectorAll('.e-jeitos').forEach(EclipseUI.jeitos);
+    document.querySelectorAll('.e-fila').forEach(EclipseUI.fila);
+    document.querySelectorAll('.e-membros').forEach(el => EclipseUI.escolha(el, true));
+    document.querySelectorAll('.e-cores').forEach(el => EclipseUI.escolha(el, false));
+    document.querySelectorAll('.e-fala').forEach(EclipseUI.fala);
+    document.querySelectorAll('.e-dock').forEach(el => EclipseUI.dock(el));
+    document.querySelectorAll('.e-centro').forEach(EclipseUI.centro);
+    document.querySelectorAll('.e-alttab').forEach(EclipseUI.alttab);
+    document.querySelectorAll('.e-bolha-tempo').forEach(EclipseUI.bolhaTempo);
+    document.querySelectorAll('.e-indice').forEach(EclipseUI.indice);
+    document.querySelectorAll('[data-e-tema]').forEach(b => b.addEventListener('click', e => EclipseUI.tema(e)));
+    // botão só de ícone com dica e sem nome: a dica vira o nome para o leitor de tela
+    document.querySelectorAll('button[data-e-dica]:not([aria-label]):not([aria-labelledby])').forEach(b => { if (!b.textContent.trim()) b.setAttribute('aria-label', b.dataset.eDica); });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', comecar); else comecar();
+})();
