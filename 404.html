@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR" data-eui="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Não achei · Eclipse UI</title>
+<script>
+  // no GitHub Pages a 404 abre em qualquer pasta: a base aponta para a raiz do site (o nome do repositório)
+  if (location.hostname.endsWith('github.io')) { const raiz = location.pathname.split('/').filter(Boolean)[0]; if (raiz) document.write('<base href="/' + raiz + '/">'); }
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="eclipse-ui.css">
+<style>
+  html { background: #04060E; color: var(--eui-tinta); }
+  body { margin: 0; font: 15px/1.5 var(--eui-fonte); }
+  .ceu { min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 32px; --e-lua-x: 50%; --e-lua-y: 24%; }
+  .ceu > div { display: grid; justify-items: center; gap: 14px; margin-top: 18vh; }
+  h1 { margin: 0; color: #fff; font: 700 clamp(40px, 7vw, 72px)/.95 var(--eui-fonte-titulo); letter-spacing: -.04em; }
+  p { margin: 0; color: rgba(255,255,255,.75); max-width: 34ch; }
+  .acoes { display: flex; gap: 8px; margin-top: 8px; }
+  [data-eui="claro"] h1 { color: var(--eui-tinta); } [data-eui="claro"] p { color: var(--eui-tinta-2); }
+</style>
+</head>
+<body>
+<main class="ceu e-noite">
+  <div>
+    <eui-lua tamanho="84" humor="pensa"></eui-lua>
+    <h1>Essa página sumiu no eclipse.</h1>
+    <p>O endereço não existe. As cem peças continuam no mesmo lugar.</p>
+    <div class="acoes"><a class="e-bt e-destaque" id="inicio" href="./">Ver as peças</a><a class="e-bt e-sec" id="vidro" href="vidro.html">A lente</a></div>
+  </div>
+</main>
+<script src="eclipse-ui.js"></script>
+</body>
+</html>

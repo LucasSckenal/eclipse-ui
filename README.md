@@ -196,6 +196,19 @@ Vidro que entorta o que está atrás na borda, como uma lente. No Chrome a refra
 
 A página [vidro.html](vidro.html) mostra a lente sobre fotos (ou uma foto sua, que não sai do computador), com os ajustes ao vivo e o código para copiar.
 
+## O site (GitHub Pages)
+
+Tudo pronto para publicar, nada publicado ainda. O workflow `.github/workflows/pages.yml` roda `node site.mjs`, que monta `_site/` só com o que o site usa (as páginas, a lib, os modelos, os vídeos das peças, o favicon da lua e a imagem de compartilhamento, cerca de 5 MB) e publica no Pages a cada push.
+
+Para pôr no ar:
+
+1. Crie um repositório público `eclipse-ui` no GitHub.
+2. Ligue e mande: `git remote add origin https://github.com/SEU-USUARIO/eclipse-ui.git` e `git push -u origin master`.
+3. No repositório: Settings > Pages > Source: GitHub Actions.
+4. Em Actions, o "Site" roda; o endereço fica `https://SEU-USUARIO.github.io/eclipse-ui/`.
+
+Para ver como vai ficar antes: `node site.mjs` e sirva a pasta `_site` (um servidor simples, como `python -m http.server`).
+
 ## Com npm e TypeScript
 
 O pacote já está pronto (`package.json` com `exports`, `style` e `types`), mas ainda não foi publicado. Quando for:

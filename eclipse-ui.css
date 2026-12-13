@@ -1624,3 +1624,4 @@ eui-lua[olha] .e-lua-olho{translate:calc(var(--e-ox,0) * var(--t,40px) * .07) ca
 [data-eui="claro"] .e-noite{background:radial-gradient(120% 90% at var(--e-lua-x) var(--e-lua-y),#FFF4E2 0%,#FBD9C4 26%,#C9D9F2 62%,#EEF2F9 100%)}
 [data-eui="claro"] .e-noite::before{opacity:.25;filter:invert(1)}
 [data-eui="claro"] .e-noite::after{background:radial-gradient(circle,#FDFDFE 0 46%,#E8EAF1 47%,rgba(255,226,190,.7) 52%,rgba(255,200,160,.25) 62%,transparent 72%);box-shadow:0 0 90px 30px rgba(255,210,170,.35)}
+a.e-bt{text-decoration:none}
