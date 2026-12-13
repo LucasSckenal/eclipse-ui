@@ -51,6 +51,24 @@ CSS puro, mais um elemento para a lua. Sem framework, sem build.
 | Órbita | `<eui-orbita valores="0.3,0.7,1"></eui-orbita>`: um anel por tarefa, a lua no meio |
 | Onda | `<eui-onda barras="48" vivo></eui-onda>` (ou `valores="…"` para o desenho de um áudio) |
 
+### Da Ilha
+
+| Peça | Como |
+| --- | --- |
+| Brilho | `<span class="e-brilho">Pensando…</span>`: o texto de quem está pensando |
+| Conversa | `<div class="e-conversa"><p class="e-eu">…</p><div class="e-ela e-com-lua"><eui-lua></eui-lua>…</div></div>` |
+| Escrever | `<form class="e-escrever"><textarea rows="1"></textarea><button>↑</button></form>`: cresce com o texto |
+| Plano | `<div class="e-plano"><header>Plano <span>1 de 3</span></header><ol class="e-passos">…</ol></div>` |
+| Busca | `<div class="e-busca e-janela"><label><input></label><div class="e-resultados"><button>…</button></div></div>`: filtra, ↑ ↓ e Enter |
+| Trilho | `<nav class="e-trilho"><button class="e-on" data-e-nome="Início">…</button></nav>`: o nome aparece ao lado |
+| Vidro | `<div class="e-barra e-vidro">…</div>`: a barra flutuante de vidro |
+| Gravar | `<button class="e-gravar"></button>` e `<span class="e-gravando">0:12<button></button></span>` |
+| Linha do tempo | `<eui-tempo pedacos="0,6;9,14;16,22"></eui-tempo>`: arraste a agulha; eventos `mudou` e `escolheu` |
+| Atalhos | `<ul class="e-atalhos"><li><span>ícone</span>Girar<kbd class="e-tecla">G</kbd></li></ul>` |
+| Camada | `<button class="e-camada e-on"><i style="--e-p:.6"></i>Linha<span class="e-olho"></span></button>` |
+| Novidade | `<div class="e-novidade" style="--e-cor:#3A6FE0"><span class="e-icone">…</span><span><b>Título</b><span>Frase</span></span></div>` |
+| Alça | `<button class="e-alca"></button>`: a pílula de cima das janelas |
+
 A lua é o eclipse: `sombra` vai de 0 (coberta) a 1 (cheia), então ela também serve de andamento.
 `humor="pensa"` faz o eclipse passar sem parar (carregando); `humor="feliz"` fecha os olhos num sorriso; `humor="dorme"` respira devagar.
 

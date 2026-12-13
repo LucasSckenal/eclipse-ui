@@ -12,6 +12,8 @@
  * <eui-anel valor="0.6" texto="60%">   <eui-digitos valor="12:04">   <eui-orbita valores="0.3,0.7,1">
  * <eui-onda barras="48" vivo>   <eui-gota> (o + que pinga as ações)
  * EclipseUI.abas(el) · EclipseUI.numero(el) · EclipseUI.soltar(el)  (todos ligam sozinhos ao carregar)
+ * EclipseUI.busca(el)            a paleta: filtra enquanto digita, ↑ ↓ e Enter (evento "escolheu")
+ * <eui-tempo duracao="20" pedacos="0,6;9,14;16,20">   a linha do tempo em pedaços, com a agulha
  */
 (() => {
   class EuiLua extends HTMLElement {
@@ -283,6 +285,54 @@
   }
   if (!customElements.get('eui-gota')) customElements.define('eui-gota', EuiGota);
 
+  // ---- a paleta de busca: filtra os resultados, ↑ ↓ andam, Enter escolhe ----
+  EclipseUI.busca = el => {
+    const inp = el.querySelector('input'), bts = [...el.querySelectorAll('.e-resultados > button')];
+    const sem = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    let cur = 0;
+    const vis = () => bts.filter(b => !b.hidden);
+    const marca = () => { const v = vis(); cur = Math.max(0, Math.min(v.length - 1, cur)); bts.forEach(b => b.classList.toggle('e-on', b === v[cur])); };
+    inp.addEventListener('input', () => { const q = sem(inp.value.trim()); bts.forEach(b => b.hidden = !!q && !sem(b.textContent + ' ' + (b.dataset.palavras || '')).includes(q)); cur = 0; marca(); });
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); cur += e.key === 'ArrowDown' ? 1 : -1; marca(); const v = vis()[cur]; v && v.scrollIntoView({ block: 'nearest' }); }
+      else if (e.key === 'Enter') { const v = vis()[cur]; if (v) v.click(); }
+    });
+    bts.forEach(b => { b.addEventListener('click', () => el.dispatchEvent(new CustomEvent('escolheu', { detail: b.textContent.trim() }))); b.addEventListener('mouseenter', () => { cur = vis().indexOf(b); marca(); }); });
+    marca();
+  };
+
+  // ---- a linha do tempo em pedaços: a onda dentro de cada um, clicar escolhe e leva a agulha ----
+  class EuiTempo extends HTMLElement {
+    static get observedAttributes() { return ['pedacos', 'duracao', 'posicao']; }
+    connectedCallback() {
+      if (!this._pronta) {
+        this._pronta = true; this.tabIndex = 0; this.setAttribute('role', 'slider');
+        this.addEventListener('pointerdown', e => { this.setPointerCapture(e.pointerId); this.leva(e); this._pega = true; });
+        this.addEventListener('pointermove', e => { if (this._pega) this.leva(e); });
+        this.addEventListener('pointerup', () => { this._pega = false; });
+        this.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); this.posicao = this.posicao + (e.key === 'ArrowRight' ? .5 : -.5); } });
+      }
+      this.monta();
+    }
+    attributeChangedCallback(n) { if (!this.isConnected) return; if (n === 'posicao') this.agulha(); else this.monta(); }
+    get pedacos() { return (this.getAttribute('pedacos') || '0,10').split(';').map(p => p.split(',').map(Number)).filter(p => p.length === 2 && p[1] > p[0]); }
+    get duracao() { return this.pedacos.reduce((t, [a, b]) => t + b - a, 0) || 1; }
+    get posicao() { return parseFloat(this.getAttribute('posicao')) || 0; }
+    set posicao(v) { this.setAttribute('posicao', Math.max(0, Math.min(this.duracao, v)).toFixed(2)); this.dispatchEvent(new CustomEvent('mudou', { detail: this.posicao })); }
+    monta() {
+      const ps = this.pedacos, T = this.duracao;
+      const onda = (a, n) => Array.from({ length: n }, (_, i) => { const t = a + i * 0.25; return Math.max(.12, Math.abs(Math.sin(t * 1.7) * Math.cos(t * .6))); });
+      this.innerHTML = '<div class="e-pedacos">' + ps.map(([a, b], i) => `<div class="e-pedaco" data-i="${i}" style="flex:${b - a} 1 0">` + onda(a, Math.max(2, Math.round((b - a) / T * 120))).map(h => `<u style="height:${Math.round(h * 30)}px"></u>`).join('') + '</div>').join('') + '</div><span class="e-agulha"></span>';
+      this.agulha();
+    }
+    agulha() { const T = this.duracao, a = this.querySelector('.e-agulha'); if (a) a.style.left = (this.posicao / T * 100) + '%'; this.setAttribute('aria-valuenow', this.posicao); this.setAttribute('aria-valuemax', T); }
+    leva(e) {
+      const r = this.getBoundingClientRect(); this.posicao = (e.clientX - r.left) / r.width * this.duracao;
+      const p = e.target.closest('.e-pedaco'); if (p) { this.querySelectorAll('.e-pedaco').forEach(x => x.classList.toggle('e-on', x === p)); this.dispatchEvent(new CustomEvent('escolheu', { detail: +p.dataset.i })); }
+    }
+  }
+  if (!customElements.get('eui-tempo')) customElements.define('eui-tempo', EuiTempo);
+
   window.EclipseUI = EclipseUI;
   const comecar = () => {
     document.querySelectorAll('.e-seletor').forEach(EclipseUI.seletor);
@@ -292,6 +342,7 @@
     document.querySelectorAll('.e-abas').forEach(EclipseUI.abas);
     document.querySelectorAll('.e-numero').forEach(EclipseUI.numero);
     document.querySelectorAll('.e-soltar').forEach(EclipseUI.soltar);
+    document.querySelectorAll('.e-busca').forEach(EclipseUI.busca);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', comecar); else comecar();
 })();

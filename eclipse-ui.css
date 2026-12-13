@@ -321,6 +321,110 @@ eui-orbita>eui-lua{position:absolute;left:50%;top:50%;transform:translate(-50%,-
 eui-onda{display:flex;align-items:center;gap:2px;height:var(--t,40px)}
 eui-onda>i{flex:1;min-width:2px;border-radius:2px;background:var(--eui-tinta-2);transition:height .18s ease}
 
+/* ======================================================================= as peças que vieram da Ilha */
+
+/* ---- texto que brilha (quem está pensando): <span class="e-brilho">Pensando…</span> ---- */
+.e-brilho{background:linear-gradient(90deg,var(--eui-tinta-3) 30%,var(--eui-tinta) 50%,var(--eui-tinta-3) 70%) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:e-brilho-texto 2s linear infinite}
+@keyframes e-brilho-texto{to{background-position:-200% 0}}
+
+/* ---- conversa: <div class="e-conversa"><p class="e-eu">…</p><p class="e-ela">…</p></div> ---- */
+.e-conversa{display:flex;flex-direction:column;gap:10px;font:14.5px/1.5 var(--eui-fonte)}
+.e-conversa>.e-eu{align-self:flex-end;max-width:78%;margin:0;padding:9px 14px;border-radius:18px 18px 6px 18px;background:var(--eui-elevado);color:var(--eui-tinta);animation:e-nasce .45s var(--eui-curva) both}
+.e-conversa>.e-ela{align-self:flex-start;max-width:86%;margin:0;color:var(--eui-tinta);animation:e-nasce .45s var(--eui-curva) both}
+.e-conversa>.e-ela.e-com-lua{display:flex;gap:10px;align-items:flex-start}
+.e-conversa>.e-ela.e-com-lua>eui-lua{--t:24px;margin-top:1px}
+
+/* ---- escrever: <form class="e-escrever"><textarea rows="1"></textarea><button>↑</button></form> ---- */
+.e-escrever{display:flex;align-items:flex-end;gap:8px;padding:8px 8px 8px 16px;border-radius:22px;background:var(--eui-elevado);box-shadow:inset 0 0 0 1px var(--eui-fio);transition:box-shadow var(--eui-tempo-toque)}
+.e-escrever:focus-within{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--eui-tinta) 30%,transparent)}
+.e-escrever>textarea{flex:1;min-height:28px;max-height:160px;padding:4px 0;border:0;background:none;color:var(--eui-tinta);font:14.5px/1.45 var(--eui-fonte);resize:none;outline:0;field-sizing:content}
+.e-escrever>textarea::placeholder{color:var(--eui-tinta-3)}
+.e-escrever>button{width:32px;height:32px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:var(--eui-tinta);color:var(--eui-janela);cursor:pointer;transition:transform var(--eui-tempo-troca) var(--eui-mola),opacity var(--eui-tempo-toque)}
+.e-escrever>button:active{transform:scale(.88)}
+.e-escrever:has(textarea:placeholder-shown)>button{opacity:.3}
+
+/* ---- plano: <div class="e-plano"><header>Plano <span>2 de 4</span></header><ol class="e-passos">…</ol></div> ---- */
+.e-plano{padding:6px 6px 4px;border-radius:16px;background:color-mix(in srgb,var(--eui-janela) 72%,transparent);box-shadow:inset 0 0 0 1px var(--eui-fio)}
+.e-plano>header{display:flex;justify-content:space-between;padding:8px 12px;color:var(--eui-tinta);font:600 13px var(--eui-fonte)}
+.e-plano>header>span{color:var(--eui-tinta-2);font-weight:400;font-variant-numeric:tabular-nums}
+.e-plano>.e-passos>li{padding:0 8px;height:38px;border-radius:10px}
+.e-plano>.e-passos>li[data-estado="agora"]{background:var(--eui-toque)}
+
+/* ---- trilho: <nav class="e-trilho"><button data-e-nome="Início" class="e-on">…</button></nav> (o nome aparece ao lado) ---- */
+.e-trilho{display:inline-flex;flex-direction:column;gap:4px;padding:8px;border-radius:20px;background:color-mix(in srgb,var(--eui-janela) 80%,transparent);box-shadow:inset 0 0 0 1px var(--eui-fio)}
+.e-trilho>button{position:relative;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:12px;background:none;color:var(--eui-tinta-2);cursor:pointer;transition:background var(--eui-tempo-toque),color var(--eui-tempo-toque)}
+.e-trilho>button:hover{background:var(--eui-toque);color:var(--eui-tinta)}
+.e-trilho>button.e-on{color:var(--eui-tinta);background:var(--eui-toque)}
+.e-trilho>button.e-on::before{content:"";position:absolute;left:-4px;top:13px;bottom:13px;width:3px;border-radius:2px;background:var(--eui-tinta)}
+.e-trilho>button[data-e-nome]::after{content:attr(data-e-nome);position:absolute;left:calc(100% + 12px);top:50%;padding:5px 10px;border-radius:9px;background:var(--eui-tinta);color:var(--eui-janela);font:600 12px var(--eui-fonte);white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-6px,-50%) scale(.95);transition:opacity var(--eui-tempo-toque),transform var(--eui-tempo-troca) var(--eui-mola)}
+.e-trilho>button[data-e-nome]:hover::after,.e-trilho>button[data-e-nome]:focus-visible::after{opacity:1;transform:translate(0,-50%)}
+.e-trilho>button:focus-visible{outline:2px solid var(--eui-tinta);outline-offset:2px}
+
+/* ---- vidro: uma barra flutuante de vidro escuro (a barra de baixo do Spatial) ---- */
+.e-vidro{background:color-mix(in srgb,var(--eui-janela) 58%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--eui-tinta) 12%,transparent),inset 0 1px 0 color-mix(in srgb,#fff 10%,transparent),0 18px 40px -18px rgba(0,0,0,.7)}
+.e-barra{display:inline-flex;align-items:center;gap:6px;padding:6px;border-radius:999px}
+.e-barra>.e-bt{height:44px;min-width:44px}
+
+/* ---- gravar: <button class="e-gravar"></button> e a pílula "gravando" ---- */
+.e-gravar{width:52px;height:52px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:none;cursor:pointer}
+.e-gravar::before{content:"";width:30px;height:30px;border-radius:50%;background:var(--eui-perigo);box-shadow:0 0 0 4px var(--eui-janela),0 0 0 6px color-mix(in srgb,var(--eui-tinta) 75%,transparent);transition:transform var(--eui-tempo-troca) var(--eui-mola),border-radius var(--eui-tempo-troca) var(--eui-curva),width var(--eui-tempo-troca),height var(--eui-tempo-troca)}
+.e-gravar:hover::before{transform:scale(1.07)}
+.e-gravar.e-on::before{width:20px;height:20px;border-radius:6px}
+.e-gravando{display:inline-flex;align-items:center;gap:12px;height:40px;padding:0 6px 0 16px;border-radius:999px;background:#000;color:#F5F5F7;font:600 14px var(--eui-fonte);font-variant-numeric:tabular-nums}
+.e-gravando::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--eui-perigo);animation:e-rec 1.6s ease-in-out infinite}
+.e-gravando>button{width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:50%;background:#2C2C2E;cursor:pointer}
+.e-gravando>button::before{content:"";width:10px;height:10px;border-radius:2.5px;background:#F5F5F7}
+@keyframes e-rec{50%{opacity:.35}}
+
+/* ---- camada: <button class="e-camada e-on"><i style="--e-p:.6"></i>Linha<span class="e-olho"></span></button> ---- */
+.e-camada{display:flex;align-items:center;gap:13px;width:100%;height:46px;padding:0 6px;border:0;border-top:1px solid var(--eui-fio);background:none;color:var(--eui-tinta-3);font:14px var(--eui-fonte);text-align:left;cursor:pointer;transition:color .3s}
+.e-camada.e-on{color:var(--eui-tinta)}
+.e-camada>i{position:relative;width:22px;height:4px;flex:none;border-radius:2px;background:var(--eui-toque);overflow:hidden}
+.e-camada>i::after{content:"";position:absolute;inset:0;background:currentColor;transform-origin:0 50%;transform:scaleX(var(--e-p,0));transition:transform .4s var(--eui-curva)}
+.e-camada>.e-olho{margin-left:auto;width:16px;height:10px;border-radius:50%/60%;box-shadow:inset 0 0 0 1.5px currentColor;position:relative;opacity:.6}
+.e-camada>.e-olho::after{content:"";position:absolute;left:5px;top:2.5px;width:5px;height:5px;border-radius:50%;background:currentColor}
+.e-camada.e-escondida>.e-olho{opacity:.25}
+
+/* ---- atalhos: <ul class="e-atalhos"><li><span>ícone</span>Girar<kbd class="e-tecla">G</kbd></li></ul> ---- */
+.e-atalhos{margin:0;padding:0;list-style:none;display:grid;gap:2px}
+.e-atalhos>li{display:flex;align-items:center;gap:11px;height:32px;color:var(--eui-tinta-2);font:13px var(--eui-fonte)}
+.e-atalhos>li>:first-child{width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:var(--eui-toque);color:var(--eui-tinta)}
+.e-atalhos>li>:last-child{margin-left:auto}
+
+/* ---- novidade: o quadrado de cor com o ícone, o título e uma frase ---- */
+.e-novidade{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.e-novidade>.e-icone{width:58px;height:58px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--e-cor,var(--eui-destaque)) 100%,#fff 18%),var(--e-cor,var(--eui-destaque)));color:#fff;box-shadow:0 10px 24px -12px var(--e-cor,var(--eui-destaque));animation:e-flutua 3.2s ease-in-out infinite}
+.e-novidade b{display:block;color:var(--eui-tinta);font:600 16px var(--eui-fonte-titulo)}
+.e-novidade span{color:var(--eui-tinta-2);font-size:13.5px}
+@keyframes e-flutua{50%{transform:translateY(-4px)}}
+
+/* ---- alça: a pílula de cima que arrasta (e, clicada, fecha de volta) ---- */
+.e-alca{position:relative;width:46px;height:8px;border:0;padding:0;border-radius:4px;background:color-mix(in srgb,var(--eui-tinta) 18%,transparent);cursor:grab;transition:background var(--eui-tempo-toque),width var(--eui-tempo-troca) var(--eui-curva)}
+.e-alca::before{content:"";position:absolute;inset:-12px -6px}
+.e-alca:hover{width:58px;background:color-mix(in srgb,var(--eui-tinta) 42%,transparent)}
+
+/* ---- busca (a paleta): <div class="e-busca"><input>…<div class="e-resultados"><button>…</button></div></div> ---- */
+.e-busca{width:min(560px,100%);border-radius:20px;overflow:hidden}
+.e-busca>label{display:flex;align-items:center;gap:12px;height:58px;padding:0 18px;color:var(--eui-tinta-2);border-bottom:1px solid var(--eui-fio)}
+.e-busca>label>input{flex:1;border:0;background:none;color:var(--eui-tinta);font:19px var(--eui-fonte);outline:0}
+.e-busca>label>input::placeholder{color:var(--eui-tinta-3)}
+.e-resultados{padding:6px;max-height:280px;overflow:auto}
+.e-resultados>p{margin:10px 12px 4px}
+.e-resultados>button{display:flex;align-items:center;gap:12px;width:100%;height:44px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--eui-tinta);font:14px var(--eui-fonte);text-align:left;cursor:pointer}
+.e-resultados>button>:first-child{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:8px;background:var(--e-cor,var(--eui-elevado));color:#fff}
+.e-resultados>button>small{margin-left:auto;color:var(--eui-tinta-3);font-size:12px}
+.e-resultados>button.e-on,.e-resultados>button:hover{background:var(--eui-toque)}
+.e-resultados>button[hidden]{display:none}
+
+/* ---- linha do tempo: pedaços com a onda dentro e a agulha (<eui-tempo duracao="20" pedacos="0,6;9,14;16,20">) ---- */
+eui-tempo{position:relative;display:block;height:58px;cursor:pointer;user-select:none}
+eui-tempo>.e-pedacos{position:absolute;inset:0 0 12px;display:flex;gap:3px}
+eui-tempo .e-pedaco{position:relative;border-radius:9px;background:var(--eui-toque);display:flex;align-items:center;gap:2px;padding:0 6px;overflow:hidden;transition:box-shadow .2s,flex-grow .45s var(--eui-curva)}
+eui-tempo .e-pedaco.e-on{box-shadow:inset 0 0 0 2px var(--eui-tinta)}
+eui-tempo .e-pedaco>u{flex:1;min-height:2px;border-radius:2px;background:var(--eui-tinta-3)}
+eui-tempo>.e-agulha{position:absolute;top:-4px;bottom:4px;width:2px;margin-left:-1px;border-radius:1px;background:var(--eui-perigo);pointer-events:none}
+eui-tempo>.e-agulha::before{content:"";position:absolute;left:-4px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--eui-perigo)}
+
 /* ---- o que nasce ---- */
 .e-nasce{animation:e-nasce var(--eui-tempo-entrada) var(--eui-curva) both}
 @keyframes e-nasce{from{opacity:0;transform:translateY(10px) scale(.98)}}
