@@ -117,12 +117,50 @@ a{color:inherit}
 /* a vitrine: um computador com a fita de peças */
 .vitrine{position:relative}
 .vit-fixa{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate}
-.vit-fundo{position:absolute;inset:0;z-index:-1;background:radial-gradient(90% 70% at 12% 0%,color-mix(in srgb,var(--eui-destaque) 16%,transparent),transparent 55%),radial-gradient(80% 70% at 100% 100%,rgba(100,168,255,.14),transparent 60%),var(--eui-fundo)}
+.vit-fundo{position:absolute;inset:0;z-index:-1;background:radial-gradient(90% 70% at 12% 0%,color-mix(in srgb,var(--vit-cor) 18%,transparent),transparent 55%),radial-gradient(80% 70% at 100% 100%,rgba(100,168,255,.14),transparent 60%),var(--eui-fundo)}
 .vit-fundo::after{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--eui-tinta) 7%,transparent) 1px,transparent 1px);background-size:24px 24px;mask:radial-gradient(70% 60% at 50% 50%,#000,transparent)}
 .vit-ilha{position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:3}
 .vit-num{position:absolute;left:clamp(20px,4vw,48px);top:clamp(64px,10vh,96px);display:flex;align-items:baseline;gap:10px;font:600 clamp(64px,10vw,128px)/.9 var(--eui-fonte-titulo);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .vit-num small{font:500 16px var(--eui-mono);color:var(--eui-tinta-3);letter-spacing:0}
-.vit-dica{position:absolute;right:clamp(20px,4vw,48px);top:clamp(80px,12vh,118px);margin:0;color:var(--eui-tinta-2);font-size:14px}
+.vit-acoes{position:absolute;right:clamp(20px,4vw,48px);top:clamp(74px,11vh,110px);display:flex;align-items:center;gap:12px}
+.vit-dica{margin:0;color:var(--eui-tinta-2);font-size:14px}
+@property --vit-cor{syntax:"<color>";inherits:true;initial-value:#3DDC97}
+.vit-fixa{--vit-cor:#3DDC97;transition:--vit-cor 1.2s var(--eui-curva)}
+.vit-ilha .e-ilha.vit-pulsa{animation:vit-pulsa .7s var(--eui-mola)}
+@keyframes vit-pulsa{40%{transform:scale(1.07);box-shadow:0 0 0 6px color-mix(in srgb,var(--vit-cor) 25%,transparent)}}
+.vit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* a capa de cada seção */
+.vit-capa{flex:none;width:min(420px,84vw);height:clamp(300px,54vh,540px);display:flex;flex-direction:column;justify-content:center;gap:14px;padding:36px;border-radius:var(--eui-canto-cartao);background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--vit-c) 22%,transparent),transparent 60%),var(--eui-janela);box-shadow:inset 0 0 0 1px var(--eui-fio);transform-origin:50% 60%}
+.vit-capa h2{margin:6px 0 0;font:600 clamp(34px,4vw,46px)/1.02 var(--eui-fonte-titulo);letter-spacing:-.03em}
+.vit-capa p{margin:0;color:var(--eui-tinta-2);font-size:16px;max-width:26ch}
+.vit-capa .mono-capa{font:500 11px var(--eui-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--vit-c);margin-top:8px}
+.vit-capa:not(.vit-on){cursor:pointer}
+/* o cartão virado */
+.vit-fita>.peca.vit-virado>:not(.vit-verso){display:none}
+.vit-verso{display:none}
+.vit-virado>.vit-verso{display:flex;flex-direction:column;gap:14px;height:100%}
+.vit-verso-cab h3{margin:6px 0 0;font:600 22px var(--eui-fonte-titulo)}
+.vit-verso pre{flex:1;min-height:0;margin:0;font-size:12.5px}
+.vit-verso-pe{display:flex;gap:8px;flex-wrap:wrap}
+/* ver todas */
+.vit-geral{position:fixed;inset:0;z-index:50;overflow:auto;padding:84px clamp(16px,4vw,56px) 60px;background:color-mix(in srgb,var(--eui-fundo) 82%,transparent);backdrop-filter:blur(22px) saturate(1.3);opacity:0;transition:opacity .3s}
+.vit-geral.e-ve{opacity:1}
+.vit-geral-cab{display:flex;align-items:baseline;gap:14px;margin:0 0 24px}
+.vit-geral-cab b{font:600 26px var(--eui-fonte-titulo);letter-spacing:-.02em}
+.vit-geral-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.vit-geral-sec{grid-column:1/-1;margin:18px 0 0;color:var(--vit-c)}
+.vit-mini{display:grid;gap:8px;padding:0;border:0;background:none;color:var(--eui-tinta-2);font:12.5px var(--eui-fonte);text-align:left;cursor:pointer;opacity:0;transform:translateY(14px) scale(.96);transition:opacity .4s calc(var(--i) * 18ms),transform .6s var(--eui-mola) calc(var(--i) * 18ms),color .2s}
+.vit-geral.e-ve .vit-mini{opacity:1;transform:none}
+.vit-mini-vista{position:relative;display:block;height:130px;border-radius:var(--eui-canto-cartao);background:var(--eui-janela);box-shadow:inset 0 0 0 1px var(--eui-fio);overflow:hidden;transition:box-shadow .25s,transform .35s var(--eui-mola)}
+.vit-mini-vista>.palco{position:absolute;left:50%;top:50%;width:420px;height:290px;margin:-145px 0 0 -210px;transform:scale(.46);display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;pointer-events:none}
+.vit-mini:hover,.vit-mini:focus-visible{color:var(--eui-tinta);outline:0}
+.vit-mini:hover .vit-mini-vista,.vit-mini:focus-visible .vit-mini-vista{transform:translateY(-3px);box-shadow:inset 0 0 0 1px var(--eui-fio),0 0 0 2px var(--eui-destaque)}
+.vit-mini.vit-aqui .vit-mini-vista{box-shadow:inset 0 0 0 1px var(--eui-fio),0 0 0 2px var(--eui-tinta)}
+/* no celular: a fita desliza com o dedo e para em cada peça */
+.vitrine.toque{height:100svh}
+.vitrine.toque .vit-janela{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:24px 0;transform:translateY(-46%)}
+.vitrine.toque .vit-janela::-webkit-scrollbar{display:none}
+.vitrine.toque .vit-fita>*{scroll-snap-align:center}
 .vit-janela{position:absolute;left:0;right:0;top:50%;transform:translateY(-44%)}
 .vit-fita{display:flex;align-items:center;gap:26px;width:max-content;padding:0 50vw;will-change:transform}
 .vit-fita>.peca{flex:none;width:min(420px,84vw);height:clamp(300px,54vh,540px);min-height:0;overflow:auto;scrollbar-width:none;transition:box-shadow .4s;transform-origin:50% 60%}
@@ -135,7 +173,7 @@ a{color:inherit}
 .vit-marcas>button{position:absolute;top:0;transform:translateX(-50%);border:0;background:none;padding:4px 0;cursor:pointer;color:var(--eui-tinta-3);white-space:nowrap;transition:color .25s}
 .vit-marcas>button:first-child{transform:none}.vit-marcas>button:hover,.vit-marcas>button.e-on{color:var(--eui-tinta)}
 .vit-dock{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3}
-@media (max-width:760px){.vit-ilha{top:72px;max-width:calc(100vw - 32px)}.vit-num{top:132px}.vit-dica,.vit-marcas{display:none}.vit-tempo{bottom:96px}.vit-dock .e-dock{transform:scale(.78);transform-origin:50% 100%}}
+@media (max-width:760px){.vit-ilha{top:72px;max-width:calc(100vw - 32px)}.vit-num{top:132px}.vit-acoes{top:140px}.vit-dica,.vit-marcas{display:none}.vit-tempo{bottom:96px}.vit-dock .e-dock{transform:scale(.78);transform-origin:50% 100%}}
 
 /* a gaveta do código e o estúdio */
 .gav-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px}
@@ -709,93 +747,199 @@ const $ = s => document.querySelector(s);
 // ======== a vitrine: um computador, e as peças passam como uma fita ========
 const vit = (() => {
   const mains = [...document.querySelectorAll('main.pecas')];
-  const secoes = mains.map(m => ({ id: m.id, nome: m.querySelector('h2').textContent.trim(), pecas: [...m.querySelectorAll('.peca')] }));
-  const icones = {
-    'pecas': '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
-    'da-ilha': '<rect x="4" y="9" width="16" height="6" rx="3"/>',
-    'do-eclipse': '<circle cx="12" cy="12" r="6.5" fill="currentColor" stroke="none"/>',
-    'da-ilha-viva': '<path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="3.2"/>',
-    'o-agente': '<path d="M5 7h3M5 12h3M5 17h3"/><circle cx="12" cy="7" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="17" r="1.3"/><path d="M15 7h4M15 12h4M15 17h3"/>',
-    'dos-apps': '<path d="M7 4h8l3 3v13H7z"/><path d="M10 11h5M10 15h3"/>'
+  const info = {
+    'pecas': { cor: '#3DDC97', fundo: '#4A4A50,#1C1C1F', frase: 'O que todo app precisa, com vida.', ic: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>' },
+    'da-ilha': { cor: '#64A8FF', fundo: '#2A2A2E,#000', frase: 'Nasceram na ilha. Servem em qualquer lugar.', ic: '<rect x="4" y="9" width="16" height="6" rx="3"/>' },
+    'do-eclipse': { cor: '#C9C9CE', fundo: '#2A2A2E,#0E0E10', frase: 'Para conversar com quem trabalha por você.', ic: '<circle cx="12" cy="12" r="6.5" fill="currentColor" stroke="none"/>' },
+    'da-ilha-viva': { cor: '#FF9F0A', fundo: '#64A8FF,#2F6FD6', frase: 'As que fazem a Ilha parecer viva.', ic: '<path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="3.2"/>' },
+    'o-agente': { cor: '#3DDC97', fundo: '#3DDC97,#1FA572', frase: 'Ver, deixar e acompanhar um agente.', ic: '<path d="M5 7h3M5 12h3M5 17h3"/><circle cx="12" cy="7" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="17" r="1.3"/><path d="M15 7h4M15 12h4M15 17h3"/>' },
+    'dos-apps': { cor: '#F5C451', fundo: '#F5C451,#D89A1E', frase: 'Pedaços dos apps da Ilha.', ic: '<path d="M7 4h8l3 3v13H7z"/><path d="M10 11h5M10 15h3"/>' }
   };
-  const fundos = { 'pecas': '#4A4A50,#1C1C1F', 'da-ilha': '#2A2A2E,#000', 'do-eclipse': '#2A2A2E,#0E0E10', 'da-ilha-viva': '#64A8FF,#2F6FD6', 'o-agente': '#3DDC97,#1FA572', 'dos-apps': '#F5C451,#D89A1E' };
+  const secoes = mains.map(m => ({ id: m.id, nome: m.querySelector('h2').textContent.trim(), pecas: [...m.querySelectorAll('.peca')], ...(info[m.id] || {}) }));
   const total = secoes.reduce((n, s) => n + s.pecas.length, 0);
-  const el = document.createElement('section'); el.className = 'vitrine'; el.id = 'vitrine'; el.setAttribute('aria-label', 'As peças');
+  const toque = matchMedia('(pointer: coarse)').matches;
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const svg = (d, t = 24) => `<svg viewBox="0 0 24 24" width="${t}" height="${t}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const el = document.createElement('section'); el.className = 'vitrine' + (toque ? ' toque' : ''); el.id = 'vitrine'; el.setAttribute('aria-label', 'As peças');
   el.innerHTML = `<div class="vit-fixa">
     <div class="vit-fundo"></div>
-    <div class="vit-ilha"><div class="e-ilha" id="vit-ilha"><div class="e-curta"><eui-lua id="vit-lua" tamanho="24" sombra="0"></eui-lua><span id="vit-diz"></span></div><div class="e-aberta-dentro" style="width:280px"><p style="margin:0;color:#A1A1A6;font-size:13px;line-height:1.6">Role ou use ← → para andar.<br>Ctrl K procura qualquer peça.</p></div></div></div>
-    <div class="vit-num" aria-live="polite"><b id="vit-n">01</b><small>/ ${total}</small></div>
-    <p class="vit-dica">Role para o lado. Setas também.</p>
-    <div class="vit-janela"><div class="vit-fita" id="vit-fita"></div></div>
+    <div class="vit-ilha"><div class="e-ilha" id="vit-ilha"><div class="e-curta"><eui-lua id="vit-lua" tamanho="24" sombra="0"></eui-lua><span id="vit-diz"></span></div><div class="e-aberta-dentro" style="width:290px"><p style="margin:0;color:#A1A1A6;font-size:13px;line-height:1.7">${toque ? 'Deslize para o lado.' : 'Role ou use ← →.'}<br>Esc mostra todas. Ctrl K procura.</p></div></div></div>
+    <div class="vit-num"><b id="vit-n">01</b><small>/ ${total}</small></div>
+    <div class="vit-acoes"><p class="vit-dica">${toque ? 'Deslize para o lado.' : 'Role para o lado. Setas também.'}</p><button class="e-ic" id="vit-todas" data-e-dica="Ver todas (Esc)" aria-label="Ver todas as peças">${svg('<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>', 16)}</button></div>
+    <div class="vit-janela" id="vit-janela"><div class="vit-fita" id="vit-fita" role="region" aria-roledescription="fita" aria-label="As peças, uma por vez"></div></div>
     <div class="vit-tempo"><div class="e-andamento" id="vit-barra"><i></i></div><div class="vit-marcas" id="vit-marcas"></div></div>
     <div class="vit-dock"><div class="e-dock" id="vit-dock"></div></div>
-  </div>`;
+    <p class="vit-sr" id="vit-sr" aria-live="polite"></p>
+  </div>
+  <div class="vit-geral" id="vit-geral" role="dialog" aria-modal="true" aria-label="Todas as peças" hidden><div class="vit-geral-cab"><b>Todas as peças</b><span class="e-fraco">Escolha uma. Esc volta.</span></div><div class="vit-geral-grade" id="vit-geral-grade"></div></div>`;
   mains[0].before(el);
-  const fita = el.querySelector('#vit-fita'), marcas = el.querySelector('#vit-marcas'), dock = el.querySelector('#vit-dock');
+  const fixa = el.querySelector('.vit-fixa'), janela = el.querySelector('#vit-janela'), fita = el.querySelector('#vit-fita'), marcas = el.querySelector('#vit-marcas'), dock = el.querySelector('#vit-dock');
   const quadros = [];
+  const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  let n = 0;
   secoes.forEach((s, si) => {
-    s.inicio = quadros.length;
-    s.pecas.forEach(pc => { pc.dataset.grupo = s.nome; pc.dataset.secao = si; pc.classList.add('ve'); fita.appendChild(pc); quadros.push(pc); });
+    // a capa da seção: a lua numa fase, o nome e uma frase
+    const capa = document.createElement('article'); capa.className = 'vit-capa'; capa.dataset.secao = si; capa.dataset.grupo = s.nome; capa.dataset.nome = s.nome; capa.style.setProperty('--vit-c', s.cor);
+    capa.innerHTML = `<eui-lua tamanho="96" sombra="${(si / (secoes.length - 1)).toFixed(2)}"></eui-lua><span class="mono-capa">${String(si + 1).padStart(2, '0')} · ${s.pecas.length} peças</span><h2>${s.nome}</h2><p>${s.frase || ''}</p>`;
+    s.inicio = quadros.length; fita.appendChild(capa); quadros.push(capa);
+    s.pecas.forEach(pc => {
+      const r = pc.querySelector('.pe .e-rotulo'), nome = r ? r.textContent.split(' · ')[0].trim() : 'Peça';
+      n++; pc.dataset.grupo = s.nome; pc.dataset.secao = si; pc.dataset.nome = nome; pc.dataset.n = n; pc.dataset.slug = slug(nome);
+      pc.classList.add('ve'); pc.setAttribute('role', 'group'); pc.setAttribute('aria-label', `${n} de ${total}: ${nome}`);
+      fita.appendChild(pc); quadros.push(pc);
+    });
     const b = document.createElement('button'); b.dataset.nome = s.nome; b.setAttribute('aria-label', 'Ir para ' + s.nome);
-    b.style.setProperty('--e-fundo', `linear-gradient(160deg,${fundos[s.id] || '#3A3A3E,#1E1E21'})`);
-    b.innerHTML = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icones[s.id] || ''}</svg>`;
+    b.style.setProperty('--e-fundo', `linear-gradient(160deg,${s.fundo || '#3A3A3E,#1E1E21'})`); b.innerHTML = svg(s.ic || '');
     b.addEventListener('click', () => ir(s.inicio)); dock.appendChild(b);
     const m = document.createElement('button'); m.className = 'e-rotulo'; m.textContent = s.nome; m.addEventListener('click', () => ir(s.inicio)); marcas.appendChild(m);
   });
   mains.forEach(m => m.remove());
-  const lua = el.querySelector('#vit-lua'), diz = el.querySelector('#vit-diz'), num = el.querySelector('#vit-n'), barra = el.querySelector('#vit-barra');
-  let centros = [], largura = 0, atual = -1, pend = false;
+  const lua = el.querySelector('#vit-lua'), diz = el.querySelector('#vit-diz'), num = el.querySelector('#vit-n'), barra = el.querySelector('#vit-barra'), sr = el.querySelector('#vit-sr'), ilhaEl = el.querySelector('#vit-ilha');
+  let centros = [], atual = -1, secAtual = -1, pend = false, pronto = false;
+  const c0 = () => centros[0], cN = () => centros[centros.length - 1];
+  const curso = () => Math.max(1, el.offsetHeight - innerHeight);
   const mede = () => {
-    fita.style.transform = 'none';
+    if (!toque) fita.style.transform = 'none';
     centros = quadros.map(q => q.offsetLeft + q.offsetWidth / 2);
-    largura = fita.scrollWidth;
-    el.style.height = (centros[centros.length - 1] - centros[0]) + innerHeight + 'px';
-    secoes.forEach((s, i) => { marcas.children[i].style.left = (centros[s.inicio] - centros[0]) / (centros[centros.length - 1] - centros[0]) * 100 + '%'; });
+    el.style.height = toque ? '' : (cN() - c0()) + innerHeight + 'px';
+    secoes.forEach((s, i) => { marcas.children[i].style.left = (centros[s.inicio] - c0()) / (cN() - c0()) * 100 + '%'; });
     anda();
   };
-  const curso = () => Math.max(1, el.offsetHeight - innerHeight);
+  // onde a fita está (x no espaço da fita)
+  const posicao = () => toque ? janela.scrollLeft + innerWidth / 2 : c0() + Math.max(0, Math.min(1, (scrollY - el.offsetTop) / curso())) * (cN() - c0());
   function anda() {
     pend = false;
-    const p = Math.max(0, Math.min(1, (scrollY - el.offsetTop) / curso()));
-    const x = centros[0] + p * (centros[centros.length - 1] - centros[0]);
-    fita.style.transform = `translate3d(${(innerWidth / 2 - x).toFixed(1)}px,0,0)`;
+    const x = posicao(), p = Math.max(0, Math.min(1, (x - c0()) / (cN() - c0())));
+    if (!toque) fita.style.transform = `translate3d(${(innerWidth / 2 - x).toFixed(1)}px,0,0)`;
     let perto = 0, melhor = 1e9;
     quadros.forEach((q, i) => {
-      const d = Math.abs(centros[i] - x), f = Math.min(1, d / (innerWidth * .55));
-      if (d > innerWidth * 1.2) return;
-      q.style.transform = `scale(${(1 - f * .1).toFixed(3)})`; q.style.opacity = (1 - f * .62).toFixed(3);
+      const d = Math.abs(centros[i] - x);
       if (d < melhor) { melhor = d; perto = i; }
+      const longe = d > innerWidth * 1.6;
+      if (longe !== q.classList.contains('e-dorme')) q.classList.toggle('e-dorme', longe);
+      if (longe) return;
+      const f = Math.min(1, d / (innerWidth * .55));
+      q.style.transform = `scale(${(1 - f * .1).toFixed(3)})`; q.style.opacity = (1 - f * .62).toFixed(3);
     });
     EclipseUI.andamento(barra, p); lua.setAttribute('sombra', p.toFixed(3)); lua.setAttribute('humor', p >= .999 ? 'feliz' : '');
-    if (perto !== atual) {
-      if (atual >= 0) quadros[atual].classList.remove('vit-on');
-      atual = perto; const q = quadros[atual]; q.classList.add('vit-on');
-      num.textContent = String(atual + 1).padStart(2, '0');
-      const r = q.querySelector('.pe .e-rotulo'); diz.textContent = q.dataset.grupo + ' · ' + (r ? r.textContent.split(' · ')[0] : '');
-      const si = +q.dataset.secao;
-      [...dock.children].forEach((b, i) => b.classList.toggle('e-aberto', i === si));
-      [...marcas.children].forEach((m, i) => m.classList.toggle('e-on', i === si));
+    if (perto !== atual) foca(perto);
+  }
+  function foca(i) {
+    const antes = quadros[atual];
+    if (antes) { antes.classList.remove('vit-on'); [...antes.children].forEach(c => c.inert = true); desvira(antes); }
+    atual = i; const q = quadros[i]; q.classList.add('vit-on'); [...q.children].forEach(c => c.inert = false);
+    const capa = q.classList.contains('vit-capa');
+    num.textContent = capa ? '··' : String(q.dataset.n).padStart(2, '0');
+    diz.textContent = capa ? q.dataset.grupo : q.dataset.grupo + ' · ' + q.dataset.nome;
+    sr.textContent = capa ? 'Seção ' + q.dataset.grupo : `Peça ${q.dataset.n} de ${total}: ${q.dataset.nome}`;
+    const si = +q.dataset.secao;
+    if (si !== secAtual) {
+      secAtual = si;
+      [...dock.children].forEach((b, k) => b.classList.toggle('e-aberto', k === si));
+      [...marcas.children].forEach((m, k) => m.classList.toggle('e-on', k === si));
+      fixa.style.setProperty('--vit-cor', secoes[si].cor);
+      if (pronto && !calmo) { ilhaEl.classList.remove('vit-pulsa'); void ilhaEl.offsetWidth; ilhaEl.classList.add('vit-pulsa'); }
     }
+    if (pronto && !capa && el.getBoundingClientRect().top <= 1) history.replaceState(null, '', '#p/' + q.dataset.slug);
   }
   function ir(i, suave = true) {
     i = Math.max(0, Math.min(quadros.length - 1, i));
-    const p = (centros[i] - centros[0]) / (centros[centros.length - 1] - centros[0]);
-    scrollTo({ top: el.offsetTop + p * curso(), behavior: suave ? 'smooth' : 'auto' });
+    if (toque) { janela.scrollTo({ left: centros[i] - innerWidth / 2, behavior: suave && !calmo ? 'smooth' : 'auto' }); if (el.getBoundingClientRect().top !== 0) el.scrollIntoView({ behavior: suave ? 'smooth' : 'auto' }); return; }
+    const p = (centros[i] - c0()) / (cN() - c0());
+    scrollTo({ top: el.offsetTop + p * curso(), behavior: suave && !calmo ? 'smooth' : 'auto' });
   }
-  addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(anda); } }, { passive: true });
+  const agenda = () => { if (!pend) { pend = true; requestAnimationFrame(anda); } };
+  if (toque) janela.addEventListener('scroll', agenda, { passive: true }); else addEventListener('scroll', agenda, { passive: true });
   addEventListener('resize', mede);
-  // deslizar de lado no trackpad também anda a fita
-  el.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); scrollBy(0, e.deltaX); } }, { passive: false });
+  el.addEventListener('wheel', e => {
+    if (e.ctrlKey && e.deltaY > 0 && !geralAberta()) { e.preventDefault(); abreGeral(); return; } // pinça para fora: ver todas
+    if (!toque && Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); scrollBy(0, e.deltaX); }
+  }, { passive: false });
+  const naVitrine = () => { const r = el.getBoundingClientRect(); return r.top <= 1 && r.bottom >= innerHeight - 1; };
   addEventListener('keydown', e => {
     if ((e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) || document.querySelector('dialog[open]')) return;
-    const r = el.getBoundingClientRect(); if (r.top > 1 || r.bottom < innerHeight - 1) return;
+    if (geralAberta()) { if (e.key === 'Escape') { e.preventDefault(); fechaGeral(); } return; }
+    if (!naVitrine()) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); ir(atual + 1); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); ir(atual - 1); }
+    else if (e.key === 'Escape' && !document.querySelector('.e-gaveta.e-aberta')) { e.preventDefault(); abreGeral(); }
   });
-  // clicar num quadro de lado traz ele para o meio
-  fita.addEventListener('click', e => { const q = e.target.closest('.peca'); if (q && !q.classList.contains('vit-on')) { e.preventDefault(); e.stopPropagation(); ir(quadros.indexOf(q)); } }, true);
-  requestAnimationFrame(mede); addEventListener('load', mede);
-  return { ir: q => ir(quadros.indexOf(q)), quadros };
+  // clicar num quadro de lado traz ele para o meio; dois cliques no fundo do quadro do meio vira o cartão
+  fita.addEventListener('click', e => { const q = e.target.closest('.peca,.vit-capa'); if (q && !q.classList.contains('vit-on')) { e.preventDefault(); e.stopPropagation(); ir(quadros.indexOf(q)); } }, true);
+  fita.addEventListener('dblclick', e => { const q = e.target.closest('.peca.vit-on'); if (q && (e.target === q || e.target.classList.contains('palco'))) vira(q); });
+
+  // ---- virar o cartão: atrás ficam o código, o link e o copiar ----
+  function vira(q) {
+    if (q.classList.contains('vit-virado')) return desvira(q);
+    let v = q.querySelector(':scope > .vit-verso');
+    if (!v) {
+      const cod = (q.querySelector('[data-copia]') || {}).dataset?.copia || '';
+      v = document.createElement('div'); v.className = 'vit-verso';
+      v.innerHTML = `<div class="vit-verso-cab"><span class="e-rotulo">${q.dataset.grupo} · ${q.dataset.n} de ${total}</span><h3></h3></div><pre class="e-codigo"></pre><div class="vit-verso-pe"><button class="e-bt e-destaque e-pq" data-v="copia">Copiar o código</button><button class="e-bt e-sec e-pq" data-v="link">Copiar o link</button><button class="e-bt e-sec e-pq" data-v="volta">Voltar</button></div>`;
+      v.querySelector('h3').textContent = q.dataset.nome; v.querySelector('pre').innerHTML = EclipseUI.colore(cod);
+      v.addEventListener('click', async e => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.v === 'volta') return desvira(q);
+        const texto = b.dataset.v === 'copia' ? cod : location.href.split('#')[0] + '#p/' + q.dataset.slug;
+        try { await navigator.clipboard.writeText(texto); } catch {}
+        EclipseUI.toast(b.dataset.v === 'copia' ? 'Código copiado' : 'Link da peça copiado');
+      });
+      q.appendChild(v);
+    }
+    gira(q, () => q.classList.add('vit-virado'));
+  }
+  function desvira(q) { if (q && q.classList.contains('vit-virado')) gira(q, () => q.classList.remove('vit-virado')); }
+  function gira(q, meio) {
+    if (calmo || !q.animate) return meio();
+    const base = q.style.transform || '';
+    q.animate([{ transform: base + ' perspective(1200px) rotateY(0)' }, { transform: base + ' perspective(1200px) rotateY(90deg)' }], { duration: 180, easing: 'cubic-bezier(.5,0,.75,0)' }).onfinish = () => {
+      meio(); q.animate([{ transform: base + ' perspective(1200px) rotateY(-90deg)' }, { transform: base + ' perspective(1200px) rotateY(0)' }], { duration: 420, easing: 'cubic-bezier(.3,1.4,.45,1)' });
+    };
+  }
+  // o botão de código de cada quadro vira o cartão (na fita, a gaveta não precisa abrir)
+  fita.addEventListener('click', e => { const b = e.target.closest('[data-e-dica="Ver o código"]'); if (b) { e.stopImmediatePropagation(); e.preventDefault(); vira(b.closest('.peca')); } }, true);
+
+  // ---- ver todas: a fita encolhe e vira uma grade ----
+  const geral = el.querySelector('#vit-geral'), grade = el.querySelector('#vit-geral-grade');
+  const geralAberta = () => !geral.hidden;
+  let montada = false, focoAntes = null;
+  function monta() {
+    montada = true;
+    let sAtual = -1;
+    quadros.forEach((q, i) => {
+      if (q.classList.contains('vit-capa')) { const h = document.createElement('p'); h.className = 'e-rotulo vit-geral-sec'; h.textContent = q.dataset.grupo; h.style.setProperty('--vit-c', secoes[+q.dataset.secao].cor); grade.appendChild(h); return; }
+      const t = document.createElement('button'); t.className = 'vit-mini'; t.style.setProperty('--i', i % 24);
+      const palco = q.querySelector('.palco'), copia = palco ? palco.cloneNode(true) : document.createElement('div');
+      copia.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); copia.removeAttribute('id'); copia.inert = true;
+      const vista = document.createElement('span'); vista.className = 'vit-mini-vista'; vista.appendChild(copia);
+      const nome = document.createElement('span'); nome.className = 'vit-mini-nome'; nome.textContent = q.dataset.n + ' · ' + q.dataset.nome;
+      t.append(vista, nome); t.setAttribute('aria-label', q.dataset.nome);
+      t.addEventListener('click', () => { fechaGeral(); ir(i, false); });
+      grade.appendChild(t);
+    });
+  }
+  function abreGeral() {
+    if (!montada) monta();
+    focoAntes = document.activeElement; geral.hidden = false; document.documentElement.style.overflow = 'hidden';
+    requestAnimationFrame(() => geral.classList.add('e-ve'));
+    const q = quadros[atual]; const alvo = q && q.dataset.n ? grade.querySelectorAll('.vit-mini')[q.dataset.n - 1] : null;
+    if (alvo) { alvo.scrollIntoView({ block: 'center' }); alvo.focus({ preventScroll: true }); alvo.classList.add('vit-aqui'); }
+  }
+  function fechaGeral() {
+    geral.classList.remove('e-ve'); document.documentElement.style.overflow = '';
+    grade.querySelectorAll('.vit-aqui').forEach(x => x.classList.remove('vit-aqui'));
+    setTimeout(() => { geral.hidden = true; }, calmo ? 0 : 320);
+    if (focoAntes && focoAntes.focus) focoAntes.focus({ preventScroll: true });
+  }
+  el.querySelector('#vit-todas').addEventListener('click', abreGeral);
+
+  // começa: todos os quadros com o conteúdo inerte, menos o do meio; o link direto leva até a peça
+  quadros.forEach(q => [...q.children].forEach(c => c.inert = true));
+  const doLink = () => { const m = location.hash.match(/^#p\/(.+)$/); if (!m) return -1; return quadros.findIndex(q => q.dataset.slug === m[1]); };
+  const comeca = () => { mede(); const i = doLink(); if (i >= 0) { ir(i, false); requestAnimationFrame(() => { anda(); pronto = true; }); } else pronto = true; };
+  requestAnimationFrame(comeca); addEventListener('load', mede);
+  addEventListener('hashchange', () => { const i = doLink(); if (i >= 0 && i !== atual) ir(i); });
+  return { ir: q => ir(quadros.indexOf(q)), quadros: quadros.filter(q => q.classList.contains('peca')), abreGeral };
 })();
 
 // ======== a entrada: um eclipse total ========
@@ -1000,7 +1144,7 @@ fi.addEventListener('blur', () => { if (!fi.value) { fl.classList.remove('e-erro
 (() => {
   const a = EclipseUI.atividade($('#ativ'), 6);
   const passos = [['Bash', 'node --check eclipse-ui.js'], ['Read', 'README.md'], ['Edit', 'Escrevendo a seção nova'], ['Grep', '"e-perm" em 2 arquivos'], ['Bash', 'Rodando os testes'], ['Write', 'video/index.html'], ['Read', 'eclipse-ui.css']];
-  let i = 0; setInterval(() => { if (document.hidden) return; a.passo(...passos[i++ % passos.length]); }, 2200);
+  let i = 0; setInterval(() => { if (document.hidden || $('#ativ').closest('.e-dorme')) return; a.passo(...passos[i++ % passos.length]); }, 2200);
 })();
 $('#rep').addEventListener('click', e => { const b = e.target.closest('button'); if (b) $('#rep-dias').classList.toggle('e-aberta', b.textContent === 'Alguns dias'); });
 $('#bt-toast').onclick = () => EclipseUI.toast('Rotina salva. Roda <b>amanhã às 9h</b>.', 'Desfazer', () => {});

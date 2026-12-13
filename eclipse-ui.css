@@ -1368,6 +1368,9 @@ eui-lua[olha] .e-lua-olho{translate:calc(var(--e-ox,0) * var(--t,40px) * .07) ca
 .e-indice>a:focus-visible{outline:2px solid var(--eui-tinta);outline-offset:-2px}
 @media (prefers-reduced-motion:reduce){.e-marca-indice,.e-comandos>.e-busca{transition:none}}
 
+/* dormir: dentro de .e-dorme as peças vivas param (animações, ondas, ASCII, galáxia) */
+.e-dorme,.e-dorme *,.e-dorme *::before,.e-dorme *::after{animation-play-state:paused!important}
+
 /* ---- o que nasce ---- */
 
 .e-nasce{animation:e-nasce var(--eui-tempo-entrada) var(--eui-curva) both}

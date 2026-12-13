@@ -173,7 +173,7 @@
     anda() {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) { this.troca = 0; this.textContent = this.texto()[0]; return; }
       if (this.rel) return;
-      const passo = () => { const [t, parado] = this.texto(); this.textContent = t; if (parado && !this.hasAttribute('vivo')) { clearInterval(this.rel); this.rel = 0; } };
+      const passo = () => { if (this.closest('.e-dorme')) return; const [t, parado] = this.texto(); this.textContent = t; if (parado && !this.hasAttribute('vivo')) { clearInterval(this.rel); this.rel = 0; } };
       passo(); this.rel = setInterval(passo, 90);
     }
   }
@@ -274,7 +274,7 @@
       const bs = [...this.children], vals = (this.getAttribute('valores') || '').split(',').map(parseFloat).filter(x => !isNaN(x));
       const pinta = t => bs.forEach((b, i) => { const v = vals.length ? vals[i % vals.length] : .2 + .8 * Math.abs(Math.sin(t * 5 + i * 1.3) * Math.sin(t * 2.1 + i * .5)); b.style.height = Math.max(6, v * 100) + '%'; });
       clearInterval(this.rel); this.rel = 0;
-      if (this.hasAttribute('vivo') && !matchMedia('(prefers-reduced-motion: reduce)').matches) this.rel = setInterval(() => pinta(performance.now() / 1000), 90);
+      if (this.hasAttribute('vivo') && !matchMedia('(prefers-reduced-motion: reduce)').matches) this.rel = setInterval(() => { if (!this.closest('.e-dorme')) pinta(performance.now() / 1000); }, 90);
       pinta(1.7);
     }
   }
@@ -740,7 +740,7 @@
         if (vivo && !matchMedia('(prefers-reduced-motion: reduce)').matches) raf = requestAnimationFrame(quadro);
       };
       tam(); new ResizeObserver(() => { tam(); if (!raf) raf = requestAnimationFrame(quadro); }).observe(this);
-      new IntersectionObserver(es => { vivo = es[0].isIntersecting; if (vivo && !raf) raf = requestAnimationFrame(quadro); }).observe(this);
+      new IntersectionObserver(es => { vivo = es[0].isIntersecting && !this.closest('.e-dorme'); if (vivo && !raf) raf = requestAnimationFrame(quadro); }).observe(this);
       this.addEventListener('pointermove', e => { const r = this.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; if (!raf) raf = requestAnimationFrame(quadro); });
       this.addEventListener('pointerleave', () => { mx = my = -1e3; });
       raf = requestAnimationFrame(quadro);
