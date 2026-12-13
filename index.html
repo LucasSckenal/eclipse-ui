@@ -46,7 +46,7 @@ a{color:inherit}
 .acoes{margin-top:34px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .instala{display:inline-flex;align-items:center;gap:12px;height:38px;padding:0 6px 0 16px;border-radius:999px;background:var(--eui-elevado);font:12.5px var(--eui-mono);color:var(--eui-tinta-2)}
 .instala .e-ic{width:28px;height:28px}
-.desce{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);color:var(--eui-tinta-3);font:600 10.5px var(--eui-mono);letter-spacing:.12em;text-transform:uppercase;animation:desce 2.4s var(--eui-curva) infinite}
+.desce{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);color:var(--eui-tinta-3);font:600 11px var(--eui-mono);letter-spacing:.12em;text-transform:uppercase;animation:desce 2.4s var(--eui-curva) infinite}
 @keyframes desce{50%{transform:translate(-50%,6px);opacity:.5}}
 
 /* as peças: uma grade de cartões vivos */
@@ -121,8 +121,10 @@ a{color:inherit}
 .vit-fundo{position:absolute;inset:0;z-index:-1;background:radial-gradient(90% 70% at 12% 0%,color-mix(in srgb,var(--vit-cor) 18%,transparent),transparent 55%),radial-gradient(80% 70% at 100% 100%,rgba(100,168,255,.14),transparent 60%),var(--eui-fundo)}
 .vit-fundo::after{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--eui-tinta) 7%,transparent) 1px,transparent 1px);background-size:24px 24px;mask:radial-gradient(70% 60% at 50% 50%,#000,transparent)}
 .vit-ilha{position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:3}
-.vit-num{position:absolute;left:clamp(20px,4vw,48px);top:clamp(64px,10vh,96px);display:flex;align-items:baseline;gap:10px;font:600 clamp(64px,10vw,128px)/.9 var(--eui-fonte-titulo);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-.vit-num small{font:500 16px var(--eui-mono);color:var(--eui-tinta-3);letter-spacing:0}
+.vit-num{position:absolute;left:clamp(20px,4vw,48px);top:clamp(64px,10vh,96px);display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:min(36vw,560px)}
+.vit-num b{font:600 clamp(30px,3.4vw,50px)/1.04 var(--eui-fonte-titulo);letter-spacing:-.03em;text-wrap:balance}
+.vit-na-capa .vit-num b{display:none}
+.vit-num small{font:500 13px var(--eui-mono);color:var(--vit-cor,var(--eui-tinta-2));letter-spacing:.06em;font-variant-numeric:tabular-nums;transition:color 1.2s}
 .vit-acoes{position:absolute;right:clamp(20px,4vw,48px);top:clamp(104px,14vh,132px);display:flex;align-items:center;gap:12px}
 .vit-dica{margin:0;color:var(--eui-tinta-2);font-size:14px}
 @property --vit-cor{syntax:"<color>";inherits:true;initial-value:#3DDC97}
@@ -148,12 +150,15 @@ a{color:inherit}
 .vit-geral.e-ve{opacity:1}
 .vit-geral-cab{display:flex;align-items:baseline;gap:14px;margin:0 0 24px}
 .vit-geral-cab b{font:600 26px var(--eui-fonte-titulo);letter-spacing:-.02em}
-.vit-geral-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.vit-geral-cab{position:sticky;top:-84px;z-index:2;align-items:center;padding:14px 0}
+.vit-geral-fecha{margin-left:auto}
+.vit-geral-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px 16px}
+@media (max-width:560px){.vit-geral-grade{grid-template-columns:repeat(2,1fr);gap:12px}}
 .vit-geral-sec{grid-column:1/-1;margin:18px 0 0;color:var(--vit-c)}
 .vit-mini{display:grid;gap:8px;padding:0;border:0;background:none;color:var(--eui-tinta-2);font:12.5px var(--eui-fonte);text-align:left;cursor:pointer;opacity:0;transform:translateY(14px) scale(.96);transition:opacity .4s calc(var(--i) * 18ms),transform .6s var(--eui-mola) calc(var(--i) * 18ms),color .2s}
 .vit-geral.e-ve .vit-mini{opacity:1;transform:none}
-.vit-mini-vista{position:relative;display:block;height:130px;border-radius:var(--eui-canto-cartao);background:var(--eui-janela);box-shadow:inset 0 0 0 1px var(--eui-fio);overflow:hidden;transition:box-shadow .25s,transform .35s var(--eui-mola)}
-.vit-mini-vista>.palco{position:absolute;left:50%;top:50%;width:420px;height:290px;margin:-145px 0 0 -210px;transform:scale(.46);display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;pointer-events:none}
+.vit-mini-vista{position:relative;display:block;height:160px;border-radius:var(--eui-canto-cartao);background:var(--eui-janela);box-shadow:inset 0 0 0 1px var(--eui-fio);overflow:hidden;transition:box-shadow .25s,transform .35s var(--eui-mola)}
+.vit-mini-vista>.palco{position:absolute;left:50%;top:50%;width:420px;height:290px;margin:-145px 0 0 -210px;transform:scale(.56);display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;pointer-events:none}
 .vit-mini:hover,.vit-mini:focus-visible{color:var(--eui-tinta);outline:0}
 .vit-mini:hover .vit-mini-vista,.vit-mini:focus-visible .vit-mini-vista{transform:translateY(-3px);box-shadow:inset 0 0 0 1px var(--eui-fio),0 0 0 2px var(--eui-destaque)}
 .vit-mini.vit-aqui .vit-mini-vista{box-shadow:inset 0 0 0 1px var(--eui-fio),0 0 0 2px var(--eui-tinta)}
@@ -175,7 +180,7 @@ a{color:inherit}
 .vit-marcas>button{position:absolute;top:0;transform:translateX(-50%);border:0;background:none;padding:4px 0;cursor:pointer;color:var(--eui-tinta-3);white-space:nowrap;transition:color .25s}
 .vit-marcas>button:first-child{transform:none}.vit-marcas>button:hover,.vit-marcas>button.e-on{color:var(--eui-tinta)}
 .vit-dock{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3}
-@media (max-width:760px){.vit-ilha{top:72px;max-width:calc(100vw - 32px)}.vit-num{top:132px}.vit-acoes{top:140px}.vit-dica,.vit-marcas{display:none}.vit-tempo{bottom:96px}.vit-dock .e-dock{transform:scale(.78);transform-origin:50% 100%}}
+@media (max-width:760px){.vit-ilha{top:72px;max-width:calc(100vw - 32px)}.vit-num{top:128px;max-width:calc(100vw - 190px);gap:6px}.vit-num b{font-size:22px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.vit-acoes{top:132px;gap:6px}.vit-rot{display:none}.vit-acoes .e-bt.e-pq{width:36px;padding:0}.vit-acoes .e-bt eui-lua{margin:0}.vit-verso pre>span{white-space:pre-wrap;overflow-wrap:anywhere}.canto .e-ic{width:34px;height:34px}.vit-dica,.vit-marcas{display:none}.vit-tempo{bottom:96px}.vit-dock .e-dock{transform:scale(.78);transform-origin:50% 100%}}
 
 /* 0.9: tour, montar, claro e escuro, começar, o que mudou */
 .vit-acoes .e-bt eui-lua{margin-right:2px}
@@ -189,7 +194,7 @@ a{color:inherit}
 .vit-claro>.pe{display:flex;align-items:center;justify-content:space-between}
 .vit-corte{position:absolute;top:0;bottom:0;left:var(--corte,50%);z-index:3;width:28px;margin-left:-14px;cursor:ew-resize;touch-action:none}
 .vit-corte::before{content:"";position:absolute;left:13px;top:0;bottom:0;width:2px;background:var(--eui-destaque);box-shadow:0 0 12px var(--eui-destaque)}
-.vit-corte span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;font:600 10px var(--eui-mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.vit-corte span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;font:600 11px var(--eui-mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .vit-corte span i{font-style:normal;padding:3px 7px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff}
 .vit-corte span b{width:18px;height:18px;border-radius:50%;background:var(--eui-destaque);box-shadow:0 0 0 4px color-mix(in srgb,var(--eui-destaque) 30%,transparent)}
 .vit-monta{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;gap:18px;padding:28px clamp(16px,3vw,40px);background:color-mix(in srgb,var(--eui-fundo) 90%,transparent);backdrop-filter:blur(22px);opacity:0;transition:opacity .3s}
@@ -212,11 +217,13 @@ a{color:inherit}
 .monta-peca:hover{box-shadow:inset 0 0 0 1px var(--eui-fio)}
 .monta-peca.pega{cursor:grabbing;box-shadow:inset 0 0 0 1px var(--eui-destaque)}
 .monta-conteudo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;pointer-events:none}
-.monta-tira{position:absolute;right:-8px;top:-8px;width:22px;height:22px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--eui-elevado);color:var(--eui-tinta);cursor:pointer;opacity:0;transition:opacity .2s}
-.monta-peca:hover .monta-tira{opacity:1}
+.monta-tira{position:absolute;right:-10px;top:-10px;width:26px;height:26px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--eui-elevado);color:var(--eui-tinta);cursor:pointer;opacity:0;transition:opacity .2s}
+.monta-peca:hover .monta-tira,.monta-tira:focus-visible{opacity:1}
+@media (hover:none){.monta-tira{opacity:1}}
 @media (max-width:760px){.monta-corpo{grid-template-columns:1fr;grid-template-rows:150px 1fr}.monta-lista{grid-auto-flow:column;grid-auto-columns:150px}}
 .abre .agora{position:absolute;left:24px;bottom:26px;color:var(--eui-tinta-3);font:500 11px var(--eui-mono);letter-spacing:.08em;text-transform:uppercase;opacity:0;transition:opacity 1s 1.8s}
 .abre.a4 .agora{opacity:1}
+@media (max-width:760px){.abre .agora{left:0;right:0;bottom:58px;text-align:center}}
 .abre.dia{background:radial-gradient(120% 90% at 50% 38%,#121826,#06070B 70%)}
 .comecar,.mudou{max-width:1120px;margin:0 auto;padding:80px 24px 40px}
 .comecar>header,.mudou>header{margin:0 6px 26px}
@@ -256,12 +263,16 @@ a{color:inherit}
 
 footer{padding:40px 24px 60px;text-align:center;color:var(--eui-tinta-3);font-size:13px}
 footer eui-lua{--t:22px;margin-right:8px}
+body{overflow-x:clip}
+.pula{position:fixed;left:16px;top:12px;z-index:100;padding:10px 16px;border-radius:999px;background:var(--eui-tinta);color:var(--eui-janela);font:600 13px var(--eui-fonte);text-decoration:none;transform:translateY(-200%);transition:transform .25s var(--eui-curva)}
+.pula:focus-visible{transform:none;outline:2px solid var(--eui-destaque);outline-offset:3px}
 .copiado{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:opacity .25s,transform .45s var(--eui-mola);z-index:20}
 .copiado.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.peca{opacity:1;transform:none}.desce{animation:none}.abre *{transition:none!important;animation:none!important}.abre .e-lua-estrela{transform:none}}
 </style>
 </head>
 <body>
+<a class="pula" href="#vitrine">Pular para as peças</a>
 <div class="canto" aria-label="Busca, estúdio e tema">
   <button class="atalho" id="abre-busca" aria-label="Procurar uma peça">Procurar <kbd class="e-tecla">Ctrl K</kbd></button>
   <button class="e-ic" data-e-gaveta="estudio" data-e-dica="Estúdio" aria-label="Abrir o estúdio de tema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
@@ -291,7 +302,7 @@ footer eui-lua{--t:22px;margin-right:8px}
     <div class="mesa-ilha"><div class="e-ilha" id="mesa-ilha"><div class="e-curta"><eui-lua tamanho="24" humor="pensa" id="mesa-lua"></eui-lua><span id="mesa-diz">Eclipse · trabalhando</span></div><div class="e-aberta-dentro" style="width:300px"><p class="e-titulo" style="font-size:16px;color:#F5F5F7;margin:0 0 6px">Trocar o vidro do Dock</p><p style="margin:0;color:#A1A1A6;font-size:13px">Ele lê, muda e testa sozinho. Só pergunta antes de apagar.</p></div></div></div>
     <div class="e-aura mesa-jan" id="mesa-aura" data-estado="pensando">
       <div class="e-janela mesa-dentro">
-        <header><span class="e-janela-pilula"><button aria-label="Fechar"></button><button aria-label="Minimizar"></button><button aria-label="Maximizar"></button></span><b>Missão · trocar o vidro do Dock</b><small id="mesa-tempo">0:00</small></header>
+        <header><span class="e-janela-pilula" aria-hidden="true"><button tabindex="-1"></button><button tabindex="-1"></button><button tabindex="-1"></button></span><b>Missão · trocar o vidro do Dock</b><small id="mesa-tempo">0:00</small></header>
         <ol class="e-atividade" id="mesa-ativ"></ol>
         <div class="e-pergunta" id="mesa-perg"></div>
       </div>
@@ -304,8 +315,8 @@ footer eui-lua{--t:22px;margin-right:8px}
   </div>
 </section>
 
-<main class="pecas" id="pecas">
-  <header><h2 class="e-titulo">As peças</h2></header>
+<section class="pecas" id="pecas">
+  <header><h2 class="e-titulo">O básico</h2></header>
   <div class="grade">
 
     <article class="peca e-luz e-cartao largo">
@@ -354,7 +365,7 @@ footer eui-lua{--t:22px;margin-right:8px}
 
     <article class="peca e-luz e-cartao largo">
       <div class="palco" style="flex-direction:column;gap:14px"><label class="e-flutua" id="flutua" style="width:100%;max-width:300px"><input type="email" placeholder=" " autocomplete="off"><span>E-mail</span><small>Escreva e saia do campo.</small></label><div style="display:flex;gap:6px"><button class="e-chip e-on">Tudo</button><button class="e-chip">Fotos</button><button class="e-chip">Vídeos</button></div></div>
-      <div class="pe"><span class="e-rotulo">Campo que sobe e chip</span><button class="e-ic" data-copia='&lt;input class="e-campo" placeholder="Procurar"&gt;&#10;&lt;button class="e-chip e-on"&gt;Tudo&lt;/button&gt;' data-e-dica="Copiar o código" aria-label="Copiar o código do campo"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
+      <div class="pe"><span class="e-rotulo">Campo que sobe e chip</span><button class="e-ic" data-copia='&lt;label class="e-flutua"&gt;&lt;input type="email" placeholder=" "&gt;&lt;span&gt;E-mail&lt;/span&gt;&lt;/label&gt;&#10;&lt;button class="e-chip e-on"&gt;Tudo&lt;/button&gt;' data-e-dica="Copiar o código" aria-label="Copiar o código do campo"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
     </article>
 
     <article class="peca e-luz e-cartao mais">
@@ -449,10 +460,10 @@ footer eui-lua{--t:22px;margin-right:8px}
       <div class="pe"><span class="e-rotulo">Sem build</span></div>
     </article>
   </div>
-</main>
+</section>
 
-<main class="pecas" id="da-ilha" style="padding-top:0">
-  <header><h2 class="e-titulo">Da Ilha</h2></header>
+<section class="pecas" id="da-ilha" style="padding-top:0">
+  <header><h2 class="e-titulo">Ferramentas</h2></header>
   <div class="grade">
 
     <article class="peca e-luz e-cartao mais">
@@ -508,10 +519,10 @@ footer eui-lua{--t:22px;margin-right:8px}
       <div class="pe"><span class="e-rotulo">Novidade e alça</span><button class="e-ic" data-copia='&lt;div class="e-novidade" style="--e-cor:#3A6FE0"&gt;&lt;span class="e-icone"&gt;…&lt;/span&gt;&lt;span&gt;&lt;b&gt;Título&lt;/b&gt;&lt;span&gt;Uma frase.&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&#10;&lt;button class="e-alca"&gt;&lt;/button&gt;' data-e-dica="Copiar o código" aria-label="Copiar o código da novidade"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
     </article>
   </div>
-</main>
+</section>
 
-<main class="pecas" id="do-eclipse" style="padding-top:0">
-  <header><h2 class="e-titulo">Do Eclipse</h2></header>
+<section class="pecas" id="do-eclipse" style="padding-top:0">
+  <header><h2 class="e-titulo">Conversa com IA</h2></header>
   <div class="grade">
     <article class="peca e-luz e-cartao largo">
       <div class="palco" style="flex-direction:column"><div style="width:100%;max-width:340px"><button class="e-conversa-item e-on e-viva"><span class="e-avatares"><span class="e-avatar" style="background:#2E8B6A">AY</span><span class="e-avatar" style="background:#C2563F">CL</span></span><span class="e-tx"><b>Prova de Cálculo</b><span>Procurando no plano de ensino…</span></span><small>agora</small></button><button class="e-conversa-item e-nova"><span class="e-avatares"><span class="e-avatar" style="background:#C2563F">CL</span></span><span class="e-tx"><b>Bug do Dock</b><span>Pronto: o vidro voltou.</span></span><small>14:02</small></button><button class="e-conversa-item" id="conv-apaga"><span class="e-avatares"><span class="e-avatar" style="background:#3A6FE0">GE</span></span><span class="e-tx"><b>Ideias do site</b><span>Três caminhos para a home.</span></span><small>ontem</small></button></div></div>
@@ -590,10 +601,10 @@ footer eui-lua{--t:22px;margin-right:8px}
       <div class="pe"><span class="e-rotulo">Ações da mensagem · passe o mouse</span><button class="e-ic" data-copia="&lt;div class=&quot;e-com-acoes&quot;&gt;…&lt;div class=&quot;e-acoes-msg&quot;&gt;&lt;button&gt;…&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;" data-e-dica="Copiar o código" aria-label="Copiar o código: Ações da mensagem · passe o mouse"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
     </article>
   </div>
-</main>
+</section>
 
-<main class="pecas" id="da-ilha-viva" style="padding-top:0">
-  <header><h2 class="e-titulo">Da Ilha, ao vivo</h2><p class="e-sub" style="margin-top:6px">As peças que mais chamam atenção.</p></header>
+<section class="pecas" id="da-ilha-viva" style="padding-top:0">
+  <header><h2 class="e-titulo">Área de trabalho</h2><p class="e-sub" style="margin-top:6px">As peças que mais chamam atenção.</p></header>
   <div class="grade">
     <article class="peca e-luz e-cartao cheio">
       <div class="palco" style="min-height:200px;align-items:flex-end;padding-bottom:30px"><div class="e-dock" id="dock"><button data-nome="Notas" aria-label="Notas" style="--e-fundo:linear-gradient(160deg,#F5C451,#D89A1E)" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h8l3 3v13H7z"/><path d="M10 11h5M10 15h3"/></svg></button><button data-nome="Vela" aria-label="Vela" style="--e-fundo:linear-gradient(160deg,#4A4A50,#1C1C1F)" class="e-aberto"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 5v11l4-2.5"/></svg></button><button data-nome="Música" aria-label="Música" style="--e-fundo:linear-gradient(160deg,#FF6B8A,#C2304F)" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button><button data-nome="Eclipse" aria-label="Eclipse" style="--e-fundo:linear-gradient(160deg,#2A2A2E,#0E0E10)" class="e-aberto"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6" fill="currentColor" stroke="none"/><circle cx="15" cy="11" r="5.2" fill="#0E0E10" stroke="none"/></svg></button><button data-nome="Farol" aria-label="Farol" style="--e-fundo:linear-gradient(160deg,#64A8FF,#2F6BD9)" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 21l1-12h2l1 12M8 9h8M12 3v3"/><path d="M5 6l3 1.5M19 6l-3 1.5"/></svg></button><hr><button data-nome="Calculadora" aria-label="Calculadora" style="--e-fundo:linear-gradient(160deg,#FF9F0A,#C76E00)" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg></button><button data-nome="Ajustes" aria-label="Ajustes" style="--e-fundo:linear-gradient(160deg,#8E8E93,#4A4A4F)" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></button></div></div>
@@ -635,10 +646,10 @@ footer eui-lua{--t:22px;margin-right:8px}
       <div class="pe"><span class="e-rotulo">Bolha do timer · clique</span><button class="e-ic" data-copia="&lt;button class=&quot;e-bolha-tempo&quot; data-segundos=&quot;300&quot;&gt;&lt;b&gt;&lt;/b&gt;&lt;small&gt;Pausa&lt;/small&gt;&lt;/button&gt;" data-e-dica="Copiar o código" aria-label="Copiar o código: Bolha do timer · clique"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
     </article>
   </div>
-</main>
+</section>
 
-<main class="pecas" id="o-agente" style="padding-top:0">
-  <header><h2 class="e-titulo">O agente</h2><p class="e-sub" style="margin-top:6px">Tudo o que aparece quando um agente trabalha para você.</p></header>
+<section class="pecas" id="o-agente" style="padding-top:0">
+  <header><h2 class="e-titulo">Agentes</h2><p class="e-sub" style="margin-top:6px">Tudo o que aparece quando um agente trabalha para você.</p></header>
   <div class="grade">
     <article class="peca e-luz e-cartao largo">
       <div class="palco" style=""><ol class="e-atividade" id="ativ" style="width:100%;max-width:400px"><li><span>Read</span><i></i><p><code>index.html</code></p></li><li><span>Grep</span><i></i><p>"e-bt" em 3 arquivos</p></li><li class="e-rodando"><span>Edit</span><i></i><p>Mudando o vidro do Dock</p></li></ol></div>
@@ -717,10 +728,10 @@ footer eui-lua{--t:22px;margin-right:8px}
       <div class="pe"><span class="e-rotulo">Proposta, cores e travado</span><button class="e-ic" data-copia="&lt;div class=&quot;e-proposta&quot;&gt;&lt;header&gt;&lt;i&gt;…&lt;/i&gt;Título&lt;/header&gt;&lt;pre class=&quot;e-diff&quot;&gt;…&lt;/pre&gt;&lt;div&gt;…&lt;/div&gt;&lt;/div&gt;&#10;&lt;div class=&quot;e-cores&quot;&gt;&lt;button class=&quot;e-on&quot; style=&quot;--e-cor:#3DDC97&quot;&gt;&lt;/button&gt;&lt;/div&gt;&#10;&lt;div class=&quot;e-travado&quot;&gt;…&lt;span class=&quot;e-trava&quot;&gt;Nível 4&lt;/span&gt;&lt;/div&gt;" data-e-dica="Copiar o código" aria-label="Copiar o código: Proposta, cores e travado"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
     </article>
   </div>
-</main>
+</section>
 
-<main class="pecas" id="dos-apps" style="padding-top:0">
-  <header><h2 class="e-titulo">Dos apps</h2></header>
+<section class="pecas" id="dos-apps" style="padding-top:0">
+  <header><h2 class="e-titulo">Apps</h2></header>
   <div class="grade">
     <article class="peca e-luz e-cartao mais">
       <div class="palco" style="flex-direction:column"><div style="width:100%;max-width:560px;display:grid;gap:10px"><div class="e-docs"><button class="e-on">notas.txt<i></i></button><button class="e-suja">rascunho.md<i></i></button><button>lista.csv<i></i></button></div><div class="e-buscar"><div><input class="e-campo" id="buscar-i" placeholder="Buscar" aria-label="Buscar" value="lua"><span class="e-conta"></span><button class="e-ic e-on" aria-label="Maiúsculas">Aa</button></div></div><p id="buscar-t" class="e-fraco" style="margin:0;line-height:1.6">A lua passa na frente do sol; a lua fica escura, e a lua volta.</p><div class="e-rodape"><span>14 palavras</span><span>linha 3</span><span class="e-salvo e-ok">Salvo</span></div></div></div>
@@ -771,7 +782,7 @@ footer eui-lua{--t:22px;margin-right:8px}
       <div class="pe"><span class="e-rotulo">Código e árvore (Âncora)</span><button class="e-ic" data-copia="&lt;ul class=&quot;e-arvore&quot;&gt;&lt;li class=&quot;e-pasta&quot;&gt;src&lt;/li&gt;&lt;li style=&quot;--e-n:1&quot; class=&quot;e-on&quot;&gt;dock.rs&lt;/li&gt;&lt;/ul&gt;&#10;&lt;pre class=&quot;e-codigo&quot;&gt;&lt;span&gt;&lt;span class=&quot;k&quot;&gt;fn&lt;/span&gt; …&lt;/span&gt;&lt;span class=&quot;e-nova&quot;&gt;…&lt;/span&gt;&lt;/pre&gt;" data-e-dica="Copiar o código" aria-label="Copiar o código: Código e árvore (Âncora)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
     </article>
   </div>
-</main>
+</section>
 <aside class="e-gaveta" id="gaveta"><p class="e-rotulo">Detalhe</p><h3 class="e-titulo" style="margin:8px 0 6px">Vidro do Dock</h3><p class="e-fraco">A gaveta entra pela direita com mola. Esc ou clique fora fecha.</p><ol class="e-trilha" style="margin-top:18px"><li class="e-feito">lendo dock.rs</li><li class="e-agora">escrevendo</li><li>testando</li></ol></aside>
 
 <div class="vit-monta" id="vit-monta" role="dialog" aria-modal="true" aria-label="Montar uma tela" hidden>
@@ -836,32 +847,32 @@ footer eui-lua{--t:22px;margin-right:8px}
 const $ = s => document.querySelector(s);
 // ======== a vitrine: um computador, e as peças passam como uma fita ========
 const vit = (() => {
-  const mains = [...document.querySelectorAll('main.pecas')];
+  const mains = [...document.querySelectorAll('section.pecas')];
   const info = {
     'pecas': { cor: '#3DDC97', fundo: '#4A4A50,#1C1C1F', frase: 'O que todo app precisa, com vida.', ic: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>' },
-    'da-ilha': { cor: '#64A8FF', fundo: '#2A2A2E,#000', frase: 'Nasceram na ilha. Servem em qualquer lugar.', ic: '<rect x="4" y="9" width="16" height="6" rx="3"/>' },
+    'da-ilha': { cor: '#64A8FF', fundo: '#2A2A2E,#000', frase: 'Conversar, buscar, gravar e editar.', ic: '<rect x="4" y="9" width="16" height="6" rx="3"/>' },
     'do-eclipse': { cor: '#C9C9CE', fundo: '#2A2A2E,#0E0E10', frase: 'Para conversar com quem trabalha por você.', ic: '<circle cx="12" cy="12" r="6.5" fill="currentColor" stroke="none"/>' },
-    'da-ilha-viva': { cor: '#FF9F0A', fundo: '#64A8FF,#2F6FD6', frase: 'As que fazem a Ilha parecer viva.', ic: '<path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="3.2"/>' },
+    'da-ilha-viva': { cor: '#FF9F0A', fundo: '#64A8FF,#2F6FD6', frase: 'Dock, portal, camadas: o que faz parecer vivo.', ic: '<path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="3.2"/>' },
     'o-agente': { cor: '#FF6B8A', fundo: '#3DDC97,#1FA572', frase: 'Ver, deixar e acompanhar um agente.', ic: '<path d="M5 7h3M5 12h3M5 17h3"/><circle cx="12" cy="7" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="17" r="1.3"/><path d="M15 7h4M15 12h4M15 17h3"/>' },
-    'dos-apps': { cor: '#F5C451', fundo: '#F5C451,#D89A1E', frase: 'Pedaços dos apps da Ilha.', ic: '<path d="M7 4h8l3 3v13H7z"/><path d="M10 11h5M10 15h3"/>' }
+    'dos-apps': { cor: '#F5C451', fundo: '#F5C451,#D89A1E', frase: 'Abas, mês, carrossel, calculadora e mais.', ic: '<path d="M7 4h8l3 3v13H7z"/><path d="M10 11h5M10 15h3"/>' }
   };
   const secoes = mains.map(m => ({ id: m.id, nome: m.querySelector('h2').textContent.trim(), pecas: [...m.querySelectorAll('.peca')], ...(info[m.id] || {}) }));
   const total = secoes.reduce((n, s) => n + s.pecas.length, 0);
   const toque = matchMedia('(pointer: coarse)').matches;
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const svg = (d, t = 24) => `<svg viewBox="0 0 24 24" width="${t}" height="${t}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  const el = document.createElement('section'); el.className = 'vitrine' + (toque ? ' toque' : ''); el.id = 'vitrine'; el.setAttribute('aria-label', 'As peças');
+  const el = document.createElement('main'); el.className = 'vitrine' + (toque ? ' toque' : ''); el.id = 'vitrine'; el.setAttribute('aria-label', 'As peças');
   el.innerHTML = `<div class="vit-fixa">
     <div class="vit-fundo"></div>
-    <div class="vit-ilha"><div class="e-ilha" id="vit-ilha"><div class="e-curta"><eui-lua id="vit-lua" tamanho="24" sombra="0"></eui-lua><span id="vit-diz"></span></div><div class="e-aberta-dentro" style="width:290px"><p id="vit-fala" data-dica="${toque ? 'Deslize para o lado.' : 'Role ou use ← →.'} Esc mostra todas." style="margin:0;color:#D1D1D6;font-size:14px;line-height:1.6">${toque ? 'Deslize para o lado.' : 'Role ou use ← →.'} Esc mostra todas.</p></div></div></div>
-    <div class="vit-num"><b id="vit-n">01</b><small>/ ${total}</small></div>
-    <div class="vit-acoes"><button class="e-bt e-sec e-pq" id="vit-tour"><eui-lua tamanho="16" sombra="0.5"></eui-lua>Me mostra</button><button class="e-bt e-sec e-pq" id="vit-monta-bt">${svg('<rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 21h8M10 9h4M12 7v4"/>', 15)}Montar</button><p class="vit-dica">${toque ? 'Deslize para o lado.' : 'Role para o lado. Setas também.'}</p><button class="e-ic" id="vit-todas" data-e-dica="Ver todas (Esc)" aria-label="Ver todas as peças">${svg('<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>', 16)}</button></div>
+    <div class="vit-ilha"><div class="e-ilha" id="vit-ilha"><div class="e-curta"><eui-lua id="vit-lua" tamanho="24" sombra="0"></eui-lua><span id="vit-diz"></span></div><div class="e-aberta-dentro" style="width:290px"><p id="vit-fala" data-dica="${toque ? 'Deslize para o lado. O <> mostra o código.' : 'Role ou use ← →. C vira o cartão. Esc mostra todas.'}" style="margin:0;color:#D1D1D6;font-size:14px;line-height:1.6">${toque ? 'Deslize para o lado. O &lt;&gt; mostra o código.' : 'Role ou use ← →. C vira o cartão. Esc mostra todas.'}</p></div></div></div>
+    <div class="vit-num"><small id="vit-pos"></small><b id="vit-n"></b></div>
+    <div class="vit-acoes"><button class="e-bt e-sec e-pq" id="vit-tour" aria-label="Me mostra"><eui-lua tamanho="16" sombra="0.5"></eui-lua><span class="vit-rot">Me mostra</span></button><button class="e-bt e-sec e-pq" id="vit-monta-bt" aria-label="Montar">${svg('<rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 21h8M10 9h4M12 7v4"/>', 15)}<span class="vit-rot">Montar</span></button><p class="vit-dica">${toque ? 'Deslize para o lado.' : 'Setas andam. C mostra o código.'}</p><button class="e-ic" id="vit-todas" data-e-dica="Ver todas (Esc)" aria-label="Ver todas as peças">${svg('<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>', 16)}</button></div>
     <div class="vit-janela" id="vit-janela"><div class="vit-fita" id="vit-fita" role="region" aria-roledescription="fita" aria-label="As peças, uma por vez"></div></div>
     <div class="vit-tempo"><div class="e-andamento" id="vit-barra"><i></i></div><div class="vit-marcas" id="vit-marcas"></div></div>
     <div class="vit-dock"><div class="e-dock" id="vit-dock"></div></div>
     <p class="vit-sr" id="vit-sr" aria-live="polite"></p>
   </div>
-  <div class="vit-geral" id="vit-geral" role="dialog" aria-modal="true" aria-label="Todas as peças" hidden><div class="vit-geral-cab"><b>Todas as peças</b><span class="e-fraco">Escolha uma. Esc volta.</span></div><div class="vit-geral-grade" id="vit-geral-grade"></div></div>`;
+  <div class="vit-geral" id="vit-geral" role="dialog" aria-modal="true" aria-label="Todas as peças" hidden><div class="vit-geral-cab"><b>Todas as peças</b><span class="e-fraco">Escolha uma.</span><button class="e-bt e-sec e-pq vit-geral-fecha" id="vit-geral-fecha">${svg('<path d="M6 6l12 12M18 6L6 18"/>', 14)}Fechar</button></div><div class="vit-geral-grade" id="vit-geral-grade"></div></div>`;
   mains[0].before(el);
   const fixa = el.querySelector('.vit-fixa'), janela = el.querySelector('#vit-janela'), fita = el.querySelector('#vit-fita'), marcas = el.querySelector('#vit-marcas'), dock = el.querySelector('#vit-dock');
   const quadros = [];
@@ -884,7 +895,7 @@ const vit = (() => {
     const m = document.createElement('button'); m.className = 'e-rotulo'; m.textContent = s.nome; m.addEventListener('click', () => ir(s.inicio)); marcas.appendChild(m);
   });
   mains.forEach(m => m.remove());
-  const lua = el.querySelector('#vit-lua'), diz = el.querySelector('#vit-diz'), num = el.querySelector('#vit-n'), barra = el.querySelector('#vit-barra'), sr = el.querySelector('#vit-sr'), ilhaEl = el.querySelector('#vit-ilha');
+  const lua = el.querySelector('#vit-lua'), diz = el.querySelector('#vit-diz'), num = el.querySelector('#vit-n'), pos = el.querySelector('#vit-pos'), barra = el.querySelector('#vit-barra'), sr = el.querySelector('#vit-sr'), ilhaEl = el.querySelector('#vit-ilha');
   let centros = [], atual = -1, secAtual = -1, pend = false, pronto = false;
   const c0 = () => centros[0], cN = () => centros[centros.length - 1];
   const curso = () => Math.max(1, el.offsetHeight - innerHeight);
@@ -920,8 +931,9 @@ const vit = (() => {
     if (antes) { antes.classList.remove('vit-on'); [...antes.children].forEach(c => c.inert = true); desvira(antes); }
     atual = i; const q = quadros[i]; q.classList.add('vit-on'); [...q.children].forEach(c => c.inert = false);
     const capa = q.classList.contains('vit-capa');
-    num.textContent = capa ? '··' : String(q.dataset.n).padStart(2, '0');
-    diz.textContent = capa ? q.dataset.grupo : q.dataset.grupo + ' · ' + q.dataset.nome;
+    num.textContent = capa ? '' : q.dataset.nome; fixa.classList.toggle('vit-na-capa', capa);
+    pos.textContent = capa ? `Seção ${+q.dataset.secao + 1} de ${secoes.length}` : `${String(q.dataset.n).padStart(2, '0')} / ${total}`;
+    diz.textContent = q.dataset.grupo;
     sr.textContent = capa ? 'Seção ' + q.dataset.grupo : `Peça ${q.dataset.n} de ${total}: ${q.dataset.nome}`;
     const si = +q.dataset.secao;
     if (si !== secAtual) {
@@ -953,6 +965,7 @@ const vit = (() => {
     if (!naVitrine()) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); ir(atual + 1); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); ir(atual - 1); }
+    else if ((e.key === 'c' || e.key === 'C') && !e.ctrlKey && !e.metaKey && !e.altKey && quadros[atual] && quadros[atual].classList.contains('peca')) { e.preventDefault(); vira(quadros[atual]); }
     else if (e.key === 'Escape' && !document.querySelector('.e-gaveta.e-aberta')) { e.preventDefault(); abreGeral(); }
   });
   // clicar num quadro de lado traz ele para o meio; dois cliques no fundo do quadro do meio vira o cartão
@@ -983,8 +996,8 @@ const vit = (() => {
         if (b.dataset.j) { jeito = b.dataset.j; v.querySelectorAll('[data-j]').forEach(x => { x.classList.toggle('e-on', x === b); x.setAttribute('aria-selected', x === b); }); v.querySelector('pre').innerHTML = EclipseUI.colore(emJeito()); return; }
         if (b.dataset.v === 'volta') return desvira(q);
         const texto = b.dataset.v === 'copia' ? emJeito() : location.href.split('#')[0] + '#p/' + q.dataset.slug;
-        try { await navigator.clipboard.writeText(texto); } catch {}
-        EclipseUI.toast(b.dataset.v === 'copia' ? 'Código copiado' : 'Link da peça copiado');
+        if (await EclipseUI.copia(texto)) EclipseUI.toast(b.dataset.v === 'copia' ? 'Código copiado' : 'Link da peça copiado');
+        else { const pre = v.querySelector('pre'); getSelection().selectAllChildren(pre); EclipseUI.toast('Não deu para copiar. O código ficou selecionado.'); }
       });
       q.appendChild(v);
     }
@@ -1034,14 +1047,15 @@ const vit = (() => {
     if (focoAntes && focoAntes.focus) focoAntes.focus({ preventScroll: true });
   }
   el.querySelector('#vit-todas').addEventListener('click', abreGeral);
+  el.querySelector('#vit-geral-fecha').addEventListener('click', fechaGeral);
 
   // começa: todos os quadros com o conteúdo inerte, menos o do meio; o link direto leva até a peça
-  quadros.forEach(q => [...q.children].forEach(c => c.inert = true));
+  quadros.forEach(q => { q.tabIndex = -1; [...q.children].forEach(c => c.inert = true); });
   const doLink = () => { const m = location.hash.match(/^#p\/(.+)$/); if (!m) return -1; return quadros.findIndex(q => q.dataset.slug === m[1]); };
   const comeca = () => { mede(); const i = doLink(); if (i >= 0) { ir(i, false); requestAnimationFrame(() => { anda(); pronto = true; }); } else pronto = true; };
   requestAnimationFrame(comeca); addEventListener('load', mede);
   addEventListener('hashchange', () => { const i = doLink(); if (i >= 0) { const longe = !naVitrine() || Math.abs(i - atual) > 12; ir(i, !longe); } });
-  return { ir: q => ir(quadros.indexOf(q)), quadros: quadros.filter(q => q.classList.contains('peca')), todos: quadros, el, abreGeral };
+  return { ir: q => ir(quadros.indexOf(q)), quadros: quadros.filter(q => q.classList.contains('peca')), todos: quadros, el, abreGeral, secoes, svg };
 })();
 
 // ======== a entrada: um eclipse total ========
@@ -1168,8 +1182,8 @@ setInterval(() => {
 
 // copiar o código
 document.querySelectorAll('[data-copia]').forEach(b => b.addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(b.dataset.copia); } catch (e) { }
-  const c = $('#copiado'); c.classList.add('on'); clearTimeout(c.t); c.t = setTimeout(() => c.classList.remove('on'), 1400);
+  const ok = await EclipseUI.copia(b.dataset.copia);
+  const c = $('#copiado'); c.textContent = ok ? 'Copiado' : 'Não deu para copiar'; c.classList.add('on'); clearTimeout(c.t); c.t = setTimeout(() => c.classList.remove('on'), 1400);
 }));
 
 // a ilha: os passos andam sozinhos quando ela abre
@@ -1308,7 +1322,8 @@ $('#bt-portal').onclick = () => EclipseUI.portal($('#foto-portal'), $('#portal-a
     vit.quadros.forEach(pc => { const grupo = pc.dataset.grupo;
       const r = pc.querySelector('.pe .e-rotulo'); if (!r) return;
       const [nome, resto] = r.textContent.split(' · ');
-      itens.push({ nome: nome.trim(), grupo, palavras: (resto || '') + ' ' + (pc.querySelector('[data-copia]') || {}).dataset?.copia, icone, dica: 'Ir', acao: () => {
+      const sec = vit.secoes[+pc.dataset.secao] || {};
+      itens.push({ nome: nome.trim(), grupo, palavras: (resto || '') + ' ' + (pc.querySelector('[data-copia]') || {}).dataset?.copia, icone: `<span style="display:contents;color:${sec.cor || 'inherit'}">${vit.svg(sec.ic || '', 14)}</span>`, dica: String(pc.dataset.n).padStart(2, '0'), acao: () => {
         vit.ir(pc);
         setTimeout(() => { pc.classList.remove('achada'); void pc.offsetWidth; pc.classList.add('achada'); }, 500);
       } });
@@ -1421,18 +1436,21 @@ const tour = (() => {
     e.preventDefault(); w.style.zIndex = ++z; w.classList.add('pega'); w.setPointerCapture(e.pointerId);
     const x0 = e.clientX - w.offsetLeft, y0 = e.clientY - w.offsetTop;
     const anda = ev => { w.style.left = Math.max(0, Math.min(mesa.clientWidth - 40, ev.clientX - x0)) + 'px'; w.style.top = Math.max(0, Math.min(mesa.clientHeight - 40, ev.clientY - y0)) + 'px'; };
-    const solta = () => { w.classList.remove('pega'); w.removeEventListener('pointermove', anda); w.removeEventListener('pointerup', solta); };
-    w.addEventListener('pointermove', anda); w.addEventListener('pointerup', solta);
+    const solta = () => { w.classList.remove('pega'); w.removeEventListener('pointermove', anda); w.removeEventListener('pointerup', solta); w.removeEventListener('pointercancel', solta); };
+    w.addEventListener('pointermove', anda); w.addEventListener('pointerup', solta); w.addEventListener('pointercancel', solta);
   });
   $('#monta-copia').onclick = async () => {
     const ps = [...mesa.querySelectorAll('.monta-peca')]; if (!ps.length) return EclipseUI.toast('A mesa está vazia. Arraste uma peça.');
     const js = [];
     const corpo = ps.map(w => { const cod = partes((vit.quadros[+w.dataset.i].querySelector('[data-copia]') || {}).dataset?.copia || ''); if (cod.js) js.push(cod.js); return `  <div style="position:absolute;left:${parseInt(w.style.left)}px;top:${parseInt(w.style.top)}px">\n${cod.html.split('\n').map(l => '    ' + l).join('\n')}\n  </div>`; }).join('\n');
     const texto = `<div class="e-janela" style="position:relative;width:${mesa.clientWidth}px;height:${mesa.clientHeight}px">\n${corpo}\n</div>` + (js.length ? `\n<script>\n${js.join('\n')}\n<\/script>` : '');
-    try { await navigator.clipboard.writeText(texto); } catch {}
-    EclipseUI.toast(`Tela copiada · <b>${ps.length} peças</b>`);
+    if (await EclipseUI.copia(texto)) EclipseUI.toast(`Tela copiada · <b>${ps.length} peças</b>`); else EclipseUI.toast('Não deu para copiar a tela.');
   };
-  $('#monta-limpa').onclick = () => { mesa.querySelectorAll('.monta-peca').forEach(w => w.remove()); mesa.classList.remove('tem'); };
+  $('#monta-limpa').onclick = () => {
+    const ps = [...mesa.querySelectorAll('.monta-peca')]; if (!ps.length) return;
+    ps.forEach(w => w.remove()); mesa.classList.remove('tem');
+    EclipseUI.toast(`Mesa limpa · <b>${ps.length} peças</b>`, 'Desfazer', () => { ps.forEach(w => mesa.appendChild(w)); mesa.classList.add('tem'); });
+  };
   const abre = () => { if (!montado) monta(); ov.hidden = false; document.documentElement.style.overflow = 'hidden'; requestAnimationFrame(() => ov.classList.add('e-ve')); EclipseUI.som.toca('sopro'); };
   const fecha = () => { ov.classList.remove('e-ve'); document.documentElement.style.overflow = ''; setTimeout(() => ov.hidden = true, 300); };
   $('#vit-monta-bt').onclick = abre; $('#monta-fecha').onclick = fecha;
@@ -1487,7 +1505,7 @@ document.querySelectorAll('[data-faz]').forEach(b => b.addEventListener('click',
     const caixa = document.createElement('span'); caixa.style.display = 'flex'; b.replaceWith(caixa); caixa.append(v, b);
   });
   $('#codigo-fecha').onclick = g.fechar;
-  $('#codigo-copia').onclick = async () => { try { await navigator.clipboard.writeText(atual); } catch {} EclipseUI.toast('Código copiado'); };
+  $('#codigo-copia').onclick = async () => { if (await EclipseUI.copia(atual)) EclipseUI.toast('Código copiado'); else { getSelection().selectAllChildren($('#codigo-pre')); EclipseUI.toast('Não deu para copiar. O código ficou selecionado.'); } };
 })();
 
 // estúdio: cor, cantos e tema, e o CSS para levar

@@ -181,6 +181,7 @@ A lua é o eclipse: `sombra` vai de 0 (coberta) a 1 (cheia), então ela também 
 | A lua olha | `<eui-lua olha>`: os olhos seguem o mouse |
 | A ilha se mede | mudar o texto dentro de `.e-ilha` já faz ela crescer ou encolher |
 | Som | `EclipseUI.som.ligar(true)`: as peças fazem som (clique, certinho, erro, aviso), feito na hora pelo navegador. Começa desligado |
+| Copiar | `await EclipseUI.copia(texto)`: devolve `true` só quando copiou de verdade (tem plano B para http e permissão negada) |
 | Dormir | `class="e-dorme"` num container: o que está dentro para de se mexer (animações, ondas, ASCII, galáxia) |
 | Testes | abra `testes.html`: ela monta a vitrine escondida e confere cada peça sozinha |
 

@@ -46,7 +46,7 @@ document.getElementById('vitrine').addEventListener('load', () => setTimeout(() 
   item('Sem erros no console', !w.__erros.length, w.__erros.length ? w.__erros[0].slice(0, 60) : '0 erros');
   const ids = [...d.querySelectorAll('[id]')].map(e => e.id), dup = ids.filter((x, i) => ids.indexOf(x) !== i);
   item('Nenhum id repetido', !dup.length, dup.slice(0, 3).join(', '));
-  const sem = [...d.querySelectorAll('button')].filter(b => !b.closest('[inert]') && !(b.textContent.trim() || b.getAttribute('aria-label') || b.title));
+  const sem = [...d.querySelectorAll('button')].filter(b => !b.closest('[inert],[aria-hidden="true"]') && !(b.textContent.trim() || b.getAttribute('aria-label') || b.title));
   item('Todo botão tem nome', sem.length ? 'aviso' : true, sem.length ? sem.length + ' sem nome' : '');
   // o clique chega de verdade: nada invisível pode estar por cima dos botões
   const visiveis = [...d.querySelectorAll('.abre .e-bt, .canto button')].filter(b => { const r = b.getBoundingClientRect(); return r.width && r.height && r.top >= 0 && r.bottom <= w.innerHeight; });

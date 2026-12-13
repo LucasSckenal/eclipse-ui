@@ -626,6 +626,14 @@
       el.dispatchEvent(new CustomEvent('mudou', { detail: b.dataset.v || b.textContent }));
     });
   };
+  // ---- copiar: devolve true só quando copiou de verdade (http, permissão negada e navegador velho caem no plano B) ----
+  EclipseUI.copia = async texto => {
+    try { await navigator.clipboard.writeText(texto); return true; } catch {}
+    const t = document.createElement('textarea'); t.value = texto; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(t); t.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch {}
+    t.remove(); return ok;
+  };
   // ---- toast: EclipseUI.toast('Salvo <b>agora</b>', 'Mostrar', () => …) ----
   EclipseUI.toast = (html, botao, acao, ms = 4200) => {
     let t = document.querySelector('.e-toast[data-e-sozinho]');
@@ -930,6 +938,8 @@
     document.querySelectorAll('.e-bolha-tempo').forEach(EclipseUI.bolhaTempo);
     document.querySelectorAll('.e-indice').forEach(EclipseUI.indice);
     document.querySelectorAll('[data-e-tema]').forEach(b => b.addEventListener('click', e => EclipseUI.tema(e)));
+    // botão só de ícone com dica e sem nome: a dica vira o nome para o leitor de tela
+    document.querySelectorAll('button[data-e-dica]:not([aria-label]):not([aria-labelledby])').forEach(b => { if (!b.textContent.trim()) b.setAttribute('aria-label', b.dataset.eDica); });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', comecar); else comecar();
 })();
