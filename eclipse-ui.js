@@ -490,21 +490,25 @@
     disconnectedCallback() { this._ro && this._ro.disconnect(); this._ro = null; }
     desenha() {
       let svg = this.querySelector(':scope > svg');
-      if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); this.prepend(svg); }
-      const R = this.getBoundingClientRect(), cols = [...this.querySelectorAll('.e-coluna')];
-      let h = '';
+      if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('aria-hidden', 'true'); this.prepend(svg); }
+      // mede sem o zoom de quem está em volta (transform: scale), senão as linhas não encostam nos nós
+      const R = this.getBoundingClientRect(), k = this.offsetWidth ? R.width / this.offsetWidth : 1; if (!k) return;
+      const pos = el => { const r = el.getBoundingClientRect(); return { l: (r.left - R.left) / k, r: (r.right - R.left) / k, y: (r.top - R.top + r.height / 2) / k }; };
+      const cols = [...this.querySelectorAll('.e-coluna')];
+      let linhas = '', pontas = '', gotas = '', n = 0;
       for (let c = 0; c < cols.length - 1; c++) {
         const de = [...cols[c].querySelectorAll('.e-no')], para = [...cols[c + 1].querySelectorAll('.e-no')];
         de.forEach(a => para.forEach(b => {
-          const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
-          const x1 = ra.right - R.left, y1 = ra.top + ra.height / 2 - R.top, x2 = rb.left - R.left, y2 = rb.top + rb.height / 2 - R.top, m = (x1 + x2) / 2;
-          const d = `M${x1},${y1} C${m},${y1} ${m},${y2} ${x2},${y2}`;
+          const pa = pos(a), pb = pos(b), x1 = pa.r, y1 = pa.y, x2 = pb.l, y2 = pb.y, m = (x1 + x2) / 2;
+          const d = `M${x1.toFixed(1)},${y1.toFixed(1)} C${m.toFixed(1)},${y1.toFixed(1)} ${m.toFixed(1)},${y2.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`;
           const aceso = a.classList.contains('e-feito') && (b.classList.contains('e-trabalhando') || b.classList.contains('e-feito'));
-          h += `<path d="${d}" class="${aceso ? 'e-luz' : ''}"/>`;
-          if (aceso && b.classList.contains('e-trabalhando')) h += `<circle r="3.5"><animateMotion dur="1.6s" repeatCount="indefinite" path="${d}"/></circle>`;
+          linhas += `<path d="${d}" class="${aceso ? 'e-luz' : ''}"/>`;
+          pontas += `<circle class="e-porta${aceso ? ' e-acesa' : ''}" cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="2.5"/><circle class="e-porta${aceso ? ' e-acesa' : ''}" cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="2.5"/>`;
+          // uma gota por caminho que chega no nó que trabalha; cada uma sai numa hora, para não chegarem juntas
+          if (aceso && b.classList.contains('e-trabalhando')) { const t = (n++ * .8).toFixed(1); gotas += `<g class="e-gota-fluxo" opacity="0"><circle r="7" class="e-halo"/><circle r="3"/><animateMotion dur="1.6s" begin="${t}s" repeatCount="indefinite" path="${d}" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .55 1"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="1.6s" begin="${t}s" repeatCount="indefinite"/></g>`; }
         }));
       }
-      svg.innerHTML = h;
+      svg.innerHTML = linhas + pontas + gotas;
     }
   }
   if (!customElements.get('eui-fluxo')) customElements.define('eui-fluxo', EuiFluxo);
