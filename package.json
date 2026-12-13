@@ -1,6 +1,6 @@
 {
   "name": "eclipse-ui",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Componentes calmos para interfaces escuras. CSS puro e um elemento para a lua.",
   "style": "eclipse-ui.css",
   "main": "eclipse-ui.js",

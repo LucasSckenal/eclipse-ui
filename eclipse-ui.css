@@ -809,6 +809,148 @@ eui-fluxo .e-no.e-trabalhando{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(-
 .e-arvore li::before{content:"";width:12px;height:10px;flex:none;border-radius:2px;background:var(--eui-tinta-3)}
 .e-arvore li.e-pasta::before{border-radius:2px 2px 2px 2px;background:#5AC8FA;opacity:.8}
 
+/* ======================================================================= segunda camada: as peças comuns com vida
+   (vem depois das regras de base e ganha delas: profundidade, luz no toque, mola entre estados) */
+
+/* ---- botão: brilho em cima, sombra embaixo, a luz que segue o mouse e os estados ---- */
+.e-bt{position:relative;isolation:isolate;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.35),0 10px 22px -12px rgba(0,0,0,.7);background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 55%)}
+.e-bt.e-sec{box-shadow:inset 0 0 0 .7px var(--eui-fio),inset 0 1px 0 rgba(255,255,255,.07),0 1px 2px rgba(0,0,0,.3);background-image:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 60%)}
+.e-bt::before,.e-luz::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(120px circle at var(--e-mx,50%) var(--e-my,50%),rgba(255,255,255,.35),transparent 60%);opacity:0;transition:opacity var(--eui-tempo-troca)}
+.e-bt.e-sec::before,.e-luz::before{background:radial-gradient(140px circle at var(--e-mx,50%) var(--e-my,50%),color-mix(in srgb,var(--eui-tinta) 14%,transparent),transparent 65%)}
+.e-bt:hover::before,.e-luz:hover::before{opacity:1}
+.e-bt:hover{opacity:1;transform:translateY(-1px)}
+.e-bt:active{transform:translateY(0) scale(.96);transition-duration:.08s}
+.e-bt>svg:last-child:not(:first-child){transition:transform var(--eui-tempo-troca) var(--eui-mola)}
+.e-bt:hover>svg:last-child:not(:first-child){transform:translateX(3px)}
+.e-luz{position:relative;isolation:isolate}
+/* carregando: o texto some e um eclipse pequeno gira no lugar */
+.e-bt>.e-bt-tx{display:inline-flex;align-items:center;gap:8px;transition:opacity .2s,transform .35s var(--eui-mola),filter .2s}
+.e-bt.e-carregando>.e-bt-tx,.e-bt.e-feito>.e-bt-tx,.e-bt.e-falhou>.e-bt-tx{opacity:0;transform:translateY(-8px);filter:blur(3px)}
+.e-bt>.e-bt-carga,.e-bt>.e-bt-ok{position:absolute;left:50%;top:50%;margin:-8px 0 0 -8px;width:16px;height:16px;opacity:0;transform:translateY(8px) scale(.6);transition:opacity .2s,transform .4s var(--eui-mola)}
+.e-bt>.e-bt-carga{border-radius:50%;background:currentColor;overflow:hidden}
+.e-bt>.e-bt-carga::after{content:"";position:absolute;inset:-1px;border-radius:50%;background:var(--e-fundo-bt,var(--eui-tinta));animation:e-etapa 1.1s ease-in-out infinite}
+.e-bt.e-sec>.e-bt-carga::after{--e-fundo-bt:var(--eui-elevado)}
+.e-bt.e-destaque>.e-bt-carga::after{--e-fundo-bt:var(--eui-destaque)}
+.e-bt.e-carregando>.e-bt-carga{opacity:1;transform:none}
+.e-bt>.e-bt-ok{background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;clip-path:inset(0 100% 0 0);transition:opacity .2s,transform .4s var(--eui-mola),clip-path .35s .1s var(--eui-curva)}
+.e-bt.e-feito>.e-bt-ok{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
+.e-bt.e-feito{background-color:var(--eui-certo);color:#04130C}
+.e-bt.e-falhou{animation:e-treme .4s}
+@keyframes e-treme{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+
+/* ---- ícone: o círculo nasce do meio, e o ícone dá um pulinho no clique ---- */
+.e-ic{position:relative;isolation:isolate}
+.e-ic::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--eui-toque);transform:scale(.4);opacity:0;transition:transform .35s var(--eui-mola),opacity .2s}
+.e-ic:hover{background:none}
+.e-ic:hover::before{transform:none;opacity:1}
+.e-ic:active>svg{transform:scale(.82)}.e-ic>svg{transition:transform .3s var(--eui-mola)}
+
+/* ---- interruptor: o certinho aparece dentro, a bola estica ao apertar e brilha ligada ---- */
+.e-interruptor i{box-shadow:inset 0 0 0 1px var(--eui-fio),inset 0 2px 4px rgba(0,0,0,.25)}
+.e-interruptor i::before{content:"";position:absolute;left:9px;top:8px;width:10px;height:10px;background:#fff;opacity:0;transform:scale(.4);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;transition:opacity .2s,transform .35s var(--eui-mola)}
+.e-interruptor input:checked+i::before{opacity:.95;transform:none}
+.e-interruptor input:checked+i{box-shadow:inset 0 0 0 1px color-mix(in srgb,#fff 18%,transparent),0 0 18px -4px color-mix(in srgb,var(--eui-destaque) 70%,transparent)}
+.e-interruptor i::after{background:radial-gradient(circle at 40% 30%,#fff,#ECECEF);box-shadow:0 2px 6px rgba(0,0,0,.35),0 0 0 .5px rgba(0,0,0,.08)}
+
+/* ---- campo: o rótulo que sobe (<label class="e-flutua"><input placeholder=" "><span>Nome</span></label>) e o erro que treme ---- */
+.e-flutua{position:relative;display:block}
+.e-flutua>input,.e-flutua>textarea{width:100%;height:54px;padding:20px 14px 6px;border:0;border-radius:12px;background:var(--eui-elevado);color:var(--eui-tinta);font:15px var(--eui-fonte);outline:0;box-shadow:inset 0 0 0 1px var(--eui-fio);transition:box-shadow var(--eui-tempo-troca)}
+.e-flutua>span{position:absolute;left:14px;top:17px;color:var(--eui-tinta-3);font:15px var(--eui-fonte);pointer-events:none;transform-origin:0 0;transition:transform .35s var(--eui-mola),color .2s}
+.e-flutua>input:focus+span,.e-flutua>input:not(:placeholder-shown)+span{transform:translateY(-10px) scale(.76);color:var(--eui-tinta-2)}
+.e-flutua>input:focus{box-shadow:inset 0 0 0 1.5px var(--eui-destaque),0 0 0 5px color-mix(in srgb,var(--eui-destaque) 12%,transparent)}
+.e-flutua>input:focus+span{color:var(--eui-destaque)}
+.e-flutua>small{display:block;margin:6px 4px 0;color:var(--eui-tinta-3);font:12px var(--eui-fonte);min-height:16px;transition:color .2s}
+.e-flutua.e-erro>input{box-shadow:inset 0 0 0 1.5px var(--eui-perigo),0 0 0 5px color-mix(in srgb,var(--eui-perigo) 12%,transparent);animation:e-treme .4s}
+.e-flutua.e-erro>span,.e-flutua.e-erro>small{color:var(--eui-perigo)}
+.e-flutua.e-certo>input{box-shadow:inset 0 0 0 1.5px var(--eui-certo)}
+.e-campo{box-shadow:inset 0 0 0 1px var(--eui-fio),inset 0 1px 2px rgba(0,0,0,.2)}
+
+/* ---- seletor e abas: a pílula estica de um botão ao outro (o EclipseUI faz a mola) ---- */
+.e-seletor>.e-pilula{transition:transform .5s var(--eui-mola),width .5s var(--eui-mola);background-image:linear-gradient(180deg,rgba(255,255,255,.08),transparent)}
+.e-seletor>button{transition:color .25s,transform .3s var(--eui-mola)}
+.e-seletor>button:active{transform:scale(.94)}
+.e-abas>.e-traco{height:2.5px;transition:transform .5s var(--eui-mola),width .5s var(--eui-mola)}
+
+/* ---- o realce que desliza entre os itens (listas, menus, busca): o EclipseUI põe um .e-realce no container ---- */
+.e-realce{position:absolute;left:0;top:0;z-index:0;border-radius:10px;background:var(--eui-toque);pointer-events:none;opacity:0;transition:transform .38s var(--eui-mola),width .38s var(--eui-mola),height .38s var(--eui-mola),opacity .2s}
+.e-realce.e-ve{opacity:1}
+[data-e-deslize]{position:relative}
+[data-e-deslize]>:not(.e-realce){position:relative;z-index:1}
+[data-e-deslize]>button:hover,[data-e-deslize]>.e-linha:hover{background:none!important}
+.e-linha>.e-seta{margin-left:6px;width:7px;height:7px;border:solid var(--eui-tinta-3);border-width:1.6px 1.6px 0 0;transform:rotate(45deg);transition:transform .35s var(--eui-mola),border-color .2s}
+.e-linha:hover>.e-seta{transform:translateX(3px) rotate(45deg);border-color:var(--eui-tinta)}
+.e-linha>.e-ic-linha{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:8px;background:var(--e-cor,var(--eui-elevado));color:#fff}
+
+/* ---- marcar: a caixa estala e o certinho se desenha ---- */
+.e-marca i::after{clip-path:inset(0 0 100% 0);transform:rotate(45deg) scale(1);transition:clip-path .3s .06s var(--eui-curva)}
+.e-marca input:checked+i::after{clip-path:inset(0 0 0 0)}
+.e-marca input:checked+i{animation:e-estala .45s var(--eui-mola)}
+.e-marca input[type="radio"]+i::after{clip-path:none}
+@keyframes e-estala{30%{transform:scale(.82)}70%{transform:scale(1.08)}}
+.e-marca:hover i{box-shadow:inset 0 0 0 1.5px var(--eui-tinta-2)}
+
+/* ---- deslizante: a bola cresce e o balão mostra o valor enquanto arrasta ---- */
+.e-desliza{position:relative;display:block;padding-top:6px}
+.e-desliza>.e-bolha{position:absolute;top:-26px;left:var(--e-v,50%);transform:translateX(-50%) translateY(6px) scale(.7);padding:4px 9px;border-radius:9px;background:var(--eui-tinta);color:var(--eui-janela);font:600 12px var(--eui-fonte);font-variant-numeric:tabular-nums;opacity:0;pointer-events:none;transition:opacity .2s,transform .35s var(--eui-mola)}
+.e-desliza:active>.e-bolha,.e-desliza:focus-within>.e-bolha{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+.e-deslizante::-webkit-slider-thumb{box-shadow:0 1px 6px rgba(0,0,0,.45),0 0 0 0 color-mix(in srgb,var(--eui-tinta) 25%,transparent);transition:transform .35s var(--eui-mola),box-shadow .3s}
+.e-deslizante:active::-webkit-slider-thumb{transform:scale(1.25);box-shadow:0 1px 6px rgba(0,0,0,.45),0 0 0 8px color-mix(in srgb,var(--eui-tinta) 12%,transparent)}
+
+/* ---- chip: o certinho entra escorregando quando escolhido ---- */
+.e-chip::before{content:"";width:0;height:12px;margin-right:-6px;background:currentColor;opacity:0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;transition:width .35s var(--eui-mola),margin .35s var(--eui-mola),opacity .2s}
+.e-chip.e-on::before{width:12px;margin-right:0;opacity:1}
+.e-chip:active{transform:scale(.94)}.e-chip{transition:background .25s,color .25s,transform .3s var(--eui-mola)}
+
+/* ---- dica: nasce com mola de perto do que aponta ---- */
+[data-e-dica]::after{transform:translate(-50%,-6px) scale(.85);transform-origin:50% 0;filter:blur(2px);transition:opacity .18s,transform .4s var(--eui-mola),filter .25s;box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
+[data-e-dica]:hover::after,[data-e-dica]:focus-visible::after{transform:translate(-50%,0) scale(1);filter:none}
+
+/* ---- menu: os itens chegam em cascata, com ícone e atalho ---- */
+.e-menu:popover-open>*{animation:e-item .38s var(--eui-curva) both}
+.e-menu:popover-open>:nth-child(2){animation-delay:.03s}.e-menu:popover-open>:nth-child(3){animation-delay:.06s}.e-menu:popover-open>:nth-child(4){animation-delay:.09s}.e-menu:popover-open>:nth-child(5){animation-delay:.12s}.e-menu:popover-open>:nth-child(6){animation-delay:.15s}
+@keyframes e-item{from{opacity:0;transform:translateY(-4px)}}
+.e-menu>button>kbd{margin-left:auto;color:var(--eui-tinta-3);font:12px var(--eui-fonte)}
+.e-menu>button>svg{color:var(--eui-tinta-2)}
+.e-menu{backdrop-filter:blur(20px);background:color-mix(in srgb,var(--eui-janela) 88%,transparent)}
+
+/* ---- diálogo: nasce de onde foi chamado, com a lua no alto ---- */
+.e-dialogo[open]{animation:e-dialogo2 .55s var(--eui-mola)}
+@keyframes e-dialogo2{from{opacity:0;transform:translateY(14px) scale(.9);filter:blur(6px)}}
+.e-dialogo>eui-lua{display:block;margin-bottom:14px}
+
+/* ---- aviso: a barra do tempo embaixo, arrastar para o lado tira, e os de trás ficam menores ---- */
+.e-aviso{position:relative;overflow:hidden;touch-action:pan-y;transition:transform .45s var(--eui-mola),opacity .3s}
+.e-aviso::after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:2px;border-radius:1px;background:rgba(255,255,255,.28);transform-origin:0 50%;animation:e-tempo-aviso var(--e-dura,3.2s) linear forwards}
+.e-aviso:hover::after{animation-play-state:paused}
+@keyframes e-tempo-aviso{to{transform:scaleX(0)}}
+.e-avisos>.e-aviso:not(:last-child){transform:scale(.94);opacity:.75}
+
+/* ---- andamento: a cabeça acesa e o modo sem fim ---- */
+.e-andamento{height:5px}
+.e-andamento>i{background:linear-gradient(90deg,color-mix(in srgb,var(--eui-tinta) 70%,transparent),var(--eui-tinta));border-radius:3px}
+.e-andamento.e-sem-fim>i{transform:none;width:35%;animation:e-sem-fim 1.3s var(--eui-curva) infinite}
+@keyframes e-sem-fim{from{margin-left:-35%}to{margin-left:100%}}
+
+/* ---- avatar: o grupo abre no toque e cada um ganha o anel de estado ---- */
+.e-avatar[data-estado]{position:relative;overflow:visible}
+.e-avatar[data-estado]::after{content:"";position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:var(--eui-tinta-3);box-shadow:0 0 0 2px var(--eui-janela)}
+.e-avatar[data-estado="on"]::after{background:var(--eui-certo)}
+.e-avatar[data-estado="ocupado"]::after{background:var(--eui-perigo)}
+.e-avatares:hover>.e-avatar{transform:translateX(calc(var(--i,0) * 12px))}
+.e-avatares>.e-avatar:hover{transform:translateX(calc(var(--i,0) * 12px)) translateY(-4px) scale(1.08);z-index:2}
+
+/* ---- número: o número novo entra rolando ---- */
+.e-numero>input.e-sobe{animation:e-sobe .35s var(--eui-mola)}.e-numero>input.e-desce{animation:e-desce .35s var(--eui-mola)}
+@keyframes e-sobe{from{transform:translateY(10px);opacity:0}}@keyframes e-desce{from{transform:translateY(-10px);opacity:0}}
+
+/* ---- acordeão: o conteúdo desce e aparece ---- */
+.e-acordeao>:not(summary){opacity:0;transform:translateY(-6px);transition:opacity .3s .05s,transform .4s var(--eui-curva)}
+.e-acordeao[open]>:not(summary){opacity:1;transform:none}
+.e-acordeao>summary:hover{color:var(--eui-tinta)}
+
+/* ---- cartão: com .e-luz a luz do mouse passa por ele ---- */
+.e-cartao.e-luz{overflow:hidden}
+
 /* ---- o que nasce ---- */
 .e-nasce{animation:e-nasce var(--eui-tempo-entrada) var(--eui-curva) both}
 @keyframes e-nasce{from{opacity:0;transform:translateY(10px) scale(.98)}}

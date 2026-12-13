@@ -69,6 +69,21 @@ CSS puro, mais um elemento para a lua. Sem framework, sem build.
 | Novidade | `<div class="e-novidade" style="--e-cor:#3A6FE0"><span class="e-icone">…</span><span><b>Título</b><span>Frase</span></span></div>` |
 | Alça | `<button class="e-alca"></button>`: a pílula de cima das janelas |
 
+### A segunda camada
+
+As peças comuns têm vida própria, sem nada a mais para escrever:
+
+- **Botão:** brilho em cima, sombra embaixo, a luz que segue o mouse e a seta que anda. Com `data-e-estados` ganha `EclipseUI.botao(el)`: `.carregar()` (um eclipse gira no lugar do texto), `.pronto()` (o certinho se desenha) e `.falhar()` (treme).
+- **Campo que sobe:** `<label class="e-flutua"><input placeholder=" "><span>E-mail</span><small>…</small></label>`, com `.e-erro` (treme) e `.e-certo`.
+- **Seletor e abas:** a pílula estica até o novo antes de assentar.
+- **Realce que desliza:** `data-e-deslize` numa lista; menus, resultados e avisos já vêm com ele.
+- **Marcar, chip e interruptor:** o certinho se desenha e a caixa estala.
+- **Deslizante:** `<label class="e-desliza"><span class="e-bolha"></span><input type="range" class="e-deslizante" data-sufixo="%"></label>` mostra o valor.
+- **Aviso:** a barra do tempo, que pausa com o mouse em cima; arrastar para o lado tira.
+- **Andamento:** `.e-sem-fim` para quando não se sabe quanto falta.
+- **Avatar:** `data-estado="on|ocupado"`, e o grupo abre no toque.
+- **Cartão:** `.e-luz` faz a luz do mouse passar por ele.
+
 ### Do Eclipse
 
 | Peça | Como |

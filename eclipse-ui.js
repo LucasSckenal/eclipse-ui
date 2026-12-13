@@ -51,7 +51,12 @@
       let p = el.querySelector('.e-pilula');
       if (!p) { p = document.createElement('span'); p.className = 'e-pilula'; el.prepend(p); }
       const bts = [...el.querySelectorAll(':scope > button')];
-      const por = b => { p.style.width = b.offsetWidth + 'px'; p.style.transform = `translateX(${b.offsetLeft - 3}px)`; };
+      let atual = null;
+      const por = b => {
+        const fim = () => { p.style.width = b.offsetWidth + 'px'; p.style.transform = `translateX(${b.offsetLeft - 3}px)`; };
+        if (atual && atual !== b) { const l = Math.min(atual.offsetLeft, b.offsetLeft), r = Math.max(atual.offsetLeft + atual.offsetWidth, b.offsetLeft + b.offsetWidth); p.style.width = (r - l) + 'px'; p.style.transform = `translateX(${l - 3}px)`; setTimeout(fim, 130); } else fim();
+        atual = b;
+      };
       bts.forEach(b => b.addEventListener('click', () => {
         bts.forEach(x => { x.classList.toggle('e-on', x === b); x.setAttribute('aria-pressed', x === b); });
         por(b); el.dispatchEvent(new CustomEvent('escolheu', { detail: b.textContent.trim() }));
@@ -69,8 +74,17 @@
     a.append(lua, t);
     const sai = () => { if (a.classList.contains('e-sai')) return; a.classList.add('e-sai'); setTimeout(() => a.remove(), 400); };
     if (acao) { const b = document.createElement('button'); b.textContent = acao; b.onclick = () => { aoClicar && aoClicar(); sai(); }; a.appendChild(b); }
+    a.style.setProperty('--e-dura', duracao / 1000 + 's');
     caixa.appendChild(a);
-    setTimeout(sai, duracao);
+    // o tempo para enquanto o mouse está em cima
+    let resta = duracao, t0 = performance.now(), tm = setTimeout(sai, resta);
+    a.addEventListener('pointerenter', () => { clearTimeout(tm); resta -= performance.now() - t0; });
+    a.addEventListener('pointerleave', () => { t0 = performance.now(); tm = setTimeout(sai, Math.max(400, resta)); });
+    // arrastar para o lado tira
+    let x0 = null;
+    a.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; x0 = e.clientX; a.setPointerCapture(e.pointerId); a.style.transition = 'none'; });
+    a.addEventListener('pointermove', e => { if (x0 === null) return; const dx = e.clientX - x0; a.style.transform = `translateX(${dx}px)`; a.style.opacity = 1 - Math.min(.8, Math.abs(dx) / 200); });
+    a.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; a.style.transition = ''; if (Math.abs(dx) > 70) { a.style.transform = `translateX(${Math.sign(dx) * 400}px)`; a.style.opacity = 0; setTimeout(() => a.remove(), 300); } else { a.style.transform = ''; a.style.opacity = ''; } });
     return sai;
   };
   // o menu (popover) aparece logo embaixo do botão que abriu
@@ -86,7 +100,11 @@
     m.addEventListener('click', e => { if (e.target.closest('button')) m.hidePopover(); });
   };
   // o deslizante pinta o trilho até onde está
-  EclipseUI.deslizante = d => { const p = () => d.style.setProperty('--e-v', ((d.value - d.min) / ((d.max || 100) - d.min) * 100) + '%'); d.addEventListener('input', p); p(); };
+  EclipseUI.deslizante = d => {
+    const caixa = d.closest('.e-desliza'), bolha = caixa && caixa.querySelector('.e-bolha');
+    const p = () => { const f = (d.value - d.min) / ((d.max || 100) - d.min); d.style.setProperty('--e-v', f * 100 + '%'); if (caixa) caixa.style.setProperty('--e-v', `calc(${f * 100}% + ${(0.5 - f) * 20}px)`); if (bolha) bolha.textContent = (d.dataset.prefixo || '') + d.value + (d.dataset.sufixo || ''); };
+    d.addEventListener('input', p); p();
+  };
   // a ilha: mede o que tem dentro e cresce até lá
   EclipseUI.ilha = el => {
     const curta = el.querySelector('.e-curta'), aberta = el.querySelector('.e-aberta-dentro');
@@ -163,7 +181,12 @@
   EclipseUI.abas = el => {
     let t = el.querySelector('.e-traco'); if (!t) { t = document.createElement('span'); t.className = 'e-traco'; el.appendChild(t); }
     const bts = [...el.querySelectorAll(':scope > button')];
-    const por = b => { t.style.width = b.offsetWidth + 'px'; t.style.transform = `translateX(${b.offsetLeft}px)`; };
+    let atual = null;
+    const por = b => {
+      const fim = () => { t.style.width = b.offsetWidth + 'px'; t.style.transform = `translateX(${b.offsetLeft}px)`; };
+      if (atual && atual !== b) { const l = Math.min(atual.offsetLeft, b.offsetLeft), r = Math.max(atual.offsetLeft + atual.offsetWidth, b.offsetLeft + b.offsetWidth); t.style.width = (r - l) + 'px'; t.style.transform = `translateX(${l}px)`; setTimeout(fim, 130); } else fim();
+      atual = b;
+    };
     bts.forEach(b => { b.setAttribute('role', 'tab'); b.addEventListener('click', () => { bts.forEach(x => { x.classList.toggle('e-on', x === b); x.setAttribute('aria-selected', x === b); }); por(b); el.dispatchEvent(new CustomEvent('escolheu', { detail: b.textContent.trim() })); }); });
     el.setAttribute('role', 'tablist');
     requestAnimationFrame(() => por(bts.find(b => b.classList.contains('e-on')) || bts[0]));
@@ -171,7 +194,7 @@
   // ---- número: o − e o + ----
   EclipseUI.numero = el => {
     const [menos, mais] = el.querySelectorAll(':scope > button'), i = el.querySelector('input');
-    const passo = d => { const v = (parseFloat(i.value) || 0) + d * (parseFloat(i.step) || 1); const mn = i.min === '' ? -Infinity : +i.min, mx = i.max === '' ? Infinity : +i.max; i.value = Math.max(mn, Math.min(mx, v)); i.dispatchEvent(new Event('input', { bubbles: true })); };
+    const passo = d => { const v = (parseFloat(i.value) || 0) + d * (parseFloat(i.step) || 1); const mn = i.min === '' ? -Infinity : +i.min, mx = i.max === '' ? Infinity : +i.max; const novo = Math.max(mn, Math.min(mx, v)); if (novo == i.value) { el.classList.remove('e-treme-n'); return; } i.value = novo; i.classList.remove('e-sobe', 'e-desce'); void i.offsetWidth; i.classList.add(d > 0 ? 'e-sobe' : 'e-desce'); i.dispatchEvent(new Event('input', { bubbles: true })); };
     menos.setAttribute('aria-label', 'Menos'); mais.setAttribute('aria-label', 'Mais');
     menos.onclick = () => passo(-1); mais.onclick = () => passo(1);
   };
@@ -479,6 +502,40 @@
     mostra();
   };
 
+  // ---- a luz que segue o mouse (.e-bt e qualquer .e-luz) ----
+  document.addEventListener('pointermove', e => {
+    const el = e.target.closest && e.target.closest('.e-bt, .e-luz'); if (!el) return;
+    const r = el.getBoundingClientRect(); el.style.setProperty('--e-mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--e-my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+  // ---- botão com estados: carregar(), pronto(), falhar() e voltar() ----
+  EclipseUI.botao = b => {
+    if (!b.querySelector('.e-bt-tx')) {
+      const tx = document.createElement('span'); tx.className = 'e-bt-tx'; while (b.firstChild) tx.appendChild(b.firstChild); b.appendChild(tx);
+      b.insertAdjacentHTML('beforeend', '<span class="e-bt-carga" aria-hidden="true"></span><span class="e-bt-ok" aria-hidden="true"></span>');
+    }
+    const limpa = () => b.classList.remove('e-carregando', 'e-feito', 'e-falhou');
+    return {
+      carregar() { limpa(); b.classList.add('e-carregando'); b.setAttribute('aria-busy', 'true'); },
+      pronto(ms = 1600) { limpa(); b.removeAttribute('aria-busy'); b.classList.add('e-feito'); if (ms) setTimeout(limpa, ms); },
+      falhar() { limpa(); b.removeAttribute('aria-busy'); void b.offsetWidth; b.classList.add('e-falhou'); setTimeout(limpa, 500); },
+      voltar: limpa,
+    };
+  };
+  // ---- o realce que desliza entre os itens de um container ----
+  EclipseUI.deslize = (el, sel = ':scope > button, :scope > .e-linha, :scope > a') => {
+    if (el.querySelector(':scope > .e-realce')) return;
+    el.setAttribute('data-e-deslize', '');
+    const r = document.createElement('span'); r.className = 'e-realce'; el.prepend(r);
+    let primeira = true;
+    el.addEventListener('pointerover', e => {
+      const it = e.target.closest(sel.split(',').map(x => x.trim().replace(':scope > ', '')).join(','));
+      if (!it || it.parentElement !== el || it.hidden) return;
+      if (primeira) { r.style.transition = 'none'; requestAnimationFrame(() => { r.style.transition = ''; }); primeira = false; }
+      r.style.width = it.offsetWidth + 'px'; r.style.height = it.offsetHeight + 'px'; r.style.transform = `translate(${it.offsetLeft}px, ${it.offsetTop}px)`; r.classList.add('e-ve');
+    });
+    el.addEventListener('pointerleave', () => { r.classList.remove('e-ve'); primeira = true; });
+  };
+
   window.EclipseUI = EclipseUI;
   const comecar = () => {
     document.querySelectorAll('.e-seletor').forEach(EclipseUI.seletor);
@@ -497,6 +554,8 @@
     document.querySelectorAll('.e-docs').forEach(EclipseUI.docs);
     document.querySelectorAll('.e-carrossel').forEach(c => EclipseUI.carrossel(c));
     document.querySelectorAll('.e-calc').forEach(EclipseUI.calculadora);
+    document.querySelectorAll('[data-e-deslize], .e-menu, .e-resultados, .e-avisos-lista').forEach(el => EclipseUI.deslize(el));
+    document.querySelectorAll('[data-e-estados]').forEach(EclipseUI.botao);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', comecar); else comecar();
 })();
