@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/eclipse-ui.css" />
+    <style>
+      :root {
+        --eui-fonte: "Inter", sans-serif;
+        --eui-fonte-titulo: "Inter", sans-serif;
+        --eui-mono: "JetBrains Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0E0E10; }
+      /* no vídeo, quem anda é a linha do tempo: nada de transição ou animação do navegador */
+      #root *, #root *::before, #root *::after { transition: none !important; animation: none !important; }
+      #root { width: 100%; height: 100%; position: relative; font-family: "Inter", sans-serif; color: #F5F5F7; }
+      #fundo { position: absolute; inset: 0; background: #0E0E10; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="18.6" data-width="1080" data-height="1920">
+      <div id="fundo"></div>
+      <div id="abre" data-composition-id="abre" data-composition-src="compositions/abre.html" data-start="0" data-duration="3.4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="ilha" data-composition-id="ilha" data-composition-src="compositions/ilha.html" data-start="3.4" data-duration="4.2" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="busca" data-composition-id="busca" data-composition-src="compositions/busca.html" data-start="7.6" data-duration="3.8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="montagem" data-composition-id="montagem" data-composition-src="compositions/montagem.html" data-start="11.4" data-duration="4.2" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="fim" data-composition-id="fim" data-composition-src="compositions/fim.html" data-start="15.6" data-duration="3" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

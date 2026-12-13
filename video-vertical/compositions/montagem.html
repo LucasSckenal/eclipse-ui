@@ -1,0 +1,115 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #m-palco { position: absolute; inset: 0; --eui-destaque: #3DDC97; }
+    .m-st { position: absolute; left: 540px; top: 960px; width: 0; height: 0; }
+    .m-st > .m-c { position: absolute; left: 0; top: 0; translate: -50% -50%; }
+    /* seletor com larguras fixas (a pílula anda de botão em botão) */
+    #m-sel > button { width: 92px; padding: 0; }
+    #m-sel > .e-pilula { width: 92px; left: 3px; }
+    /* órbita */
+    #m-orb { width: 300px; height: 300px; }
+    #m-orb svg { position: absolute; inset: 0; overflow: visible; }
+    #m-orb circle { fill: none; }
+    #m-orb .t { stroke: rgba(255,255,255,.08); stroke-width: 1.5; }
+    #m-orb .v { stroke: #F5F5F7; stroke-width: 3; stroke-linecap: round; }
+    #m-orb-lua { position: absolute; left: 105px; top: 105px; width: 90px; height: 90px; --t: 90px; }
+    /* gota */
+    #m-gota { position: relative; width: 56px; height: 56px; }
+    #m-gota .mancha { position: absolute; inset: -110px; filter: url(#m-goo); }
+    #m-gota .mancha i { position: absolute; left: 110px; top: 110px; width: 56px; height: 56px; border-radius: 50%; background: #F5F5F7; }
+    #m-gota .ac { position: absolute; left: 0; top: 0; width: 56px; height: 56px; display: grid; place-items: center; color: #1C1C1F; }
+    /* dígitos */
+    #m-dig { display: flex; font: 300 96px/1 "Inter", sans-serif; color: #F5F5F7; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    #m-dig .casa { height: 1em; overflow: hidden; }
+    #m-dig .fita { display: flex; flex-direction: column; }
+    #m-dig .fita b { height: 1em; font-weight: 300; }
+    /* botão com estados: o texto sobe, a lua pequena gira no lugar, o certinho se desenha */
+    #m-bt { width: 128px; height: 44px; font-size: 15px; }
+    #m-bt .e-bt-tx { position: absolute; inset: 0; display: grid; place-items: center; }
+    #m-bt-lua { position: absolute; left: 50%; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; --t: 20px; }
+    #m-bt-lua .e-lua-olho, #m-bt-lua .e-lua-estrela { display: none; }
+    #m-bt-ok { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; }
+    /* ASCII */
+    #m-ascii { margin: 0; font: 700 15px/1 "JetBrains Mono", monospace; letter-spacing: .04em; white-space: pre; color: #F5F5F7; opacity: .9; }
+  </style>
+  <div id="root" data-composition-id="montagem" data-width="1080" data-height="1920">
+    <div id="m-palco" class="clip" data-start="0" data-duration="4.2" data-track-index="2" data-layout-allow-overflow data-layout-allow-overlap>
+      <svg width="0" height="0" style="position:absolute"><filter id="m-goo"><feGaussianBlur in="SourceGraphic" stdDeviation="9"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></svg>
+      <div class="m-st" id="m-s1"><div class="m-c"><label class="e-interruptor"><input type="checkbox" id="m-int" aria-label="Exemplo"><i></i></label></div></div>
+      <div class="m-st" id="m-s2"><div class="m-c"><div class="e-seletor" id="m-sel"><span class="e-pilula" id="m-pil"></span><button class="e-on" id="m-b1">Dia</button><button id="m-b2">Semana</button><button id="m-b3">Mês</button></div></div></div>
+      <div class="m-st" id="m-s3"><div class="m-c"><div id="m-orb"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="27"/><circle class="v" id="m-v1" cx="50" cy="50" r="27" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 50 50)"/><circle class="t" cx="50" cy="50" r="38"/><circle class="v" id="m-v2" cx="50" cy="50" r="38" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(30 50 50)"/><circle class="t" cx="50" cy="50" r="49"/><circle class="v" id="m-v3" cx="50" cy="50" r="49" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(150 50 50)"/></svg><span id="m-orb-lua" class="e-lua"><span class="e-lua-bola"><span class="e-lua-sombra" id="m-orb-sombra" style="transform:none"></span><span class="e-lua-olho e-e"></span><span class="e-lua-olho e-d"></span></span><span class="e-lua-estrela"></span></span></div></div></div>
+      <div class="m-st" id="m-s4"><div class="m-c"><div id="m-gota"><span class="mancha"><i id="m-g0"></i><i id="m-g1"></i><i id="m-g2"></i><i id="m-g3"></i></span><span class="ac" id="m-a1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h9l4 4v12H6z"/><path d="M9.5 12h6M9.5 16h4"/></svg></span><span class="ac" id="m-a2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg></span><span class="ac" id="m-a3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/></svg></span><span class="ac"><svg id="m-mais" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></div></div></div>
+      <div class="m-st" id="m-s5"><div class="m-c"><div id="m-dig"><span class="casa"><span class="fita" id="m-f1"><b>0</b><b>1</b></span></span><span class="casa"><span class="fita" id="m-f2"><b>9</b><b>0</b></span></span><span class="casa"><span class="fita"><b>:</b></span></span><span class="casa"><span class="fita" id="m-f3"><b>5</b><b>0</b></span></span><span class="casa"><span class="fita" id="m-f4"><b>9</b><b>0</b></span></span></div></div></div>
+      <div class="m-st" id="m-s6"><div class="m-c"><pre id="m-ascii"></pre></div></div>
+      <div class="m-st" id="m-s7"><div class="m-c"><button class="e-bt" id="m-bt"><span class="e-bt-tx" id="m-bt-tx">Salvar</span><span id="m-bt-lua" class="e-lua"><span class="e-lua-bola"><span class="e-lua-sombra" id="m-bt-sombra" style="transform:none"></span></span></span><svg id="m-bt-ok" viewBox="0 0 24 24" fill="none" stroke="#04130C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path id="m-bt-traco" d="M5 12.5l4.5 4.5L19 7.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></button></div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const st = ["#m-s1", "#m-s2", "#m-s3", "#m-s4", "#m-s5", "#m-s6", "#m-s7"];
+    const cores = ["#3DDC97", "#64A8FF", "#FF9F0A", "#3DDC97", "#64A8FF", "#FF9F0A", "#3DDC97"];
+    const escala = [4.2, 2.6, 1.55, 2.6, 2.2, 1.6, 4];
+    const D = 0.5;
+    // cada peça aparece no seu meio segundo, grande, e as outras somem (cortes secos dentro da cena)
+    st.forEach((s, i) => {
+      tl.fromTo(s, { opacity: 0, scale: escala[i] * 0.94 }, { opacity: i === 0 ? 1 : 0, scale: escala[i] * 0.94, duration: 0.01 }, 0);
+      if (i > 0) tl.set(s, { opacity: 1 }, i * D);
+      tl.to(s, { scale: escala[i], duration: D, ease: "expo.out" }, i * D);
+      tl.set(s, { opacity: 0 }, (i + 1) * D);
+      tl.set("#m-palco", { "--eui-destaque": cores[i] }, i * D);
+    });
+    // 1) o interruptor liga
+    tl.set("#m-int", { attr: { checked: "" } }, 0.18);
+    // 2) a pílula do seletor desliza até "Semana"
+    tl.fromTo("#m-pil", { x: 0 }, { x: 94, duration: 0.32, ease: "back.out(1.3)" }, D + 0.1);
+    tl.set("#m-b1", { className: "" }, D + 0.18);
+    tl.set("#m-b2", { className: "e-on" }, D + 0.18);
+    // 3) as três voltas enchem, cada uma no seu ritmo, e a lua acende junto
+    tl.fromTo("#m-v1", { attr: { "stroke-dashoffset": 100 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.42, ease: "power2.out" }, 2 * D);
+    tl.fromTo("#m-v2", { attr: { "stroke-dashoffset": 100 } }, { attr: { "stroke-dashoffset": 30 }, duration: 0.45, ease: "power2.out" }, 2 * D);
+    tl.fromTo("#m-v3", { attr: { "stroke-dashoffset": 100 } }, { attr: { "stroke-dashoffset": 55 }, duration: 0.45, ease: "power2.out" }, 2 * D);
+    tl.set("#m-v1", { attr: { stroke: "#30D158" } }, 2 * D + 0.42);
+    tl.fromTo("#m-orb-sombra", { xPercent: 20 }, { xPercent: 80, duration: 0.45, ease: "power2.out" }, 2 * D);
+    // 4) a gota abre: três gotas saem do + num filtro líquido
+    const pos = [-50, 0, 50].map(g => [Math.cos((-90 + g) * Math.PI / 180) * 92, Math.sin((-90 + g) * Math.PI / 180) * 92]);
+    ["1", "2", "3"].forEach((n, i) => {
+      tl.fromTo(["#m-g" + n, "#m-a" + n], { x: 0, y: 0 }, { x: pos[i][0], y: pos[i][1], duration: 0.42, ease: "back.out(1.2)" }, 3 * D + 0.05 + i * 0.04);
+    });
+    tl.fromTo("#m-mais", { rotation: 0 }, { rotation: 135, duration: 0.4, ease: "back.out(1.4)", transformOrigin: "50% 50%" }, 3 * D + 0.05);
+    // 5) 09:59 → 10:00, cada casa rola
+    ["#m-f1", "#m-f2", "#m-f3", "#m-f4"].forEach((f, i) => tl.fromTo(f, { yPercent: 0 }, { yPercent: -50, duration: 0.36, ease: "back.out(1.2)" }, 4 * D + 0.08 + (3 - i) * 0.03));
+    // 6) o ASCII: o eclipse vira a estrela, do centro para fora (sem sorteio: a mesma conta em todo quadro)
+    const RAMPA = " .,:;-=+*#%@", COLS = 34, ROWS = 18, ASP = (COLS * 6.02) / (ROWS * 10);
+    const FORMAS = {
+      eclipse(u, v) { const d = Math.hypot(u, v); if (d < 0.5) return 0.06 * (1 - d * 2); const a = Math.atan2(v, u); const r = 0.55 + 0.45 * Math.sin(a * 9) * Math.sin(a * 5 + 1); return Math.exp(-(((d - 0.53) / 0.06) ** 2)) + 0.7 * Math.exp(-(d - 0.53) / 0.22) * r; },
+      estrela(u, v) { const s = Math.pow(Math.pow(Math.abs(u) / 0.78, 0.5) + Math.pow(Math.abs(v) / 0.78, 0.5), 2); return s < 1 ? 0.62 + 0.5 * (1 - s) : 0.4 * Math.exp(-(s - 1) / 0.3); },
+    };
+    const h = (a, b) => { const x = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return x - Math.floor(x); };
+    const grade = f => { const out = []; for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const u = ((c + 0.5) / COLS * 2 - 1) * ASP, v = (r + 0.5) / ROWS * 2 - 1; let b = f(u, v) * (0.82 + 0.18 * -v); if (b > 0.04) b += (h(c, r) - 0.5) * 0.12; out.push(Math.max(0, Math.min(RAMPA.length - 1, Math.round(b * (RAMPA.length - 1))))); } return out; };
+    const A = grade(FORMAS.eclipse), B = grade(FORMAS.estrela);
+    const at = []; for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) at.push((Math.hypot((c / COLS - 0.5) * ASP, r / ROWS - 0.5) * 0.55 + h(r, c + 7) * 0.12));
+    const texto = el => { let t = ""; for (let i = 0; i < A.length; i++) { let k; if (el < at[i]) k = A[i]; else if (el < at[i] + 0.12) k = (A[i] || B[i]) ? 1 + Math.floor(h(i, Math.floor(el * 16)) * (RAMPA.length - 1)) : 0; else k = B[i]; t += RAMPA[k]; if (i % COLS === COLS - 1) t += "\n"; } return t; };
+    const asc = document.getElementById("m-ascii");
+    const prox = { e: -1 };
+    tl.fromTo(prox, { e: -1 }, { e: 1.2, duration: 2.2, ease: "none", onUpdate: () => { asc.textContent = texto(prox.e); } }, 5 * D - 1);
+    // 7) o botão: aperta, o texto sobe, a lua gira no lugar e o certinho se desenha no verde
+    tl.fromTo("#m-bt-lua", { opacity: 0, scale: 0.6 }, { opacity: 0, scale: 0.6, duration: 0.01 }, 0);
+    tl.to("#m-bt", { scale: 0.94, duration: 0.07, ease: "power2.in", yoyo: true, repeat: 1 }, 6 * D + 0.05);
+    tl.to("#m-bt-tx", { y: -10, opacity: 0, filter: "blur(3px)", duration: 0.16, ease: "power3.in" }, 6 * D + 0.1);
+    tl.to("#m-bt-lua", { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(1.4)" }, 6 * D + 0.14);
+    tl.fromTo("#m-bt-sombra", { xPercent: -100 }, { xPercent: 100, duration: 0.24, ease: "power1.inOut" }, 6 * D + 0.12);
+    tl.to("#m-bt-lua", { opacity: 0, scale: 0.6, duration: 0.1, ease: "power3.in" }, 6 * D + 0.32);
+    tl.to("#m-bt", { backgroundColor: "#3DDC97", duration: 0.12, ease: "power2.out" }, 6 * D + 0.34);
+    tl.to("#m-bt-traco", { attr: { "stroke-dashoffset": 0 }, duration: 0.16, ease: "power2.out" }, 6 * D + 0.36);
+    // 8) recua: as sete juntas numa grade (a cor volta ao verde)
+    const cel = [[-240, -600], [240, -600], [-240, -170], [240, -170], [-240, 250], [240, 250], [0, 640]];
+    const pequeno = [2.4, 1.45, 0.9, 1.3, 1.1, 0.85, 2.4];
+    st.forEach((s, i) => {
+      tl.set(s, { opacity: 1 }, 7 * D);
+      tl.fromTo(s, { x: 0, y: 0, scale: escala[i] }, { x: cel[i][0], y: cel[i][1], scale: pequeno[i], duration: 0.5, ease: "expo.out", immediateRender: false }, 7 * D);
+    });
+    tl.set("#m-palco", { "--eui-destaque": "#3DDC97" }, 7 * D);
+    window.__timelines["montagem"] = tl;
+  </script>
+</template>

@@ -1,3 +1,5 @@
 node_modules/
 video/.hyperframes/
 video/renders/
+video-vertical/.hyperframes/
+video-vertical/renders/
