@@ -69,6 +69,52 @@ CSS puro, mais um elemento para a lua. Sem framework, sem build.
 | Novidade | `<div class="e-novidade" style="--e-cor:#3A6FE0"><span class="e-icone">…</span><span><b>Título</b><span>Frase</span></span></div>` |
 | Alça | `<button class="e-alca"></button>`: a pílula de cima das janelas |
 
+### Do Eclipse
+
+| Peça | Como |
+| --- | --- |
+| Conversa na lista | `<button class="e-conversa-item e-viva e-nova">` com `e-avatares`, `.e-tx` (b + span) e `small` |
+| Agente ao vivo | `<div class="e-agente e-esperando|e-feito"><i></i><span>tarefa</span><small>0:42</small></div>` |
+| Pronto para ver | `.e-pronto` com botões `data-e="aceitar|ajustar|descartar"` e `.e-ajuste` (eventos `aceitou`, `ajustou`, `descartou`) |
+| Pedido com faísca | `<label class="e-pedido"><span class="e-faisca"></span><input><button>↑</button></label>` |
+| Opções em cartão | `<div class="e-opcoes"><button class="e-on"><b>…</b><span>…</span></button></div>` |
+| Lua de etapa | `<i class="e-etapa e-trabalhando|e-feito|e-erro"></i>` |
+| Mapa de fluxo | `<eui-fluxo><div class="e-colunas"><div class="e-coluna"><div class="e-no e-feito">…</div></div>…</div></eui-fluxo>`: as curvas e a gota se desenham sozinhas |
+| Métrica | `<div class="e-metrica"><span>rótulo</span><b>12,4<small>mil</small></b><svg>…</svg></div>` |
+| Mudanças, diff, commit | `.e-mudancas` + `.e-arquivo`, `<pre class="e-diff"><span class="e-add">…</span><span class="e-rem">…</span></pre>`, `.e-commit` |
+| Trilha na margem | `<ol class="e-trilha"><li class="e-feito">…</li><li class="e-agora">…</li></ol>` |
+| Artefato e anexos | `<button class="e-artefato"><i></i>…</button>`, `<span class="e-anexo">print.png<button>×</button></span>` |
+| Segurar para apagar | `<button class="e-segurar">`: evento `segurou` |
+| Sino e avisos | `<button class="e-ic e-sino">…<span class="e-conta">2</span></button>` + `.e-avisos-lista` (`EclipseUI.sino(b, lista)`) |
+| Integração | `<div class="e-integracao" style="--e-cor:#4285F4">…<i class="e-bom|e-atencao|e-ruim"></i></div>` |
+| Kanban | `.e-kanban > section > header + .e-cartoes > .e-tarefa` (arrastar, evento `moveu`) |
+| Gaveta | `<aside class="e-gaveta" id="g">` + `<button data-e-gaveta="g">` |
+| Seletor 2D | `<div class="e-seletor2d">`: evento `mudou` com `{x, y}` |
+| Ao vivo, fio, digitando, girando | `.e-ao-vivo` (`.e-calma`), `.e-fio`, `.e-digitando` (3 `<i>`), `.e-girando` |
+| Ações da mensagem, ir ao fim | `.e-com-acoes > .e-acoes-msg`, `.e-ir-fim` (`EclipseUI.irFim(rola, bt)`) |
+
+### Dos apps
+
+| Peça | Como |
+| --- | --- |
+| Abas de documento | `<div class="e-docs"><button class="e-on">notas.txt<i></i></button><button class="e-suja">…</button></div>` |
+| Buscar e trocar | `.e-buscar` + `EclipseUI.buscar(barra, alvo)`: marca `.e-achado` e anda com Enter |
+| A Ayla no trecho | `.e-barra-ayla` e `.e-sugestao` (com `del` e `ins`) |
+| Rodapé | `<div class="e-rodape">…<span class="e-salvo e-ok">Salvo</span></div>` |
+| Calculadora | `.e-calc > .e-visor + .e-teclas`: faz a conta de verdade |
+| Miniatura, alfinete, nota | `.e-miniatura` (`.e-esperando`), `.e-alfinete`, `.e-nota` |
+| Pílula da janela | `<span class="e-janela-pilula"><button></button><button></button><button></button></span>` |
+| Aba do navegador | `<button class="e-aba e-on"><span class="e-favicon"></span><span>…</span><i class="e-som"></i><i class="e-x"></i></button>` |
+| Endereço | `<div class="e-endereco">…<i class="e-carga"></i></div>` (`EclipseUI.andamento(carga, .6)`) |
+| Nova aba | `.e-campo-grande` e `.e-atalhos-site` |
+| Carrossel | `.e-carrossel > .e-slides > article.e-on` (pontos e avanço sozinhos) |
+| Cartão de mídia | `.e-midia` com `.e-visto` e `.e-sobre` |
+| Nota da Ayla | `<div class="e-nota-ayla">…</div>` |
+| Horas e faixa | `.e-horas > div.e-agora`, `<div class="e-faixa" style="--e-de:30%;--e-ate:78%"><i></i></div>` |
+| Mês | `.e-mes` com `b` (dias) e `button.e-hoje / e-tem / e-fora` |
+| Disco | `.e-disco > i[style="--e-p:38;--e-cor:…"]` + `.e-legenda` |
+| Código e árvore | `<pre class="e-codigo"><span>…</span><span class="e-nova">…</span></pre>`, `<ul class="e-arvore"><li class="e-pasta">…</li></ul>` |
+
 A lua é o eclipse: `sombra` vai de 0 (coberta) a 1 (cheia), então ela também serve de andamento.
 `humor="pensa"` faz o eclipse passar sem parar (carregando); `humor="feliz"` fecha os olhos num sorriso; `humor="dorme"` respira devagar.
 
