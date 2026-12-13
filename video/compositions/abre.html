@@ -1,0 +1,33 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #a-palco { position: absolute; inset: 0; }
+    #a-lua { position: absolute; left: 960px; top: 450px; width: 560px; height: 560px; margin: -280px 0 0 -280px; --t: 560px; }
+    #a-lua .e-lua-sombra { transform: none; }
+    #a-titulo { position: absolute; left: 0; right: 0; top: 820px; text-align: center; font: 600 128px/1 "Inter", sans-serif; letter-spacing: -0.035em; color: #F5F5F7; }
+    #a-titulo span { display: inline-block; }
+  </style>
+  <div id="root" data-composition-id="abre" data-width="1920" data-height="1080">
+    <div id="a-palco" class="clip" data-start="0" data-duration="3.4" data-track-index="2" data-layout-allow-overflow>
+    <span id="a-lua" class="e-lua">
+      <span class="e-lua-bola"><span class="e-lua-sombra" id="a-sombra"></span><span class="e-lua-olho e-e" id="a-olho-e"></span><span class="e-lua-olho e-d" id="a-olho-d"></span></span>
+      <span class="e-lua-estrela" id="a-estrela"></span>
+    </span>
+    </div>
+    <h1 id="a-titulo" class="clip" data-start="0" data-duration="3.4" data-track-index="3"><span>E</span><span>c</span><span>l</span><span>i</span><span>p</span><span>s</span><span>e</span><span>&nbsp;</span><span>U</span><span>I</span></h1>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // a lua começa coberta (a sombra no meio) e um pouco menor; assenta
+    tl.fromTo("#a-lua", { scale: 0.94 }, { scale: 1, duration: 0.8, ease: "expo.out" }, 0);
+    tl.fromTo("#a-sombra", { xPercent: 24 }, { xPercent: 112, duration: 1.6, ease: "power2.inOut" }, 0.3);
+    // a estrela acende quando a luz chega nela
+    tl.fromTo("#a-estrela", { scale: 0, rotation: -60, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.6, ease: "back.out(1.6)" }, 1.45);
+    // o nome, letra por letra
+    tl.fromTo("#a-titulo span", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out", stagger: 0.045 }, 1.75);
+    // o nome sai, e a lua encolhe e sobe até onde fica a lua do aviso (797, 62, 30 px)
+    tl.to("#a-titulo span", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in", stagger: 0.02 }, 2.85);
+    tl.to("#a-lua", { x: 797 - 960, y: 62 - 450, scale: 30 / 560, duration: 0.55, ease: "power3.inOut" }, 2.85);
+    window.__timelines["abre"] = tl;
+  </script>
+</template>

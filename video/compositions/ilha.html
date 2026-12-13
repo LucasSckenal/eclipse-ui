@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #i-palco { position: absolute; inset: 0; }
+    /* a caixa da pílula: 460 x 240, o centro dela é o ponto que anda; o preto aparece pelo recorte */
+    #i-caixa { position: absolute; left: 730px; top: -58px; width: 460px; height: 240px; }
+    #i-preto { position: absolute; inset: 0; background: #000; clip-path: inset(90px 40px 90px 40px round 30px); }
+    .i-camada { position: absolute; inset: 0; color: #F5F5F7; font: 500 14px "Inter", sans-serif; }
+    #i-lua { position: absolute; left: 52px; top: 105px; width: 30px; height: 30px; --t: 30px; }
+    #i-aviso-t { position: absolute; left: 94px; top: 110px; font-weight: 500; font-size: 15px; }
+    #i-aviso-b { position: absolute; right: 48px; top: 99px; height: 42px; padding: 0 16px; border-radius: 21px; background: #2C2C2E; display: grid; place-items: center; font: 600 13.5px "Inter", sans-serif; }
+    #i-curta-t { position: absolute; left: 124px; top: 110px; font-size: 15px; color: #F5F5F7; }
+    #i-curta-t b { color: #A1A1A6; font-weight: 400; }
+    #i-aberta { position: absolute; left: 34px; top: 28px; width: 392px; }
+    #i-aberta h2 { margin: 0 0 8px 44px; font: 600 19px/30px "Inter", sans-serif; color: #F5F5F7; }
+    #i-aberta .e-passos > li { height: 42px; font-size: 15px; }
+    #i-cursor { position: absolute; left: 0; top: 0; width: 64px; height: 74px; }
+  </style>
+  <div id="root" data-composition-id="ilha" data-width="1920" data-height="1080">
+    <div id="i-palco" class="clip" data-start="0" data-duration="4.2" data-track-index="2" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="i-caixa">
+        <div id="i-preto"></div>
+        <div class="i-camada" id="i-aviso"><span id="i-aviso-t">Nota salva</span><span id="i-aviso-b">Desfazer</span></div>
+        <div class="i-camada" id="i-curta"><span id="i-curta-t">Ayla <b>· procurando</b></span></div>
+        <div class="i-camada" id="i-aberta"><h2>O que cai na prova?</h2><ol class="e-passos"><li id="i-p1">Abrir suas notas<span class="e-fim">0,8 s</span></li><li id="i-p2">Ler o plano de ensino<span class="e-fim">1,4 s</span></li><li id="i-p3">Conferir a agenda<span class="e-fim">0,6 s</span></li></ol></div>
+        <span id="i-lua" class="e-lua"><span class="e-lua-bola"><span class="e-lua-sombra" style="--e-sombra:110%"></span><span class="e-lua-olho e-e"></span><span class="e-lua-olho e-d"></span></span><span class="e-lua-estrela"></span></span>
+      </div>
+      <svg id="i-cursor" viewBox="0 0 26 30"><path d="M3 2v21l5.6-5 3.6 8.4 4-1.8-3.6-8.2H20z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const clip = (t, r, b, l, rr) => `inset(${t}px ${r}px ${b}px ${l}px round ${rr}px)`;
+    // 1) o aviso cresce da lua para a direita
+    tl.fromTo("#i-preto", { clipPath: clip(90, 393, 90, 37, 30) }, { clipPath: clip(90, 40, 90, 40, 30), duration: 0.55, ease: "expo.out" }, 0);
+    tl.fromTo("#i-aviso", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power2.out" }, 0.2);
+    tl.fromTo("#i-curta", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+    tl.fromTo("#i-aberta", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+    // 2) a câmera traz a pílula para o centro e ela vira a ilha (o aviso some, "Ayla · procurando" entra)
+    tl.to("#i-caixa", { y: 540 - 62, scale: 2.2, duration: 0.7, ease: "power2.inOut" }, 1.1);
+    tl.to("#i-preto", { clipPath: clip(94, 80, 94, 80, 26), duration: 0.7, ease: "power2.inOut" }, 1.1);
+    tl.to("#i-aviso", { opacity: 0, filter: "blur(6px)", duration: 0.2, ease: "power3.in" }, 1.1);
+    tl.to("#i-lua", { x: 104 - 67, duration: 0.7, ease: "power2.inOut" }, 1.1);
+    tl.to("#i-curta", { opacity: 1, duration: 0.3, ease: "power2.out" }, 1.5);
+    // 3) o cursor entra e clica na ilha
+    tl.fromTo("#i-cursor", { x: 1560, y: 1120 }, { x: 990, y: 560, duration: 0.55, ease: "power3.out" }, 1.75);
+    tl.to("#i-cursor", { scale: 0.86, duration: 0.07, ease: "power2.in", yoyo: true, repeat: 1, transformOrigin: "10% 10%" }, 2.32);
+    // 4) a ilha cresce e mostra os passos; a lua vai para o lado do título
+    tl.to("#i-preto", { clipPath: clip(6, 10, 6, 10, 34), duration: 0.6, ease: "back.out(1.2)" }, 2.42);
+    tl.to("#i-curta", { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in" }, 2.42);
+    tl.to("#i-lua", { x: 47 - 67, y: 47 - 120, duration: 0.55, ease: "power3.out" }, 2.42);
+    tl.fromTo("#i-aberta", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power2.out", immediateRender: false }, 2.62);
+    tl.to("#i-cursor", { x: 1500, y: 1180, duration: 0.4, ease: "power3.in" }, 2.7);
+    // 5) os passos: agora, feito, um por um
+    tl.set("#i-p1", { attr: { "data-estado": "agora" } }, 2.75);
+    tl.set("#i-p1", { attr: { "data-estado": "feito" } }, 3.15);
+    tl.set("#i-p2", { attr: { "data-estado": "agora" } }, 3.15);
+    tl.set("#i-p2", { attr: { "data-estado": "feito" } }, 3.55);
+    tl.set("#i-p3", { attr: { "data-estado": "agora" } }, 3.55);
+    tl.set("#i-p3", { attr: { "data-estado": "feito" } }, 3.95);
+    // sai em desfoque para a busca nascer no mesmo lugar
+    tl.to("#i-caixa", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 4.02);
+    window.__timelines["ilha"] = tl;
+  </script>
+</template>

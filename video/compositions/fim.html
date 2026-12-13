@@ -1,0 +1,39 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #f-palco { position: absolute; inset: 0; }
+    #f-marca { position: absolute; left: 960px; top: 450px; width: 0; height: 0; }
+    #f-lua { position: absolute; left: -446px; top: -82px; width: 164px; height: 164px; --t: 164px; }
+    #f-lua .e-lua-sombra { transform: none; }
+    #f-nome { position: absolute; left: -250px; top: -72px; font: 600 132px/1 "Inter", sans-serif; letter-spacing: -0.035em; color: #F5F5F7; white-space: nowrap; }
+    #f-linha { position: absolute; left: 0; right: 0; top: 600px; text-align: center; font: 400 36px "Inter", sans-serif; color: #A1A1A6; }
+    #f-linha b { color: #3DDC97; font-weight: 600; }
+    #f-cta { position: absolute; left: 960px; top: 700px; width: 0; height: 0; }
+    #f-cta-c { position: absolute; left: 0; top: 0; translate: -50% 0; white-space: nowrap; display: inline-flex; align-items: center; height: 70px; padding: 0 30px; border-radius: 35px; background: #2C2C2E; font: 500 30px "JetBrains Mono", monospace; color: #F5F5F7; }
+    #f-cta-c span { color: #A1A1A6; }
+  </style>
+  <div id="root" data-composition-id="fim" data-width="1920" data-height="1080">
+    <div id="f-palco" class="clip" data-start="0" data-duration="3" data-track-index="2" data-layout-allow-overflow>
+      <div id="f-marca">
+        <span id="f-lua" class="e-lua"><span class="e-lua-bola"><span class="e-lua-sombra" id="f-sombra"></span><span class="e-lua-olho e-e"></span><span class="e-lua-olho e-d"></span></span><span class="e-lua-estrela" id="f-estrela"></span></span>
+        <span id="f-nome">Eclipse UI</span>
+      </div>
+      <p id="f-linha"><b>51 peças</b> · CSS puro · MIT</p>
+      <div id="f-cta"><span id="f-cta-c"><span>&lt;link href=</span>"eclipse-ui.css"<span>&gt;</span></span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // a lua chega coberta, a sombra passa e ela sorri
+    tl.fromTo("#f-lua", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.4)" }, 0);
+    tl.fromTo("#f-sombra", { xPercent: 0 }, { xPercent: 112, duration: 0.9, ease: "power2.inOut" }, 0.15);
+    tl.fromTo("#f-estrela", { scale: 0, rotation: -60 }, { scale: 1, rotation: 0, duration: 0.45, ease: "back.out(1.6)" }, 0.75);
+    tl.set("#f-lua", { className: "e-lua e-feliz" }, 1.05);
+    // o nome passa a limpo da esquerda para a direita
+    tl.fromTo("#f-nome", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 0.45);
+    // a linha e a chamada
+    tl.fromTo("#f-linha", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, 0.7);
+    tl.fromTo("#f-cta", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.8);
+    window.__timelines["fim"] = tl;
+  </script>
+</template>
