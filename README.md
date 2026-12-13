@@ -187,7 +187,7 @@ Vidro que entorta o que está atrás na borda, como uma lente. No Chrome a refra
 | Peça | Como |
 | --- | --- |
 | Vidro em qualquer caixa | `<div class="e-liquido">` (ou `EclipseUI.liquido(el, { borda, forca, desfoque })`). Sem JS: `data-e-borda`, `data-e-forca` e `data-e-desfoque` (em px; suba para 10 a 18 numa barra com texto passando por baixo) |
-| Céu da lua | `<div class="e-noite">`: estrelas e o eclipse com a coroa (no claro, o amanhecer); `--e-lua-x` e `--e-lua-y` mudam o lugar do eclipse. É o fundo da Ayla para o vidro |
+| Céu da lua | `<div class="e-noite">`: estrelas e o eclipse, que é a Ayla (a lua com os olhos "– –", a coroa em fios e a estrela esmeralda como anel de diamante; no claro, a lua branca de dia); `--e-lua-x` e `--e-lua-y` mudam o lugar do eclipse. É o fundo da Ayla para o vidro |
 | Fundo vivo | `<div class="e-aurora">`: manchas de cor que se mexem devagar, para o vidro ter o que entortar |
 | Lente | `<div class="e-lente">` dentro de algo com `position:relative`: arraste ou use as setas |
 | Abas de vidro | `<nav class="e-abas-vidro"><button class="e-on"><svg/>Início</button>…</nav>`: a gota desliza e estica |

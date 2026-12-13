@@ -520,6 +520,13 @@
     rola.addEventListener('scroll', ve, { passive: true }); bt.addEventListener('click', () => rola.scrollTo({ top: rola.scrollHeight, behavior: 'smooth' })); ve();
   };
 
+  // ---- céu da lua: o eclipse é a Ayla (a lua com os olhos, a coroa em fios e a estrela como anel de diamante) ----
+  EclipseUI.noite = el => {
+    if (el.querySelector(':scope > .e-noite-eclipse')) return el;
+    const e = document.createElement('i'); e.className = 'e-noite-eclipse'; e.setAttribute('aria-hidden', 'true');
+    e.innerHTML = '<b class="e-ne-coroa"></b><b class="e-ne-coroa"></b><b class="e-ne-lua"><i></i><i></i></b><b class="e-ne-estrela"></b>';
+    el.prepend(e); return el;
+  };
   // ---- pilha de avisos: juntos num maço, abrem com o mouse, o foco ou um toque; data-e-tira tira um ----
   EclipseUI.pilha = el => {
     if (el._ePilha) return el._ePilha;
@@ -1189,6 +1196,7 @@
     document.querySelectorAll('.e-segurar').forEach(b => EclipseUI.segurar(b));
     document.querySelectorAll('.e-kanban').forEach(EclipseUI.kanban);
     document.querySelectorAll('.e-pilha-avisos').forEach(EclipseUI.pilha);
+    document.querySelectorAll('.e-noite').forEach(EclipseUI.noite);
     document.querySelectorAll('.e-gaveta[id]').forEach(EclipseUI.gaveta);
     document.querySelectorAll('.e-seletor2d').forEach(EclipseUI.seletor2d);
     document.querySelectorAll('.e-docs').forEach(EclipseUI.docs);

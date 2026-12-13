@@ -1625,3 +1625,34 @@ eui-lua[olha] .e-lua-olho{translate:calc(var(--e-ox,0) * var(--t,40px) * .07) ca
 [data-eui="claro"] .e-noite::before{opacity:.25;filter:invert(1)}
 [data-eui="claro"] .e-noite::after{background:radial-gradient(circle,#FDFDFE 0 46%,#E8EAF1 47%,rgba(255,226,190,.7) 52%,rgba(255,200,160,.25) 62%,transparent 72%);box-shadow:0 0 90px 30px rgba(255,210,170,.35)}
 a.e-bt{text-decoration:none}
+
+/* ---- o eclipse do céu é a Ayla: a lua dela na frente do sol, com os olhos "– –", a coroa em fios
+   e o anel de diamante que é a estrela esmeralda. A lib põe o <i class="e-noite-eclipse"> em cada .e-noite ---- */
+.e-noite:has(>.e-noite-eclipse)::after{content:none}
+.e-noite-eclipse{position:absolute;left:var(--e-lua-x);top:var(--e-lua-y);z-index:-1;width:clamp(72px,11vw,150px);aspect-ratio:1;translate:-50% -50%;pointer-events:none}
+.e-noite>.e-noite-eclipse{position:absolute}
+/* o brilho da coroa, liso */
+.e-noite-eclipse::before{content:"";position:absolute;inset:-75%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95) 0 27%,rgba(205,222,255,.55) 29.5%,rgba(150,185,255,.2) 38%,rgba(110,150,255,.07) 52%,transparent 66%);animation:e-ne-respira 7s ease-in-out infinite alternate}
+/* os fios da coroa: dois giros de raios de tamanhos diferentes, que somem para fora e giram devagar */
+.e-ne-coroa{position:absolute;inset:-85%;border-radius:50%;background:repeating-conic-gradient(from 8deg,rgba(225,235,255,.5) 0 .7deg,transparent .7deg 3.1deg,rgba(200,215,255,.22) 3.1deg 4.4deg,transparent 4.4deg 8.3deg),repeating-conic-gradient(from 0deg,rgba(255,255,255,.28) 0 1.6deg,transparent 1.6deg 13deg);-webkit-mask:radial-gradient(circle,transparent 0 26%,#000 28%,rgba(0,0,0,.55) 36%,rgba(0,0,0,.18) 48%,transparent 62%);mask:radial-gradient(circle,transparent 0 26%,#000 28%,rgba(0,0,0,.55) 36%,rgba(0,0,0,.18) 48%,transparent 62%);filter:blur(1.2px);animation:e-ne-gira 160s linear infinite}
+.e-ne-coroa+.e-ne-coroa{inset:-70%;opacity:.7;animation-duration:230s;animation-direction:reverse;filter:blur(2.4px)}
+/* a lua da Ayla, escura contra o sol: a borda acesa e os olhos com a luz que volta da Terra */
+.e-ne-lua{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 38% 32%,#161C2E,#06080F 62%,#020308);box-shadow:0 0 0 1.5px rgba(255,255,255,.96),0 0 6px 1px rgba(255,255,255,.85),0 0 22px 5px rgba(190,210,255,.45),inset 0 0 18px rgba(130,160,255,.08)}
+.e-ne-lua>i{position:absolute;top:47%;width:15%;height:6%;border-radius:99px;background:rgba(200,212,240,.5);transform:rotate(-4deg);animation:e-ne-pisca 8s ease-in-out infinite;transform-origin:50% 50%}
+.e-ne-lua>i:first-child{left:29%}.e-ne-lua>i:last-child{left:55%}
+/* o anel de diamante: a estrela esmeralda da Ayla na borda, com o brilho em volta */
+.e-ne-estrela{position:absolute;right:-9%;top:-10%;width:30%;aspect-ratio:1;filter:drop-shadow(0 0 4px rgba(61,220,151,.95)) drop-shadow(0 0 14px rgba(61,220,151,.6));animation:e-ne-diamante 5s ease-in-out infinite}
+.e-ne-estrela::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#E9FFF6 0 50%,#3DDC97 50%);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+.e-ne-estrela::after{content:"";position:absolute;left:50%;top:50%;width:230%;height:3%;translate:-50% -50%;border-radius:99px;background:linear-gradient(90deg,transparent,rgba(233,255,246,.7),transparent);opacity:.55}
+@keyframes e-ne-gira{to{rotate:360deg}}
+@keyframes e-ne-respira{to{scale:1.06;opacity:.85}}
+@keyframes e-ne-pisca{0%,93%,100%{scale:1 1}95.5%{scale:1 .15}}
+@keyframes e-ne-diamante{0%,100%{scale:1;opacity:.95}50%{scale:1.18;opacity:1}}
+/* de dia (tema claro) a Ayla é a lua branca de sempre, com a estrela e um halo quente */
+[data-eui="claro"] .e-noite-eclipse::before{background:radial-gradient(circle,rgba(255,236,214,.9) 0 30%,rgba(255,214,180,.35) 40%,transparent 64%)}
+[data-eui="claro"] .e-ne-coroa{display:none}
+[data-eui="claro"] .e-ne-lua{background:radial-gradient(circle at 36% 30%,#FFFFFF,#F6F6F8 42%,#B2B2BA 100%);box-shadow:0 0 0 1px rgba(0,0,0,.12),0 18px 40px -16px rgba(80,60,40,.4)}
+[data-eui="claro"] .e-ne-lua>i{background:#1D1D1F}
+[data-eui="claro"] .e-ne-estrela::before{background:linear-gradient(135deg,#2FBF84 0 50%,#147D56 50%)}
+[data-eui="claro"] .e-ne-estrela{filter:drop-shadow(0 0 6px rgba(61,220,151,.5))}
+[data-eui="claro"] .e-ne-estrela::after{display:none}
