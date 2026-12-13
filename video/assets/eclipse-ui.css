@@ -1,4 +1,4 @@
-/* cópia da eclipse-ui.css só para o vídeo: fonte Inter e sem transições */
+/* cópia da eclipse-ui.css só para o vídeo: fonte Inter (as transições ficam desligadas no index) */
 /*!
  * Eclipse UI · componentes calmos para interfaces escuras (e claras)
  * MIT · Lucas Sckenal
@@ -54,7 +54,7 @@
 }
 
 /* ---- botão: pílula forte (o principal), neutra (o resto), vermelha (o que apaga) ---- */
-.e-bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 19px;border:0;border-radius:999px;background:var(--eui-tinta);color:var(--eui-janela);font:600 13.5px/1 var(--eui-fonte);white-space:nowrap;cursor:pointer;text-decoration:none;}
+.e-bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 19px;border:0;border-radius:999px;background:var(--eui-tinta);color:var(--eui-janela);font:600 13.5px/1 var(--eui-fonte);white-space:nowrap;cursor:pointer;text-decoration:none;transition:transform var(--eui-tempo-troca) var(--eui-curva),background var(--eui-tempo-toque),opacity var(--eui-tempo-toque),box-shadow var(--eui-tempo-toque)}
 .e-bt:hover{opacity:.9}
 .e-bt:active{transform:scale(.96)}
 .e-bt.e-destaque{background:var(--eui-destaque);color:var(--eui-tinta-no-destaque)}
@@ -66,7 +66,7 @@
 .e-bt:focus-visible,.e-ic:focus-visible,.e-chip:focus-visible,.e-linha:focus-visible,.e-seletor>button:focus-visible{outline:2px solid var(--eui-tinta);outline-offset:3px}
 
 /* ---- ícone: redondo, o círculo aparece no toque ---- */
-.e-ic{display:inline-grid;place-items:center;width:38px;height:38px;flex:none;border:0;border-radius:50%;background:none;color:var(--eui-tinta-2);cursor:pointer;}
+.e-ic{display:inline-grid;place-items:center;width:38px;height:38px;flex:none;border:0;border-radius:50%;background:none;color:var(--eui-tinta-2);cursor:pointer;transition:background var(--eui-tempo-toque),color var(--eui-tempo-toque),transform var(--eui-tempo-troca) var(--eui-mola)}
 .e-ic:hover{background:var(--eui-toque);color:var(--eui-tinta)}
 .e-ic:active{transform:scale(.9)}
 .e-ic.e-on{color:var(--eui-tinta)}
@@ -74,8 +74,8 @@
 /* ---- interruptor: <label class="e-interruptor"><input type="checkbox"><i></i></label> ---- */
 .e-interruptor{position:relative;display:inline-block;width:44px;height:26px;flex:none;cursor:pointer}
 .e-interruptor input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.e-interruptor i{position:absolute;inset:0;border-radius:999px;background:var(--eui-elevado);box-shadow:inset 0 0 0 1px var(--eui-fio);}
-.e-interruptor i::after{content:"";position:absolute;left:2px;top:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);}
+.e-interruptor i{position:absolute;inset:0;border-radius:999px;background:var(--eui-elevado);box-shadow:inset 0 0 0 1px var(--eui-fio);transition:background var(--eui-tempo-troca) var(--eui-curva)}
+.e-interruptor i::after{content:"";position:absolute;left:2px;top:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform var(--eui-tempo-troca) var(--eui-mola),width var(--eui-tempo-toque) var(--eui-curva)}
 .e-interruptor:active i::after{width:26px}
 .e-interruptor input:checked+i{background:var(--eui-destaque)}
 .e-interruptor input:checked+i::after{transform:translateX(18px)}
@@ -83,13 +83,13 @@
 .e-interruptor input:focus-visible+i{outline:2px solid var(--eui-tinta);outline-offset:3px}
 
 /* ---- campo ---- */
-.e-campo{height:38px;padding:0 13px;border:0;border-radius:var(--eui-canto-controle);background:var(--eui-elevado);color:var(--eui-tinta);font:14px var(--eui-fonte);outline:0;box-shadow:inset 0 0 0 1px transparent;}
+.e-campo{height:38px;padding:0 13px;border:0;border-radius:var(--eui-canto-controle);background:var(--eui-elevado);color:var(--eui-tinta);font:14px var(--eui-fonte);outline:0;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow var(--eui-tempo-toque)}
 textarea.e-campo{height:auto;padding:10px 13px;resize:vertical;line-height:1.5}
 .e-campo::placeholder{color:var(--eui-tinta-3)}
 .e-campo:focus{box-shadow:inset 0 0 0 1.5px var(--eui-destaque)}
 
 /* ---- linha de lista: um fio entre elas, sem caixa dentro de caixa ---- */
-.e-linha{display:flex;align-items:center;gap:13px;width:100%;min-height:52px;padding:0 6px;border:0;border-top:1px solid var(--eui-fio);background:none;color:var(--eui-tinta);font:14px var(--eui-fonte);text-align:left;}
+.e-linha{display:flex;align-items:center;gap:13px;width:100%;min-height:52px;padding:0 6px;border:0;border-top:1px solid var(--eui-fio);background:none;color:var(--eui-tinta);font:14px var(--eui-fonte);text-align:left;transition:background var(--eui-tempo-toque)}
 button.e-linha{cursor:pointer}
 button.e-linha:hover{background:var(--eui-toque)}
 .e-linha .e-fim{margin-left:auto;color:var(--eui-tinta-2);font-size:13px}
@@ -104,30 +104,30 @@ button.e-linha:hover{background:var(--eui-toque)}
 .e-fraco{color:var(--eui-tinta-2);font-size:13.5px}
 
 /* ---- chip e seletor ---- */
-.e-chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 13px;border:0;border-radius:999px;background:var(--eui-toque);color:var(--eui-tinta-2);font:500 13px var(--eui-fonte);cursor:pointer;}
+.e-chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 13px;border:0;border-radius:999px;background:var(--eui-toque);color:var(--eui-tinta-2);font:500 13px var(--eui-fonte);cursor:pointer;transition:background var(--eui-tempo-toque),color var(--eui-tempo-toque)}
 .e-chip:hover{color:var(--eui-tinta)}
 .e-chip.e-on{background:var(--eui-tinta);color:var(--eui-janela)}
 .e-seletor{position:relative;display:inline-flex;gap:2px;padding:3px;border-radius:12px;background:var(--eui-toque)}
-.e-seletor>button{position:relative;z-index:1;height:30px;padding:0 15px;border:0;border-radius:9px;background:none;color:var(--eui-tinta-2);font:13.5px var(--eui-fonte);cursor:pointer;}
+.e-seletor>button{position:relative;z-index:1;height:30px;padding:0 15px;border:0;border-radius:9px;background:none;color:var(--eui-tinta-2);font:13.5px var(--eui-fonte);cursor:pointer;transition:color var(--eui-tempo-toque)}
 .e-seletor>button.e-on{color:var(--eui-tinta)}
-.e-seletor>.e-pilula{position:absolute;z-index:0;top:3px;height:30px;border-radius:9px;background:var(--eui-janela);box-shadow:0 1px 3px rgba(0,0,0,.25),inset 0 0 0 1px var(--eui-fio);}
+.e-seletor>.e-pilula{position:absolute;z-index:0;top:3px;height:30px;border-radius:9px;background:var(--eui-janela);box-shadow:0 1px 3px rgba(0,0,0,.25),inset 0 0 0 1px var(--eui-fio);transition:transform var(--eui-tempo-troca) var(--eui-mola),width var(--eui-tempo-troca) var(--eui-curva)}
 
 /* ---- dica: data-e-dica="texto" em qualquer coisa ---- */
 [data-e-dica]{position:relative}
-[data-e-dica]::after{content:attr(data-e-dica);position:absolute;left:50%;top:calc(100% + 8px);transform:translate(-50%,-4px);padding:5px 9px;border-radius:8px;background:var(--eui-tinta);color:var(--eui-janela);font:600 11.5px var(--eui-fonte);white-space:nowrap;pointer-events:none;opacity:0;z-index:50}
-[data-e-dica]:hover::after,[data-e-dica]:focus-visible::after{opacity:.96;transform:translate(-50%,0);}
+[data-e-dica]::after{content:attr(data-e-dica);position:absolute;left:50%;top:calc(100% + 8px);transform:translate(-50%,-4px);padding:5px 9px;border-radius:8px;background:var(--eui-tinta);color:var(--eui-janela);font:600 11.5px var(--eui-fonte);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity var(--eui-tempo-toque),transform var(--eui-tempo-troca) var(--eui-curva);z-index:50}
+[data-e-dica]:hover::after,[data-e-dica]:focus-visible::after{opacity:.96;transform:translate(-50%,0);transition-delay:.35s}
 
 /* ---- andamento ---- */
 .e-andamento{position:relative;height:4px;border-radius:2px;background:var(--eui-toque);overflow:hidden}
-.e-andamento>i{position:absolute;inset:0;background:var(--eui-tinta);transform-origin:0 50%;transform:scaleX(var(--e-p,0));}
+.e-andamento>i{position:absolute;inset:0;background:var(--eui-tinta);transform-origin:0 50%;transform:scaleX(var(--e-p,0));transition:transform var(--eui-tempo-troca) var(--eui-curva)}
 
 /* ---- a lua (o elemento <eui-lua>, ou à mão com estas classes) ---- */
 eui-lua,.e-lua{position:relative;display:inline-block;flex:none;width:var(--t,40px);height:var(--t,40px);vertical-align:middle}
 .e-lua-bola{position:absolute;inset:0;border-radius:50%;overflow:hidden;isolation:isolate;background:radial-gradient(circle at 36% 30%,#FFFFFF,#F6F6F8 42%,#B2B2BA 100%);box-shadow:0 calc(var(--t,40px)*.08) calc(var(--t,40px)*.25) -6px rgba(0,0,0,.45)}
-.e-lua-sombra{position:absolute;inset:-2%;border-radius:50%;background:var(--eui-lua-sombra);transform:translateX(var(--e-sombra,110%));}
-.e-lua-olho{position:absolute;top:47%;width:15%;height:6%;border-radius:99px;background:#fff;mix-blend-mode:difference;transform:rotate(-4deg);}
+.e-lua-sombra{position:absolute;inset:-2%;border-radius:50%;background:var(--eui-lua-sombra);transform:translateX(var(--e-sombra,110%));transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.e-lua-olho{position:absolute;top:47%;width:15%;height:6%;border-radius:99px;background:#fff;mix-blend-mode:difference;transform:rotate(-4deg);transition:height .15s,top .15s}
 .e-lua-olho.e-e{left:29%}.e-lua-olho.e-d{left:55%}
-.e-lua-estrela{position:absolute;right:-7%;top:-8%;width:28%;height:28%;background:linear-gradient(135deg,#D3FBE9 0 50%,var(--eui-destaque) 50%);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);}
+.e-lua-estrela{position:absolute;right:-7%;top:-8%;width:28%;height:28%;background:linear-gradient(135deg,#D3FBE9 0 50%,var(--eui-destaque) 50%);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);transition:transform var(--eui-tempo-troca) var(--eui-mola)}
 [humor="feliz"] .e-lua-olho,.e-feliz .e-lua-olho{height:10%;top:43%;background:none;border:max(1px,calc(var(--t,40px)*.028)) solid #fff;border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0}
 [humor="pensa"] .e-lua-sombra,.e-pensa .e-lua-sombra{animation:e-eclipse 1.6s ease-in-out infinite alternate}
 [humor="pensa"] .e-lua-estrela,.e-pensa .e-lua-estrela{animation:e-brilha 1.1s ease-in-out infinite alternate}
@@ -138,9 +138,9 @@ eui-lua,.e-lua{position:relative;display:inline-block;flex:none;width:var(--t,40
 /* ---- marcar e opção: <label class="e-marca"><input type="checkbox"><i></i>Texto</label> (radio: redonda) ---- */
 .e-marca{display:inline-flex;align-items:center;gap:10px;cursor:pointer;color:var(--eui-tinta);font:14px var(--eui-fonte);position:relative}
 .e-marca input{position:absolute;opacity:0;width:20px;height:20px;margin:0;cursor:pointer}
-.e-marca i{position:relative;width:20px;height:20px;flex:none;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--eui-tinta-3);}
+.e-marca i{position:relative;width:20px;height:20px;flex:none;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--eui-tinta-3);transition:background var(--eui-tempo-toque),box-shadow var(--eui-tempo-toque)}
 .e-marca input[type="radio"]+i{border-radius:50%}
-.e-marca i::after{content:"";position:absolute;left:6.5px;top:3px;width:5px;height:10px;border:solid var(--eui-tinta-no-destaque);border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);}
+.e-marca i::after{content:"";position:absolute;left:6.5px;top:3px;width:5px;height:10px;border:solid var(--eui-tinta-no-destaque);border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform var(--eui-tempo-troca) var(--eui-mola)}
 .e-marca input[type="radio"]+i::after{left:6px;top:6px;width:8px;height:8px;border:0;border-radius:50%;background:var(--eui-tinta-no-destaque);transform:scale(0)}
 .e-marca input:checked+i{background:var(--eui-destaque);box-shadow:none}
 .e-marca input:checked+i::after{transform:rotate(45deg) scale(1)}
@@ -152,7 +152,7 @@ eui-lua,.e-lua{position:relative;display:inline-block;flex:none;width:var(--t,40
 .e-deslizante::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--eui-tinta) var(--e-v),var(--eui-toque) var(--e-v))}
 .e-deslizante::-moz-range-track{height:6px;border-radius:3px;background:var(--eui-toque)}
 .e-deslizante::-moz-range-progress{height:6px;border-radius:3px;background:var(--eui-tinta)}
-.e-deslizante::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.4);}
+.e-deslizante::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.4);transition:transform var(--eui-tempo-troca) var(--eui-mola)}
 .e-deslizante::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.4)}
 .e-deslizante:active::-webkit-slider-thumb{transform:scale(1.2)}
 .e-deslizante:focus-visible{outline:2px solid var(--eui-tinta);outline-offset:4px;border-radius:4px}
@@ -197,18 +197,18 @@ eui-lua,.e-lua{position:relative;display:inline-block;flex:none;width:var(--t,40
 @keyframes e-aviso-sai{to{opacity:0;transform:translateY(-14px) scale(.85)}}
 
 /* ---- a ilha: um pílula preta que cresce até o conteúdo (EclipseUI.ilha(el)) ---- */
-.e-ilha{position:relative;display:inline-block;overflow:hidden;border-radius:calc(var(--e-a,44px) / 2);background:#000;color:#F5F5F7;width:var(--e-l,auto);height:var(--e-a,auto);cursor:pointer;font:14px var(--eui-fonte)}
+.e-ilha{position:relative;display:inline-block;overflow:hidden;border-radius:calc(var(--e-a,44px) / 2);background:#000;color:#F5F5F7;width:var(--e-l,auto);height:var(--e-a,auto);transition:width var(--eui-tempo-entrada) var(--eui-mola),height var(--eui-tempo-entrada) var(--eui-mola),border-radius var(--eui-tempo-entrada) var(--eui-curva);cursor:pointer;font:14px var(--eui-fonte)}
 .e-ilha.e-aberta{border-radius:30px}
-.e-ilha>.e-curta,.e-ilha>.e-aberta-dentro{position:absolute;left:0;top:0;}
+.e-ilha>.e-curta,.e-ilha>.e-aberta-dentro{position:absolute;left:0;top:0;transition:opacity var(--eui-tempo-troca),filter var(--eui-tempo-troca)}
 .e-ilha>.e-curta{display:flex;align-items:center;gap:10px;height:44px;padding:0 16px 0 10px;white-space:nowrap}
 .e-ilha>.e-aberta-dentro{padding:20px 22px;opacity:0;filter:blur(6px);pointer-events:none}
 .e-ilha.e-aberta>.e-curta{opacity:0;filter:blur(6px);pointer-events:none}
-.e-ilha.e-aberta>.e-aberta-dentro{opacity:1;filter:none;pointer-events:auto;}
+.e-ilha.e-aberta>.e-aberta-dentro{opacity:1;filter:none;pointer-events:auto;transition-delay:.12s}
 
 /* ---- passos: <ol class="e-passos"><li data-estado="feito|agora">…</li></ol> ---- */
 .e-passos{margin:0;padding:0;list-style:none}
-.e-passos>li{display:flex;align-items:center;gap:13px;height:40px;color:var(--eui-tinta-3);font:14px var(--eui-fonte);}
-.e-passos>li::before{content:"";width:7px;height:7px;flex:none;margin:0 6px;border-radius:50%;background:currentColor;}
+.e-passos>li{display:flex;align-items:center;gap:13px;height:40px;color:var(--eui-tinta-3);font:14px var(--eui-fonte);transition:color .4s}
+.e-passos>li::before{content:"";width:7px;height:7px;flex:none;margin:0 6px;border-radius:50%;background:currentColor;transition:transform .35s var(--eui-curva),background .3s}
 .e-passos>li[data-estado="agora"]{color:var(--eui-tinta)}
 .e-passos>li[data-estado="agora"]::before{animation:e-bate 1s ease-in-out infinite alternate}
 .e-passos>li[data-estado="feito"]{color:var(--eui-tinta-2)}
@@ -229,18 +229,18 @@ eui-ascii[vivo]{opacity:.9}
 
 /* ---- abas: <div class="e-abas"><button class="e-on">Tudo</button><button>Fotos</button></div> (o traço desliza) ---- */
 .e-abas{position:relative;display:flex;gap:22px;border-bottom:1px solid var(--eui-fio)}
-.e-abas>button{position:relative;height:40px;padding:0;border:0;background:none;color:var(--eui-tinta-2);font:500 14px var(--eui-fonte);cursor:pointer;}
+.e-abas>button{position:relative;height:40px;padding:0;border:0;background:none;color:var(--eui-tinta-2);font:500 14px var(--eui-fonte);cursor:pointer;transition:color var(--eui-tempo-toque)}
 .e-abas>button:hover,.e-abas>button.e-on{color:var(--eui-tinta)}
-.e-abas>.e-traco{position:absolute;bottom:-1px;left:0;height:2px;border-radius:1px;background:var(--eui-tinta);}
+.e-abas>.e-traco{position:absolute;bottom:-1px;left:0;height:2px;border-radius:1px;background:var(--eui-tinta);transition:transform var(--eui-tempo-troca) var(--eui-mola),width var(--eui-tempo-troca) var(--eui-curva)}
 .e-abas>button:focus-visible{outline:2px solid var(--eui-tinta);outline-offset:2px;border-radius:4px}
 
 /* ---- acordeão: <details class="e-acordeao"><summary>Pergunta</summary><p>Resposta</p></details> ---- */
 .e-acordeao{border-top:1px solid var(--eui-fio);interpolate-size:allow-keywords}
 .e-acordeao>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;list-style:none;cursor:pointer;color:var(--eui-tinta);font:500 14px var(--eui-fonte)}
 .e-acordeao>summary::-webkit-details-marker{display:none}
-.e-acordeao>summary::after{content:"";width:8px;height:8px;margin-right:6px;border:solid var(--eui-tinta-2);border-width:0 1.6px 1.6px 0;transform:rotate(45deg) translate(-2px,-2px);}
+.e-acordeao>summary::after{content:"";width:8px;height:8px;margin-right:6px;border:solid var(--eui-tinta-2);border-width:0 1.6px 1.6px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform var(--eui-tempo-troca) var(--eui-mola)}
 .e-acordeao[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
-.e-acordeao::details-content{height:0;overflow:clip;}
+.e-acordeao::details-content{height:0;overflow:clip;transition:height var(--eui-tempo-troca) var(--eui-curva),content-visibility var(--eui-tempo-troca) allow-discrete}
 .e-acordeao[open]::details-content{height:auto}
 .e-acordeao>:not(summary){margin:0 0 16px;color:var(--eui-tinta-2);font:14px/1.55 var(--eui-fonte)}
 
@@ -249,7 +249,7 @@ eui-ascii[vivo]{opacity:.9}
 .e-avatar img{width:100%;height:100%;object-fit:cover}
 .e-avatares{display:inline-flex}
 .e-avatares>.e-avatar+.e-avatar{margin-left:-10px}
-.e-avatares>.e-avatar{}
+.e-avatares>.e-avatar{transition:transform var(--eui-tempo-troca) var(--eui-mola)}
 .e-avatares:hover>.e-avatar{transform:translateX(calc(var(--i,0) * 6px))}
 
 /* ---- teclas: <kbd class="e-tecla">Ctrl</kbd> ---- */
@@ -257,7 +257,7 @@ eui-ascii[vivo]{opacity:.9}
 
 /* ---- número: <div class="e-numero"><button>−</button><input type="number" value="1"><button>+</button></div> ---- */
 .e-numero{display:inline-flex;align-items:center;height:38px;border-radius:999px;background:var(--eui-elevado)}
-.e-numero>button{width:38px;height:38px;border:0;border-radius:50%;background:none;color:var(--eui-tinta);font:500 18px var(--eui-fonte);cursor:pointer;}
+.e-numero>button{width:38px;height:38px;border:0;border-radius:50%;background:none;color:var(--eui-tinta);font:500 18px var(--eui-fonte);cursor:pointer;transition:background var(--eui-tempo-toque),transform var(--eui-tempo-troca) var(--eui-mola)}
 .e-numero>button:hover{background:var(--eui-toque)}
 .e-numero>button:active{transform:scale(.88)}
 .e-numero>input{width:42px;border:0;background:none;color:var(--eui-tinta);font:600 15px var(--eui-fonte);text-align:center;font-variant-numeric:tabular-nums;outline:0;-moz-appearance:textfield}
@@ -274,10 +274,10 @@ eui-anel{position:relative;display:inline-grid;place-items:center;width:var(--t,
 eui-anel svg{position:absolute;inset:0;transform:rotate(-90deg)}
 eui-anel circle{fill:none;stroke-width:var(--e-traco,5);stroke-linecap:round}
 eui-anel .e-fundo{stroke:var(--eui-toque)}
-eui-anel .e-cheio{stroke:var(--eui-destaque);}
+eui-anel .e-cheio{stroke:var(--eui-destaque);transition:stroke-dashoffset .8s var(--eui-curva)}
 
 /* ---- soltar aqui: <div class="e-soltar">Solte aqui</div> (o EclipseUI avisa com o evento "soltou") ---- */
-.e-soltar{display:grid;place-items:center;gap:8px;min-height:130px;padding:20px;border-radius:var(--eui-canto-cartao);background:var(--eui-toque);color:var(--eui-tinta-2);font:500 14px var(--eui-fonte);text-align:center;outline:1.5px dashed color-mix(in srgb,var(--eui-tinta) 22%,transparent);outline-offset:-8px;}
+.e-soltar{display:grid;place-items:center;gap:8px;min-height:130px;padding:20px;border-radius:var(--eui-canto-cartao);background:var(--eui-toque);color:var(--eui-tinta-2);font:500 14px var(--eui-fonte);text-align:center;outline:1.5px dashed color-mix(in srgb,var(--eui-tinta) 22%,transparent);outline-offset:-8px;transition:background var(--eui-tempo-troca),outline-color var(--eui-tempo-troca),transform var(--eui-tempo-troca) var(--eui-mola),color var(--eui-tempo-troca)}
 .e-soltar.e-em-cima{background:color-mix(in srgb,var(--eui-destaque) 14%,transparent);outline-color:var(--eui-destaque);color:var(--eui-tinta);transform:scale(1.02)}
 .e-soltar.e-soltou{animation:e-soltou .5s var(--eui-mola)}
 @keyframes e-soltou{40%{transform:scale(.97)}}
@@ -285,11 +285,11 @@ eui-anel .e-cheio{stroke:var(--eui-destaque);}
 /* ---- gota: <eui-gota><button>…</button>…</eui-gota> (o + que pinga as ações, num filtro líquido) ---- */
 eui-gota{position:relative;display:inline-block;width:56px;height:56px}
 eui-gota>.e-gota-mancha{position:absolute;inset:-90px;filter:url(#e-goo);pointer-events:none}
-eui-gota>.e-gota-mancha>i{position:absolute;left:90px;top:90px;width:56px;height:56px;border-radius:50%;background:var(--eui-tinta);}
-eui-gota>button{position:absolute;left:0;top:0;width:56px;height:56px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--eui-janela);cursor:pointer;}
+eui-gota>.e-gota-mancha>i{position:absolute;left:90px;top:90px;width:56px;height:56px;border-radius:50%;background:var(--eui-tinta);transition:transform .7s var(--eui-mola)}
+eui-gota>button{position:absolute;left:0;top:0;width:56px;height:56px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--eui-janela);cursor:pointer;transition:transform .7s var(--eui-mola),opacity .25s}
 eui-gota>button:not(.e-gota-mais){opacity:0;pointer-events:none}
-eui-gota.e-aberta>button:not(.e-gota-mais){opacity:1;pointer-events:auto;}
-eui-gota>.e-gota-mais svg{}
+eui-gota.e-aberta>button:not(.e-gota-mais){opacity:1;pointer-events:auto;transition-delay:0s,.2s}
+eui-gota>.e-gota-mais svg{transition:transform .6s var(--eui-mola)}
 eui-gota.e-aberta>.e-gota-mais svg{transform:rotate(135deg)}
 
 /* ---- tocando agora: o cartão da música com as barrinhas ---- */
@@ -306,7 +306,7 @@ eui-gota.e-aberta>.e-gota-mais svg{transform:rotate(135deg)}
 /* ---- dígitos que rolam: <eui-digitos valor="12:04"></eui-digitos> ---- */
 eui-digitos{display:inline-flex;font:300 var(--t,40px)/1 var(--eui-fonte-titulo);font-variant-numeric:tabular-nums;color:var(--eui-tinta);letter-spacing:-.02em}
 eui-digitos>.e-casa{display:inline-block;height:1em;overflow:hidden}
-eui-digitos>.e-casa>span{display:flex;flex-direction:column;}
+eui-digitos>.e-casa>span{display:flex;flex-direction:column;transition:transform .7s var(--eui-mola)}
 eui-digitos>.e-casa>span>b{height:1em;font-weight:inherit;line-height:1}
 
 /* ---- órbita: <eui-orbita valores="0.3,0.7,1"></eui-orbita> (cada agente uma volta em torno da lua) ---- */
@@ -314,13 +314,13 @@ eui-orbita{position:relative;display:inline-block;width:var(--t,200px);height:va
 eui-orbita svg{position:absolute;inset:0;overflow:visible}
 eui-orbita circle{fill:none}
 eui-orbita .e-trilha{stroke:var(--eui-toque);stroke-width:1.5}
-eui-orbita .e-volta{stroke:var(--eui-tinta);stroke-width:3;stroke-linecap:round;}
+eui-orbita .e-volta{stroke:var(--eui-tinta);stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset 1s var(--eui-curva),stroke .5s}
 eui-orbita .e-volta.e-pronto{stroke:var(--eui-certo)}
 eui-orbita>eui-lua{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 
 /* ---- onda do som: <eui-onda barras="48" vivo></eui-onda> ---- */
 eui-onda{display:flex;align-items:center;gap:2px;height:var(--t,40px)}
-eui-onda>i{flex:1;min-width:2px;border-radius:2px;background:var(--eui-tinta-2);}
+eui-onda>i{flex:1;min-width:2px;border-radius:2px;background:var(--eui-tinta-2);transition:height .18s ease}
 
 /* ======================================================================= as peças que vieram da Ilha */
 
@@ -336,11 +336,11 @@ eui-onda>i{flex:1;min-width:2px;border-radius:2px;background:var(--eui-tinta-2);
 .e-conversa>.e-ela.e-com-lua>eui-lua{--t:24px;margin-top:1px}
 
 /* ---- escrever: <form class="e-escrever"><textarea rows="1"></textarea><button>↑</button></form> ---- */
-.e-escrever{display:flex;align-items:flex-end;gap:8px;padding:8px 8px 8px 16px;border-radius:22px;background:var(--eui-elevado);box-shadow:inset 0 0 0 1px var(--eui-fio);}
+.e-escrever{display:flex;align-items:flex-end;gap:8px;padding:8px 8px 8px 16px;border-radius:22px;background:var(--eui-elevado);box-shadow:inset 0 0 0 1px var(--eui-fio);transition:box-shadow var(--eui-tempo-toque)}
 .e-escrever:focus-within{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--eui-tinta) 30%,transparent)}
 .e-escrever>textarea{flex:1;min-height:28px;max-height:160px;padding:4px 0;border:0;background:none;color:var(--eui-tinta);font:14.5px/1.45 var(--eui-fonte);resize:none;outline:0;field-sizing:content}
 .e-escrever>textarea::placeholder{color:var(--eui-tinta-3)}
-.e-escrever>button{width:32px;height:32px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:var(--eui-tinta);color:var(--eui-janela);cursor:pointer;}
+.e-escrever>button{width:32px;height:32px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:var(--eui-tinta);color:var(--eui-janela);cursor:pointer;transition:transform var(--eui-tempo-troca) var(--eui-mola),opacity var(--eui-tempo-toque)}
 .e-escrever>button:active{transform:scale(.88)}
 .e-escrever:has(textarea:placeholder-shown)>button{opacity:.3}
 
@@ -353,11 +353,11 @@ eui-onda>i{flex:1;min-width:2px;border-radius:2px;background:var(--eui-tinta-2);
 
 /* ---- trilho: <nav class="e-trilho"><button data-e-nome="Início" class="e-on">…</button></nav> (o nome aparece ao lado) ---- */
 .e-trilho{display:inline-flex;flex-direction:column;gap:4px;padding:8px;border-radius:20px;background:color-mix(in srgb,var(--eui-janela) 80%,transparent);box-shadow:inset 0 0 0 1px var(--eui-fio)}
-.e-trilho>button{position:relative;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:12px;background:none;color:var(--eui-tinta-2);cursor:pointer;}
+.e-trilho>button{position:relative;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:12px;background:none;color:var(--eui-tinta-2);cursor:pointer;transition:background var(--eui-tempo-toque),color var(--eui-tempo-toque)}
 .e-trilho>button:hover{background:var(--eui-toque);color:var(--eui-tinta)}
 .e-trilho>button.e-on{color:var(--eui-tinta);background:var(--eui-toque)}
 .e-trilho>button.e-on::before{content:"";position:absolute;left:-4px;top:13px;bottom:13px;width:3px;border-radius:2px;background:var(--eui-tinta)}
-.e-trilho>button[data-e-nome]::after{content:attr(data-e-nome);position:absolute;left:calc(100% + 12px);top:50%;padding:5px 10px;border-radius:9px;background:var(--eui-tinta);color:var(--eui-janela);font:600 12px var(--eui-fonte);white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-6px,-50%) scale(.95);}
+.e-trilho>button[data-e-nome]::after{content:attr(data-e-nome);position:absolute;left:calc(100% + 12px);top:50%;padding:5px 10px;border-radius:9px;background:var(--eui-tinta);color:var(--eui-janela);font:600 12px var(--eui-fonte);white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-6px,-50%) scale(.95);transition:opacity var(--eui-tempo-toque),transform var(--eui-tempo-troca) var(--eui-mola)}
 .e-trilho>button[data-e-nome]:hover::after,.e-trilho>button[data-e-nome]:focus-visible::after{opacity:1;transform:translate(0,-50%)}
 .e-trilho>button:focus-visible{outline:2px solid var(--eui-tinta);outline-offset:2px}
 
@@ -368,7 +368,7 @@ eui-onda>i{flex:1;min-width:2px;border-radius:2px;background:var(--eui-tinta-2);
 
 /* ---- gravar: <button class="e-gravar"></button> e a pílula "gravando" ---- */
 .e-gravar{width:52px;height:52px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:none;cursor:pointer}
-.e-gravar::before{content:"";width:30px;height:30px;border-radius:50%;background:var(--eui-perigo);box-shadow:0 0 0 4px var(--eui-janela),0 0 0 6px color-mix(in srgb,var(--eui-tinta) 75%,transparent);}
+.e-gravar::before{content:"";width:30px;height:30px;border-radius:50%;background:var(--eui-perigo);box-shadow:0 0 0 4px var(--eui-janela),0 0 0 6px color-mix(in srgb,var(--eui-tinta) 75%,transparent);transition:transform var(--eui-tempo-troca) var(--eui-mola),border-radius var(--eui-tempo-troca) var(--eui-curva),width var(--eui-tempo-troca),height var(--eui-tempo-troca)}
 .e-gravar:hover::before{transform:scale(1.07)}
 .e-gravar.e-on::before{width:20px;height:20px;border-radius:6px}
 .e-gravando{display:inline-flex;align-items:center;gap:12px;height:40px;padding:0 6px 0 16px;border-radius:999px;background:#000;color:#F5F5F7;font:600 14px var(--eui-fonte);font-variant-numeric:tabular-nums}
@@ -378,10 +378,10 @@ eui-onda>i{flex:1;min-width:2px;border-radius:2px;background:var(--eui-tinta-2);
 @keyframes e-rec{50%{opacity:.35}}
 
 /* ---- camada: <button class="e-camada e-on"><i style="--e-p:.6"></i>Linha<span class="e-olho"></span></button> ---- */
-.e-camada{display:flex;align-items:center;gap:13px;width:100%;height:46px;padding:0 6px;border:0;border-top:1px solid var(--eui-fio);background:none;color:var(--eui-tinta-3);font:14px var(--eui-fonte);text-align:left;cursor:pointer;}
+.e-camada{display:flex;align-items:center;gap:13px;width:100%;height:46px;padding:0 6px;border:0;border-top:1px solid var(--eui-fio);background:none;color:var(--eui-tinta-3);font:14px var(--eui-fonte);text-align:left;cursor:pointer;transition:color .3s}
 .e-camada.e-on{color:var(--eui-tinta)}
 .e-camada>i{position:relative;width:22px;height:4px;flex:none;border-radius:2px;background:var(--eui-toque);overflow:hidden}
-.e-camada>i::after{content:"";position:absolute;inset:0;background:currentColor;transform-origin:0 50%;transform:scaleX(var(--e-p,0));}
+.e-camada>i::after{content:"";position:absolute;inset:0;background:currentColor;transform-origin:0 50%;transform:scaleX(var(--e-p,0));transition:transform .4s var(--eui-curva)}
 .e-camada>.e-olho{margin-left:auto;width:16px;height:10px;border-radius:50%/60%;box-shadow:inset 0 0 0 1.5px currentColor;position:relative;opacity:.6}
 .e-camada>.e-olho::after{content:"";position:absolute;left:5px;top:2.5px;width:5px;height:5px;border-radius:50%;background:currentColor}
 .e-camada.e-escondida>.e-olho{opacity:.25}
@@ -400,7 +400,7 @@ eui-onda>i{flex:1;min-width:2px;border-radius:2px;background:var(--eui-tinta-2);
 @keyframes e-flutua{50%{transform:translateY(-4px)}}
 
 /* ---- alça: a pílula de cima que arrasta (e, clicada, fecha de volta) ---- */
-.e-alca{position:relative;width:46px;height:8px;border:0;padding:0;border-radius:4px;background:color-mix(in srgb,var(--eui-tinta) 18%,transparent);cursor:grab;}
+.e-alca{position:relative;width:46px;height:8px;border:0;padding:0;border-radius:4px;background:color-mix(in srgb,var(--eui-tinta) 18%,transparent);cursor:grab;transition:background var(--eui-tempo-toque),width var(--eui-tempo-troca) var(--eui-curva)}
 .e-alca::before{content:"";position:absolute;inset:-12px -6px}
 .e-alca:hover{width:58px;background:color-mix(in srgb,var(--eui-tinta) 42%,transparent)}
 
@@ -420,14 +420,919 @@ eui-onda>i{flex:1;min-width:2px;border-radius:2px;background:var(--eui-tinta-2);
 /* ---- linha do tempo: pedaços com a onda dentro e a agulha (<eui-tempo duracao="20" pedacos="0,6;9,14;16,20">) ---- */
 eui-tempo{position:relative;display:block;height:58px;cursor:pointer;user-select:none}
 eui-tempo>.e-pedacos{position:absolute;inset:0 0 12px;display:flex;gap:3px}
-eui-tempo .e-pedaco{position:relative;border-radius:9px;background:var(--eui-toque);display:flex;align-items:center;gap:2px;padding:0 6px;overflow:hidden;}
+eui-tempo .e-pedaco{position:relative;border-radius:9px;background:var(--eui-toque);display:flex;align-items:center;gap:2px;padding:0 6px;overflow:hidden;transition:box-shadow .2s,flex-grow .45s var(--eui-curva)}
 eui-tempo .e-pedaco.e-on{box-shadow:inset 0 0 0 2px var(--eui-tinta)}
 eui-tempo .e-pedaco>u{flex:1;min-height:2px;border-radius:2px;background:var(--eui-tinta-3)}
 eui-tempo>.e-agulha{position:absolute;top:-4px;bottom:4px;width:2px;margin-left:-1px;border-radius:1px;background:var(--eui-perigo);pointer-events:none}
 eui-tempo>.e-agulha::before{content:"";position:absolute;left:-4px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--eui-perigo)}
 
+/* ======================================================================= o Eclipse (agentes, conversas, código) */
+
+/* ---- conversa na lista: <button class="e-conversa-item e-viva"><span class="e-avatares">…</span><span class="e-tx"><b>Título</b><span>prévia</span></span><small>14:02</small></button> ---- */
+.e-conversa-item{display:flex;align-items:center;gap:11px;width:100%;padding:9px 10px;border:0;border-radius:10px;background:none;color:var(--eui-tinta);font:13.5px var(--eui-fonte);text-align:left;cursor:pointer;transition:background var(--eui-tempo-toque),opacity .4s,filter .4s}
+.e-conversa-item:hover{background:var(--eui-toque)}
+.e-conversa-item.e-on{background:color-mix(in srgb,var(--eui-tinta) 9%,transparent)}
+.e-conversa-item .e-tx{flex:1;min-width:0;line-height:1.3}
+.e-conversa-item .e-tx b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.e-conversa-item .e-tx span{display:block;font-size:12.5px;color:var(--eui-tinta-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.e-conversa-item small{align-self:flex-start;margin-top:2px;color:var(--eui-tinta-3);font-size:11.5px}
+.e-conversa-item .e-avatar{width:28px;height:28px;font-size:11px}
+.e-conversa-item.e-viva .e-tx span{color:var(--eui-destaque)}
+.e-conversa-item.e-viva .e-avatar:first-child{box-shadow:0 0 0 2px var(--eui-janela),0 0 0 4px color-mix(in srgb,var(--eui-destaque) 45%,transparent)}
+.e-conversa-item.e-nova .e-tx b::after{content:"";display:inline-block;width:7px;height:7px;margin-left:7px;border-radius:50%;background:var(--eui-destaque);vertical-align:2px}
+.e-conversa-item.e-sumindo{opacity:0;filter:blur(6px)}
+
+/* ---- agente ao vivo: <div class="e-agente e-esperando"><i></i><span>tarefa</span><small>0:42</small></div> ---- */
+.e-agente{display:flex;align-items:center;gap:11px;min-height:44px;padding:0 6px;border-top:1px solid var(--eui-fio);color:var(--eui-tinta);font:13.5px var(--eui-fonte);transition:opacity .4s}
+.e-agente>i{position:relative;width:8px;height:8px;flex:none;border-radius:50%;background:var(--eui-destaque)}
+.e-agente>i::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:e-pulsa 1.8s var(--eui-curva) infinite}
+.e-agente.e-esperando>i{background:var(--eui-perigo)}
+.e-agente.e-feito{opacity:.5}.e-agente.e-feito>i{background:var(--eui-tinta-3)}.e-agente.e-feito>i::after{display:none}
+.e-agente>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.e-agente>small{color:var(--eui-tinta-2);font:12px var(--eui-mono);font-variant-numeric:tabular-nums}
+
+/* ---- pronto para ver: o resultado de um agente, com Aceitar / Ajustar / Descartar ---- */
+.e-pronto{padding:14px 16px;border-radius:var(--eui-canto-cartao);background:var(--eui-janela);box-shadow:inset 0 0 0 1px var(--eui-fio);display:grid;grid-template-rows:auto 0fr;transition:grid-template-rows .45s var(--eui-curva),opacity .35s,transform .45s var(--eui-curva)}
+.e-pronto>header{display:flex;align-items:center;gap:10px;color:var(--eui-tinta);font:600 14px var(--eui-fonte)}
+.e-pronto>header{flex-wrap:wrap}
+.e-pronto>header>span{margin-left:auto;display:flex;gap:6px;flex-basis:100%;justify-content:flex-end;margin-top:12px}
+.e-pronto>.e-ajuste{overflow:hidden;min-height:0}
+.e-pronto>.e-ajuste>input{margin-top:12px;width:100%}
+.e-pronto.e-ajustando{grid-template-rows:auto 1fr}
+.e-pronto.e-aceito{opacity:0;transform:scale(.96) translateY(-6px)}
+
+/* ---- pedido: o campo com a faísca (<label class="e-pedido"><span class="e-faisca"></span><input><button>↑</button></label>) ---- */
+.e-pedido{display:flex;align-items:center;gap:10px;height:50px;padding:0 6px 0 16px;border-radius:999px;background:var(--eui-elevado);box-shadow:inset 0 0 0 1px var(--eui-fio);transition:box-shadow var(--eui-tempo-troca)}
+.e-pedido:focus-within{box-shadow:inset 0 0 0 1.5px var(--eui-destaque),0 0 0 6px color-mix(in srgb,var(--eui-destaque) 10%,transparent)}
+.e-pedido>input{flex:1;min-width:0;border:0;background:none;color:var(--eui-tinta);font:15px var(--eui-fonte);outline:0}
+.e-pedido>input::placeholder{color:var(--eui-tinta-3)}
+.e-pedido>button{width:38px;height:38px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:var(--eui-tinta);color:var(--eui-janela);cursor:pointer;transition:transform var(--eui-tempo-troca) var(--eui-mola)}
+.e-pedido>button:active{transform:scale(.88)}
+.e-faisca{width:16px;height:16px;flex:none;background:var(--eui-destaque);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);animation:e-brilha 1.4s ease-in-out infinite alternate}
+
+/* ---- opções em cartão: <div class="e-opcoes"><button class="e-on"><b>Título</b><span>frase</span></button>…</div> ---- */
+.e-opcoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.e-opcoes>button{display:flex;flex-direction:column;gap:4px;padding:14px;border:0;border-radius:var(--eui-canto-cartao);background:var(--eui-toque);color:var(--eui-tinta);font:13px var(--eui-fonte);text-align:left;cursor:pointer;box-shadow:inset 0 0 0 1px var(--eui-fio);transition:transform var(--eui-tempo-troca) var(--eui-mola),box-shadow var(--eui-tempo-toque),background var(--eui-tempo-toque)}
+.e-opcoes>button:hover{transform:translateY(-2px)}
+.e-opcoes>button b{font-weight:600;font-size:14px}
+.e-opcoes>button span{color:var(--eui-tinta-2);font-size:12.5px;line-height:1.4}
+.e-opcoes>button.e-on{background:color-mix(in srgb,var(--eui-destaque) 12%,transparent);box-shadow:inset 0 0 0 1.5px var(--eui-destaque)}
+.e-opcoes>button:focus-visible{outline:2px solid var(--eui-tinta);outline-offset:3px}
+
+/* ---- lua de etapa (16 px): <i class="e-etapa e-trabalhando|e-feito|e-erro"></i> ---- */
+.e-etapa{position:relative;display:inline-block;width:16px;height:16px;flex:none;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#fff,#D5D5DB);box-shadow:0 0 0 1px color-mix(in srgb,var(--eui-tinta) 28%,transparent);vertical-align:middle}
+.e-etapa::after{content:"";position:absolute;inset:-1px;border-radius:50%;background:var(--eui-janela);transition:transform .8s var(--eui-mola)}
+.e-etapa.e-trabalhando::after{animation:e-etapa 2.2s ease-in-out infinite}
+.e-etapa.e-feito::after{transform:translateX(108%)}
+.e-etapa.e-erro{background:var(--eui-perigo);box-shadow:0 0 0 1px var(--eui-perigo)}.e-etapa.e-erro::after{transform:translateX(108%)}
+@keyframes e-etapa{0%{transform:translateX(0)}50%{transform:translateX(70%)}100%{transform:translateX(0)}}
+
+/* ---- trilha de passos na margem: <ol class="e-trilha"><li class="e-feito">…</li><li class="e-agora">…</li></ol> ---- */
+.e-trilha{position:relative;margin:0;padding:0 0 0 18px;list-style:none;font:12.5px var(--eui-mono);color:var(--eui-tinta-3)}
+.e-trilha::before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:1px;background:var(--eui-fio)}
+.e-trilha>li{position:relative;padding:5px 0}
+.e-trilha>li::before{content:"";position:absolute;left:-17px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--eui-janela);box-shadow:inset 0 0 0 1.5px var(--eui-tinta-3)}
+.e-trilha>li.e-feito{color:var(--eui-tinta-2)}.e-trilha>li.e-feito::before{background:var(--eui-tinta-2);box-shadow:none}
+.e-trilha>li.e-agora{color:var(--eui-tinta)}.e-trilha>li.e-agora::before{background:var(--eui-destaque);box-shadow:0 0 0 4px color-mix(in srgb,var(--eui-destaque) 22%,transparent);animation:e-bate 1s ease-in-out infinite alternate}
+
+/* ---- mudanças de arquivo, diff e commit ---- */
+.e-mudancas{border-radius:var(--eui-canto-cartao);background:var(--eui-janela);box-shadow:inset 0 0 0 1px var(--eui-fio);overflow:hidden;font:13px var(--eui-fonte)}
+.e-mudancas>header{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--eui-fio);color:var(--eui-tinta)}
+.e-mudancas>header b{flex:1;font-weight:600}
+.e-mais{color:var(--eui-certo);font:12px var(--eui-mono)}.e-menos{color:var(--eui-perigo);font:12px var(--eui-mono)}
+.e-mudancas>.e-arquivo{display:flex;align-items:center;gap:10px;padding:7px 10px 7px 14px;border-bottom:1px solid var(--eui-fio)}
+.e-mudancas>.e-arquivo:last-of-type{border-bottom:0}
+.e-arquivo>code{flex:1;min-width:0;color:var(--eui-tinta-2);font:12.5px var(--eui-mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.e-arquivo>button{height:26px;padding:0 9px;border:0;border-radius:8px;background:none;color:var(--eui-tinta-3);font:12px var(--eui-fonte);cursor:pointer;opacity:0;transition:opacity var(--eui-tempo-toque),background var(--eui-tempo-toque),color var(--eui-tempo-toque)}
+.e-arquivo:hover>button{opacity:1}
+.e-arquivo>button:hover{background:color-mix(in srgb,var(--eui-perigo) 14%,transparent);color:var(--eui-perigo)}
+.e-diff{margin:0;padding:8px 0;border-radius:10px;background:var(--eui-fundo);font:12.5px/1.6 var(--eui-mono);color:var(--eui-tinta-2);overflow:auto}
+.e-diff>span{display:block;padding:0 14px;white-space:pre}
+.e-diff>.e-add{background:color-mix(in srgb,var(--eui-certo) 13%,transparent);color:var(--eui-tinta)}
+.e-diff>.e-add::before{content:"+ ";color:var(--eui-certo)}
+.e-diff>.e-rem{background:color-mix(in srgb,var(--eui-perigo) 12%,transparent);color:var(--eui-tinta-2);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--eui-perigo) 50%,transparent)}
+.e-diff>.e-rem::before{content:"− ";color:var(--eui-perigo)}
+.e-diff>.e-cab{color:var(--eui-tinta-3)}
+.e-commit{display:flex;gap:8px;padding:10px;border-top:1px solid var(--eui-fio)}
+.e-commit>input{flex:1;min-width:0}
+
+/* ---- artefato: o cartão de um arquivo que abre a prévia ao lado ---- */
+.e-artefato{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;border-radius:var(--eui-canto-cartao);background:var(--eui-janela);box-shadow:inset 0 0 0 1px var(--eui-fio);color:var(--eui-tinta);font:13.5px var(--eui-fonte);text-align:left;cursor:pointer;transition:transform var(--eui-tempo-troca) var(--eui-mola),box-shadow var(--eui-tempo-toque)}
+.e-artefato:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--eui-tinta) 20%,transparent)}
+.e-artefato>i{width:38px;height:46px;flex:none;border-radius:7px;background:linear-gradient(180deg,var(--eui-elevado),var(--eui-toque));box-shadow:inset 0 0 0 1px var(--eui-fio);position:relative}
+.e-artefato>i::after{content:"";position:absolute;left:8px;right:8px;top:12px;height:2px;border-radius:1px;background:var(--eui-tinta-3);box-shadow:0 6px 0 var(--eui-tinta-3),0 12px 0 var(--eui-tinta-3)}
+.e-artefato b{display:block;font-weight:600}.e-artefato span{color:var(--eui-tinta-2);font-size:12.5px}
+
+/* ---- segurar para apagar: <button class="e-segurar">Apagar</button> (o vermelho enche enquanto segura) ---- */
+.e-segurar{position:relative;overflow:hidden;height:38px;padding:0 18px;border:0;border-radius:999px;background:var(--eui-elevado);color:var(--eui-tinta);font:600 13.5px var(--eui-fonte);cursor:pointer;isolation:isolate}
+.e-segurar::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--eui-perigo);transform-origin:0 50%;transform:scaleX(var(--e-p,0))}
+.e-segurar.e-foi{background:var(--eui-perigo);color:#fff}
+
+/* ---- sino e avisos ---- */
+.e-sino{position:relative}
+.e-sino>.e-conta{position:absolute;right:4px;top:4px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--eui-perigo);color:#fff;font:700 10px/16px var(--eui-fonte);text-align:center}
+.e-sino.e-toca svg{animation:e-sino .7s var(--eui-mola);transform-origin:50% 10%}
+@keyframes e-sino{20%{transform:rotate(16deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
+.e-avisos-lista{width:300px;padding:6px;border-radius:16px;background:var(--eui-janela);box-shadow:inset 0 0 0 1px var(--eui-fio),var(--eui-sombra)}
+.e-avisos-lista>button{display:flex;gap:10px;width:100%;padding:10px;border:0;border-radius:10px;background:none;color:var(--eui-tinta);font:13px var(--eui-fonte);text-align:left;cursor:pointer}
+.e-avisos-lista>button:hover{background:var(--eui-toque)}
+.e-avisos-lista>button::before{content:"";width:7px;height:7px;flex:none;margin-top:5px;border-radius:50%;background:transparent}
+.e-avisos-lista>button.e-nova::before{background:var(--eui-destaque)}
+.e-avisos-lista>button span{display:block;color:var(--eui-tinta-2);font-size:12px}
+
+/* ---- integração: <div class="e-integracao" style="--e-cor:#4285F4"><span class="e-ic-cor">…</span><b>Google Agenda</b><i class="e-bom"></i></div> ---- */
+.e-integracao{display:flex;align-items:center;gap:12px;min-height:58px;padding:0 6px;border-top:1px solid var(--eui-fio);color:var(--eui-tinta);font:14px var(--eui-fonte)}
+.e-integracao>.e-ic-cor{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:11px;color:var(--e-cor,var(--eui-tinta));background:color-mix(in srgb,var(--e-cor,var(--eui-tinta)) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--e-cor,var(--eui-tinta)) 22%,transparent)}
+.e-integracao>b{flex:1;font-weight:500}
+.e-integracao>b small{display:block;color:var(--eui-tinta-2);font-weight:400;font-size:12px}
+.e-integracao>i{position:relative;width:8px;height:8px;border-radius:50%;background:var(--eui-tinta-3)}
+.e-integracao>i.e-bom{background:var(--eui-certo)}
+.e-integracao>i.e-ruim{background:var(--eui-perigo)}
+.e-integracao>i.e-atencao{background:#FF9F0A}.e-integracao>i.e-atencao::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:e-pulsa 1.8s var(--eui-curva) infinite}
+
+/* ---- kanban: <div class="e-kanban"><section><header>A fazer <span>3</span></header><div class="e-cartoes"><article class="e-tarefa" draggable="true">…</article></div></section>…</div> ---- */
+.e-kanban{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(130px,1fr);gap:10px}
+.e-kanban>section{padding:8px;border-radius:var(--eui-canto-cartao);background:var(--eui-toque);transition:background var(--eui-tempo-troca),box-shadow var(--eui-tempo-troca)}
+.e-kanban>section.e-alvo{background:color-mix(in srgb,var(--eui-destaque) 10%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--eui-destaque) 50%,transparent)}
+.e-kanban>section>header{display:flex;justify-content:space-between;padding:4px 6px 10px;color:var(--eui-tinta-2);font:600 10.5px var(--eui-mono);letter-spacing:.08em;text-transform:uppercase}
+.e-cartoes{display:grid;gap:8px;min-height:40px}
+.e-tarefa{padding:11px 12px;border-radius:11px;background:var(--eui-janela);box-shadow:inset 0 0 0 1px var(--eui-fio),0 4px 12px -8px rgba(0,0,0,.5);color:var(--eui-tinta);font:13px var(--eui-fonte);cursor:grab;transition:transform var(--eui-tempo-troca) var(--eui-mola),opacity .2s}
+.e-tarefa:hover{transform:translateY(-1px)}
+.e-tarefa.e-arrastando{opacity:.4}
+.e-tarefa .e-selo{margin-top:8px}
+
+/* ---- gaveta: <aside class="e-gaveta" id="g">…</aside> + EclipseUI.gaveta(el).abrir() ---- */
+.e-gaveta{position:fixed;top:12px;right:12px;bottom:12px;z-index:900;width:min(380px,calc(100vw - 24px));padding:22px;border-radius:var(--eui-canto-janela);background:var(--eui-janela);color:var(--eui-tinta);box-shadow:inset 0 0 0 1px var(--eui-fio),var(--eui-sombra);transform:translateX(calc(100% + 24px));transition:transform .55s var(--eui-mola);overflow:auto}
+.e-gaveta.e-aberta{transform:none}
+
+/* ---- seletor 2D: arraste a bola pela grade (dois eixos de uma vez: rápido ↔ esperto, curto ↔ longo) ---- */
+.e-seletor2d{position:relative;width:220px;height:220px;border-radius:var(--eui-canto-cartao);background:var(--eui-toque) radial-gradient(circle,color-mix(in srgb,var(--eui-tinta) 14%,transparent) 1px,transparent 1.5px) 0 0/22px 22px;box-shadow:inset 0 0 0 1px var(--eui-fio);touch-action:none;cursor:crosshair}
+.e-seletor2d>.e-h,.e-seletor2d>.e-v{position:absolute;background:color-mix(in srgb,var(--eui-destaque) 45%,transparent);pointer-events:none}
+.e-seletor2d>.e-h{left:0;right:0;height:1px;top:var(--e-y,50%)}.e-seletor2d>.e-v{top:0;bottom:0;width:1px;left:var(--e-x,50%)}
+.e-seletor2d>.e-bola{position:absolute;left:var(--e-x,50%);top:var(--e-y,50%);width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--eui-destaque) 35%,transparent),0 4px 14px rgba(0,0,0,.5);pointer-events:none}
+.e-seletor2d>small{position:absolute;color:var(--eui-tinta-3);font:600 10px var(--eui-mono);letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
+
+/* ---- métrica: <div class="e-metrica"><span>rótulo</span><b>12,4</b><svg class="e-linhazinha">…</svg></div> ---- */
+.e-metrica{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:var(--eui-canto-cartao);background:var(--eui-janela);box-shadow:inset 0 0 0 1px var(--eui-fio)}
+.e-metrica>span{color:var(--eui-tinta-2);font:600 10.5px var(--eui-mono);letter-spacing:.08em;text-transform:uppercase}
+.e-metrica>b{color:var(--eui-tinta);font:300 34px/1.1 var(--eui-fonte-titulo);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.e-metrica>b small{font-size:15px;color:var(--eui-tinta-2);margin-left:4px}
+.e-metrica>svg{width:100%;height:30px;margin-top:6px;overflow:visible}
+.e-metrica>svg path{fill:none;stroke:var(--eui-destaque);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---- fio com cometa (o andamento indeterminado mais fino) ---- */
+.e-fio{position:relative;height:1.5px;border-radius:1px;background:var(--eui-toque);overflow:hidden}
+.e-fio::after{content:"";position:absolute;top:0;bottom:0;width:30%;background:linear-gradient(90deg,transparent,var(--eui-tinta));animation:e-cometa 1.4s var(--eui-curva) infinite}
+@keyframes e-cometa{from{left:-30%}to{left:100%}}
+
+/* ---- pílula ao vivo: <span class="e-ao-vivo">3 agentes</span> (.e-calma quando tudo bem) ---- */
+.e-ao-vivo{display:inline-flex;align-items:center;gap:9px;height:32px;padding:0 13px 0 11px;border-radius:999px;background:color-mix(in srgb,var(--eui-janela) 70%,transparent);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--eui-fio);color:var(--eui-tinta);font:500 12.5px var(--eui-fonte)}
+.e-ao-vivo::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--eui-perigo);box-shadow:0 0 0 0 color-mix(in srgb,var(--eui-perigo) 60%,transparent);animation:e-anel 1.6s var(--eui-curva) infinite}
+.e-ao-vivo.e-calma::before{background:var(--eui-certo);animation:none}
+@keyframes e-anel{to{box-shadow:0 0 0 9px transparent}}
+
+/* ---- digitando (três pontos) e girando ---- */
+.e-digitando{display:inline-flex;gap:4px;padding:10px 14px;border-radius:18px;background:var(--eui-elevado)}
+.e-digitando>i{width:7px;height:7px;border-radius:50%;background:var(--eui-tinta-2);animation:e-pula 1.1s ease-in-out infinite}
+.e-digitando>i:nth-child(2){animation-delay:.15s}.e-digitando>i:nth-child(3){animation-delay:.3s}
+@keyframes e-pula{30%{transform:translateY(-5px);background:var(--eui-tinta)}60%{transform:none}}
+.e-girando{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid var(--eui-toque);border-top-color:var(--eui-tinta);animation:e-gira .8s linear infinite}
+@keyframes e-gira{to{transform:rotate(360deg)}}
+
+/* ---- ações da mensagem (aparecem no toque) e o "ir ao fim" ---- */
+.e-com-acoes{position:relative}
+.e-acoes-msg{display:flex;gap:2px;margin-top:6px;opacity:0;transform:translateY(-3px);transition:opacity var(--eui-tempo-toque),transform var(--eui-tempo-troca) var(--eui-curva)}
+.e-com-acoes:hover .e-acoes-msg,.e-com-acoes:focus-within .e-acoes-msg{opacity:1;transform:none}
+.e-acoes-msg>button{width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:var(--eui-tinta-3);cursor:pointer}
+.e-acoes-msg>button:hover{background:var(--eui-toque);color:var(--eui-tinta)}
+.e-ir-fim{width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--eui-janela);color:var(--eui-tinta);box-shadow:inset 0 0 0 1px var(--eui-fio),0 8px 20px -8px rgba(0,0,0,.7);cursor:pointer;transition:transform var(--eui-tempo-troca) var(--eui-mola),opacity var(--eui-tempo-toque)}
+.e-ir-fim[hidden]{display:grid;opacity:0;transform:translateY(10px) scale(.8);pointer-events:none}
+
+/* ---- anexos: fichas com X em cima da caixa de escrever ---- */
+.e-anexos{display:flex;flex-wrap:wrap;gap:6px}
+.e-anexo{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 4px 0 10px;border-radius:9px;background:var(--eui-elevado);color:var(--eui-tinta);font:12.5px var(--eui-fonte);animation:e-nasce .35s var(--eui-mola) both}
+.e-anexo>button{width:22px;height:22px;display:grid;place-items:center;border:0;border-radius:6px;background:none;color:var(--eui-tinta-3);cursor:pointer;font-size:14px;line-height:1}
+.e-anexo>button:hover{background:var(--eui-toque);color:var(--eui-tinta)}
+
+/* ---- mapa de fluxo: nós em colunas ligados por curvas, com a gota andando (<eui-fluxo>) ---- */
+eui-fluxo{position:relative;display:block}
+eui-fluxo svg{position:absolute;inset:0;overflow:visible;pointer-events:none}
+eui-fluxo path{fill:none;stroke:var(--eui-fio);stroke-width:1.5}
+eui-fluxo path.e-luz{stroke:color-mix(in srgb,var(--eui-destaque) 55%,transparent);stroke-dasharray:4 6;animation:e-trilho-luz 1s linear infinite}
+@keyframes e-trilho-luz{to{stroke-dashoffset:-20}}
+eui-fluxo circle{fill:var(--eui-destaque)}
+eui-fluxo .e-colunas{position:relative;display:flex;justify-content:space-between;gap:28px}
+eui-fluxo .e-coluna{display:flex;flex-direction:column;justify-content:center;gap:14px}
+eui-fluxo .e-no{display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:12px;background:var(--eui-janela);box-shadow:inset 0 0 0 1px var(--eui-fio);color:var(--eui-tinta);font:13px var(--eui-fonte);white-space:nowrap}
+eui-fluxo .e-no.e-trabalhando{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--eui-destaque) 50%,transparent);animation:e-respira-no 1.6s ease-in-out infinite}
+@keyframes e-respira-no{50%{box-shadow:inset 0 0 0 1px var(--eui-destaque),0 0 0 4px color-mix(in srgb,var(--eui-destaque) 12%,transparent)}}
+
+/* ======================================================================= Bloco, Calculadora, Prancheta, Vela, Farol e os apps */
+
+/* ---- abas de documento: <div class="e-docs"><button class="e-on">notas.txt<i></i></button><button class="e-suja">rascunho<i></i></button></div> ---- */
+.e-docs{display:flex;gap:2px;padding:4px;border-radius:12px;background:var(--eui-toque);overflow:auto;scrollbar-width:none}
+.e-docs>button{position:relative;display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 8px 0 13px;border:0;border-radius:9px;background:none;color:var(--eui-tinta-2);font:13px var(--eui-fonte);white-space:nowrap;cursor:pointer;transition:background var(--eui-tempo-toque),color var(--eui-tempo-toque)}
+.e-docs>button:hover{color:var(--eui-tinta)}
+.e-docs>button.e-on{background:var(--eui-janela);color:var(--eui-tinta);box-shadow:0 1px 3px rgba(0,0,0,.25),inset 0 0 0 1px var(--eui-fio)}
+.e-docs>button>i{width:18px;height:18px;display:grid;place-items:center;border-radius:5px;opacity:0;font-style:normal;transition:opacity var(--eui-tempo-toque),background var(--eui-tempo-toque)}
+.e-docs>button>i::before{content:"×";font-size:15px;line-height:1}
+.e-docs>button:hover>i,.e-docs>button.e-on>i{opacity:.7}
+.e-docs>button>i:hover{background:var(--eui-toque);opacity:1}
+.e-docs>button.e-suja>i{opacity:1}
+.e-docs>button.e-suja:not(:hover)>i::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--eui-tinta-2)}
+
+/* ---- buscar e trocar: a barrinha que cai do alto do texto ---- */
+.e-buscar{display:grid;gap:6px;padding:8px;border-radius:14px;background:var(--eui-janela);box-shadow:inset 0 0 0 1px var(--eui-fio),var(--eui-sombra)}
+.e-buscar>div{display:flex;align-items:center;gap:6px}
+.e-buscar input{flex:1;min-width:0;height:32px}
+.e-buscar .e-conta{min-width:54px;color:var(--eui-tinta-3);font:12px var(--eui-fonte);font-variant-numeric:tabular-nums;text-align:right}
+.e-buscar .e-ic{width:30px;height:30px;border-radius:8px}
+.e-buscar .e-ic.e-on{background:var(--eui-toque);color:var(--eui-tinta)}
+.e-achado{background:color-mix(in srgb,#FFD60A 32%,transparent);color:inherit;border-radius:3px}
+.e-achado.e-atual{background:#FFD60A;color:#1C1C1F}
+
+/* ---- a Ayla no trecho escolhido: a pílula preta e a sugestão com Aceitar ---- */
+.e-barra-ayla{display:inline-flex;align-items:center;gap:2px;height:38px;padding:0 4px 0 8px;border-radius:999px;background:#000;color:#F5F5F7;box-shadow:0 10px 24px -10px rgba(0,0,0,.7);font:500 13px var(--eui-fonte)}
+.e-barra-ayla>eui-lua{--t:22px;margin-right:6px}
+.e-barra-ayla>button{height:30px;padding:0 11px;border:0;border-radius:999px;background:none;color:#D1D1D6;font:inherit;cursor:pointer}
+.e-barra-ayla>button:hover{background:#2C2C2E;color:#fff}
+.e-sugestao{padding:14px;border-radius:var(--eui-canto-cartao);background:var(--eui-janela);box-shadow:inset 0 0 0 1px var(--eui-fio),var(--eui-sombra);color:var(--eui-tinta);font:14px/1.5 var(--eui-fonte)}
+.e-sugestao>p{margin:0 0 12px}
+.e-sugestao>p del{color:var(--eui-tinta-3)}
+.e-sugestao>p ins{text-decoration:none;background:color-mix(in srgb,var(--eui-certo) 16%,transparent);border-radius:3px;padding:0 2px}
+
+/* ---- rodapé de status: palavras, linha, "salvo" que acende ---- */
+.e-rodape{display:flex;align-items:center;gap:16px;height:30px;padding:0 12px;color:var(--eui-tinta-3);font:12px var(--eui-fonte);font-variant-numeric:tabular-nums;border-top:1px solid var(--eui-fio)}
+.e-rodape>.e-salvo{margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+.e-rodape>.e-salvo::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--eui-tinta-3);transition:background .3s}
+.e-rodape>.e-salvo.e-ok::before{background:var(--eui-certo)}
+
+/* ---- calculadora: o visor preto com a fita e o teclado com a coluna das operações ---- */
+.e-calc{width:300px;padding:12px;border-radius:26px;background:var(--eui-janela);box-shadow:inset 0 0 0 1px var(--eui-fio),var(--eui-sombra)}
+.e-calc .e-visor{display:flex;flex-direction:column;justify-content:flex-end;min-height:150px;padding:14px 18px 10px;border-radius:22px;background:#000;color:#F5F5F7;text-align:right;overflow:hidden}
+.e-calc .e-fita{display:flex;flex-direction:column;gap:2px;color:#8E8E93;font:15px var(--eui-fonte);font-variant-numeric:tabular-nums}
+.e-calc .e-fita>span{animation:e-nasce .45s var(--eui-curva) both}
+.e-calc .e-previa{height:22px;color:#8E8E93;font:16px var(--eui-fonte);font-variant-numeric:tabular-nums}
+.e-calc .e-conta{font:300 52px/1.1 var(--eui-fonte-titulo);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
+.e-calc .e-conta .e-op{color:#64D2FF}
+.e-calc .e-teclas{position:relative;display:grid;grid-template-columns:repeat(3,1fr) 64px;gap:4px 6px;margin-top:12px}
+.e-calc .e-teclas::before{content:"";position:absolute;right:0;top:0;bottom:0;width:64px;border-radius:26px;background:#000}
+.e-calc .e-teclas>button{position:relative;height:54px;border:0;border-radius:18px;background:none;color:var(--eui-tinta);font:300 25px var(--eui-fonte);cursor:pointer;transition:background var(--eui-tempo-toque),transform .12s}
+.e-calc .e-teclas>button:hover{background:var(--eui-toque)}
+.e-calc .e-teclas>button:active{transform:scale(.93)}
+.e-calc .e-teclas>.e-fn{color:var(--eui-tinta-2);font-size:19px;font-weight:400}
+.e-calc .e-teclas>.e-op{color:#64D2FF;margin:0 4px}
+.e-calc .e-teclas>.e-op:hover{background:rgba(255,255,255,.08)}
+.e-calc .e-teclas>.e-igual{background:#64D2FF;color:#04131A;margin:0 4px 4px}
+.e-calc .e-teclas>.e-igual:hover{background:#8EDFFF}
+
+/* ---- miniatura (Prancheta): a tela pequena, o selo e a estrela; .e-esperando brilha ---- */
+.e-miniatura{position:relative;display:block;width:100%;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:var(--eui-elevado);box-shadow:inset 0 0 0 1px var(--eui-fio);cursor:pointer;transition:transform var(--eui-tempo-troca) var(--eui-mola),box-shadow var(--eui-tempo-toque)}
+.e-miniatura:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--eui-tinta) 25%,transparent),0 14px 30px -16px rgba(0,0,0,.8)}
+.e-miniatura>img{width:100%;height:100%;object-fit:cover;display:block}
+.e-miniatura>.e-selo{position:absolute;left:8px;bottom:8px;background:color-mix(in srgb,#000 55%,transparent);color:#F5F5F7;backdrop-filter:blur(8px)}
+.e-miniatura>.e-estrela{position:absolute;right:8px;top:8px;width:16px;height:16px;background:#FFD60A;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.e-miniatura.e-esperando{background:linear-gradient(90deg,var(--eui-elevado) 25%,color-mix(in srgb,var(--eui-tinta) 10%,var(--eui-elevado)) 50%,var(--eui-elevado) 75%) 0 0/300% 100%;animation:e-brilho 1.6s linear infinite}
+
+/* ---- alfinete e nota (comentar um ponto de uma tela) ---- */
+.e-alfinete{position:absolute;width:28px;height:28px;margin:-28px 0 0 -2px;display:grid;place-items:center;border-radius:50% 50% 50% 4px;background:var(--eui-destaque);color:var(--eui-tinta-no-destaque);font:700 12px var(--eui-fonte);box-shadow:0 6px 14px -4px rgba(0,0,0,.5);transform:rotate(-45deg);animation:e-nasce .4s var(--eui-mola) both}
+.e-alfinete>span{transform:rotate(45deg)}
+.e-nota{display:flex;gap:10px;padding:10px 12px;border-radius:12px;background:var(--eui-janela);box-shadow:inset 0 0 0 1px var(--eui-fio);color:var(--eui-tinta);font:13px/1.45 var(--eui-fonte)}
+.e-nota>.e-num{width:22px;height:22px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--eui-destaque);color:var(--eui-tinta-no-destaque);font:700 11px var(--eui-fonte)}
+.e-nota small{display:block;margin-top:3px;color:var(--eui-tinta-3);font-size:11.5px}
+
+/* ---- controles de janela em pílula (Vela): fechada é uma pílula; no toque vira três botões ---- */
+.e-janela-pilula{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:34px;height:10px;border-radius:999px;background:color-mix(in srgb,var(--eui-tinta) 22%,transparent);overflow:hidden;transition:width .45s var(--eui-mola),height .45s var(--eui-mola),background var(--eui-tempo-troca)}
+.e-janela-pilula>button{width:12px;height:12px;flex:none;padding:0;border:0;border-radius:50%;opacity:0;transform:scale(.4);cursor:pointer;transition:opacity .2s,transform .35s var(--eui-mola)}
+.e-janela-pilula>button:nth-child(1){background:#FF5F57}.e-janela-pilula>button:nth-child(2){background:#FEBC2E}.e-janela-pilula>button:nth-child(3){background:#28C840}
+.e-janela-pilula:hover,.e-janela-pilula:focus-within{width:84px;height:24px;background:color-mix(in srgb,var(--eui-tinta) 10%,transparent)}
+.e-janela-pilula:hover>button,.e-janela-pilula:focus-within>button{opacity:1;transform:none}
+.e-janela-pilula:hover>button:nth-child(2){transition-delay:.03s}.e-janela-pilula:hover>button:nth-child(3){transition-delay:.06s}
+
+/* ---- aba do navegador (vertical): <button class="e-aba e-on"><img>Título<i class="e-som"></i><i class="e-x"></i></button> ---- */
+.e-aba{display:flex;align-items:center;gap:10px;width:100%;height:36px;padding:0 6px 0 10px;border:0;border-radius:10px;background:none;color:var(--eui-tinta-2);font:13px var(--eui-fonte);text-align:left;cursor:pointer;transition:background var(--eui-tempo-toque),color var(--eui-tempo-toque),opacity .3s}
+.e-aba:hover{background:var(--eui-toque);color:var(--eui-tinta)}
+.e-aba.e-on{background:color-mix(in srgb,var(--eui-tinta) 10%,transparent);color:var(--eui-tinta)}
+.e-aba>img,.e-aba>.e-favicon{width:16px;height:16px;flex:none;border-radius:4px;background:var(--e-cor,var(--eui-tinta-3))}
+.e-aba>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.e-aba>.e-som{width:14px;height:12px;flex:none;background:var(--eui-destaque);-webkit-mask:linear-gradient(90deg,#000 0 2px,transparent 2px 4px,#000 4px 6px,transparent 6px 8px,#000 8px 10px,transparent 10px 12px,#000 12px) 0 100%/100% 100% no-repeat;mask:linear-gradient(90deg,#000 0 2px,transparent 2px 4px,#000 4px 6px,transparent 6px 8px,#000 8px 10px,transparent 10px 12px,#000 12px) 0 100%/100% 100% no-repeat}
+.e-aba>.e-x{width:20px;height:20px;flex:none;display:grid;place-items:center;border-radius:6px;font-style:normal;opacity:0;transition:opacity var(--eui-tempo-toque)}
+.e-aba>.e-x::before{content:"×";font-size:15px}
+.e-aba:hover>.e-x{opacity:.7}.e-aba>.e-x:hover{background:var(--eui-toque);opacity:1}
+.e-aba.e-dormindo{opacity:.5}
+
+/* ---- endereço (Vela): a pílula do site, com a carga que corre embaixo ---- */
+.e-endereco{position:relative;display:flex;align-items:center;gap:10px;height:38px;padding:0 6px 0 14px;border-radius:999px;background:var(--eui-elevado);color:var(--eui-tinta);font:13.5px var(--eui-fonte);overflow:hidden}
+.e-endereco>.e-cadeado{flex:none;display:grid;color:var(--eui-tinta-3)}
+.e-endereco>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.e-endereco>span b{font-weight:500;color:var(--eui-tinta)}
+.e-endereco>span{color:var(--eui-tinta-3)}
+.e-endereco>.e-ic{width:28px;height:28px}
+.e-endereco>.e-carga{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--eui-destaque);transform-origin:0 50%;transform:scaleX(var(--e-p,0));transition:transform .4s var(--eui-curva),opacity .4s}
+
+/* ---- nova aba: o campo grande e os atalhos que mostram o nome no toque ---- */
+.e-campo-grande{display:flex;align-items:center;gap:12px;width:100%;height:58px;padding:0 8px 0 20px;border-radius:999px;background:var(--eui-elevado);box-shadow:inset 0 0 0 1px var(--eui-fio),0 18px 40px -22px rgba(0,0,0,.8);transition:box-shadow var(--eui-tempo-troca)}
+.e-campo-grande:focus-within{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--eui-tinta) 35%,transparent),0 18px 40px -22px rgba(0,0,0,.8)}
+.e-campo-grande>input{flex:1;min-width:0;border:0;background:none;color:var(--eui-tinta);font:18px var(--eui-fonte);outline:0}
+.e-campo-grande>input::placeholder{color:var(--eui-tinta-3)}
+.e-campo-grande>button{width:42px;height:42px;border:0;border-radius:50%;background:var(--eui-toque);color:var(--eui-tinta-2);display:grid;place-items:center;cursor:pointer;transition:background var(--eui-tempo-troca),color var(--eui-tempo-troca),transform var(--eui-tempo-troca) var(--eui-mola)}
+.e-campo-grande:has(input:not(:placeholder-shown))>button{background:var(--eui-tinta);color:var(--eui-janela)}
+.e-atalhos-site{display:flex;gap:16px;justify-content:center}
+.e-atalhos-site>a{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--eui-tinta-2);font:12px var(--eui-fonte);text-decoration:none}
+.e-atalhos-site>a>i{width:52px;height:52px;display:grid;place-items:center;border-radius:16px;background:var(--e-cor,var(--eui-elevado));color:#fff;font:700 18px var(--eui-fonte);font-style:normal;box-shadow:inset 0 0 0 1px var(--eui-fio);transition:transform var(--eui-tempo-troca) var(--eui-mola)}
+.e-atalhos-site>a:hover>i{transform:translateY(-3px) scale(1.05)}
+.e-atalhos-site>a>span{opacity:0;transform:translateY(-4px);transition:opacity var(--eui-tempo-toque),transform var(--eui-tempo-troca) var(--eui-curva)}
+.e-atalhos-site:hover>a>span{opacity:1;transform:none}
+
+/* ---- carrossel (Farol): <div class="e-carrossel"><div class="e-slides"><article class="e-on">…</article>…</div><div class="e-pontos"></div></div> ---- */
+.e-carrossel{position:relative;border-radius:var(--eui-canto-cartao);overflow:hidden}
+.e-carrossel>.e-slides{position:relative;aspect-ratio:16/7}
+.e-carrossel article{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:24px;background:var(--e-fundo,var(--eui-elevado)) center/cover;color:#fff;opacity:0;transform:scale(1.04);transition:opacity .7s var(--eui-curva),transform 1.2s var(--eui-curva)}
+.e-carrossel article::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent 60%);z-index:0}
+.e-carrossel article>*{position:relative}
+.e-carrossel article.e-on{opacity:1;transform:none}
+.e-carrossel article b{font:600 24px/1.15 var(--eui-fonte-titulo)}
+.e-carrossel article span{font-size:13px;color:rgba(255,255,255,.75)}
+.e-pontos{position:absolute;right:18px;bottom:20px;display:flex;gap:6px}
+.e-pontos>button{width:7px;height:7px;padding:0;border:0;border-radius:4px;background:rgba(255,255,255,.4);cursor:pointer;transition:width .45s var(--eui-mola),background .3s}
+.e-pontos>button.e-on{width:22px;background:#fff}
+
+/* ---- cartão de mídia (Farol): o pôster, a barra do quanto já viu e o cartão que cresce no toque ---- */
+.e-midia{position:relative;display:block;width:200px;aspect-ratio:16/10;border-radius:12px;background:var(--e-fundo,var(--eui-elevado)) center/cover;box-shadow:inset 0 0 0 1px var(--eui-fio);cursor:pointer;transition:transform .45s var(--eui-mola),box-shadow .3s;z-index:0}
+.e-midia:hover{transform:scale(1.12);box-shadow:0 22px 40px -16px rgba(0,0,0,.8);z-index:2}
+.e-midia>.e-visto{position:absolute;left:10px;right:10px;bottom:8px;height:3px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
+.e-midia>.e-visto>i{display:block;height:100%;width:var(--e-p,40%);background:var(--eui-perigo)}
+.e-midia>.e-sobre{position:absolute;left:0;right:0;top:100%;padding:10px 12px;border-radius:0 0 12px 12px;background:var(--eui-janela);color:var(--eui-tinta);font:12px var(--eui-fonte);opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .35s var(--eui-curva);pointer-events:none}
+.e-midia:hover>.e-sobre{opacity:1;transform:none}
+.e-midia>.e-sobre b{display:block;font-size:13px}
+
+/* ---- nota da Ayla: a caixinha verde dela no meio de qualquer app ---- */
+.e-nota-ayla{display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--eui-destaque) 9%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--eui-destaque) 22%,transparent);color:var(--eui-tinta);font:13.5px/1.5 var(--eui-fonte)}
+.e-nota-ayla::before{content:"";width:14px;height:14px;flex:none;margin-top:3px;background:var(--eui-destaque);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+
+/* ---- horas (Clima): a fila de horas com o ícone e a temperatura ---- */
+.e-horas{display:flex;gap:4px;overflow:auto;scrollbar-width:none}
+.e-horas>div{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:56px;padding:10px 0;border-radius:14px;color:var(--eui-tinta);font:13px var(--eui-fonte);font-variant-numeric:tabular-nums}
+.e-horas>div>small{color:var(--eui-tinta-2);font-size:12px}
+.e-horas svg{width:20px;height:20px;color:var(--eui-tinta)}
+.e-horas>div.e-agora{background:var(--eui-toque)}
+.e-faixa{position:relative;height:5px;border-radius:3px;background:var(--eui-toque)}
+.e-faixa>i{position:absolute;top:0;bottom:0;left:var(--e-de,20%);right:calc(100% - var(--e-ate,80%));border-radius:3px;background:linear-gradient(90deg,#5AC8FA,#FFD60A,#FF9F0A)}
+
+/* ---- mês (Calendário) ---- */
+.e-mes{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font:13px var(--eui-fonte);color:var(--eui-tinta);font-variant-numeric:tabular-nums}
+.e-mes>b{padding:6px 0;color:var(--eui-tinta-3);font:600 10.5px var(--eui-mono);text-transform:uppercase}
+.e-mes>button{position:relative;aspect-ratio:1;border:0;border-radius:50%;background:none;color:inherit;font:inherit;cursor:pointer;transition:background var(--eui-tempo-toque)}
+.e-mes>button:hover{background:var(--eui-toque)}
+.e-mes>button.e-fora{color:var(--eui-tinta-3)}
+.e-mes>button.e-hoje{background:var(--eui-perigo);color:#fff;font-weight:600}
+.e-mes>button.e-tem::after{content:"";position:absolute;left:50%;bottom:4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--eui-tinta-2)}
+.e-mes>button.e-on{box-shadow:inset 0 0 0 1.5px var(--eui-tinta)}
+
+/* ---- disco (Limpeza): uma barra em fatias coloridas e a legenda ---- */
+.e-disco{display:flex;height:12px;gap:2px;border-radius:6px;overflow:hidden;background:var(--eui-toque)}
+.e-disco>i{flex:var(--e-p,1) 0 0;background:var(--e-cor,var(--eui-tinta-3))}
+.e-legenda{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;color:var(--eui-tinta-2);font:12.5px var(--eui-fonte)}
+.e-legenda>span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:2px;background:var(--e-cor,var(--eui-tinta-3))}
+
+/* ---- código (Âncora): linhas com número, a nova em verde e as palavras pintadas; e a árvore de arquivos ---- */
+.e-codigo{margin:0;padding:10px 0;border-radius:12px;background:var(--eui-fundo);font:13px/1.65 var(--eui-mono);color:#C9C9CE;counter-reset:l;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--eui-elevado) transparent}
+.e-codigo>span{display:block;position:relative;padding:0 16px 0 52px;white-space:pre}
+.e-codigo>span::before{counter-increment:l;content:counter(l);position:absolute;left:0;width:36px;text-align:right;color:var(--eui-tinta-3)}
+.e-codigo>span.e-nova{background:color-mix(in srgb,var(--eui-certo) 10%,transparent)}
+.e-codigo>span.e-nova::after{content:"";position:absolute;left:42px;top:2px;bottom:2px;width:2px;border-radius:1px;background:var(--eui-certo)}
+.e-codigo>span.e-cursor{background:var(--eui-toque)}
+.e-codigo .k{color:#FF7AB2}.e-codigo .s{color:#FC6A5D}.e-codigo .t{color:#5DD8FF}.e-codigo .c{color:#6C7986;font-style:italic}.e-codigo .n{color:#D0BF69}
+.e-arvore{margin:0;padding:0;list-style:none;font:13px var(--eui-fonte);color:var(--eui-tinta-2)}
+.e-arvore li{display:flex;align-items:center;gap:8px;height:28px;padding-left:calc(var(--e-n,0) * 16px + 8px);border-radius:7px;cursor:pointer}
+.e-arvore li:hover{background:var(--eui-toque);color:var(--eui-tinta)}
+.e-arvore li.e-on{background:color-mix(in srgb,var(--eui-tinta) 9%,transparent);color:var(--eui-tinta)}
+.e-arvore li::before{content:"";width:12px;height:10px;flex:none;border-radius:2px;background:var(--eui-tinta-3)}
+.e-arvore li.e-pasta::before{border-radius:2px 2px 2px 2px;background:#5AC8FA;opacity:.8}
+
+/* ======================================================================= segunda camada: as peças comuns com vida
+   (vem depois das regras de base e ganha delas: profundidade, luz no toque, mola entre estados) */
+
+/* ---- botão: brilho em cima, sombra embaixo, a luz que segue o mouse e os estados ---- */
+.e-bt{position:relative;isolation:isolate;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.35),0 10px 22px -12px rgba(0,0,0,.7);background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 55%)}
+.e-bt.e-sec{box-shadow:inset 0 0 0 .7px var(--eui-fio),inset 0 1px 0 rgba(255,255,255,.07),0 1px 2px rgba(0,0,0,.3);background-image:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 60%)}
+.e-bt::before,.e-luz::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(120px circle at var(--e-mx,50%) var(--e-my,50%),rgba(255,255,255,.35),transparent 60%);opacity:0;transition:opacity var(--eui-tempo-troca)}
+.e-bt.e-sec::before,.e-luz::before{background:radial-gradient(140px circle at var(--e-mx,50%) var(--e-my,50%),color-mix(in srgb,var(--eui-tinta) 14%,transparent),transparent 65%)}
+.e-bt:hover::before,.e-luz:hover::before{opacity:1}
+.e-bt:hover{opacity:1;transform:translateY(-1px)}
+.e-bt:active{transform:translateY(0) scale(.96);transition-duration:.08s}
+.e-bt>svg:last-child:not(:first-child){transition:transform var(--eui-tempo-troca) var(--eui-mola)}
+.e-bt:hover>svg:last-child:not(:first-child){transform:translateX(3px)}
+.e-luz{position:relative;isolation:isolate}
+/* carregando: o texto some e um eclipse pequeno gira no lugar */
+.e-bt>.e-bt-tx{display:inline-flex;align-items:center;gap:8px;transition:opacity .2s,transform .35s var(--eui-mola),filter .2s}
+.e-bt.e-carregando>.e-bt-tx,.e-bt.e-feito>.e-bt-tx,.e-bt.e-falhou>.e-bt-tx{opacity:0;transform:translateY(-8px);filter:blur(3px)}
+.e-bt>.e-bt-carga,.e-bt>.e-bt-ok{position:absolute;left:50%;top:50%;margin:-8px 0 0 -8px;width:16px;height:16px;opacity:0;transform:translateY(8px) scale(.6);transition:opacity .2s,transform .4s var(--eui-mola)}
+.e-bt>.e-bt-carga{border-radius:50%;background:currentColor;overflow:hidden}
+.e-bt>.e-bt-carga::after{content:"";position:absolute;inset:-1px;border-radius:50%;background:var(--e-fundo-bt,var(--eui-tinta));animation:e-etapa 1.1s ease-in-out infinite}
+.e-bt.e-sec>.e-bt-carga::after{--e-fundo-bt:var(--eui-elevado)}
+.e-bt.e-destaque>.e-bt-carga::after{--e-fundo-bt:var(--eui-destaque)}
+.e-bt.e-carregando>.e-bt-carga{opacity:1;transform:none}
+.e-bt>.e-bt-ok{background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;clip-path:inset(0 100% 0 0);transition:opacity .2s,transform .4s var(--eui-mola),clip-path .35s .1s var(--eui-curva)}
+.e-bt.e-feito>.e-bt-ok{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
+.e-bt.e-feito{background-color:var(--eui-certo);color:#04130C}
+.e-bt.e-falhou{animation:e-treme .4s}
+@keyframes e-treme{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+
+/* ---- ícone: o círculo nasce do meio, e o ícone dá um pulinho no clique ---- */
+.e-ic{position:relative;isolation:isolate}
+.e-ic::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--eui-toque);transform:scale(.4);opacity:0;transition:transform .35s var(--eui-mola),opacity .2s}
+.e-ic:hover{background:none}
+.e-ic:hover::before{transform:none;opacity:1}
+.e-ic:active>svg{transform:scale(.82)}.e-ic>svg{transition:transform .3s var(--eui-mola)}
+
+/* ---- interruptor: o certinho aparece dentro, a bola estica ao apertar e brilha ligada ---- */
+.e-interruptor i{box-shadow:inset 0 0 0 1px var(--eui-fio),inset 0 2px 4px rgba(0,0,0,.25)}
+.e-interruptor i::before{content:"";position:absolute;left:9px;top:8px;width:10px;height:10px;background:#fff;opacity:0;transform:scale(.4);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;transition:opacity .2s,transform .35s var(--eui-mola)}
+.e-interruptor input:checked+i::before{opacity:.95;transform:none}
+.e-interruptor input:checked+i{box-shadow:inset 0 0 0 1px color-mix(in srgb,#fff 18%,transparent),0 0 18px -4px color-mix(in srgb,var(--eui-destaque) 70%,transparent)}
+.e-interruptor i::after{background:radial-gradient(circle at 40% 30%,#fff,#ECECEF);box-shadow:0 2px 6px rgba(0,0,0,.35),0 0 0 .5px rgba(0,0,0,.08)}
+
+/* ---- campo: o rótulo que sobe (<label class="e-flutua"><input placeholder=" "><span>Nome</span></label>) e o erro que treme ---- */
+.e-flutua{position:relative;display:block}
+.e-flutua>input,.e-flutua>textarea{width:100%;height:54px;padding:20px 14px 6px;border:0;border-radius:12px;background:var(--eui-elevado);color:var(--eui-tinta);font:15px var(--eui-fonte);outline:0;box-shadow:inset 0 0 0 1px var(--eui-fio);transition:box-shadow var(--eui-tempo-troca)}
+.e-flutua>span{position:absolute;left:14px;top:17px;color:var(--eui-tinta-3);font:15px var(--eui-fonte);pointer-events:none;transform-origin:0 0;transition:transform .35s var(--eui-mola),color .2s}
+.e-flutua>input:focus+span,.e-flutua>input:not(:placeholder-shown)+span{transform:translateY(-10px) scale(.76);color:var(--eui-tinta-2)}
+.e-flutua>input:focus{box-shadow:inset 0 0 0 1.5px var(--eui-destaque),0 0 0 5px color-mix(in srgb,var(--eui-destaque) 12%,transparent)}
+.e-flutua>input:focus+span{color:var(--eui-destaque)}
+.e-flutua>small{display:block;margin:6px 4px 0;color:var(--eui-tinta-3);font:12px var(--eui-fonte);min-height:16px;transition:color .2s}
+.e-flutua.e-erro>input{box-shadow:inset 0 0 0 1.5px var(--eui-perigo),0 0 0 5px color-mix(in srgb,var(--eui-perigo) 12%,transparent);animation:e-treme .4s}
+.e-flutua.e-erro>span,.e-flutua.e-erro>small{color:var(--eui-perigo)}
+.e-flutua.e-certo>input{box-shadow:inset 0 0 0 1.5px var(--eui-certo)}
+.e-campo{box-shadow:inset 0 0 0 1px var(--eui-fio),inset 0 1px 2px rgba(0,0,0,.2)}
+
+/* ---- seletor e abas: a pílula estica de um botão ao outro (o EclipseUI faz a mola) ---- */
+.e-seletor>.e-pilula{transition:transform .5s var(--eui-mola),width .5s var(--eui-mola);background-image:linear-gradient(180deg,rgba(255,255,255,.08),transparent)}
+.e-seletor>button{transition:color .25s,transform .3s var(--eui-mola)}
+.e-seletor>button:active{transform:scale(.94)}
+.e-abas>.e-traco{height:2.5px;transition:transform .5s var(--eui-mola),width .5s var(--eui-mola)}
+
+/* ---- o realce que desliza entre os itens (listas, menus, busca): o EclipseUI põe um .e-realce no container ---- */
+.e-realce{position:absolute;left:0;top:0;z-index:0;border-radius:10px;background:var(--eui-toque);pointer-events:none;opacity:0;transition:transform .38s var(--eui-mola),width .38s var(--eui-mola),height .38s var(--eui-mola),opacity .2s}
+.e-realce.e-ve{opacity:1}
+[data-e-deslize]{position:relative}
+[data-e-deslize]>:not(.e-realce){position:relative;z-index:1}
+[data-e-deslize]>button:hover,[data-e-deslize]>.e-linha:hover{background:none!important}
+.e-linha>.e-seta{margin-left:6px;width:7px;height:7px;border:solid var(--eui-tinta-3);border-width:1.6px 1.6px 0 0;transform:rotate(45deg);transition:transform .35s var(--eui-mola),border-color .2s}
+.e-linha:hover>.e-seta{transform:translateX(3px) rotate(45deg);border-color:var(--eui-tinta)}
+.e-linha>.e-ic-linha{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:8px;background:var(--e-cor,var(--eui-elevado));color:#fff}
+
+/* ---- marcar: a caixa estala e o certinho se desenha ---- */
+.e-marca i::after{clip-path:inset(0 0 100% 0);transform:rotate(45deg) scale(1);transition:clip-path .3s .06s var(--eui-curva)}
+.e-marca input:checked+i::after{clip-path:inset(0 0 0 0)}
+.e-marca input:checked+i{animation:e-estala .45s var(--eui-mola)}
+.e-marca input[type="radio"]+i::after{clip-path:none}
+@keyframes e-estala{30%{transform:scale(.82)}70%{transform:scale(1.08)}}
+.e-marca:hover i{box-shadow:inset 0 0 0 1.5px var(--eui-tinta-2)}
+
+/* ---- deslizante: a bola cresce e o balão mostra o valor enquanto arrasta ---- */
+.e-desliza{position:relative;display:block;padding-top:6px}
+.e-desliza>.e-bolha{position:absolute;top:-26px;left:var(--e-v,50%);transform:translateX(-50%) translateY(6px) scale(.7);padding:4px 9px;border-radius:9px;background:var(--eui-tinta);color:var(--eui-janela);font:600 12px var(--eui-fonte);font-variant-numeric:tabular-nums;opacity:0;pointer-events:none;transition:opacity .2s,transform .35s var(--eui-mola)}
+.e-desliza:active>.e-bolha,.e-desliza:focus-within>.e-bolha{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+.e-deslizante::-webkit-slider-thumb{box-shadow:0 1px 6px rgba(0,0,0,.45),0 0 0 0 color-mix(in srgb,var(--eui-tinta) 25%,transparent);transition:transform .35s var(--eui-mola),box-shadow .3s}
+.e-deslizante:active::-webkit-slider-thumb{transform:scale(1.25);box-shadow:0 1px 6px rgba(0,0,0,.45),0 0 0 8px color-mix(in srgb,var(--eui-tinta) 12%,transparent)}
+
+/* ---- chip: o certinho entra escorregando quando escolhido ---- */
+.e-chip::before{content:"";width:0;height:12px;margin-right:-6px;background:currentColor;opacity:0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;transition:width .35s var(--eui-mola),margin .35s var(--eui-mola),opacity .2s}
+.e-chip.e-on::before{width:12px;margin-right:0;opacity:1}
+.e-chip:active{transform:scale(.94)}.e-chip{transition:background .25s,color .25s,transform .3s var(--eui-mola)}
+
+/* ---- dica: nasce com mola de perto do que aponta ---- */
+[data-e-dica]::after{transform:translate(-50%,-6px) scale(.85);transform-origin:50% 0;filter:blur(2px);transition:opacity .18s,transform .4s var(--eui-mola),filter .25s;box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
+[data-e-dica]:hover::after,[data-e-dica]:focus-visible::after{transform:translate(-50%,0) scale(1);filter:none}
+
+/* ---- menu: os itens chegam em cascata, com ícone e atalho ---- */
+.e-menu:popover-open>*{animation:e-item .38s var(--eui-curva) both}
+.e-menu:popover-open>:nth-child(2){animation-delay:.03s}.e-menu:popover-open>:nth-child(3){animation-delay:.06s}.e-menu:popover-open>:nth-child(4){animation-delay:.09s}.e-menu:popover-open>:nth-child(5){animation-delay:.12s}.e-menu:popover-open>:nth-child(6){animation-delay:.15s}
+@keyframes e-item{from{opacity:0;transform:translateY(-4px)}}
+.e-menu>button>kbd{margin-left:auto;color:var(--eui-tinta-3);font:12px var(--eui-fonte)}
+.e-menu>button>svg{color:var(--eui-tinta-2)}
+.e-menu{backdrop-filter:blur(20px);background:color-mix(in srgb,var(--eui-janela) 88%,transparent)}
+
+/* ---- diálogo: nasce de onde foi chamado, com a lua no alto ---- */
+.e-dialogo[open]{animation:e-dialogo2 .55s var(--eui-mola)}
+@keyframes e-dialogo2{from{opacity:0;transform:translateY(14px) scale(.9);filter:blur(6px)}}
+.e-dialogo>eui-lua{display:block;margin-bottom:14px}
+
+/* ---- aviso: a barra do tempo embaixo, arrastar para o lado tira, e os de trás ficam menores ---- */
+.e-aviso{position:relative;overflow:hidden;touch-action:pan-y;transition:transform .45s var(--eui-mola),opacity .3s}
+.e-aviso::after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:2px;border-radius:1px;background:rgba(255,255,255,.28);transform-origin:0 50%;animation:e-tempo-aviso var(--e-dura,3.2s) linear forwards}
+.e-aviso:hover::after{animation-play-state:paused}
+@keyframes e-tempo-aviso{to{transform:scaleX(0)}}
+.e-avisos>.e-aviso:not(:last-child){transform:scale(.94);opacity:.75}
+
+/* ---- andamento: a cabeça acesa e o modo sem fim ---- */
+.e-andamento{height:5px}
+.e-andamento>i{background:linear-gradient(90deg,color-mix(in srgb,var(--eui-tinta) 70%,transparent),var(--eui-tinta));border-radius:3px}
+.e-andamento.e-sem-fim>i{transform:none;width:35%;animation:e-sem-fim 1.3s var(--eui-curva) infinite}
+@keyframes e-sem-fim{from{margin-left:-35%}to{margin-left:100%}}
+
+/* ---- avatar: o grupo abre no toque e cada um ganha o anel de estado ---- */
+.e-avatar[data-estado]{position:relative;overflow:visible}
+.e-avatar[data-estado]::after{content:"";position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:var(--eui-tinta-3);box-shadow:0 0 0 2px var(--eui-janela)}
+.e-avatar[data-estado="on"]::after{background:var(--eui-certo)}
+.e-avatar[data-estado="ocupado"]::after{background:var(--eui-perigo)}
+.e-avatares:hover>.e-avatar{transform:translateX(calc(var(--i,0) * 12px))}
+.e-avatares>.e-avatar:hover{transform:translateX(calc(var(--i,0) * 12px)) translateY(-4px) scale(1.08);z-index:2}
+
+/* ---- número: o número novo entra rolando ---- */
+.e-numero>input.e-sobe{animation:e-sobe .35s var(--eui-mola)}.e-numero>input.e-desce{animation:e-desce .35s var(--eui-mola)}
+@keyframes e-sobe{from{transform:translateY(10px);opacity:0}}@keyframes e-desce{from{transform:translateY(-10px);opacity:0}}
+
+/* ---- acordeão: o conteúdo desce e aparece ---- */
+.e-acordeao>:not(summary){opacity:0;transform:translateY(-6px);transition:opacity .3s .05s,transform .4s var(--eui-curva)}
+.e-acordeao[open]>:not(summary){opacity:1;transform:none}
+.e-acordeao>summary:hover{color:var(--eui-tinta)}
+
+/* ---- cartão: com .e-luz a luz do mouse passa por ele ---- */
+.e-cartao.e-luz{overflow:hidden}
+
+/* ======================================================================= o agente trabalhando e o que ele pode fazer */
+
+/* ---- trilho de atividade: cada ferramenta que o agente usa, e a lua girando onde ele está agora ----
+   <ol class="e-atividade"><li><span>Read</span><i></i><p>index.html</p></li><li class="e-rodando"><span>Bash</span><i></i><p>Rodando os testes</p></li></ol> */
+.e-atividade{--e-rot:84px;list-style:none;margin:0;padding:0;font-family:var(--eui-fonte)}
+.e-atividade>li{position:relative;display:grid;grid-template-columns:var(--e-rot) 16px minmax(0,1fr);column-gap:12px;align-items:center;min-height:30px}
+.e-atividade>li::before{content:"";position:absolute;left:calc(var(--e-rot) + 12px + 7.5px);top:0;bottom:0;width:1px;background:var(--eui-fio)}
+.e-atividade>li:first-child::before{top:50%}.e-atividade>li:last-child::before{bottom:50%}
+.e-atividade>li:only-child::before{display:none}
+.e-atividade>li>span{justify-self:end;font:500 11.5px var(--eui-mono);color:var(--eui-tinta-3);letter-spacing:.01em}
+.e-atividade>li>i{position:relative;z-index:1;justify-self:center;width:7px;height:7px;border-radius:50%;background:var(--eui-tinta-3);box-shadow:0 0 0 4px var(--eui-janela);transition:background .3s,transform .4s var(--eui-mola)}
+.e-atividade>li>p{margin:0;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13.5px;color:var(--eui-tinta-2)}
+.e-atividade>li>p>code{font:12.5px var(--eui-mono);color:var(--eui-tinta)}
+.e-atividade>li.e-erro>i{background:var(--eui-perigo)}
+.e-atividade>li.e-espera>i{background:var(--eui-alerta,#FF9F0A);animation:e-pulso-ponto 1.4s ease-in-out infinite}
+@keyframes e-pulso-ponto{50%{box-shadow:0 0 0 4px var(--eui-janela),0 0 0 7px color-mix(in srgb,var(--eui-alerta,#FF9F0A) 30%,transparent)}}
+/* a lua de agora: a sombra passa sem parar e a estrela pisca */
+.e-atividade>li.e-rodando>i{width:15px;height:15px;background:radial-gradient(circle at 35% 30%,#fff,#E4E4E8);overflow:visible;box-shadow:0 0 0 4px var(--eui-janela),0 0 14px rgba(255,255,255,.35)}
+.e-atividade>li.e-rodando>i::after{content:"";position:absolute;inset:-.5px;border-radius:50%;background:var(--eui-janela);animation:e-eclipse-gira 1.8s cubic-bezier(.65,0,.35,1) infinite}
+.e-atividade>li.e-rodando>i::before{content:"";position:absolute;right:-6px;top:-6px;width:8px;height:8px;background:var(--eui-destaque);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:e-estrela-pisca 1.8s ease-in-out infinite}
+.e-atividade>li.e-rodando>i{clip-path:none}
+@keyframes e-eclipse-gira{0%{clip-path:circle(50% at -60% 50%)}50%{clip-path:circle(50% at 50% 50%)}100%{clip-path:circle(50% at 160% 50%)}}
+@keyframes e-estrela-pisca{0%,100%{transform:scale(.6) rotate(0);opacity:.6}50%{transform:scale(1.15) rotate(45deg);opacity:1}}
+.e-atividade>li.e-rodando>p{color:transparent;background:linear-gradient(90deg,var(--eui-tinta-2) 0%,var(--eui-tinta-2) 35%,var(--eui-tinta) 50%,var(--eui-tinta-2) 65%,var(--eui-tinta-2) 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;animation:e-brilho-tx 1.8s linear infinite}
+@keyframes e-brilho-tx{from{background-position:100% 0}to{background-position:-150% 0}}
+.e-atividade>li.e-novo{animation:e-item .45s var(--eui-curva) both}
+.e-atividade>li.e-novo>i{animation:e-estala .5s var(--eui-mola)}
+.e-atividade>li.e-saindo{animation:e-sai-linha .35s var(--eui-sai,ease-in) forwards}
+@keyframes e-sai-linha{to{opacity:0;transform:translateY(-6px);filter:blur(3px)}}
+
+/* ---- o que ele pode fazer: grupos com contador e a grade de interruptores ----
+   <section class="e-permissoes"><header><b>Lê</b><small>1 de 10</small></header>
+   <div class="e-grade-perm"><div class="e-perm"><svg…/><span>Internet</span><label class="e-interruptor"><input type="checkbox"><i></i></label></div>…</div></section> */
+.e-permissoes{display:grid;gap:8px}
+.e-permissoes+.e-permissoes{margin-top:14px}
+.e-permissoes>header{display:flex;align-items:baseline;padding:0 4px}
+.e-permissoes>header>b{font:600 12.5px var(--eui-fonte);color:var(--eui-tinta-2)}
+.e-permissoes>header>small{margin-left:auto;display:inline-flex;font:500 12px var(--eui-fonte);color:var(--eui-tinta-3);font-variant-numeric:tabular-nums}
+.e-permissoes>header>small>em{display:inline-block;font-style:normal;color:var(--eui-tinta-2)}
+.e-permissoes>header>small>em.e-sobe{animation:e-sobe .35s var(--eui-mola)}.e-permissoes>header>small>em.e-desce{animation:e-desce .35s var(--eui-mola)}
+.e-grade-perm{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));column-gap:28px;padding:4px 16px;border-radius:16px;background:var(--eui-janela);box-shadow:inset 0 0 0 1px var(--eui-fio)}
+.e-perm{position:relative;display:flex;align-items:center;gap:12px;min-height:44px;font:13.5px var(--eui-fonte);color:var(--eui-tinta);cursor:pointer;user-select:none}
+.e-perm>svg{width:17px;height:17px;flex:none;color:var(--eui-tinta-2);transition:color .3s,transform .4s var(--eui-mola)}
+.e-perm>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.e-perm.e-on>svg{color:var(--e-cor,var(--eui-destaque));transform:scale(1.1)}
+.e-perm:hover>span{color:#fff}
+
+/* ---- repetir: o seletor (Todo dia / Alguns dias), a hora e os dias da semana ---- */
+.e-agenda{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.e-agenda>.e-quando{font:13.5px var(--eui-fonte);color:var(--eui-tinta-2)}
+.e-hora{display:inline-flex;align-items:center;gap:0;height:38px;padding:0 12px 0 14px;border:0;border-radius:12px;background:var(--eui-elevado);box-shadow:inset 0 0 0 1px var(--eui-fio);color:var(--eui-tinta);font:500 14.5px var(--eui-fonte);font-variant-numeric:tabular-nums;cursor:ns-resize;outline:0}
+.e-hora:focus-visible{box-shadow:inset 0 0 0 1.5px var(--eui-destaque)}
+.e-hora>.e-h,.e-hora>.e-m{display:inline-block;overflow:hidden;height:1.2em;line-height:1.2em}
+.e-hora>.e-h>b,.e-hora>.e-m>b{display:block;font-weight:500}
+.e-hora>.e-h.e-sobe>b,.e-hora>.e-m.e-sobe>b{animation:e-sobe .35s var(--eui-mola)}
+.e-hora>.e-h.e-desce>b,.e-hora>.e-m.e-desce>b{animation:e-desce .35s var(--eui-mola)}
+.e-hora>small{margin-left:5px;font-size:11.5px;color:var(--eui-tinta-2);font-weight:600}
+.e-hora>svg{margin-left:9px;width:16px;height:16px;color:var(--eui-tinta-2)}
+.e-dias{display:flex;gap:6px}
+.e-dias>button{width:34px;height:34px;border:0;border-radius:50%;background:var(--eui-elevado);color:var(--eui-tinta-2);font:600 12.5px var(--eui-fonte);cursor:pointer;transition:background .25s,color .25s,transform .35s var(--eui-mola)}
+.e-dias>button:hover{color:var(--eui-tinta)}
+.e-dias>button:active{transform:scale(.88)}
+.e-dias>button.e-on{background:var(--eui-tinta);color:var(--eui-janela)}
+.e-dobra{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s var(--eui-curva),opacity .3s}
+.e-dobra>*{overflow:hidden;min-height:0}
+.e-dobra.e-aberta{grid-template-rows:1fr;opacity:1}
+.e-nota-fina{margin:0;font:12.5px/1.5 var(--eui-fonte);color:var(--eui-tinta-3)}
+
+/* ======================================================================= o resto do Eclipse */
+@keyframes e-cosobe{from{opacity:0;transform:translateY(8px)}}
+
+/* ---- pergunta do agente, no meio do trabalho ---- */
+.e-pergunta{display:grid;gap:10px;padding:14px;border-radius:16px;background:var(--eui-janela);box-shadow:inset 0 0 0 1px var(--eui-fio)}
+.e-pergunta>p{margin:0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--eui-alerta,#FF9F0A) 11%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--eui-alerta,#FF9F0A) 28%,transparent);font:500 13.5px/1.45 var(--eui-fonte);color:var(--eui-tinta)}
+.e-pergunta>p>small{display:block;margin-top:2px;font-weight:400;font-size:12.5px;color:var(--eui-tinta-2)}
+.e-pergunta>div{display:flex;flex-wrap:wrap;gap:6px}
+.e-pergunta>div>button{flex:1 1 40%;height:34px;border:0;border-radius:10px;background:var(--eui-elevado);color:var(--eui-tinta);font:600 13px var(--eui-fonte);cursor:pointer;transition:background .2s,transform .3s var(--eui-mola)}
+.e-pergunta>div>button:hover{background:var(--eui-elevado-toque)}
+.e-pergunta>div>button:active{transform:scale(.96)}
+.e-pergunta>div>button.e-sim{background:var(--eui-tinta);color:var(--eui-janela)}
+.e-pergunta.e-respondida>p{background:color-mix(in srgb,var(--eui-certo) 11%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--eui-certo) 28%,transparent)}
+.e-pergunta.e-respondida>div{display:none}
+
+/* ---- rotina em resumo: Quando → Então, com os galhos (--e-n) ---- */
+.e-rotina{list-style:none;margin:0;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--eui-fundo) 70%,transparent);display:grid;gap:16px}
+.e-rotina>li{position:relative;display:flex;align-items:center;gap:13px;min-height:40px;padding-left:calc(var(--e-n,0) * 28px);animation:e-cosobe .5s var(--eui-curva) both;animation-delay:calc(var(--i,0) * 70ms)}
+.e-rotina>li+li::before{content:"";position:absolute;left:calc(var(--e-n,0) * 28px + 16px);top:-13px;width:2px;height:10px;border-radius:1px;background:var(--eui-elevado-toque)}
+.e-rotina>li>i{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:10px;color:var(--e-cor,var(--eui-tinta));background:color-mix(in srgb,var(--e-cor,var(--eui-tinta)) 16%,transparent)}
+.e-rotina>li>span{display:grid;gap:1px;min-width:0}
+.e-rotina>li small{font:500 11.5px var(--eui-fonte);color:var(--eui-tinta-3)}
+.e-rotina>li b{font:500 14px var(--eui-fonte);color:var(--eui-tinta)}
+.e-selo{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:7px;font:500 12px var(--eui-fonte);background:color-mix(in srgb,var(--eui-tinta) 8%,transparent);color:var(--eui-tinta-2)}
+.e-selo::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.e-selo.e-ligada{background:color-mix(in srgb,var(--eui-certo) 15%,transparent);color:var(--eui-certo)}
+.e-selo.e-erro{background:color-mix(in srgb,var(--eui-perigo) 14%,transparent);color:var(--eui-perigo)}
+
+/* ---- linha do tempo da missão (gantt): barras que andam, a linha do agora ---- */
+.e-gantt{--e-q:150px;position:relative;font-family:var(--eui-fonte)}
+.e-gantt>div{display:grid;grid-template-columns:var(--e-q) 1fr;align-items:center;height:38px;border-bottom:1px solid var(--eui-fio)}
+.e-gantt>div:last-of-type{border-bottom:0}
+.e-gantt>div>span{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;color:var(--eui-tinta)}
+.e-gantt>div>span>small{color:var(--eui-tinta-3);font-size:11.5px}
+.e-gantt>div>p{position:relative;margin:0;height:100%;background:repeating-linear-gradient(90deg,var(--eui-fio) 0 1px,transparent 1px 20%)}
+.e-gantt>div>p>i{position:absolute;top:50%;height:10px;margin-top:-5px;left:var(--e-de,0%);width:var(--e-ate,10%);z-index:1;border-radius:5px;background:var(--e-cor,var(--eui-tinta-2));transform-origin:0 50%;animation:e-barra-cresce .8s var(--eui-curva) both;animation-delay:calc(var(--i,0) * 90ms)}
+@keyframes e-barra-cresce{from{transform:scaleX(0)}}
+.e-gantt>div.e-trabalhando>p>i{background:linear-gradient(90deg,var(--e-cor,var(--eui-tinta-2)),var(--eui-certo));box-shadow:0 0 12px -2px color-mix(in srgb,var(--eui-certo) 60%,transparent)}
+.e-gantt>div.e-trabalhando>p>i::after{content:"";position:absolute;right:-1px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;animation:e-pulso-ponto 1.4s infinite}
+.e-gantt>div.e-erro>p>i{background:var(--eui-perigo)}
+.e-gantt>div>p>em{position:absolute;top:50%;transform:translateY(-50%);left:calc(var(--e-de,0%) + var(--e-ate,10%) + 8px);font:normal 11.5px var(--eui-fonte);color:var(--eui-tinta-3);white-space:nowrap}
+.e-gantt>.e-agora{position:absolute;top:0;bottom:0;left:calc(var(--e-q) + (100% - var(--e-q)) * var(--e-t,.5));width:1px;background:color-mix(in srgb,var(--eui-certo) 65%,transparent);pointer-events:none}
+.e-gantt>.e-agora::before{content:"";position:absolute;left:-3px;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--eui-certo)}
+
+/* ---- uso empilhado por dia: colunas que crescem de baixo, uma cor por fonte ---- */
+.e-uso{display:grid;gap:12px}
+.e-uso-tot{display:flex;gap:28px}
+.e-uso-tot>span{display:grid}
+.e-uso-tot b{font:600 21px var(--eui-fonte-titulo);color:var(--eui-tinta);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.e-uso-tot small{font-size:12px;color:var(--eui-tinta-3)}
+.e-pilhas{display:flex;align-items:flex-end;gap:6px;height:140px}
+.e-pilhas>div{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
+.e-pilhas>div>span{width:100%;max-width:24px;height:var(--e-h,50%);min-height:2px;display:flex;flex-direction:column-reverse;border-radius:5px;overflow:hidden;background:var(--eui-fio);transform-origin:bottom;animation:e-coluna .8s var(--eui-mola) both;animation-delay:calc(var(--i,0) * 35ms)}
+@keyframes e-coluna{from{transform:scaleY(0)}}
+.e-pilhas>div>span>i{display:block;height:var(--e-p);background:var(--e-cor);flex:none}
+.e-pilhas>div>span>i+i{box-shadow:0 1px 0 var(--eui-janela)}
+.e-pilhas>div>small{font:10.5px var(--eui-fonte);color:var(--eui-tinta-3)}
+.e-pilhas>div.e-hoje>small{color:var(--eui-tinta);font-weight:600}
+.e-pilhas>div:hover>span{filter:brightness(1.25)}
+.e-legenda-pq{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--eui-tinta-2)}
+.e-legenda-pq>span{display:inline-flex;align-items:center;gap:6px}
+.e-legenda-pq>span>i{width:8px;height:8px;border-radius:2px;background:var(--e-cor)}
+
+/* ---- limite: "x de y" com a barra fina ---- */
+.e-limite{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--eui-fio)}
+.e-limite>span{flex:1;min-width:0}
+.e-limite b{display:block;font:600 13.5px var(--eui-fonte);color:var(--eui-tinta)}
+.e-limite small{font-size:12px;color:var(--eui-tinta-3)}
+.e-limite>span>i{display:block;height:3px;margin-top:8px;max-width:260px;border-radius:2px;background:var(--eui-fio);overflow:hidden}
+.e-limite>span>i>u{display:block;height:100%;width:var(--e-p,30%);background:var(--eui-destaque);border-radius:inherit;transition:width .6s var(--eui-curva)}
+.e-limite.e-cheio>span>i>u{background:var(--eui-perigo)}
+
+/* ---- nível e conquistas ---- */
+.e-nivel{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end;padding:16px 18px;border-radius:16px;background:linear-gradient(120deg,color-mix(in srgb,var(--eui-destaque) 9%,transparent),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--eui-destaque) 22%,transparent)}
+.e-nivel b{display:block;font:600 19px var(--eui-fonte-titulo);color:var(--eui-tinta);letter-spacing:-.01em}
+.e-nivel small{font-size:12.5px;color:var(--eui-tinta-2)}
+.e-nivel>div>i{display:block;height:4px;margin-top:10px;border-radius:2px;background:var(--eui-fio);overflow:hidden}
+.e-nivel>div>i>u{display:block;height:100%;width:var(--e-p,40%);border-radius:inherit;background:var(--eui-destaque);box-shadow:0 0 10px var(--eui-destaque);animation:e-enche 1.1s var(--eui-curva) both .2s}
+@keyframes e-enche{from{width:0}}
+.e-nivel>em{font:600 10.5px var(--eui-mono);text-transform:uppercase;letter-spacing:.06em;padding:5px 8px;border-radius:6px;background:var(--eui-destaque);color:var(--eui-janela);font-style:normal}
+.e-nivel>em.e-seq{background:color-mix(in srgb,var(--eui-alerta,#FF9F0A) 16%,transparent);color:#FFD58F}
+.e-conquistas{display:flex;flex-wrap:wrap;gap:6px}
+.e-conquistas>span{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:999px;font:12.5px var(--eui-fonte);color:var(--eui-tinta-3);border:1px dashed var(--eui-elevado-toque)}
+.e-conquistas>span.e-ok{border:1px solid color-mix(in srgb,var(--eui-destaque) 42%,transparent);background:color-mix(in srgb,var(--eui-destaque) 9%,transparent);color:var(--eui-tinta);animation:e-estala .6s var(--eui-mola) both;animation-delay:calc(var(--i,0) * 80ms)}
+.e-conquistas>span.e-ok::before{content:"";width:12px;height:12px;background:var(--eui-destaque);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* ---- histórico que abre: data, resumo, tempo; o detalhe desce ---- */
+.e-historico{display:grid}
+.e-historico>div{border-top:1px solid var(--eui-fio)}
+.e-historico>div>button{width:100%;display:grid;grid-template-columns:12px 64px 1fr auto;gap:12px;align-items:center;padding:12px 2px;border:0;background:none;color:var(--eui-tinta);font:13.5px var(--eui-fonte);text-align:left;cursor:pointer}
+.e-historico>div>button>i{width:8px;height:8px;border-radius:50%;background:var(--eui-certo)}
+.e-historico>div.e-erro>button>i{background:var(--eui-perigo)}
+.e-historico>div>button>small{color:var(--eui-tinta-3);font-size:12.5px}
+.e-historico>div>button>em{font:normal 11px var(--eui-mono);color:var(--eui-tinta-3)}
+.e-historico>div>section{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--eui-curva)}
+.e-historico>div>section>div{overflow:hidden;min-height:0}
+.e-historico>div.e-aberto>section{grid-template-rows:1fr}
+.e-historico>div>section p{margin:0 0 12px 26px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--eui-fio);font:13px/1.55 var(--eui-fonte);color:var(--eui-tinta-2)}
+
+/* ---- personalidade: quatro jeitos, e o exemplo troca no balão ---- */
+.e-jeitos{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.e-jeitos>button{display:grid;gap:3px;padding:11px 12px;border:0;border-radius:12px;background:rgba(255,255,255,.02);box-shadow:inset 0 0 0 1px var(--eui-fio);color:var(--eui-tinta);text-align:left;cursor:pointer;transition:transform .35s var(--eui-mola),box-shadow .25s,background .25s}
+.e-jeitos>button:hover{transform:translateY(-1px)}
+.e-jeitos>button>b{font:600 13px var(--eui-fonte)}
+.e-jeitos>button>small{font:11.5px var(--eui-fonte);color:var(--eui-tinta-3)}
+.e-jeitos>button.e-on{background:color-mix(in srgb,var(--eui-destaque) 8%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--eui-destaque) 55%,transparent)}
+.e-exemplo{margin-top:10px;padding:12px 14px;border-radius:14px 14px 14px 4px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--eui-fio)}
+.e-exemplo>small{display:block;margin-bottom:4px;font:600 10.5px var(--eui-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--eui-tinta-3)}
+.e-exemplo>p{margin:0;font:14px/1.5 var(--eui-fonte);color:var(--eui-tinta)}
+.e-exemplo>p.e-troca{animation:e-troca-frase .45s var(--eui-curva)}
+@keyframes e-troca-frase{from{opacity:0;transform:translateY(-5px);filter:blur(3px)}}
+
+/* ---- a frase do agente, com os pedaços que se mudam ---- */
+.e-frase{padding:18px 20px;border-radius:16px;background:linear-gradient(120deg,color-mix(in srgb,var(--eui-destaque) 8%,transparent),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--eui-destaque) 20%,transparent);font:500 17px/1.75 var(--eui-fonte-titulo);color:var(--eui-tinta)}
+.e-frase>small{display:block;font:600 10.5px var(--eui-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--eui-destaque)}
+.e-pedaco{padding:0 0 1px;border:0;border-bottom:1.5px solid color-mix(in srgb,var(--eui-destaque) 50%,transparent);background:none;color:inherit;font:inherit;cursor:pointer;transition:border-color .2s,color .2s}
+.e-pedaco:hover{border-color:var(--eui-destaque);color:color-mix(in srgb,var(--eui-destaque) 30%,#fff)}
+.e-pedaco.e-mudou{animation:e-pedaco 1s var(--eui-curva)}
+@keyframes e-pedaco{from{color:var(--eui-destaque);text-shadow:0 0 12px var(--eui-destaque)}}
+
+/* ---- toast em pílula, embaixo ---- */
+.e-toast{position:fixed;left:50%;bottom:26px;z-index:90;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:999px;background:var(--eui-elevado);box-shadow:inset 0 0 0 1px var(--eui-fio),0 14px 36px rgba(0,0,0,.5);font:13px var(--eui-fonte);color:var(--eui-tinta);transform:translate(-50%,24px) scale(.96);opacity:0;pointer-events:none;transition:transform .45s var(--eui-mola),opacity .25s}
+.e-toast.e-ve{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.e-toast>b{color:var(--eui-destaque)}
+.e-toast>button{height:28px;padding:0 12px;border:0;border-radius:999px;background:var(--eui-tinta);color:var(--eui-janela);font:600 12.5px var(--eui-fonte);cursor:pointer}
+
+/* ---- vazio: o ícone, uma frase e sugestões ---- */
+.e-vazio{display:grid;place-items:center;text-align:center;gap:10px;padding:28px}
+.e-vazio>svg,.e-vazio>eui-lua{width:52px;height:52px;color:var(--eui-tinta-3);animation:e-flutua-ic 4s ease-in-out infinite}
+@keyframes e-flutua-ic{50%{transform:translateY(-5px)}}
+.e-vazio>b{font:600 19px var(--eui-fonte-titulo);color:var(--eui-tinta);letter-spacing:-.01em}
+.e-vazio>p{margin:0;max-width:36ch;font:13.5px/1.5 var(--eui-fonte);color:var(--eui-tinta-2)}
+.e-vazio>div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:4px}
+.e-vazio>div>button{height:32px;padding:0 14px;border:0;border-radius:999px;background:none;box-shadow:inset 0 0 0 1px var(--eui-elevado-toque);color:var(--eui-tinta-2);font:13px var(--eui-fonte);cursor:pointer;transition:background .2s,color .2s,transform .3s var(--eui-mola)}
+.e-vazio>div>button:hover{background:var(--eui-toque);color:var(--eui-tinta);transform:translateY(-1px)}
+
+/* ---- fila de mensagens (mandou enquanto ele estava ocupado) ---- */
+.e-fila{display:grid;gap:4px}
+.e-fila>span{display:flex;align-items:center;gap:10px;height:32px;padding:0 6px 0 12px;border-radius:10px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--eui-fio);font:12.5px var(--eui-fonte);color:var(--eui-tinta-2);animation:e-entra-lado .4s var(--eui-curva) both}
+@keyframes e-entra-lado{from{opacity:0;transform:translateX(-10px)}}
+.e-fila>span>em{font:normal 600 10px var(--eui-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--eui-tinta-3)}
+.e-fila>span>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--eui-tinta)}
+.e-fila>span>button{width:22px;height:22px;border:0;border-radius:50%;background:none;color:var(--eui-tinta-3);cursor:pointer}
+.e-fila>span>button:hover{background:var(--eui-toque);color:var(--eui-tinta)}
+.e-fila>span.e-saindo{animation:e-sai-linha .3s forwards}
+
+/* ---- solte aqui: cobre a área, o ícone sobe e a borda respira ---- */
+.e-soltar{position:absolute;inset:10px;z-index:5;display:grid;place-items:center;align-content:center;gap:6px;border-radius:18px;background:rgba(14,14,17,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);text-align:center;opacity:0;transform:scale(.97);pointer-events:none;transition:opacity .25s,transform .4s var(--eui-mola)}
+.e-soltar::before{content:"";position:absolute;inset:8px;border-radius:12px;border:1.5px dashed rgba(255,255,255,.22);animation:e-respira 1.8s ease-in-out infinite}
+@keyframes e-respira{50%{inset:12px;border-color:rgba(255,255,255,.4)}}
+.e-soltar>svg{width:28px;height:28px;color:var(--eui-tinta);transition:transform .45s var(--eui-mola)}
+.e-soltar>b{font:600 15px var(--eui-fonte);color:var(--eui-tinta)}
+.e-soltar>small{font:12px var(--eui-fonte);color:var(--eui-tinta-2)}
+.e-soltar.e-on{opacity:1;transform:none}
+.e-soltar.e-on>svg{transform:translateY(-4px)}
+.e-soltar.e-perto>svg{transform:translateY(-8px) scale(1.15)}
+
+/* ---- chip de passos (as ferramentas, fechado) ---- */
+.e-passos-chip{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 10px;border:0;border-radius:9px;background:rgba(255,255,255,.04);color:var(--eui-tinta-3);font:12.5px var(--eui-fonte);cursor:pointer;transition:background .2s,color .2s}
+.e-passos-chip:hover{background:var(--eui-toque);color:var(--eui-tinta-2)}
+.e-passos-chip>svg{transition:transform .35s var(--eui-mola)}
+.e-passos-chip[aria-expanded="true"]>svg{transform:rotate(90deg)}
+.e-passos-chip>em{font:normal 11px var(--eui-mono);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---- proposta do agente: o que ele quer mudar, com Aplicar e Recusar ---- */
+.e-proposta{display:grid;gap:10px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--eui-destaque) 6%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--eui-destaque) 30%,transparent)}
+.e-proposta>header{display:flex;align-items:center;gap:10px;font:600 13.5px var(--eui-fonte);color:var(--eui-tinta)}
+.e-proposta>header>i{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:color-mix(in srgb,var(--eui-destaque) 18%,transparent);color:var(--eui-destaque)}
+.e-proposta>div{display:flex;gap:6px;justify-content:flex-end}
+
+/* ---- fala do agente: o balão com o botão de ouvir, e a conversa entre agentes ---- */
+.e-fala{display:inline-flex;align-items:center;gap:8px;max-width:460px;padding:8px 8px 8px 13px;border-radius:14px 14px 14px 4px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--eui-fio);font:italic 13.5px/1.45 var(--eui-fonte);color:var(--eui-tinta);animation:e-fala-entra .55s var(--eui-mola) both}
+@keyframes e-fala-entra{from{opacity:0;transform:translateY(6px) scale(.96)}}
+.e-fala>button{width:26px;height:26px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--eui-tinta-2);cursor:pointer}
+.e-fala>button:hover{background:var(--eui-toque);color:var(--eui-tinta)}
+.e-fala.e-falando>button{color:var(--eui-destaque)}
+.e-fala.e-falando>button>svg path:last-child{animation:e-onda-som .8s ease-in-out infinite}
+@keyframes e-onda-som{50%{opacity:.2}}
+.e-papo{display:grid;gap:8px;padding:12px;border-radius:14px;border:1px dashed var(--eui-elevado-toque)}
+.e-papo>div{display:flex;align-items:center;gap:8px;font:13px var(--eui-fonte);color:var(--eui-tinta-2);animation:e-cosobe .45s var(--eui-curva) both;animation-delay:calc(var(--i,0) * 120ms)}
+.e-papo>div>b{color:var(--eui-tinta);font-weight:600}
+.e-papo .e-avatar{width:22px;height:22px;font-size:9.5px}
+
+/* ---- membros: escolher quem responde, e a corrente de quem passa para quem ---- */
+.e-membros{display:flex;flex-wrap:wrap;gap:6px}
+.e-membros>button{display:inline-flex;align-items:center;gap:8px;height:38px;padding:4px 13px 4px 4px;border:0;border-radius:22px;background:none;box-shadow:inset 0 0 0 1px var(--eui-elevado-toque);color:var(--eui-tinta-2);font:13px var(--eui-fonte);cursor:pointer;transition:background .2s,box-shadow .2s,color .2s,transform .3s var(--eui-mola)}
+.e-membros>button .e-avatar{width:30px;height:30px}
+.e-membros>button:active{transform:scale(.95)}
+.e-membros>button.e-on{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px var(--eui-tinta-2);color:var(--eui-tinta)}
+.e-corrente{display:flex;align-items:center;gap:7px;font:12.5px var(--eui-fonte);color:var(--eui-tinta-3)}
+.e-corrente .e-avatar{width:22px;height:22px;font-size:9.5px}
+.e-corrente>svg{animation:e-anda-seta 1.6s ease-in-out infinite}
+@keyframes e-anda-seta{50%{transform:translateX(3px)}}
+
+/* ---- enquanto você estava fora: o cartão que chega ---- */
+.e-chegada{width:min(440px,100%);padding:22px;border-radius:22px;background:#18181B;box-shadow:inset 0 0 0 1px var(--eui-fio),0 30px 80px rgba(0,0,0,.55)}
+.e-chegada>b{display:block;font:600 19px var(--eui-fonte-titulo);color:var(--eui-tinta);letter-spacing:-.01em}
+.e-chegada>small{font:13px var(--eui-fonte);color:var(--eui-tinta-2)}
+.e-chegada>div{display:grid;margin:14px -8px 0}
+.e-chegada>div>button{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding:10px 8px;border:0;border-radius:12px;background:none;text-align:left;color:var(--eui-tinta);font:13px/1.45 var(--eui-fonte);cursor:pointer;animation:e-cosobe .5s var(--eui-curva) both;animation-delay:calc(120ms + var(--i,0) * 70ms)}
+.e-chegada>div>button:hover{background:rgba(255,255,255,.05)}
+.e-chegada>div>button .e-avatar{width:28px;height:28px}
+.e-chegada>div>button b{display:block;font-weight:600}
+.e-chegada>div>button span>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--eui-tinta-2)}
+
+/* ---- esqueleto: o brilho que passa enquanto carrega ---- */
+.e-esqueleto{display:grid;gap:10px}
+.e-esqueleto>i{display:block;height:var(--e-h,14px);width:var(--e-w,100%);border-radius:8px;background:linear-gradient(90deg,rgba(255,255,255,.04) 0%,rgba(255,255,255,.1) 50%,rgba(255,255,255,.04) 100%) 0 0/250% 100%;animation:e-brilha-esq 1.4s linear infinite}
+@keyframes e-brilha-esq{from{background-position:120% 0}to{background-position:-120% 0}}
+
+/* ---- cores: as amostras redondas ---- */
+.e-cores{display:flex;flex-wrap:wrap;gap:10px}
+.e-cores>button{width:30px;height:30px;border:0;border-radius:50%;background:var(--e-cor);box-shadow:inset 0 -3px 6px rgba(0,0,0,.25),inset 0 2px 4px rgba(255,255,255,.25);cursor:pointer;transition:transform .35s var(--eui-mola),box-shadow .2s}
+.e-cores>button:hover{transform:scale(1.08)}
+.e-cores>button.e-on{transform:scale(1.12);box-shadow:inset 0 -3px 6px rgba(0,0,0,.25),0 0 0 2px var(--eui-janela),0 0 0 4px var(--e-cor)}
+
+/* ---- travado até um nível ---- */
+.e-travado{position:relative}
+.e-travado>*:not(.e-trava){opacity:.32;filter:grayscale(.6);pointer-events:none}
+.e-travado>.e-trava{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:4px;font:600 12px var(--eui-fonte);color:var(--eui-tinta-2)}
+
+/* ======================================================================= as da Ilha que chamam atenção */
+
+/* ---- Dock: os ícones crescem perto do mouse, pulam ao abrir e ganham o ponto ---- */
+.e-dock{display:inline-flex;align-items:flex-end;gap:8px;height:68px;padding:9px 10px;border-radius:22px;background:rgba(40,40,44,.55);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.12),0 18px 40px -12px rgba(0,0,0,.7)}
+.e-dock>button{--e-z:1;position:relative;width:50px;height:50px;flex:none;padding:0;border:0;border-radius:13px;background:var(--e-fundo,linear-gradient(160deg,#3A3A3E,#1E1E21));color:#fff;cursor:pointer;display:grid;place-items:center;transform-origin:50% 100%;transform:scale(var(--e-z));margin:0 calc((var(--e-z) - 1) * 25px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 4px rgba(0,0,0,.25),0 4px 10px -4px rgba(0,0,0,.6);transition:transform .18s var(--eui-curva),margin .18s var(--eui-curva)}
+.e-dock>button>svg{width:24px;height:24px}
+.e-dock>button::before{content:attr(data-nome);position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%) scale(calc(1 / var(--e-z))) translateY(4px);transform-origin:50% 100%;padding:5px 10px;border-radius:8px;background:rgba(30,30,33,.92);box-shadow:inset 0 0 0 1px var(--eui-fio);color:var(--eui-tinta);font:500 12px var(--eui-fonte);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .3s var(--eui-mola)}
+.e-dock>button:hover::before{opacity:1;transform:translateX(-50%) scale(calc(1 / var(--e-z))) translateY(0)}
+.e-dock>button::after{content:"";position:absolute;bottom:-7px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:rgba(255,255,255,.75);opacity:0;transform:scale(calc(1 / var(--e-z)));transition:opacity .3s}
+.e-dock>button.e-aberto::after{opacity:1}
+.e-dock>button.e-pulando{animation:e-dock-pula .9s var(--eui-curva)}
+@keyframes e-dock-pula{20%{translate:0 -18px}40%{translate:0 0}58%{translate:0 -9px}75%,100%{translate:0 0}}
+.e-dock>hr{align-self:stretch;width:1px;margin:4px 2px;border:0;background:rgba(255,255,255,.14)}
+
+/* ---- aura: a borda que acende com o estado da Ayla (ouvindo, pensando, falando) ---- */
+@property --e-ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.e-aura{--e-cor:#64A8FF;--e-cor2:#3DDC97;position:relative;isolation:isolate;border-radius:var(--e-raio,22px)}
+.e-aura::before,.e-aura::after{content:"";position:absolute;inset:-1.5px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--e-ang),transparent 0deg,var(--e-cor) 70deg,var(--e-cor2) 140deg,transparent 210deg,var(--e-cor) 300deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:e-aura-gira 4s linear infinite;opacity:0;transition:opacity .6s;pointer-events:none;z-index:2}
+.e-aura::after{inset:-10px;padding:10px;filter:blur(14px);opacity:0}
+.e-aura[data-estado]::before{opacity:1}.e-aura[data-estado]::after{opacity:.75}
+.e-aura[data-estado="ouvindo"]{--e-cor:#64A8FF;--e-cor2:#9CC8FF}
+.e-aura[data-estado="pensando"]{--e-cor:#FF9F0A;--e-cor2:#FFD58F}
+.e-aura[data-estado="pensando"]::before,.e-aura[data-estado="pensando"]::after{animation-duration:1.6s}
+.e-aura[data-estado="falando"]{--e-cor:#3DDC97;--e-cor2:#A8F0CF}
+.e-aura[data-estado="falando"]::after{animation:e-aura-gira 4s linear infinite,e-aura-fala .5s ease-in-out infinite alternate}
+@keyframes e-aura-gira{to{--e-ang:360deg}}
+@keyframes e-aura-fala{to{opacity:.35}}
+
+/* ---- Centro de Controle: blocos de vidro, círculos que ligam e barras que enchem ---- */
+.e-centro{display:grid;grid-template-columns:repeat(4,64px);grid-auto-rows:64px;gap:12px;padding:14px;border-radius:26px;background:rgba(36,36,40,.6);backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 24px 50px -16px rgba(0,0,0,.7)}
+.e-bloco{grid-column:span var(--e-c,2);grid-row:span var(--e-l,1);display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);color:var(--eui-tinta);font:600 12.5px/1.2 var(--eui-fonte);text-align:left;border:0;cursor:pointer;transition:background .25s,transform .35s var(--eui-mola)}
+.e-bloco:active{transform:scale(.95)}
+.e-bloco>span:not(.e-redondo){display:grid;gap:1px;text-transform:none}
+.e-bloco small{display:block;font-weight:400;font-size:11.5px;color:var(--eui-tinta-2)}
+.e-bloco.e-grade-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:center;justify-items:center;cursor:default}
+.e-redondo{width:38px;height:38px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:var(--eui-tinta);cursor:pointer;transition:background .3s,color .3s,transform .35s var(--eui-mola)}
+.e-redondo>svg{width:18px;height:18px}
+.e-redondo:active{transform:scale(.9)}
+.e-redondo.e-on{background:var(--e-cor,#0A84FF);color:#fff;box-shadow:0 0 16px -4px var(--e-cor,#0A84FF)}
+.e-bloco.e-on{background:rgba(255,255,255,.92);color:#111}.e-bloco.e-on small{color:#555}
+.e-bloco.e-on .e-redondo{background:var(--e-cor,#5E5CE6);color:#fff}
+.e-barra-cc{grid-column:span 1;grid-row:span 2;position:relative;border-radius:18px;background:rgba(255,255,255,.1);overflow:hidden;cursor:ns-resize;touch-action:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.e-barra-cc>i{position:absolute;left:0;right:0;bottom:0;height:var(--e-v,50%);background:rgba(255,255,255,.92);transition:height .12s linear}
+.e-barra-cc>svg{position:absolute;left:50%;bottom:12px;width:20px;height:20px;margin-left:-10px;color:#111;mix-blend-mode:normal;transition:transform .3s var(--eui-mola)}
+.e-barra-cc:active>svg{transform:scale(1.15)}
+.e-barra-cc.e-larga{grid-column:span 4;grid-row:span 1;cursor:ew-resize}
+.e-barra-cc.e-larga>i{top:0;bottom:0;height:auto;width:var(--e-v,50%);right:auto}
+.e-barra-cc.e-larga>svg{left:14px;top:50%;bottom:auto;margin:-10px 0 0}
+
+/* ---- portal: dois anéis que giram; o que entra num sai no outro ---- */
+.e-portal{position:relative;width:var(--e-t,120px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+.e-portal::before,.e-portal::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent,var(--e-cor,#64A8FF),transparent 40%,var(--e-cor2,#3DDC97),transparent 80%);-webkit-mask:radial-gradient(closest-side,transparent 72%,#000 74%,#000 98%,transparent);mask:radial-gradient(closest-side,transparent 72%,#000 74%,#000 98%,transparent);animation:e-gira 3s linear infinite}
+.e-portal::after{inset:10%;animation-duration:2s;animation-direction:reverse;opacity:.7;filter:blur(1px)}
+.e-portal>i{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--e-cor,#64A8FF) 35%,transparent),transparent 70%);animation:e-respira-portal 2.4s ease-in-out infinite}
+@keyframes e-gira{to{transform:rotate(360deg)}}
+@keyframes e-respira-portal{50%{transform:scale(1.12);opacity:.6}}
+.e-portal.e-engole>i{animation:e-engole .6s var(--eui-curva)}
+@keyframes e-engole{40%{transform:scale(1.5);opacity:1}}
+
+/* ---- camadas em 3D: em pé ficam juntas; no toque se separam ---- */
+.e-camadas3d{position:relative;width:var(--e-w,190px);aspect-ratio:4/3;perspective:900px}
+.e-camadas3d>div{position:absolute;inset:0;border-radius:14px;transform-style:preserve-3d;transform:rotateX(0) rotateZ(0);transition:transform .8s var(--eui-mola)}
+.e-camadas3d>div>i{position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);background:var(--e-fundo);transition:transform .8s var(--eui-mola),box-shadow .4s;transition-delay:calc(var(--i,0) * 40ms)}
+.e-camadas3d>div>i>b{position:absolute;right:calc(100% + 10px);top:50%;font:600 10.5px var(--eui-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--eui-tinta-2);white-space:nowrap;opacity:0;transform:translateY(-50%);transition:opacity .3s}
+.e-camadas3d:hover>div,.e-camadas3d.e-aberta>div{transform:rotateX(56deg) rotateZ(-38deg)}
+.e-camadas3d:hover>div>i,.e-camadas3d.e-aberta>div>i{transform:translateZ(calc(var(--i,0) * 34px));box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 14px 30px -10px rgba(0,0,0,.6)}
+.e-camadas3d:hover>div>i>b,.e-camadas3d.e-aberta>div>i>b{opacity:1}
+
+/* ---- galáxia: <eui-galaxia> desenha as notas como estrelas, ligadas, que respondem ao mouse ---- */
+eui-galaxia{display:block;position:relative;width:100%;height:var(--e-h,240px);border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#141418,#0A0A0C);cursor:crosshair}
+eui-galaxia>canvas{width:100%;height:100%;display:block}
+eui-galaxia>span{position:absolute;padding:4px 9px;border-radius:8px;background:rgba(30,30,33,.9);box-shadow:inset 0 0 0 1px var(--eui-fio);font:500 12px var(--eui-fonte);color:var(--eui-tinta);pointer-events:none;opacity:0;transform:translate(-50%,-140%);transition:opacity .15s}
+
+/* ---- Alt+Tab: as janelas em miniatura e o anel que anda ---- */
+.e-alttab{display:inline-flex;gap:14px;padding:16px;border-radius:24px;background:rgba(36,36,40,.62);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 24px 50px -16px rgba(0,0,0,.7)}
+.e-alttab>button{position:relative;display:grid;gap:8px;justify-items:center;padding:8px;border:0;border-radius:16px;background:none;color:var(--eui-tinta-2);font:500 12px var(--eui-fonte);cursor:pointer;transition:background .25s,color .25s}
+.e-alttab>button>span{width:112px;aspect-ratio:16/10;border-radius:10px;background:var(--e-fundo,#2C2C2E);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 6px 14px -6px rgba(0,0,0,.6);transition:transform .4s var(--eui-mola)}
+.e-alttab>button.e-on{background:rgba(255,255,255,.1);color:var(--eui-tinta);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.e-alttab>button.e-on>span{transform:scale(1.05)}
+
+/* ---- bolha do timer: o anel que esvazia e o tempo; pulsa no fim ---- */
+.e-bolha-tempo{--e-p:1;position:relative;width:var(--e-t,92px);aspect-ratio:1;display:grid;place-items:center;border:0;border-radius:50%;background:radial-gradient(circle at 35% 28%,#2E2E33,#141416);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 14px 30px -10px rgba(0,0,0,.7);color:var(--eui-tinta);font:500 20px var(--eui-fonte);font-variant-numeric:tabular-nums;cursor:pointer}
+.e-bolha-tempo::before{content:"";position:absolute;inset:5px;border-radius:50%;background:conic-gradient(var(--e-cor,var(--eui-destaque)) calc(var(--e-p) * 360deg),rgba(255,255,255,.08) 0);-webkit-mask:radial-gradient(closest-side,transparent 86%,#000 88%);mask:radial-gradient(closest-side,transparent 86%,#000 88%)}
+.e-bolha-tempo>small{position:absolute;bottom:22%;font:500 10px var(--eui-fonte);color:var(--eui-tinta-3);text-transform:uppercase;letter-spacing:.08em}
+.e-bolha-tempo.e-fim{animation:e-bolha-pulsa .9s var(--eui-mola) 3}
+@keyframes e-bolha-pulsa{40%{transform:scale(1.1);box-shadow:0 0 0 10px color-mix(in srgb,var(--e-cor,var(--eui-destaque)) 25%,transparent)}}
+.e-bolha-tempo.e-pausa{opacity:.7}
+
 /* ---- o que nasce ---- */
 .e-nasce{animation:e-nasce var(--eui-tempo-entrada) var(--eui-curva) both}
 @keyframes e-nasce{from{opacity:0;transform:translateY(10px) scale(.98)}}
 
-
+@media (prefers-reduced-motion:reduce){
+  [class*="e-"],[class*="e-"]::after,[class*="e-"]::before,eui-fluxo *,[data-e-dica]::after,eui-lua,eui-lua *,eui-gota *,eui-digitos *,eui-orbita *,.e-barras>i{transition-duration:.01ms!important;animation:none!important}
+}
