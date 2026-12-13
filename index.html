@@ -191,6 +191,51 @@ footer eui-lua{--t:22px;margin-right:8px}
       <div class="palco"><div style="display:flex;gap:14px;align-items:center;width:100%;max-width:320px"><span class="e-esqueleto" style="width:46px;height:46px;border-radius:50%"></span><div style="flex:1;display:grid;gap:9px"><span class="e-esqueleto" style="height:12px;width:70%"></span><span class="e-esqueleto" style="height:12px"></span><span class="e-esqueleto" style="height:12px;width:45%"></span></div></div></div>
       <div class="pe"><span class="e-rotulo">Esqueleto</span><button class="e-ic" data-copia='&lt;span class="e-esqueleto" style="height:12px"&gt;&lt;/span&gt;' data-e-dica="Copiar o código" aria-label="Copiar o código do esqueleto"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
     </article>
+
+    <article class="peca e-cartao largo">
+      <div class="palco"><eui-orbita id="orbita" valores="0,0,0" style="--t:200px"></eui-orbita></div>
+      <div class="pe"><span class="e-rotulo">Órbita · um anel por agente</span><button class="e-ic" data-copia='&lt;eui-orbita valores="0.3,0.7,1"&gt;&lt;/eui-orbita&gt;' data-e-dica="Copiar o código" aria-label="Copiar o código da órbita"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
+    </article>
+
+    <article class="peca e-cartao largo">
+      <div class="palco" style="min-height:220px"><eui-gota><button aria-label="Nota"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h9l4 4v12H6z"/><path d="M9.5 12h6M9.5 16h4"/></svg></button><button aria-label="Timer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg></button><button aria-label="Captura"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/></svg></button></eui-gota></div>
+      <div class="pe"><span class="e-rotulo">Gota · clique no +</span><button class="e-ic" data-copia='&lt;eui-gota&gt;&lt;button&gt;…&lt;/button&gt;&lt;button&gt;…&lt;/button&gt;&lt;/eui-gota&gt;' data-e-dica="Copiar o código" aria-label="Copiar o código da gota"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
+    </article>
+
+    <article class="peca e-cartao largo">
+      <div class="palco" style="flex-direction:column;gap:18px"><div class="e-tocando" style="width:100%;max-width:330px"><span class="e-capa"></span><span><span class="e-nome">Maré alta</span><span class="e-quem">Lua Nova</span></span><span class="e-barras" id="barras"><i></i><i></i><i></i><i></i></span></div><eui-onda barras="56" vivo style="width:100%;max-width:330px;--t:34px"></eui-onda></div>
+      <div class="pe"><span class="e-rotulo">Tocando e onda</span><button class="e-ic" data-copia='&lt;span class="e-barras"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&#10;&lt;eui-onda barras="48" vivo&gt;&lt;/eui-onda&gt;' data-e-dica="Copiar o código" aria-label="Copiar o código do tocando"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
+    </article>
+
+    <article class="peca e-cartao largo">
+      <div class="palco" style="gap:34px"><eui-digitos id="relogio" valor="00:00" style="--t:52px"></eui-digitos><eui-anel id="anel" valor="0" texto="0%" tamanho="64"></eui-anel></div>
+      <div class="pe"><span class="e-rotulo">Dígitos e anel</span><button class="e-ic" data-copia='&lt;eui-digitos valor="12:04"&gt;&lt;/eui-digitos&gt;&#10;&lt;eui-anel valor="0.6" texto="60%"&gt;&lt;/eui-anel&gt;' data-e-dica="Copiar o código" aria-label="Copiar o código dos dígitos"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
+    </article>
+
+    <article class="peca e-cartao">
+      <div class="palco"><div class="e-soltar" id="soltar" style="width:100%"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span id="soltar-t">Solte aqui</span></div></div>
+      <div class="pe"><span class="e-rotulo">Solte aqui</span><button class="e-ic" data-copia='&lt;div class="e-soltar"&gt;Solte aqui&lt;/div&gt;&#10;el.addEventListener("soltou", e =&gt; e.detail)' data-e-dica="Copiar o código" aria-label="Copiar o código do solte aqui"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
+    </article>
+
+    <article class="peca e-cartao">
+      <div class="palco"><div class="e-abas" style="width:100%"><button class="e-on">Tudo</button><button>Fotos</button><button>Vídeos</button></div></div>
+      <div class="pe"><span class="e-rotulo">Abas</span><button class="e-ic" data-copia='&lt;div class="e-abas"&gt;&lt;button class="e-on"&gt;Tudo&lt;/button&gt;&lt;button&gt;Fotos&lt;/button&gt;&lt;/div&gt;' data-e-dica="Copiar o código" aria-label="Copiar o código das abas"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
+    </article>
+
+    <article class="peca e-cartao">
+      <div class="palco"><div style="width:100%"><details class="e-acordeao" style="border-top:0" open><summary>É grátis?</summary><p>Sim, MIT. Use onde quiser.</p></details><details class="e-acordeao"><summary>Precisa de framework?</summary><p>Não. CSS e um arquivo de JS.</p></details></div></div>
+      <div class="pe"><span class="e-rotulo">Acordeão</span><button class="e-ic" data-copia='&lt;details class="e-acordeao"&gt;&lt;summary&gt;Pergunta&lt;/summary&gt;&lt;p&gt;Resposta&lt;/p&gt;&lt;/details&gt;' data-e-dica="Copiar o código" aria-label="Copiar o código do acordeão"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
+    </article>
+
+    <article class="peca e-cartao mais">
+      <div class="palco" style="gap:26px"><span class="e-avatares"><span class="e-avatar" style="--i:0;background:#3A6FE0">LS</span><span class="e-avatar" style="--i:1;background:#C2563F">AY</span><span class="e-avatar" style="--i:2;background:#2E8B6A">MN</span><span class="e-avatar" style="--i:3">+4</span></span><span style="display:flex;gap:4px"><kbd class="e-tecla">Ctrl</kbd><kbd class="e-tecla">Alt</kbd><kbd class="e-tecla">R</kbd></span><div class="e-numero"><button>−</button><input type="number" value="2" min="0" max="9" aria-label="Quantidade"><button>+</button></div><span class="e-escolha"><select aria-label="Qualidade"><option>1080p</option><option>4K</option><option>720p</option></select></span></div>
+      <div class="pe"><span class="e-rotulo">Avatar, teclas, número e escolha</span><button class="e-ic" data-copia='&lt;span class="e-avatares"&gt;&lt;span class="e-avatar"&gt;LS&lt;/span&gt;&lt;/span&gt;&#10;&lt;kbd class="e-tecla"&gt;Ctrl&lt;/kbd&gt;&#10;&lt;div class="e-numero"&gt;&lt;button&gt;−&lt;/button&gt;&lt;input type="number"&gt;&lt;button&gt;+&lt;/button&gt;&lt;/div&gt;&#10;&lt;span class="e-escolha"&gt;&lt;select&gt;…&lt;/select&gt;&lt;/span&gt;' data-e-dica="Copiar o código" aria-label="Copiar o código dos pequenos"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
+    </article>
+
+    <article class="peca e-cartao">
+      <div class="palco"><span class="e-fraco" style="text-align:center">Tudo isso em<br><b style="color:var(--eui-tinta);font-size:22px">2 arquivos</b></span></div>
+      <div class="pe"><span class="e-rotulo">Sem build</span></div>
+    </article>
   </div>
 </main>
 
@@ -259,6 +304,15 @@ const dlg = $('#dialogo');
 $('#abre-dialogo').onclick = () => dlg.showModal();
 $('#d-nao').onclick = () => dlg.close();
 $('#d-sim').onclick = () => { dlg.close(); EclipseUI.aviso('Nota apagada', { acao: 'Desfazer' }); };
+
+// a órbita: três agentes trabalhando, cada um no seu ritmo, e começa de novo
+const orbita = $('#orbita'); let tOrb = 0;
+setInterval(() => { tOrb = tOrb >= 13 ? 0 : tOrb + .25; const v = [6.5, 11, 8.6].map(d => Math.min(1, tOrb / d).toFixed(3)); orbita.setAttribute('valores', v.join(',')); }, 250);
+// os dígitos e o anel: um cronômetro
+let seg = 0;
+setInterval(() => { seg = (seg + 1) % 3600; $('#relogio').setAttribute('valor', String(Math.floor(seg / 60)).padStart(2, '0') + ':' + String(seg % 60).padStart(2, '0')); const f = (seg % 20) / 19; $('#anel').setAttribute('valor', f); $('#anel').setAttribute('texto', Math.round(f * 100) + '%'); }, 1000);
+// solte aqui
+$('#soltar').addEventListener('soltou', e => { $('#soltar-t').textContent = e.detail.length ? `${e.detail.length} ${e.detail.length > 1 ? 'arquivos' : 'arquivo'}` : 'Solte aqui'; });
 
 // tema e cor
 $('#tema').onclick = () => { const r = document.documentElement; r.dataset.eui = r.dataset.eui === 'claro' ? 'escuro' : 'claro'; };

@@ -9,6 +9,9 @@
  * EclipseUI.aviso("Salvo", { acao: "Desfazer", aoClicar, duracao })
  * EclipseUI.ilha(el)             a pílula preta que cresce até o conteúdo (clique abre e fecha)
  * <eui-ascii forma="lupa" vivo></eui-ascii>   o desenho em caracteres que se transforma
+ * <eui-anel valor="0.6" texto="60%">   <eui-digitos valor="12:04">   <eui-orbita valores="0.3,0.7,1">
+ * <eui-onda barras="48" vivo>   <eui-gota> (o + que pinga as ações)
+ * EclipseUI.abas(el) · EclipseUI.numero(el) · EclipseUI.soltar(el)  (todos ligam sozinhos ao carregar)
  */
 (() => {
   class EuiLua extends HTMLElement {
@@ -154,12 +157,141 @@
   }
   if (!customElements.get('eui-ascii')) customElements.define('eui-ascii', EuiAscii);
 
+  // ---- abas: o traço desliza até a escolhida ----
+  EclipseUI.abas = el => {
+    let t = el.querySelector('.e-traco'); if (!t) { t = document.createElement('span'); t.className = 'e-traco'; el.appendChild(t); }
+    const bts = [...el.querySelectorAll(':scope > button')];
+    const por = b => { t.style.width = b.offsetWidth + 'px'; t.style.transform = `translateX(${b.offsetLeft}px)`; };
+    bts.forEach(b => { b.setAttribute('role', 'tab'); b.addEventListener('click', () => { bts.forEach(x => { x.classList.toggle('e-on', x === b); x.setAttribute('aria-selected', x === b); }); por(b); el.dispatchEvent(new CustomEvent('escolheu', { detail: b.textContent.trim() })); }); });
+    el.setAttribute('role', 'tablist');
+    requestAnimationFrame(() => por(bts.find(b => b.classList.contains('e-on')) || bts[0]));
+  };
+  // ---- número: o − e o + ----
+  EclipseUI.numero = el => {
+    const [menos, mais] = el.querySelectorAll(':scope > button'), i = el.querySelector('input');
+    const passo = d => { const v = (parseFloat(i.value) || 0) + d * (parseFloat(i.step) || 1); const mn = i.min === '' ? -Infinity : +i.min, mx = i.max === '' ? Infinity : +i.max; i.value = Math.max(mn, Math.min(mx, v)); i.dispatchEvent(new Event('input', { bubbles: true })); };
+    menos.setAttribute('aria-label', 'Menos'); mais.setAttribute('aria-label', 'Mais');
+    menos.onclick = () => passo(-1); mais.onclick = () => passo(1);
+  };
+  // ---- solte aqui: avisa com "soltou" (detail: os arquivos) ----
+  EclipseUI.soltar = el => {
+    let n = 0;
+    el.addEventListener('dragenter', e => { e.preventDefault(); n++; el.classList.add('e-em-cima'); });
+    el.addEventListener('dragover', e => e.preventDefault());
+    el.addEventListener('dragleave', () => { if (--n <= 0) { n = 0; el.classList.remove('e-em-cima'); } });
+    el.addEventListener('drop', e => { e.preventDefault(); n = 0; el.classList.remove('e-em-cima'); el.classList.remove('e-soltou'); void el.offsetWidth; el.classList.add('e-soltou'); el.dispatchEvent(new CustomEvent('soltou', { detail: [...(e.dataTransfer && e.dataTransfer.files || [])] })); });
+  };
+
+  // ---- anel de andamento ----
+  class EuiAnel extends HTMLElement {
+    static get observedAttributes() { return ['valor', 'texto', 'tamanho']; }
+    connectedCallback() {
+      if (!this.querySelector('svg')) this.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="e-fundo" cx="50" cy="50" r="44" pathLength="100"/><circle class="e-cheio" cx="50" cy="50" r="44" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><span></span>';
+      this.setAttribute('role', 'progressbar'); this.atualizar();
+    }
+    attributeChangedCallback() { if (this.isConnected) this.atualizar(); }
+    atualizar() {
+      const v = Math.max(0, Math.min(1, parseFloat(this.getAttribute('valor')) || 0)), t = parseFloat(this.getAttribute('tamanho'));
+      if (t > 0) this.style.setProperty('--t', t + 'px');
+      const c = this.querySelector('.e-cheio'); if (c) requestAnimationFrame(() => c.setAttribute('stroke-dashoffset', String(100 - v * 100)));
+      const s = this.querySelector('span'); if (s) s.textContent = this.getAttribute('texto') ?? '';
+      this.setAttribute('aria-valuenow', Math.round(v * 100));
+    }
+  }
+  if (!customElements.get('eui-anel')) customElements.define('eui-anel', EuiAnel);
+
+  // ---- dígitos que rolam: cada casa é uma fita de 0 a 9 ----
+  class EuiDigitos extends HTMLElement {
+    static get observedAttributes() { return ['valor']; }
+    connectedCallback() { this.setAttribute('role', 'timer'); this.atualizar(); }
+    attributeChangedCallback() { if (this.isConnected) this.atualizar(); }
+    atualizar() {
+      const v = this.getAttribute('valor') || '0';
+      this.setAttribute('aria-label', v);
+      const casas = [...this.children];
+      if (casas.length !== v.length || casas.some((c, i) => (c.dataset.n === undefined) !== !/\d/.test(v[i]))) {
+        this.innerHTML = [...v].map(ch => /\d/.test(ch) ? '<span class="e-casa" data-n><span>' + '0123456789'.split('').map(d => '<b>' + d + '</b>').join('') + '</span></span>' : '<span class="e-casa"><span><b>' + ch + '</b></span></span>').join('');
+      }
+      [...this.children].forEach((c, i) => { if (/\d/.test(v[i])) c.firstChild.style.transform = `translateY(-${v[i]}em)`; });
+    }
+  }
+  if (!customElements.get('eui-digitos')) customElements.define('eui-digitos', EuiDigitos);
+
+  // ---- órbita: uma volta para cada agente, a lua no meio (a sombra é a média) ----
+  class EuiOrbita extends HTMLElement {
+    static get observedAttributes() { return ['valores']; }
+    connectedCallback() { this.atualizar(); }
+    attributeChangedCallback() { if (this.isConnected) this.atualizar(); }
+    atualizar() {
+      const v = (this.getAttribute('valores') || '0').split(',').map(x => Math.max(0, Math.min(1, parseFloat(x) || 0)));
+      if (!this.querySelector('svg') || this.querySelectorAll('.e-volta').length !== v.length) {
+        const R = v.map((_, i) => 26 + i * (22 / Math.max(1, v.length - 1 || 1)));
+        this.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true">' + v.map((_, i) => `<circle class="e-trilha" cx="50" cy="50" r="${R[i]}"/><circle class="e-volta" cx="50" cy="50" r="${R[i]}" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(${-90 + i * 120} 50 50)"/>`).join('') + '</svg><eui-lua></eui-lua>';
+      }
+      const lua = this.querySelector('eui-lua'), t = this.getBoundingClientRect().width || 200;
+      lua.setAttribute('tamanho', Math.round(t * 0.3));
+      const media = v.reduce((a, b) => a + b, 0) / v.length;
+      lua.setAttribute('sombra', media.toFixed(3)); lua.setAttribute('humor', media >= 1 ? 'feliz' : '');
+      this.querySelectorAll('.e-volta').forEach((c, i) => { c.setAttribute('stroke-dashoffset', String(100 - v[i] * 100)); c.classList.toggle('e-pronto', v[i] >= 1); });
+    }
+  }
+  if (!customElements.get('eui-orbita')) customElements.define('eui-orbita', EuiOrbita);
+
+  // ---- onda do som: barras que respiram (vivo) ou o desenho parado de valores ----
+  class EuiOnda extends HTMLElement {
+    static get observedAttributes() { return ['vivo', 'valores']; }
+    connectedCallback() { this.setAttribute('aria-hidden', 'true'); const n = parseInt(this.getAttribute('barras')) || 40; if (!this.children.length) this.innerHTML = '<i></i>'.repeat(n); this.anda(); }
+    disconnectedCallback() { clearInterval(this.rel); this.rel = 0; }
+    attributeChangedCallback() { if (this.isConnected) this.anda(); }
+    anda() {
+      const bs = [...this.children], vals = (this.getAttribute('valores') || '').split(',').map(parseFloat).filter(x => !isNaN(x));
+      const pinta = t => bs.forEach((b, i) => { const v = vals.length ? vals[i % vals.length] : .2 + .8 * Math.abs(Math.sin(t * 5 + i * 1.3) * Math.sin(t * 2.1 + i * .5)); b.style.height = Math.max(6, v * 100) + '%'; });
+      clearInterval(this.rel); this.rel = 0;
+      if (this.hasAttribute('vivo') && !matchMedia('(prefers-reduced-motion: reduce)').matches) this.rel = setInterval(() => pinta(performance.now() / 1000), 90);
+      pinta(1.7);
+    }
+  }
+  if (!customElements.get('eui-onda')) customElements.define('eui-onda', EuiOnda);
+
+  // ---- gota: o + que pinga as ações (filtro líquido); cada botão filho é uma ação ----
+  class EuiGota extends HTMLElement {
+    connectedCallback() {
+      if (this._pronta) return; this._pronta = true;
+      if (!document.getElementById('e-goo')) {
+        const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('width', '0'); s.setAttribute('height', '0'); s.style.position = 'absolute';
+        s.innerHTML = '<filter id="e-goo"><feGaussianBlur in="SourceGraphic" stdDeviation="9"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter>';
+        document.body.appendChild(s);
+      }
+      const acoes = [...this.querySelectorAll(':scope > button')];
+      const mais = document.createElement('button'); mais.className = 'e-gota-mais'; mais.setAttribute('aria-label', 'Ações'); mais.setAttribute('aria-expanded', 'false');
+      mais.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+      const mancha = document.createElement('span'); mancha.className = 'e-gota-mancha'; mancha.setAttribute('aria-hidden', 'true');
+      mancha.innerHTML = '<i></i>' + acoes.map(() => '<i></i>').join('');
+      this.prepend(mancha); this.appendChild(mais);
+      const ang = this.getAttribute('para') === 'baixo' ? 90 : -90, n = acoes.length;
+      const pos = i => { const a = (ang + (i - (n - 1) / 2) * 50) * Math.PI / 180; return [Math.cos(a) * 92, Math.sin(a) * 92]; };
+      const gotas = [...mancha.children].slice(1);
+      const troca = abre => {
+        this.classList.toggle('e-aberta', abre); mais.setAttribute('aria-expanded', abre);
+        acoes.forEach((b, i) => { const [x, y] = abre ? pos(i) : [0, 0]; const tr = `translate(${x}px,${y}px)`; b.style.transform = tr; gotas[i].style.transform = tr; gotas[i].style.transitionDelay = b.style.transitionDelay = (abre ? i * 50 : 0) + 'ms'; b.tabIndex = abre ? 0 : -1; });
+      };
+      mais.onclick = () => troca(!this.classList.contains('e-aberta'));
+      acoes.forEach(b => b.addEventListener('click', () => troca(false)));
+      document.addEventListener('click', e => { if (!this.contains(e.target)) troca(false); });
+      troca(false);
+    }
+  }
+  if (!customElements.get('eui-gota')) customElements.define('eui-gota', EuiGota);
+
   window.EclipseUI = EclipseUI;
   const comecar = () => {
     document.querySelectorAll('.e-seletor').forEach(EclipseUI.seletor);
     document.querySelectorAll('.e-menu[popover][id]').forEach(EclipseUI.menu);
     document.querySelectorAll('.e-deslizante').forEach(EclipseUI.deslizante);
     document.querySelectorAll('.e-ilha').forEach(EclipseUI.ilha);
+    document.querySelectorAll('.e-abas').forEach(EclipseUI.abas);
+    document.querySelectorAll('.e-numero').forEach(EclipseUI.numero);
+    document.querySelectorAll('.e-soltar').forEach(EclipseUI.soltar);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', comecar); else comecar();
 })();

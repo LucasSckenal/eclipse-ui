@@ -37,6 +37,19 @@ CSS puro, mais um elemento para a lua. Sem framework, sem build.
 | Passos | `<ol class="e-passos"><li data-estado="feito">…</li><li data-estado="agora">…</li></ol>` |
 | Vazio | `<div class="e-vazio"><eui-lua humor="dorme"></eui-lua>Nada por aqui ainda.</div>` |
 | ASCII | `<eui-ascii forma="eclipse" vivo></eui-ascii>`: eclipse, lupa, engrenagem, onda, bússola, estrela; trocar a forma embaralha de uma para a outra |
+| Abas | `<div class="e-abas"><button class="e-on">Tudo</button><button>Fotos</button></div>`: o traço desliza |
+| Acordeão | `<details class="e-acordeao"><summary>Pergunta</summary><p>Resposta</p></details>` |
+| Avatar | `<span class="e-avatares"><span class="e-avatar">LS</span>…</span>` |
+| Teclas | `<kbd class="e-tecla">Ctrl</kbd>` |
+| Número | `<div class="e-numero"><button>−</button><input type="number"><button>+</button></div>` |
+| Escolha | `<span class="e-escolha"><select>…</select></span>` |
+| Anel | `<eui-anel valor="0.6" texto="60%"></eui-anel>` |
+| Solte aqui | `<div class="e-soltar">Solte aqui</div>` + evento `soltou` (os arquivos) |
+| Gota | `<eui-gota><button>…</button><button>…</button></eui-gota>`: o + que pinga as ações, num filtro líquido |
+| Tocando | `<div class="e-tocando">…<span class="e-barras"><i></i><i></i><i></i><i></i></span></div>` |
+| Dígitos | `<eui-digitos valor="12:04"></eui-digitos>`: cada número rola até o novo |
+| Órbita | `<eui-orbita valores="0.3,0.7,1"></eui-orbita>`: um anel por tarefa, a lua no meio |
+| Onda | `<eui-onda barras="48" vivo></eui-onda>` (ou `valores="…"` para o desenho de um áudio) |
 
 A lua é o eclipse: `sombra` vai de 0 (coberta) a 1 (cheia), então ela também serve de andamento.
 `humor="pensa"` faz o eclipse passar sem parar (carregando); `humor="feliz"` fecha os olhos num sorriso; `humor="dorme"` respira devagar.
