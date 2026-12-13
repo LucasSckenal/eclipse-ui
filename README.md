@@ -180,6 +180,9 @@ A lua é o eclipse: `sombra` vai de 0 (coberta) a 1 (cheia), então ela também 
 | Código colorido | `pre.innerHTML = EclipseUI.colore(texto)` num `<pre class="e-codigo">` (HTML, CSS e JS) |
 | A lua olha | `<eui-lua olha>`: os olhos seguem o mouse |
 | A ilha se mede | mudar o texto dentro de `.e-ilha` já faz ela crescer ou encolher |
+| Som | `EclipseUI.som.ligar(true)`: as peças fazem som (clique, certinho, erro, aviso), feito na hora pelo navegador. Começa desligado |
+| Dormir | `class="e-dorme"` num container: o que está dentro para de se mexer (animações, ondas, ASCII, galáxia) |
+| Testes | abra `testes.html`: ela monta a vitrine escondida e confere cada peça sozinha |
 
 ## Do seu jeito
 

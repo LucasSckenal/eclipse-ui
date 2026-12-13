@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eclipse UI · testes</title>
+<link rel="stylesheet" href="eclipse-ui.css">
+<style>
+*{box-sizing:border-box}
+html{background:var(--eui-fundo);color:var(--eui-tinta)}
+body{margin:0;font:14px/1.5 var(--eui-fonte)}
+main{max-width:880px;margin:0 auto;padding:56px 24px 80px}
+header{display:flex;align-items:center;gap:18px;margin-bottom:28px}
+header h1{margin:0;font:600 30px var(--eui-fonte-titulo);letter-spacing:-.02em}
+#placar{margin-left:auto;font:500 13px var(--eui-mono);color:var(--eui-tinta-2)}
+.grupo{margin:26px 0 8px}
+.item{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;min-height:38px;padding:0 4px;border-bottom:1px solid var(--eui-fio)}
+.item i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:#08130E;background:var(--eui-certo)}
+.item.falha i{background:var(--eui-perigo);color:#fff}
+.item.aviso i{background:#FF9F0A}
+.item small{color:var(--eui-tinta-3);font:12px var(--eui-mono);text-align:right}
+iframe{position:fixed;left:-10000px;top:0;width:1440px;height:900px;border:0}
+</style>
+</head>
+<body>
+<main>
+  <header><eui-lua id="lua" tamanho="44" humor="pensa"></eui-lua><h1>Testes das peças</h1><span id="placar">rodando…</span></header>
+  <div id="saida" aria-live="polite"></div>
+</main>
+<iframe id="vitrine" src="index.html" title="Vitrine sendo testada"></iframe>
+<script src="eclipse-ui.js"></script>
+<script>
+// abre a vitrine escondida, espera ela montar e confere cada peça sozinha
+const saida = document.getElementById('saida'), placar = document.getElementById('placar'), lua = document.getElementById('lua');
+let ok = 0, falhas = 0, avisos = 0;
+const grupo = t => { const h = document.createElement('p'); h.className = 'e-rotulo grupo'; h.textContent = t; saida.appendChild(h); };
+const item = (nome, estado, detalhe = '') => {
+  const d = document.createElement('div'); d.className = 'item ' + (estado === true ? '' : estado === 'aviso' ? 'aviso' : 'falha');
+  d.innerHTML = `<i>${estado === true ? '✓' : estado === 'aviso' ? '!' : '×'}</i><span></span><small></small>`;
+  d.children[1].textContent = nome; d.children[2].textContent = detalhe; saida.appendChild(d);
+  if (estado === true) ok++; else if (estado === 'aviso') avisos++; else falhas++;
+};
+document.getElementById('vitrine').addEventListener('load', () => setTimeout(() => {
+  const w = document.getElementById('vitrine').contentWindow, d = w.document;
+  grupo('A página');
+  item('Sem erros no console', !w.__erros.length, w.__erros.length ? w.__erros[0].slice(0, 60) : '0 erros');
+  const ids = [...d.querySelectorAll('[id]')].map(e => e.id), dup = ids.filter((x, i) => ids.indexOf(x) !== i);
+  item('Nenhum id repetido', !dup.length, dup.slice(0, 3).join(', '));
+  const sem = [...d.querySelectorAll('button')].filter(b => !b.closest('[inert]') && !(b.textContent.trim() || b.getAttribute('aria-label') || b.title));
+  item('Todo botão tem nome', sem.length ? 'aviso' : true, sem.length ? sem.length + ' sem nome' : '');
+
+  grupo('A lib');
+  ['eui-lua', 'eui-ascii', 'eui-anel', 'eui-digitos', 'eui-orbita', 'eui-onda', 'eui-gota', 'eui-tempo', 'eui-fluxo', 'eui-galaxia'].forEach(n => item(`<${n}> definido`, !!w.customElements.get(n)));
+  ['botao', 'seletor', 'ilha', 'atividade', 'permissoes', 'hora', 'pergunta', 'toast', 'dock', 'portal', 'tema', 'colore', 'comandos', 'indice', 'som'].forEach(f => item(`EclipseUI.${f}`, !!w.EclipseUI[f]));
+
+  grupo('Cada peça');
+  const pecas = [...d.querySelectorAll('.vit-fita > .peca')];
+  item('Peças na fita', pecas.length > 0, pecas.length + ' peças');
+  pecas.forEach(p => {
+    const palco = p.querySelector('.palco'), nome = p.dataset.nome || '?';
+    if (!palco) return item(nome, false, 'sem palco');
+    const vazio = !palco.children.length, transborda = palco.scrollWidth > palco.clientWidth + 4;
+    const codigo = !!p.querySelector('[data-copia]');
+    item(nome, vazio ? false : (transborda || !codigo) ? 'aviso' : true, vazio ? 'vazia' : transborda ? 'passa da largura' : !codigo ? 'sem código' : '');
+  });
+  placar.textContent = `${ok} certos · ${avisos} avisos · ${falhas} falhas`;
+  lua.setAttribute('humor', falhas ? '' : 'feliz'); lua.setAttribute('sombra', falhas ? '0.3' : '1');
+  document.title = (falhas ? '× ' : '✓ ') + 'Eclipse UI · testes';
+}, 1800));
+</script>
+</body>
+</html>

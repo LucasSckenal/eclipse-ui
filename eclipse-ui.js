@@ -518,8 +518,8 @@
     const limpa = () => b.classList.remove('e-carregando', 'e-feito', 'e-falhou');
     return {
       carregar() { limpa(); b.classList.add('e-carregando'); b.setAttribute('aria-busy', 'true'); },
-      pronto(ms = 1600) { limpa(); b.removeAttribute('aria-busy'); b.classList.add('e-feito'); if (ms) setTimeout(limpa, ms); },
-      falhar() { limpa(); b.removeAttribute('aria-busy'); void b.offsetWidth; b.classList.add('e-falhou'); setTimeout(limpa, 500); },
+      pronto(ms = 1600) { limpa(); b.removeAttribute('aria-busy'); b.classList.add('e-feito'); EclipseUI.som && EclipseUI.som.toca('certo'); if (ms) setTimeout(limpa, ms); },
+      falhar() { limpa(); b.removeAttribute('aria-busy'); void b.offsetWidth; b.classList.add('e-falhou'); EclipseUI.som && EclipseUI.som.toca('erro'); setTimeout(limpa, 500); },
       voltar: limpa,
     };
   };
@@ -632,7 +632,7 @@
     if (!t) { t = document.createElement('div'); t.className = 'e-toast'; t.dataset.eSozinho = ''; t.setAttribute('role', 'status'); document.body.appendChild(t); }
     t.innerHTML = '<span></span>'; t.firstChild.innerHTML = html;
     if (botao) { const b = document.createElement('button'); b.textContent = botao; b.onclick = () => { t.classList.remove('e-ve'); acao && acao(); }; t.appendChild(b); }
-    requestAnimationFrame(() => t.classList.add('e-ve'));
+    requestAnimationFrame(() => t.classList.add('e-ve')); EclipseUI.som && EclipseUI.som.toca('pop');
     clearTimeout(t._tm); t._tm = setTimeout(() => t.classList.remove('e-ve'), ms);
   };
   // ---- fila: o × tira a mensagem ----
@@ -852,6 +852,47 @@
     addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(() => { pend = false; olha(); }); } }, { passive: true });
     addEventListener('resize', olha); olha();
   };
+
+  // ---- som: desligado até alguém ligar; tudo feito na hora pelo navegador (nada baixado) ----
+  // EclipseUI.som.ligar(true) · EclipseUI.som.toca('clique' | 'certo' | 'erro' | 'tique' | 'pop' | 'sopro' | 'brilho')
+  EclipseUI.som = (() => {
+    let ctx = null, ligado = false;
+    try { ligado = localStorage.getItem('eui-som') === '1'; } catch {}
+    const ac = () => { if (!ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ctx = new C(); } if (ctx.state === 'suspended') ctx.resume(); return ctx; };
+    const tom = (f, d, tipo = 'sine', g = .08, f2) => {
+      const c = ac(); if (!c) return; const t = c.currentTime, o = c.createOscillator(), v = c.createGain();
+      o.type = tipo; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+      v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + .006); v.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(v).connect(c.destination); o.start(t); o.stop(t + d + .02);
+    };
+    const ruido = (d, g = .05, de = 600, ate = 3000) => {
+      const c = ac(); if (!c) return; const t = c.currentTime, n = Math.floor(c.sampleRate * d), b = c.createBuffer(1, n, c.sampleRate), x = b.getChannelData(0);
+      for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n);
+      const s = c.createBufferSource(), f = c.createBiquadFilter(), v = c.createGain(); s.buffer = b; f.type = 'bandpass'; f.Q.value = .8;
+      f.frequency.setValueAtTime(de, t); f.frequency.exponentialRampToValueAtTime(ate, t + d); v.gain.value = g;
+      s.connect(f).connect(v).connect(c.destination); s.start(t);
+    };
+    const sons = {
+      clique: () => tom(2400, .035, 'triangle', .05),
+      tique: () => tom(3200, .03, 'sine', .035),
+      pop: () => tom(520, .14, 'sine', .09, 900),
+      certo: () => { tom(988, .25, 'sine', .06); setTimeout(() => tom(1319, .32, 'sine', .05), 90); },
+      erro: () => tom(220, .22, 'triangle', .07, 150),
+      sopro: () => ruido(.35, .05),
+      brilho: () => [1568, 2093, 2637].forEach((f, i) => setTimeout(() => tom(f, .5, 'sine', .03), i * 60))
+    };
+    const toca = nome => { if (ligado && sons[nome]) try { sons[nome](); } catch {} };
+    // as peças falam sozinhas quando o som está ligado
+    document.addEventListener('click', e => {
+      if (!ligado || !e.target.closest) return;
+      if (e.target.closest('.e-bt,.e-ic,.e-chip,.e-seletor>button,.e-abas button,.e-dock>button,.e-resultados>button')) toca('clique');
+    }, true);
+    document.addEventListener('change', e => { if (ligado && e.target.matches && e.target.matches('.e-interruptor input,.e-marca input')) toca('tique'); }, true);
+    return {
+      toca, get ligado() { return ligado; },
+      ligar(v = true) { ligado = !!v; try { localStorage.setItem('eui-som', ligado ? '1' : '0'); } catch {} if (ligado) { ac(); toca('pop'); } document.dispatchEvent(new CustomEvent('eui-som', { detail: ligado })); return ligado; }
+    };
+  })();
 
   window.EclipseUI = EclipseUI;
   const comecar = () => {
