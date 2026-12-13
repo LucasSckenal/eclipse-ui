@@ -211,6 +211,10 @@ import 'eclipse-ui/eclipse-ui.css';
 
 Os tipos (`eclipse-ui.d.ts`) cobrem o `EclipseUI` global, os elementos `eui-*` e os eventos (`moveu`, `escolheu`, `segurou`…). Em TypeScript: `import type { EclipseUI } from 'eclipse-ui'`.
 
+## Com React
+
+A pasta `react/` tem o pacote `eclipse-ui-react`: componentes por cima da lib (o mesmo HTML e as mesmas classes), prontos para Vite e Next.js (`'use client'`, nada roda no servidor). Veja `react/README.md`; o exemplo em `react/exemplo/` é o Painel do agente feito em React.
+
 ## Vídeos das peças
 
 Cada peça tem um vídeo curto (6 s, sem som) em `video/pecas/<nome>.mp4`, e a página da peça na vitrine tem Baixar o vídeo. Para gravar de novo: sirva a pasta (`npx serve -l 5250 .`) e rode `node video/pecas.mjs` (ou `node video/pecas.mjs botao seletor` para só algumas). Precisa do Chrome e do ffmpeg.

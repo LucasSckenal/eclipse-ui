@@ -566,7 +566,7 @@ eui-tempo>.e-agulha::before{content:"";position:absolute;left:-4px;top:-4px;widt
 
 /* ---- kanban: <div class="e-kanban"><section><header>A fazer <span>3</span></header><div class="e-cartoes"><article class="e-tarefa" draggable="true">…</article></div></section>…</div> ---- */
 .e-kanban{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
-.e-kanban .e-tarefa{min-width:0;overflow-wrap:anywhere;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.e-kanban .e-tarefa{min-width:0;overflow-wrap:break-word;hyphens:auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .e-kanban .e-tarefa .e-selo{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .e-kanban .e-tarefa.e-pega-tec{position:relative;z-index:5}
 .e-kanban>section{min-width:0}
