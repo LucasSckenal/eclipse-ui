@@ -416,6 +416,31 @@ body{overflow-x:clip}
 [data-eui="claro"] .fim-titulo{color:var(--eui-tinta)}
 [data-eui="claro"] .fim-noite .comecar>header .e-fraco{color:var(--eui-tinta-2)}
 
+/* ---- o jeito Ilha: uma peça por vez no meio, o céu da lua atrás, as seções num trilho de pé ---- */
+@property --e-lua-x{syntax:"<percentage>";inherits:true;initial-value:78%}
+@property --e-lua-y{syntax:"<percentage>";inherits:true;initial-value:22%}
+.vit-ceu{display:none}
+.modo-ilha .vit-ceu{display:block;position:absolute;inset:0;transition:--e-lua-x 2.4s var(--eui-curva),--e-lua-y 2.4s var(--eui-curva)}
+.modo-ilha .vit-ceu::after{opacity:.9}
+.modo-ilha .vit-fundo::after{display:none}
+.modo-ilha .vit-fundo{background:var(--eui-fundo)}
+.modo-ilha .vit-ceu+*{display:none}
+.modo-ilha .vit-fita>.peca,.modo-ilha .vit-fita>.vit-capa,.modo-ilha .vit-fita>.peca.largo,.modo-ilha .vit-fita>.peca.mais,.modo-ilha .vit-fita>.peca.cheio{width:min(780px,86vw);height:clamp(320px,54vh,600px)}
+.modo-ilha .vit-janela{top:47%}
+.modo-ilha .vit-fita>.peca{transition:box-shadow .4s,filter .2s}
+.modo-ilha .vit-num{left:50%;top:auto;bottom:104px;transform:translateX(-50%);align-items:center;text-align:center;gap:4px;max-width:80vw}
+.modo-ilha .vit-num b{font-size:clamp(20px,2vw,26px)}
+.modo-ilha .vit-tempo{left:auto;right:clamp(18px,2.4vw,34px);top:50%;bottom:auto;width:18px;height:46vh;transform:translateY(-50%)}
+.modo-ilha .vit-tempo>.e-andamento{display:none}
+.modo-ilha .vit-marcas{height:100%;margin:0}
+.modo-ilha .vit-marcas>button,.modo-ilha .vit-marcas>button:first-child{left:50%!important;top:var(--p);transform:translate(-50%,-50%)}
+.modo-ilha .vit-marcas>button[data-e-dica]::after{top:50%;bottom:auto;left:auto;right:calc(100% + 10px);transform:translate(0,-50%) scale(.6);transform-origin:100% 50%}
+.modo-ilha .vit-marcas>button[data-e-dica]:hover::after{transform:translate(0,-50%) scale(1)}
+.modo-ilha .vit-capa{align-items:center;text-align:center;background:color-mix(in srgb,var(--eui-janela) 55%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.modo-ilha .vit-capa p{max-width:34ch}
+[data-eui="claro"] .modo-ilha .vit-capa{background:color-mix(in srgb,var(--eui-janela) 70%,transparent)}
+@media (prefers-reduced-motion:reduce){.modo-ilha .vit-ceu{transition:none}}
+
 </style>
 </head>
 <body>
@@ -1068,12 +1093,13 @@ const vit = (() => {
   const toque = matchMedia('(pointer: coarse)').matches;
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const svg = (d, t = 24) => `<svg viewBox="0 0 24 24" width="${t}" height="${t}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  const el = document.createElement('main'); el.className = 'vitrine' + (toque ? ' toque' : ''); el.id = 'vitrine'; el.setAttribute('aria-label', 'As peças');
+  const querIlha = !toque && (new URLSearchParams(location.search).get('modo') === 'ilha' || (localStorage.getItem('eui-modo') === 'ilha' && new URLSearchParams(location.search).get('modo') !== 'fita'));
+  const el = document.createElement('main'); el.className = 'vitrine' + (toque ? ' toque' : '') + (querIlha ? ' modo-ilha' : ''); el.id = 'vitrine'; el.setAttribute('aria-label', 'As peças');
   el.innerHTML = `<div class="vit-fixa">
-    <div class="vit-fundo"></div>
+    <div class="vit-fundo"><div class="vit-ceu e-noite" aria-hidden="true"></div></div>
     <div class="vit-ilha"><div class="e-ilha" id="vit-ilha"><div class="e-curta"><eui-lua id="vit-lua" tamanho="24" sombra="0"></eui-lua><span id="vit-diz"></span></div><div class="e-aberta-dentro" style="width:290px"><p id="vit-fala" data-dica="${toque ? 'Deslize para o lado. O <> mostra o código.' : 'Role ou use ← →. C vira o cartão. Esc mostra todas.'}" style="margin:0;color:#D1D1D6;font-size:14px;line-height:1.6">${toque ? 'Deslize para o lado. O &lt;&gt; mostra o código.' : 'Role ou use ← →. C vira o cartão. Esc mostra todas.'}</p></div></div></div>
     <div class="vit-num"><small id="vit-pos"></small><b id="vit-n"></b></div>
-    <div class="vit-acoes"><button class="e-bt e-sec e-pq" id="vit-tour" aria-label="Me mostra"><eui-lua tamanho="16" sombra="0.5"></eui-lua><span class="vit-rot">Me mostra</span></button><button class="e-bt e-sec e-pq" id="vit-monta-bt" aria-label="Montar">${svg('<rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 21h8M10 9h4M12 7v4"/>', 15)}<span class="vit-rot">Montar</span></button><p class="vit-dica">${toque ? 'Deslize para o lado.' : 'Setas andam. C mostra o código. P abre a página.'}</p><button class="e-ic" id="vit-todas" data-e-dica="Ver todas (Esc)" aria-label="Ver todas as peças">${svg('<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>', 16)}</button></div>
+    <div class="vit-acoes"><button class="e-bt e-sec e-pq" id="vit-tour" aria-label="Me mostra"><eui-lua tamanho="16" sombra="0.5"></eui-lua><span class="vit-rot">Me mostra</span></button><button class="e-bt e-sec e-pq" id="vit-monta-bt" aria-label="Montar">${svg('<rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 21h8M10 9h4M12 7v4"/>', 15)}<span class="vit-rot">Montar</span></button><p class="vit-dica">${toque ? 'Deslize para o lado.' : 'Setas andam. C mostra o código. P abre a página.'}</p>${toque ? '' : `<button class="e-bt e-sec e-pq" id="vit-modo" aria-pressed="${querIlha}" data-e-dica="Trocar o jeito de ver">${svg('<rect x="3" y="6" width="5" height="12" rx="1.5"/><rect x="9.5" y="4" width="5" height="16" rx="1.5"/><rect x="16" y="6" width="5" height="12" rx="1.5"/>', 15)}<span class="vit-rot">${querIlha ? 'Fita' : 'Ilha'}</span></button>`}<button class="e-ic" id="vit-todas" data-e-dica="Ver todas (Esc)" aria-label="Ver todas as peças">${svg('<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>', 16)}</button></div>
     <div class="vit-janela" id="vit-janela"><div class="vit-fita" id="vit-fita" role="region" aria-roledescription="fita" aria-label="As peças, uma por vez"></div></div>
     <div class="vit-tempo"><div class="e-andamento" id="vit-barra"><i></i></div><div class="vit-marcas" id="vit-marcas"></div></div>
     <div class="vit-dock"><div class="e-dock" id="vit-dock"></div></div>
@@ -1116,14 +1142,14 @@ const vit = (() => {
     if (!toque) fita.style.transform = 'none';
     centros = quadros.map(q => q.offsetLeft + q.offsetWidth / 2);
     el.style.height = toque ? '' : (cN() - c0()) + innerHeight + 'px';
-    secoes.forEach((s, i) => { marcas.children[i].style.left = (centros[s.inicio] - c0()) / (cN() - c0()) * 100 + '%'; });
+    secoes.forEach((s, i) => { const pc = (centros[s.inicio] - c0()) / (cN() - c0()) * 100 + '%'; marcas.children[i].style.left = pc; marcas.children[i].style.setProperty('--p', pc); });
     anda();
   };
   // onde a fita está (x no espaço da fita)
   const posicao = () => toque ? janela.scrollLeft + innerWidth / 2 : c0() + Math.max(0, Math.min(1, (scrollY - el.offsetTop) / curso())) * (cN() - c0());
   function anda() {
     pend = false;
-    const x = posicao(), p = Math.max(0, Math.min(1, (x - c0()) / (cN() - c0())));
+    const x = posicao(), p = Math.max(0, Math.min(1, (x - c0()) / (cN() - c0()))), ilha = el.classList.contains('modo-ilha');
     if (!toque) fita.style.transform = `translate3d(${(innerWidth / 2 - x).toFixed(1)}px,0,0)`;
     let perto = 0, melhor = 1e9;
     quadros.forEach((q, i) => {
@@ -1132,8 +1158,15 @@ const vit = (() => {
       const longe = d > innerWidth * 1.6;
       if (longe !== q.classList.contains('e-dorme')) q.classList.toggle('e-dorme', longe);
       if (longe) return;
+      if (ilha) {
+        // uma por vez: o quadro anda até o meio (desfaz o deslize da fita), sobe ou desce e se funde com o vizinho
+        const passo = q.offsetWidth + 26, g = Math.min(1, d / passo), lado = centros[i] > x ? 1 : -1;
+        q.style.transform = `translate3d(${(x - centros[i]).toFixed(1)}px,${(lado * g * 90).toFixed(1)}px,0) scale(${(1 - g * .08).toFixed(3)})`;
+        q.style.opacity = Math.max(0, 1 - g * 1.9).toFixed(3); q.style.filter = g > .02 ? `blur(${(g * 10).toFixed(1)}px)` : '';
+        return;
+      }
       const f = Math.min(1, d / (innerWidth * .55));
-      q.style.transform = `scale(${(1 - f * .1).toFixed(3)})`; q.style.opacity = (1 - f * .62).toFixed(3);
+      q.style.transform = `scale(${(1 - f * .1).toFixed(3)})`; q.style.opacity = (1 - f * .62).toFixed(3); q.style.filter = '';
     });
     EclipseUI.andamento(barra, p); lua.setAttribute('sombra', p.toFixed(3)); lua.setAttribute('humor', p >= .999 ? 'feliz' : '');
     if (perto !== atual) foca(perto);
@@ -1146,7 +1179,7 @@ const vit = (() => {
     const capa = q.classList.contains('vit-capa'), eFim = q.classList.contains('vit-fim');
     num.textContent = capa ? '' : q.dataset.nome; fixa.classList.toggle('vit-na-capa', capa);
     pos.textContent = eFim ? `${total} de ${total}` : capa ? `Seção ${+q.dataset.secao + 1} de ${secoes.length}` : `${String(q.dataset.n).padStart(2, '0')} / ${total}`;
-    diz.textContent = eFim ? 'Você viu todas' : q.dataset.grupo;
+    diz.textContent = eFim ? 'Você viu todas' : el.classList.contains('modo-ilha') && !capa ? `${q.dataset.grupo} · ${q.dataset.nome}` : q.dataset.grupo;
     if (eFim && pronto && !calmo) EclipseUI.coreografia(q.children, { passo: 80 });
     sr.textContent = eFim ? `Fim: você viu as ${total} peças` : capa ? 'Seção ' + q.dataset.grupo : `Peça ${q.dataset.n} de ${total}: ${q.dataset.nome}`;
     const si = +q.dataset.secao;
@@ -1155,6 +1188,7 @@ const vit = (() => {
       [...dock.children].forEach((b, k) => b.classList.toggle('e-aberto', k === si));
       [...marcas.children].forEach((m, k) => m.classList.toggle('e-on', k === si));
       fixa.style.setProperty('--vit-cor', secoes[si].cor);
+      { const ceu = el.querySelector('.vit-ceu'), t = si / Math.max(1, secoes.length - 1); ceu.style.setProperty('--e-lua-x', (89 - t * 78).toFixed(1) + '%'); ceu.style.setProperty('--e-lua-y', (40 + Math.sin(t * Math.PI * 2) * 12).toFixed(1) + '%'); }
       if (pronto && !calmo) { ilhaEl.classList.remove('vit-pulsa'); void ilhaEl.offsetWidth; ilhaEl.classList.add('vit-pulsa'); }
     }
     if (pronto && !capa && naVitrine()) history.replaceState(null, '', '#p/' + q.dataset.slug);
@@ -1168,6 +1202,13 @@ const vit = (() => {
   const agenda = () => { if (!pend) { pend = true; requestAnimationFrame(anda); } };
   if (toque) janela.addEventListener('scroll', agenda, { passive: true }); else addEventListener('scroll', agenda, { passive: true });
   addEventListener('resize', mede);
+  { const bm = el.querySelector('#vit-modo');
+    if (bm) bm.addEventListener('click', () => {
+      const aqui = atual, ilha = el.classList.toggle('modo-ilha');
+      localStorage.setItem('eui-modo', ilha ? 'ilha' : 'fita'); bm.setAttribute('aria-pressed', ilha); bm.querySelector('.vit-rot').textContent = ilha ? 'Fita' : 'Ilha';
+      quadros.forEach(q => { q.style.transform = ''; q.style.opacity = ''; q.style.filter = ''; });
+      requestAnimationFrame(() => { mede(); atual = -1; ir(aqui, false); anda(); EclipseUI.toast(ilha ? 'Jeito Ilha: role para ver uma peça por vez.' : 'Jeito Fita: as peças passam de lado.'); });
+    }); }
   el.addEventListener('wheel', e => {
     if (e.ctrlKey && e.deltaY > 0 && !geralAberta()) { e.preventDefault(); abreGeral(); return; } // pinça para fora: ver todas
     if (!toque && Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); scrollBy(0, e.deltaX); }
