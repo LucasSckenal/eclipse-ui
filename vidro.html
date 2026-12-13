@@ -1,0 +1,224 @@
+<!doctype html>
+<!-- Eclipse UI · a página do vidro líquido: a lente passando por cima de fotos pintadas na hora. -->
+<html lang="pt-BR" data-eui="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vidro líquido · Eclipse UI</title>
+<link rel="stylesheet" href="eclipse-ui.css">
+<style>
+  html { background: #050507; color: var(--eui-tinta); }
+  body { margin: 0; font: 14px/1.5 var(--eui-fonte); overflow-x: clip; }
+  * { box-sizing: border-box; }
+
+  /* o palco: a foto ocupa a tela inteira e tudo de vidro fica por cima */
+  .cena { position: relative; height: 100svh; min-height: 560px; overflow: hidden; isolation: isolate; }
+  #foto { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: opacity .6s ease; }
+  .cena.troca #foto { opacity: 0; }
+  .cena::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(120% 80% at 50% 120%, rgba(0,0,0,.5), transparent 60%); }
+
+  .topo { position: absolute; z-index: 4; top: 16px; left: 16px; right: 16px; display: flex; align-items: center; gap: 10px; }
+  .volta { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 10px; border-radius: 999px; color: #fff; font: 600 13px var(--eui-fonte); text-decoration: none; }
+  .volta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .topo .e-ic { margin-left: auto; color: #fff; }
+
+  /* o título é texto de verdade: a lente entorta as letras quando passa */
+  .titulo { position: absolute; z-index: 1; left: 0; right: 0; top: 50%; translate: 0 -58%; margin: 0; padding: 0 24px; text-align: center; color: #fff; font: 700 clamp(56px, 11vw, 168px)/.9 var(--eui-fonte-titulo); letter-spacing: -.05em; text-shadow: 0 10px 60px rgba(0,0,0,.35); pointer-events: none; }
+  .sub { position: absolute; z-index: 1; left: 0; right: 0; top: calc(50% + clamp(44px, 7vw, 104px)); margin: 0; padding: 0 24px; text-align: center; color: rgba(255,255,255,.82); font-size: clamp(15px, 1.5vw, 18px); pointer-events: none; }
+
+  .cena .e-lente { width: var(--tam, 220px); height: var(--tam, 220px); left: 58%; top: 18%; transition: scale .3s var(--eui-mola), width .35s var(--eui-mola), height .35s var(--eui-mola); }
+
+  /* a barra de baixo: as fotos nas abas de vidro */
+  .baixo { position: absolute; z-index: 4; left: 0; right: 0; bottom: 22px; display: flex; justify-content: center; padding: 0 12px; }
+  .e-abas-vidro > button { min-width: 74px; }
+  .e-abas-vidro > button > span.mini { width: 26px; height: 18px; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
+
+  /* o painel de ajustes, de vidro também */
+  main { position: relative; }
+  .ajustes { position: absolute; z-index: 4; right: 20px; top: max(280px, 50svh); translate: 0 -50%; width: 292px; display: grid; gap: 16px; padding: 20px; border-radius: 26px; color: #fff; }
+  .ajustes h2 { margin: 0; font: 600 15px var(--eui-fonte-titulo); }
+  .ajustes .linha { display: grid; gap: 4px; }
+  .ajustes .linha > span { display: flex; justify-content: space-between; font-size: 12.5px; color: rgba(255,255,255,.8); }
+  .ajustes .linha > span b { font: 500 12px var(--eui-mono); color: #fff; }
+  .ajustes .dupla { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; }
+  .ajustes pre { margin: 0; padding: 12px 14px; border-radius: 14px; background: rgba(0,0,0,.35); color: #fff; font: 12px/1.55 var(--eui-mono); white-space: pre-wrap; word-break: break-word; }
+  .ajustes .acoes { display: flex; gap: 8px; }
+  .ajustes .acoes .e-bt { flex: 1; }
+  .ajustes .nota { margin: 0; font-size: 12px; color: rgba(255,255,255,.7); }
+  /* vidro com fundo escuro: o texto branco se lê sobre foto clara também */
+  .ajustes.e-liquido, .volta.e-liquido, .topo .e-ic.e-liquido { background: rgba(8,10,18,.38); }
+  .ajustes .e-bt.e-sec { background: rgba(255,255,255,.14); color: #fff; }
+
+  /* soltar uma foto por cima da página */
+  .solta { position: absolute; inset: 12px; z-index: 6; display: grid; place-items: center; border-radius: 28px; border: 2px dashed rgba(255,255,255,.7); background: rgba(0,0,0,.35); color: #fff; font: 600 20px var(--eui-fonte-titulo); opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .cena.em-cima .solta { opacity: 1; }
+
+  .dica-mov { position: absolute; z-index: 3; left: 50%; bottom: 104px; translate: -50% 0; margin: 0; color: rgba(255,255,255,.7); font-size: 12.5px; white-space: nowrap; transition: opacity .5s; }
+  .dica-mov.some { opacity: 0; }
+
+  @media (max-width: 900px) {
+    .cena { height: 78svh; min-height: 520px; }
+    .ajustes { position: static; translate: none; width: auto; margin: 16px; border-radius: 24px; }
+    .ajustes.e-liquido { background: #16161A; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .cena .e-lente { --tam: 150px; left: 50%; top: 14%; }
+    .e-abas-vidro > button { min-width: 58px; height: 50px; padding: 0 6px; }
+    .dica-mov { bottom: 92px; }
+  }
+  @media (prefers-reduced-motion: reduce) { #foto { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="cena" id="cena" aria-label="A lente sobre a foto">
+    <canvas id="foto" role="img" aria-label="Foto: noite com o eclipse sobre o mar"></canvas>
+
+    <div class="topo">
+      <a class="volta e-liquido" href="index.html#vidro-liquido" data-e-desfoque="8">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+        Eclipse UI
+      </a>
+      <button class="e-ic e-liquido" id="sua-foto" data-e-dica="Usar uma foto sua" data-e-desfoque="6">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16l-5-5-8 8"/></svg>
+      </button>
+      <input type="file" id="arquivo" accept="image/*" hidden>
+    </div>
+
+    <h1 class="titulo">Vidro líquido</h1>
+    <p class="sub">Arraste a lente. O meio fica reto, só a borda entorta.</p>
+
+    <div class="e-lente" id="lente" aria-label="Lente: arraste ou use as setas"></div>
+    <p class="dica-mov" id="dica-mov">Pegue a lente</p>
+
+    <div class="baixo">
+      <nav class="e-abas-vidro" id="fotos" aria-label="Fotos">
+        <button class="e-on" data-foto="noite"><span class="mini" style="background:linear-gradient(#0B1330,#1E3A66)"></span>Noite</button>
+        <button data-foto="serra"><span class="mini" style="background:linear-gradient(#F6B26B,#6A5ACD 140%)"></span>Serra</button>
+        <button data-foto="cidade"><span class="mini" style="background:linear-gradient(#120E1F,#C2563F)"></span>Cidade</button>
+        <button data-foto="mar"><span class="mini" style="background:linear-gradient(#7FD1FF,#0E5E8C)"></span>Mar</button>
+      </nav>
+    </div>
+
+
+    <div class="solta" aria-hidden="true">Solte a foto</div>
+  </section>
+
+  <aside class="ajustes e-liquido" id="ajustes" data-e-desfoque="16" aria-labelledby="aj-t">
+      <h2 id="aj-t">Ajustar a lente</h2>
+      <div class="linha"><span>Tamanho <b id="v-tam">220</b></span><label class="e-desliza-vidro"><input type="range" id="r-tam" min="110" max="320" value="220" aria-label="Tamanho da lente"></label></div>
+      <div class="linha"><span>Borda <b id="v-borda">0,28</b></span><label class="e-desliza-vidro"><input type="range" id="r-borda" min="8" max="50" value="28" aria-label="Largura da borda que entorta"></label></div>
+      <div class="linha"><span>Força <b id="v-forca">1,1</b></span><label class="e-desliza-vidro"><input type="range" id="r-forca" min="0" max="25" value="11" aria-label="Força da refração"></label></div>
+      <div class="dupla"><span>Fosco no meio</span><label class="e-interruptor-vidro"><input type="checkbox" id="r-fosco" aria-label="Fosco no meio"><b></b><i></i></label></div>
+      <pre id="codigo"></pre>
+      <div class="acoes"><button class="e-bt e-destaque e-pq" id="copia">Copiar</button><button class="e-bt e-sec e-pq" id="volta-padrao">Voltar ao padrão</button></div>
+      <p class="nota" id="nota">A foto que você usar não sai do seu computador.</p>
+    </aside>
+</main>
+
+<script src="eclipse-ui.js"></script>
+<script>
+  const cena = document.getElementById('cena'), cv = document.getElementById('foto'), lente = document.getElementById('lente');
+  const sem = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- as fotos: pintadas no canvas, nada baixado ----
+  let semente = 7; const acaso = () => (semente = (semente * 16807) % 2147483647) / 2147483647;
+  const grad = (g, h, cores) => { const l = g.createLinearGradient(0, 0, 0, h); cores.forEach(([p, c]) => l.addColorStop(p, c)); return l; };
+  const brilho = (g, x, y, r, cor) => { const rg = g.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, cor); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fillRect(x - r, y - r, r * 2, r * 2); };
+  const serra = (g, w, h, base, alt, cor, passo) => { g.beginPath(); g.moveTo(0, h); let y = base; for (let x = 0; x <= w + passo; x += passo) { y = base - acaso() * alt; g.lineTo(x, y); } g.lineTo(w, h); g.closePath(); g.fillStyle = cor; g.fill(); };
+  const pintores = {
+    noite(g, w, h) {
+      g.fillStyle = grad(g, h, [[0, '#03050F'], [.55, '#0B1636'], [.62, '#1C335E'], [1, '#050A18']]); g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 420; i++) { const y = acaso() * h * .58; g.fillStyle = `rgba(255,255,255,${.2 + acaso() * .8})`; g.fillRect(acaso() * w, y, acaso() < .08 ? 2 : 1, acaso() < .08 ? 2 : 1); }
+      const lx = w * .5, ly = h * .3, r = Math.min(w, h) * .09;
+      brilho(g, lx, ly, r * 4.2, 'rgba(160,200,255,.28)'); brilho(g, lx, ly, r * 1.9, 'rgba(255,255,255,.55)');
+      g.fillStyle = '#F4F5F7'; g.beginPath(); g.arc(lx, ly, r, 0, 7); g.fill();
+      g.strokeStyle = '#2A2A2E'; g.lineWidth = r * .09; g.lineCap = 'round';
+      [[-.42, -.2], [.12, .3]].forEach(([a, b]) => { g.beginPath(); g.moveTo(lx + r * a, ly + r * .02); g.lineTo(lx + r * b, ly + r * .02); g.stroke(); });
+      g.fillStyle = '#3DDC97'; const sx = lx + r * .78, sy = ly - r * .78, s = r * .2; g.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, q = i % 2 ? s * .3 : s; g.lineTo(sx + Math.cos(a) * q, sy + Math.sin(a) * q); } g.fill();
+      const mar = h * .62; g.fillStyle = grad(g, h, [[0, '#0A1430'], [.62, '#0C1A3C'], [1, '#02040C']]); g.fillRect(0, mar, w, h - mar);
+      for (let i = 0; i < 70; i++) { const y = mar + 4 + i * (h - mar) / 70, larg = r * (1.6 - i / 70) * (.6 + acaso() * .8); g.fillStyle = `rgba(230,240,255,${.5 * (1 - i / 70)})`; g.fillRect(lx - larg / 2 + (acaso() - .5) * r * .5, y, larg, 1.5); }
+      serra(g, w, h, mar + 2, h * .05, '#060A18', w / 40);
+    },
+    serra(g, w, h) {
+      g.fillStyle = grad(g, h, [[0, '#2A2B5E'], [.35, '#D9718A'], [.55, '#F6B26B'], [1, '#F9DFAE']]); g.fillRect(0, 0, w, h);
+      brilho(g, w * .62, h * .5, Math.min(w, h) * .5, 'rgba(255,236,190,.85)');
+      g.fillStyle = '#FFF6E0'; g.beginPath(); g.arc(w * .62, h * .5, Math.min(w, h) * .06, 0, 7); g.fill();
+      [['#B9668A', .56, .16], ['#8E4F7D', .64, .14], ['#5E3A6E', .74, .12], ['#33264A', .84, .1], ['#1C1730', .93, .08]].forEach(([c, b, a], i) => { serra(g, w, h, h * b, h * a, c, w / (14 + i * 6)); g.fillStyle = `rgba(255,220,200,${.08})`; g.fillRect(0, h * b - h * .02, w, h * .03); });
+    },
+    cidade(g, w, h) {
+      g.fillStyle = grad(g, h, [[0, '#07060F'], [.5, '#1B1230'], [.78, '#5B2A3A'], [1, '#C2563F']]); g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 26; i++) brilho(g, acaso() * w, h * (.2 + acaso() * .5), 20 + acaso() * 60, `hsla(${[12, 35, 200, 160][i % 4]},90%,60%,.16)`);
+      let x = 0; while (x < w) { const larg = 40 + acaso() * 90, alt = h * (.2 + acaso() * .45), y = h - alt; g.fillStyle = `hsl(250,20%,${6 + acaso() * 6}%)`; g.fillRect(x, y, larg - 4, alt);
+        for (let jy = y + 10; jy < h - 10; jy += 14) for (let jx = x + 8; jx < x + larg - 12; jx += 12) if (acaso() < .38) { g.fillStyle = acaso() < .8 ? 'rgba(255,205,130,.85)' : 'rgba(150,210,255,.8)'; g.fillRect(jx, jy, 5, 7); }
+        x += larg; }
+    },
+    mar(g, w, h) {
+      g.fillStyle = grad(g, h, [[0, '#BFE8FF'], [.45, '#7FD1FF'], [.5, '#2B8FC4'], [1, '#08344F']]); g.fillRect(0, 0, w, h);
+      brilho(g, w * .3, h * .2, Math.min(w, h) * .35, 'rgba(255,255,255,.7)');
+      for (let i = 0; i < 10; i++) { g.fillStyle = 'rgba(255,255,255,.55)'; const cx = acaso() * w, cy = h * (.08 + acaso() * .25), s = 30 + acaso() * 60; for (let k = 0; k < 5; k++) { g.beginPath(); g.arc(cx + k * s * .5, cy + (k % 2) * s * .15, s * (.4 + acaso() * .3), 0, 7); g.fill(); } }
+      for (let y = h * .5, k = 0; y < h; k++, y += 4 + k * .5) { const t = (y - h * .5) / (h * .5); g.strokeStyle = `rgba(255,255,255,${.1 + .18 * (1 - t)})`; g.lineWidth = .8 + t * 1.6; g.beginPath(); const fase = acaso() * 6; for (let x = 0; x <= w; x += 8) g.lineTo(x, y + Math.sin(x * (.012 - t * .006) + fase) * (1 + t * 4)); g.stroke(); }
+    },
+  };
+  const nomes = { noite: 'noite com o eclipse sobre o mar', serra: 'serra ao amanhecer', cidade: 'cidade à noite', mar: 'mar de dia' };
+  let atual = 'noite', suaFoto = null;
+  function pinta() {
+    const dpr = Math.min(2, devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight; cv.width = w * dpr; cv.height = h * dpr;
+    const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (suaFoto) { const e = Math.max(w / suaFoto.width, h / suaFoto.height); g.drawImage(suaFoto, (w - suaFoto.width * e) / 2, (h - suaFoto.height * e) / 2, suaFoto.width * e, suaFoto.height * e); }
+    else { semente = 7; pintores[atual](g, w, h); }
+  }
+  function troca(qual, foto) {
+    const vai = () => { atual = qual || atual; suaFoto = foto || null; pinta(); cena.classList.remove('troca'); cv.setAttribute('aria-label', 'Foto: ' + (foto ? 'a sua' : nomes[atual])); };
+    if (sem) return vai(); cena.classList.add('troca'); setTimeout(vai, 320);
+  }
+  let tm; new ResizeObserver(() => { clearTimeout(tm); tm = setTimeout(pinta, 80); }).observe(cv);
+  document.getElementById('fotos').addEventListener('escolheu', () => troca(document.querySelector('#fotos .e-on').dataset.foto));
+
+  // ---- a sua foto: escolher ou soltar; lida aqui mesmo, não sai do computador ----
+  const arq = document.getElementById('arquivo');
+  const usa = f => { if (!f || !f.type.startsWith('image/')) { EclipseUI.toast('Isso não é uma foto.'); return; } const img = new Image(); img.onload = () => { troca(null, img); EclipseUI.toast('Sua foto entrou. Arraste a lente por cima.'); }; img.src = URL.createObjectURL(f); };
+  document.getElementById('sua-foto').addEventListener('click', () => arq.click());
+  arq.addEventListener('change', () => usa(arq.files[0]));
+  let fundo = 0;
+  cena.addEventListener('dragenter', e => { e.preventDefault(); fundo++; cena.classList.add('em-cima'); });
+  cena.addEventListener('dragleave', () => { if (--fundo <= 0) { fundo = 0; cena.classList.remove('em-cima'); } });
+  cena.addEventListener('dragover', e => e.preventDefault());
+  cena.addEventListener('drop', e => { e.preventDefault(); fundo = 0; cena.classList.remove('em-cima'); usa(e.dataTransfer.files[0]); });
+
+  // ---- os ajustes mudam a lente na hora e o código acompanha ----
+  const $ = id => document.getElementById(id);
+  const virgula = n => String(n).replace('.', ',');
+  function ajusta() {
+    const tam = +$('r-tam').value, borda = +$('r-borda').value / 100, forca = +$('r-forca').value / 10, desfoque = $('r-fosco').checked ? 8 : .15;
+    lente.style.setProperty('--tam', tam + 'px');
+    EclipseUI.liquido(lente, { borda, forca, desfoque });
+    $('v-tam').textContent = tam; $('v-borda').textContent = virgula(borda.toFixed(2)); $('v-forca').textContent = virgula(forca.toFixed(1));
+    $('codigo').textContent = `<div class="e-lente" style="width:${tam}px;height:${tam}px"></div>\n<script>\n  EclipseUI.liquido(lente, { borda: ${borda}, forca: ${forca}${desfoque > 1 ? ', desfoque: 8' : ''} });\n<\/script>`;
+  }
+  ['r-tam', 'r-borda', 'r-forca', 'r-fosco'].forEach(id => $(id).addEventListener('input', ajusta));
+  $('volta-padrao').addEventListener('click', () => { $('r-tam').value = innerWidth < 900 ? 150 : 220; $('r-borda').value = 28; $('r-forca').value = 11; $('r-fosco').checked = false; ['r-tam', 'r-borda', 'r-forca'].forEach(id => $(id).dispatchEvent(new Event('input'))); });
+  $('copia').addEventListener('click', async () => { const ok = await EclipseUI.copia($('codigo').textContent); EclipseUI.toast(ok ? 'Código copiado.' : 'Não deu para copiar. Selecione o código.'); });
+
+  // ---- a lente passeia sozinha até alguém pegar ----
+  const dica = $('dica-mov'); let passeia = !sem, t0 = performance.now();
+  const para = () => { passeia = false; dica.classList.add('some'); };
+  lente.addEventListener('pointerdown', para); lente.addEventListener('keydown', para);
+  (function anda(t) {
+    if (!passeia) return;
+    if (!document.hidden) {
+      const s = (t - t0) / 1000, W = cena.clientWidth - lente.offsetWidth, H = cena.clientHeight - lente.offsetHeight;
+      const x = W * (.5 + .36 * Math.sin(s * .32)), y = H * (.42 + .2 * Math.sin(s * .5 + 1));
+      lente.style.left = x + 'px'; lente.style.top = y + 'px';
+    }
+    requestAnimationFrame(anda);
+  })(t0);
+  if (sem) dica.textContent = 'Arraste a lente ou use as setas';
+
+  addEventListener('load', () => {
+    if (innerWidth < 900) { $('r-tam').value = 150; }
+    ajusta();
+    if (lente.classList.contains('e-liquido-simples')) $('nota').textContent = 'Neste navegador o vidro fica fosco. A refração de verdade aparece no Chrome e no Edge.';
+  });
+  pinta();
+</script>
+</body>
+</html>

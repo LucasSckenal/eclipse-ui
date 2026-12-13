@@ -28,16 +28,21 @@
   }
 
   /* a conversa no meio */
-  .principal { display: flex; flex-direction: column; min-width: 0; height: 100dvh; }
-  .barra { display: flex; align-items: center; gap: 8px; padding: 14px 24px; border-bottom: 1px solid var(--eui-fio); }
+  /* a conversa rola por baixo da barra e da caixa de escrever, que são de vidro */
+  .principal { position: relative; min-width: 0; height: 100dvh; }
+  .barra { position: absolute; z-index: 2; top: 12px; left: 16px; right: 16px; display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 18px; border-radius: 18px; }
   .barra h1 { flex: 1; min-width: 0; margin: 0; font: 600 15px var(--eui-fonte); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .rolagem { flex: 1; overflow-y: auto; }
-  .coluna { max-width: 720px; margin: 0 auto; padding: 40px 32px; }
+  .rolagem { height: 100%; overflow-y: auto; }
+  .coluna { max-width: 720px; min-height: 100%; margin: 0 auto; padding: 96px 32px 170px; }
   .e-conversa { gap: 22px; }
   .vazio-lugar { min-height: 100%; display: grid; place-items: center; }
   .e-vazio > b { font-size: 22px; }
 
-  .rodape { padding: 0 32px 20px; }
+  .rodape { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 0 32px 20px; pointer-events: none; }
+  .rodape > * { pointer-events: auto; }
+  .barra.e-liquido { background: color-mix(in srgb, var(--eui-fundo) 50%, transparent); }
+  .rodape { background: linear-gradient(transparent 52%, var(--eui-fundo) 78%); }
+  .e-escrever.e-liquido { box-shadow: inset 0 1px 0 rgba(255,255,255,.4), inset 0 0 0 .5px rgba(255,255,255,.2), 0 16px 40px -16px rgba(0,0,0,.6); }
   .rodape > * { max-width: 720px; margin-inline: auto; }
   .rodape .e-fraco { margin-top: 10px; text-align: center; font-size: 12px; }
 
@@ -46,8 +51,8 @@
     #conversas { display: flex; }
   }
   @media (max-width: 560px) {
-    .barra { padding: 10px 12px 10px 8px; }
-    .coluna { padding: 28px 20px; }
+    .barra { top: 8px; left: 8px; right: 8px; padding: 6px 8px 6px 6px; }
+    .coluna { padding: 80px 20px 160px; }
     .rodape { padding: 0 12px 12px; }
   }
   body{overflow-x:clip} /* a gaveta fora da tela não alarga a página */
@@ -73,7 +78,7 @@
   </aside>
 
   <main class="principal">
-    <header class="barra">
+    <header class="barra e-liquido" data-e-desfoque="18">
       <button class="e-ic so-celular" data-e-gaveta="conversas" data-e-dica="Conversas">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
       </button>
@@ -88,7 +93,7 @@
     </div>
 
     <div class="rodape">
-      <form class="e-escrever" id="escrever">
+      <form class="e-escrever e-liquido" id="escrever" data-e-desfoque="8">
         <textarea rows="1" placeholder="Pergunte à Ayla" aria-label="Mensagem"></textarea>
         <button aria-label="Mandar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
       </form>

@@ -102,7 +102,7 @@ As peças comuns têm vida própria, sem nada a mais para escrever:
 | Segurar para apagar | `<button class="e-segurar">`: evento `segurou` |
 | Sino e avisos | `<button class="e-ic e-sino">…<span class="e-conta">2</span></button>` + `.e-avisos-lista` (`EclipseUI.sino(b, lista)`) |
 | Integração | `<div class="e-integracao" style="--e-cor:#4285F4">…<i class="e-bom|e-atencao|e-ruim"></i></div>` |
-| Kanban | `.e-kanban > section > header + .e-cartoes > .e-tarefa` (arrastar, evento `moveu`) |
+| Kanban | `.e-kanban > section > header + .e-cartoes > .e-tarefa` (arrastar, evento `moveu`; pelo teclado, Espaço pega, as setas levam, Espaço solta e Esc desfaz) |
 | Gaveta | `<aside class="e-gaveta" id="g">` + `<button data-e-gaveta="g">` |
 | Seletor 2D | `<div class="e-seletor2d">`: evento `mudou` com `{x, y}` |
 | Ao vivo, fio, digitando, girando | `.e-ao-vivo` (`.e-calma`), `.e-fio`, `.e-digitando` (3 `<i>`), `.e-girando` |
@@ -176,16 +176,18 @@ Vidro que entorta o que está atrás na borda, como uma lente. No Chrome a refra
 
 | Peça | Como |
 | --- | --- |
-| Vidro em qualquer caixa | `<div class="e-liquido">` (ou `EclipseUI.liquido(el, { borda, forca })`) |
+| Vidro em qualquer caixa | `<div class="e-liquido">` (ou `EclipseUI.liquido(el, { borda, forca, desfoque })`). Sem JS: `data-e-borda`, `data-e-forca` e `data-e-desfoque` (em px; suba para 10 a 18 numa barra com texto passando por baixo) |
 | Fundo vivo | `<div class="e-aurora">`: manchas de cor que se mexem devagar, para o vidro ter o que entortar |
 | Lente | `<div class="e-lente">` dentro de algo com `position:relative`: arraste ou use as setas |
 | Abas de vidro | `<nav class="e-abas-vidro"><button class="e-on"><svg/>Início</button>…</nav>`: a gota desliza e estica |
 | Interruptor de vidro | `<label class="e-interruptor-vidro"><input type="checkbox"><b></b><i></i></label>` |
 | Deslizante de vidro | `<label class="e-desliza-vidro"><input type="range"></label>` |
 
+A página [vidro.html](vidro.html) mostra a lente sobre fotos (ou uma foto sua, que não sai do computador), com os ajustes ao vivo e o código para copiar.
+
 ## Modelos
 
-Páginas inteiras em `modelos/`: Painel do agente, Chat com IA, Projeto, Meu dia, Ajustes e Entrar. Copie uma (ou use Copiar a página na vitrine), ponha `eclipse-ui.css` e `eclipse-ui.js` na mesma pasta e troque `../eclipse-ui` por `eclipse-ui`.
+Páginas inteiras em `modelos/`: Painel do agente, Chat com IA, Projeto, Meu dia, Ajustes, Entrar, Produto, Preços e Perfil. Copie uma (ou use Copiar a página na vitrine), ponha `eclipse-ui.css` e `eclipse-ui.js` na mesma pasta e troque `../eclipse-ui` por `eclipse-ui`.
 
 ## Para montar o seu app
 

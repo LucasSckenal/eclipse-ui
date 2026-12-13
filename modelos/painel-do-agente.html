@@ -12,10 +12,16 @@
   body { margin: 0; font: 14px/1.5 var(--eui-fonte); }
   * { box-sizing: border-box; }
 
-  .pagina { max-width: 1100px; margin: 0 auto; padding: 32px 40px 64px; }
+  .pagina { position: relative; max-width: 1100px; margin: 0 auto; padding: 24px 40px 64px; }
+
+  /* a luz do topo: a aurora da lib, que some no fundo */
+  .ceu { position: absolute; inset: 0 0 auto; height: 380px; -webkit-mask-image: linear-gradient(#000 30%, transparent); mask-image: linear-gradient(#000 30%, transparent); opacity: .75; pointer-events: none; }
+  [data-eui="claro"] .ceu { opacity: .55; }
+  .topo.e-liquido { background: color-mix(in srgb, var(--eui-fundo) 50%, transparent); }
 
   /* cabeçalho: a lua, o nome, o selo e o tema */
-  .topo { display: flex; align-items: center; gap: 14px; margin-bottom: 36px; }
+  /* o cabeçalho é de vidro e fica preso no alto: os cartões passam por baixo dele */
+  .topo { position: sticky; top: 12px; z-index: 5; display: flex; align-items: center; gap: 14px; margin: 0 -16px 36px; padding: 12px 16px; border-radius: 22px; }
   .topo .nome { display: grid; gap: 2px; min-width: 0; }
   .topo .nome .e-titulo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .topo .nome .e-fraco { margin: 0; }
@@ -48,8 +54,9 @@
     .grade { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 560px) {
-    .pagina { padding: 20px 20px 48px; }
-    .topo { margin-bottom: 24px; }
+    .pagina { padding: 12px 12px 48px; }
+    .topo { top: 8px; margin: 0 0 20px; padding: 10px 12px; }
+    .grade { padding: 0 8px; }
     .topo .e-titulo { font-size: 19px; }
     .e-cartao { padding: 20px; }
     .e-atividade { --e-rot: 64px; }
@@ -58,9 +65,10 @@
 </style>
 </head>
 <body>
+<div class="ceu e-aurora" aria-hidden="true"></div>
 <div class="pagina">
 
-  <header class="topo">
+  <header class="topo e-liquido" data-e-desfoque="18">
     <eui-lua tamanho="40"></eui-lua>
     <div class="nome">
       <h1 class="e-titulo">Lince <span class="e-selo e-destaque" id="selo"><span class="e-ponto e-vivo"></span><span id="selo-tx">Ao vivo</span></span></h1>

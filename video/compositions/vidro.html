@@ -1,0 +1,90 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #v-palco { position: absolute; inset: 0; overflow: hidden; background: #0E0E10; }
+    /* a aurora da lib (e-aurora), com as manchas em elementos para a linha do tempo mover */
+    #v-aurora { position: absolute; inset: -20%; }
+    .v-mancha { position: absolute; border-radius: 50%; filter: blur(70px); }
+    #v-m1 { left: 18%; top: 18%; width: 46%; height: 52%; background: radial-gradient(closest-side, rgba(61,220,151,.62), transparent); }
+    #v-m2 { left: 52%; top: 40%; width: 40%; height: 46%; background: radial-gradient(closest-side, rgba(100,168,255,.6), transparent); }
+    #v-m3 { left: 38%; top: 4%; width: 32%; height: 36%; background: radial-gradient(closest-side, rgba(255,159,10,.42), transparent); }
+    #v-m4 { left: 62%; top: 10%; width: 30%; height: 38%; background: radial-gradient(closest-side, rgba(255,107,138,.34), transparent); }
+    #v-m5 { left: 14%; top: 52%; width: 36%; height: 40%; background: radial-gradient(closest-side, rgba(61,220,151,.36), transparent); }
+    #v-veu { position: absolute; inset: 0; background: radial-gradient(80% 70% at 50% 45%, transparent, rgba(14,14,16,.55)); }
+    /* o título, que sobe palavra por palavra por trás da máscara (data-e-revela="palavras") */
+    #v-titulo { position: absolute; left: 0; right: 0; top: 300px; margin: 0; text-align: center; font: 600 210px/1 "Inter", sans-serif; letter-spacing: -0.045em; color: #F5F5F7; white-space: nowrap; }
+    #v-titulo .e-palavra { padding: 0 .04em .12em; margin: 0 .02em -.12em; }
+    #v-titulo .e-palavra > span { display: inline-block; }
+    /* a lente: miolo reto, só a borda entorta, brilho na borda */
+    #v-lente { position: absolute; left: 0; top: 0; width: 340px; height: 340px; border-radius: 50%; z-index: 3; backdrop-filter: url(#v-f-lente) blur(0.5px) saturate(1.15) brightness(1.1); box-shadow: inset 0 2px 1px rgba(255,255,255,.55), inset 0 -2px 2px rgba(255,255,255,.18), inset 0 0 0 1.5px rgba(255,255,255,.28), inset 0 0 26px rgba(255,255,255,.10), 0 24px 50px -18px rgba(0,0,0,.6); }
+    #v-rotulo { position: absolute; left: 0; right: 0; top: 590px; margin: 0; text-align: center; font: 400 34px "Inter", sans-serif; color: #D6D6DA; }
+    /* abas de vidro da lib, em tamanho de vídeo */
+    #v-abas-c { position: absolute; left: 960px; top: 760px; width: 0; height: 0; }
+    #v-abas { position: absolute; left: 0; top: 0; translate: -50% 0; padding: 10px; gap: 4px; }
+    #v-abas > button { min-width: 168px; height: 118px; padding: 0 20px; gap: 6px; font: 600 28px "Inter", sans-serif; }
+    #v-abas > button svg { width: 44px; height: 44px; }
+    #v-gota { position: absolute; left: 10px; top: 10px; width: 168px; height: 118px; border-radius: 999px; z-index: 2; backdrop-filter: url(#v-f-gota) blur(0.4px) saturate(1.3) brightness(1.12); }
+  </style>
+  <div id="root" data-composition-id="vidro" data-width="1920" data-height="1080">
+    <div id="v-palco" class="clip" data-start="0" data-duration="3.4" data-track-index="2" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="v-aurora"><i class="v-mancha" id="v-m1"></i><i class="v-mancha" id="v-m2"></i><i class="v-mancha" id="v-m3"></i><i class="v-mancha" id="v-m4"></i><i class="v-mancha" id="v-m5"></i></div>
+      <div id="v-veu"></div>
+      <h2 id="v-titulo" data-e-revela="palavras"><span class="e-palavra"><span id="v-p1">Vidro</span></span> <span class="e-palavra"><span id="v-p2">líquido</span></span></h2>
+      <p id="v-rotulo">A borda entorta o que passa por trás.</p>
+      <div id="v-lente" class="e-liquido"></div>
+      <div id="v-abas-c"><nav id="v-abas" class="e-abas-vidro" aria-label="Navegação"><button id="v-a0" class="e-on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg>Início</button><button id="v-a1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg>Buscar</button><button id="v-a2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Criar</button><button id="v-a3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Você</button><i id="v-gota" class="e-liquido"></i></nav></div>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <filter id="v-f-lente" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="0" y="0" width="340" height="340"><feImage id="v-mapa-lente" result="m" preserveAspectRatio="none" x="0" y="0" width="340" height="340"/><feDisplacementMap in="SourceGraphic" in2="m" scale="92" xChannelSelector="R" yChannelSelector="G"/></filter>
+        <filter id="v-f-gota" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="0" y="0" width="168" height="118"><feImage id="v-mapa-gota" result="m" preserveAspectRatio="none" x="0" y="0" width="168" height="118"/><feDisplacementMap in="SourceGraphic" in2="m" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter>
+      </svg>
+    </div>
+  </div>
+  <script>
+    (() => {
+      // o mapa da lente, a mesma conta do EclipseUI.liquido: reto no miolo, curva de arco só na borda
+      const mapa = (w, h, raio, borda) => {
+        const c = document.createElement("canvas"); c.width = w; c.height = h;
+        const g = c.getContext("2d"), img = g.createImageData(w, h), d = img.data;
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+          const px = x + .5 - w / 2, py = y + .5 - h / 2, qx = Math.abs(px) - (w / 2 - raio), qy = Math.abs(py) - (h / 2 - raio);
+          let nx, ny, dist;
+          if (qx > 0 && qy > 0) { const l = Math.hypot(qx, qy) || 1; nx = qx / l * Math.sign(px); ny = qy / l * Math.sign(py); dist = raio - l; }
+          else if (qx > qy) { nx = Math.sign(px); ny = 0; dist = -qx + raio; } else { nx = 0; ny = Math.sign(py); dist = -qy + raio; }
+          const t = Math.max(0, Math.min(1, dist / borda)), u = 1 - t, m = t >= 1 ? 0 : 1 - Math.sqrt(Math.max(0, 1 - u * u));
+          const i = (y * w + x) * 4; d[i] = 128 - nx * m * 127; d[i + 1] = 128 - ny * m * 127; d[i + 2] = 128; d[i + 3] = 255;
+        }
+        g.putImageData(img, 0, 0); return c.toDataURL();
+      };
+      document.getElementById("v-mapa-lente").setAttribute("href", mapa(340, 340, 170, 340 * 0.16));
+      document.getElementById("v-mapa-gota").setAttribute("href", mapa(168, 118, 59, 118 * 0.3));
+
+      const tl = gsap.timeline({ paused: true });
+      // a aurora acende e anda devagar o tempo todo
+      tl.fromTo("#v-aurora", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.7, ease: "expo.out" }, 0);
+      tl.fromTo("#v-m1", { x: 0, y: 0 }, { x: 120, y: -60, duration: 3.4, ease: "sine.inOut" }, 0);
+      tl.fromTo("#v-m2", { x: 0, y: 0 }, { x: -140, y: 50, duration: 3.4, ease: "sine.inOut" }, 0);
+      tl.fromTo("#v-m3", { x: 0, y: 0, scale: 1 }, { x: 90, y: 70, scale: 1.15, duration: 3.4, ease: "sine.inOut" }, 0);
+      tl.fromTo("#v-m4", { x: 0, y: 0 }, { x: -80, y: 60, duration: 3.4, ease: "sine.inOut" }, 0);
+      tl.fromTo("#v-m5", { x: 0, y: 0 }, { x: 110, y: -40, duration: 3.4, ease: "sine.inOut" }, 0);
+      // revelar: cada palavra sobe por trás da máscara
+      tl.fromTo(["#v-p1", "#v-p2"], { yPercent: 108, rotation: 5, opacity: 0 }, { yPercent: 0, rotation: 0, opacity: 1, duration: 0.8, ease: "expo.out", stagger: 0.12 }, 0.12);
+      tl.fromTo("#v-rotulo", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.5);
+      // a lente entra pela esquerda e passa por cima do título
+      tl.fromTo("#v-lente", { x: 120, y: 235, scale: 0.6, opacity: 0 }, { x: 330, y: 235, scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.3)" }, 0.55);
+      tl.to("#v-lente", { x: 1300, duration: 1.35, ease: "power2.inOut" }, 1.0);
+      tl.to("#v-lente", { y: 205, duration: 0.7, ease: "sine.inOut", yoyo: true, repeat: 1 }, 1.0);
+      tl.to("#v-lente", { x: 1560, scale: 0.7, opacity: 0, duration: 0.35, ease: "power3.in" }, 2.35);
+      // as abas de vidro sobem; a gota estica até Criar e volta ao tamanho
+      tl.fromTo("#v-abas", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 1.75);
+      const passo = 172;
+      tl.to("#v-gota", { x: passo * 2, duration: 0.62, ease: "back.out(1.25)" }, 2.3);
+      tl.to("#v-gota", { scaleX: 1.42, scaleY: 0.86, duration: 0.24, ease: "power2.out" }, 2.3);
+      tl.to("#v-gota", { scaleX: 1, scaleY: 1, duration: 0.42, ease: "back.out(2)" }, 2.54);
+      tl.set("#v-a0", { className: "" }, 2.5);
+      tl.set("#v-a2", { className: "e-on" }, 2.5);
+      // sai como as outras cenas
+      tl.to("#v-palco", { opacity: 0, filter: "blur(10px)", duration: 0.22, ease: "power3.in" }, 3.18);
+      window.__timelines["vidro"] = tl;
+    })();
+  </script>
+</template>

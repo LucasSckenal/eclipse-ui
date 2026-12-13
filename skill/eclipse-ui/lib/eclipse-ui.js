@@ -407,7 +407,7 @@
   // ---- kanban: arrastar os cartões entre as colunas (evento "moveu" na coluna que recebe) ----
   EclipseUI.kanban = el => {
     let pega = null;
-    const liga = t => { if (t._eLigada) return; t._eLigada = true; t.draggable = true; t.addEventListener('dragstart', () => { pega = t; t.classList.add('e-arrastando'); }); t.addEventListener('dragend', () => { t.classList.remove('e-arrastando'); el.querySelectorAll('section').forEach(s => s.classList.remove('e-alvo')); }); };
+    const liga = t => { if (t._eLigada) return; t._eLigada = true; t.draggable = true; t.tabIndex = 0; t.setAttribute('aria-roledescription', 'cartão que se move'); t.setAttribute('aria-pressed', 'false'); t.addEventListener('dragstart', () => { pega = t; t.classList.add('e-arrastando'); }); t.addEventListener('dragend', () => { t.classList.remove('e-arrastando'); el.querySelectorAll('section').forEach(s => s.classList.remove('e-alvo')); }); };
     el.querySelectorAll('.e-tarefa').forEach(liga);
     if (el._eKanban) return el._eKanban;
     el.querySelectorAll(':scope > section').forEach(sec => {
@@ -417,6 +417,44 @@
     });
     const conta = () => el.querySelectorAll(':scope > section').forEach(s => { const n = s.querySelector('header span'); if (n) n.textContent = s.querySelectorAll('.e-tarefa').length; });
     conta();
+    // pelo teclado: Espaço ou Enter pega o cartão, as setas levam (lado = coluna, cima e baixo = lugar), Espaço solta, Esc desfaz
+    const fala = document.createElement('span'); fala.setAttribute('aria-live', 'assertive'); fala.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
+    el.appendChild(fala);
+    const cols = () => [...el.querySelectorAll(':scope > section')], nomeCol = s => (s.querySelector('header')?.firstChild?.textContent || '').trim();
+    const nomeT = t => (t.firstChild?.textContent || t.textContent).trim();
+    const onde = t => { const s = t.closest('section'), ts = [...s.querySelectorAll('.e-tarefa')]; return `${nomeCol(s)}, ${ts.indexOf(t) + 1} de ${ts.length}`; };
+    let teclado = null, movendo = false; // { t, pai, depois }
+    const solta = (cancela) => {
+      const { t, pai, depois } = teclado; teclado = null; t.classList.remove('e-pega-tec'); t.setAttribute('aria-pressed', 'false');
+      if (cancela) { pai.insertBefore(t, depois && depois.parentNode === pai ? depois : null); t.focus(); fala.textContent = `${nomeT(t)} voltou para ${onde(t)}.`; conta(); return; }
+      conta(); fala.textContent = `${nomeT(t)} ficou em ${onde(t)}.`;
+      if (t.closest('.e-cartoes') !== pai) t.closest('section').dispatchEvent(new CustomEvent('moveu', { detail: t }));
+    };
+    el.addEventListener('keydown', e => {
+      const t = e.target.closest?.('.e-tarefa'); if (!t || !el.contains(t)) return;
+      const cs = cols(), ci = cs.indexOf(t.closest('section')), irmas = [...t.parentElement.querySelectorAll('.e-tarefa')], i = irmas.indexOf(t);
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        if (teclado) return solta(false);
+        teclado = { t, pai: t.parentElement, depois: t.nextSibling }; t.classList.add('e-pega-tec'); t.setAttribute('aria-pressed', 'true');
+        fala.textContent = `Pegou ${nomeT(t)}. As setas levam, Espaço solta, Esc desfaz.`; return;
+      }
+      if (e.key === 'Escape' && teclado) { e.preventDefault(); return solta(true); }
+      const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return;
+      e.preventDefault();
+      if (teclado) {
+        movendo = true;
+        if (d[0]) { const alvo = cs[ci + d[0]]; if (!alvo) { movendo = false; return; } const lista = alvo.querySelector('.e-cartoes'), ts = [...lista.querySelectorAll('.e-tarefa')]; lista.insertBefore(t, ts[Math.min(i, ts.length)] || null); }
+        else { const j = i + d[1]; if (j < 0 || j >= irmas.length) { movendo = false; return; } t.parentElement.insertBefore(t, d[1] < 0 ? irmas[j] : irmas[j].nextSibling); }
+        t.focus(); movendo = false; conta(); fala.textContent = onde(t);
+      } else {
+        let alvo = null;
+        if (d[1]) alvo = irmas[i + d[1]];
+        else for (let k = ci + d[0]; k >= 0 && k < cs.length && !alvo; k += d[0]) { const ts = [...cs[k].querySelectorAll('.e-tarefa')]; alvo = ts[Math.min(i, ts.length - 1)]; }
+        if (alvo) alvo.focus();
+      }
+    });
+    el.addEventListener('focusout', e => { if (teclado && !movendo && e.target === teclado.t && !el.contains(e.relatedTarget)) solta(false); });
     return (el._eKanban = { liga: t => { liga(t); conta(); }, conta });
   };
   // ---- gaveta: abre do lado direito; Esc e clique fora fecham ----
@@ -976,7 +1014,8 @@
     }
     g.putImageData(img, 0, 0); return c.toDataURL();
   };
-  EclipseUI.liquido = (el, { borda = .22, forca = 1, desfoque = .6 } = {}) => {
+  EclipseUI.liquido = (el, o = {}) => {
+    const { borda = .22, forca = 1, desfoque = .6 } = el._eLiq = { ...el._eLiq, ...o };
     el.classList.add('e-liquido');
     if (!lenteReal) { el.classList.add('e-liquido-simples'); return el; }
     if (!el._eLente) {
@@ -984,12 +1023,12 @@
       f.id = id; f.setAttribute('color-interpolation-filters', 'sRGB'); f.setAttribute('filterUnits', 'userSpaceOnUse'); f.setAttribute('primitiveUnits', 'userSpaceOnUse');
       f.innerHTML = '<feImage result="m" preserveAspectRatio="none"/><feDisplacementMap in="SourceGraphic" in2="m" xChannelSelector="R" yChannelSelector="G"/>';
       svgLentes().appendChild(f); el._eLente = f;
-      let tm; new ResizeObserver(() => { clearTimeout(tm); tm = setTimeout(() => EclipseUI.liquido(el, { borda, forca, desfoque }), 60); }).observe(el);
+      let tm; new ResizeObserver(() => { clearTimeout(tm); tm = setTimeout(() => EclipseUI.liquido(el), 60); }).observe(el);
     }
     const w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight); if (!w || !h) return el;
     const raio = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, w / 2, h / 2), b = Math.max(4, Math.min(w, h) * borda);
     const f = el._eLente, im = f.firstElementChild, dm = im.nextElementSibling;
-    if (el._eTam !== w + 'x' + h) { el._eTam = w + 'x' + h; im.setAttribute('href', mapaLente(w, h, raio, b)); }
+    if (el._eTam !== w + 'x' + h + 'x' + b) { el._eTam = w + 'x' + h + 'x' + b; im.setAttribute('href', mapaLente(w, h, raio, b)); }
     ['x', 'y'].forEach(k => { f.setAttribute(k, 0); im.setAttribute(k, 0); }); f.setAttribute('width', w); f.setAttribute('height', h); im.setAttribute('width', w); im.setAttribute('height', h);
     dm.setAttribute('scale', (b * 1.6 * forca).toFixed(1));
     el.style.setProperty('--e-lente', `url(#${f.id}) blur(${desfoque}px)`);
@@ -1009,7 +1048,7 @@
     };
     bts.forEach(b => b.addEventListener('click', () => { vai(b); el.dispatchEvent(new CustomEvent('escolheu', { detail: b.textContent.trim() || b.getAttribute('aria-label') })); }));
     el.addEventListener('keydown', e => { const i = bts.indexOf(document.activeElement); const k = { ArrowRight: i + 1, ArrowLeft: i - 1 }[e.key]; if (i < 0 || k === undefined) return; e.preventDefault(); const b = bts[(k + bts.length) % bts.length]; b.focus(); b.click(); });
-    requestAnimationFrame(() => { vai(bts.find(b => b.classList.contains('e-on')) || bts[0], false); EclipseUI.liquido(p, { borda: .45, forca: .7 }); });
+    requestAnimationFrame(() => { vai(bts.find(b => b.classList.contains('e-on')) || bts[0], false); EclipseUI.liquido(p, { borda: .3, forca: .4, desfoque: .3 }); });
     new ResizeObserver(() => vai(bts.find(b => b.classList.contains('e-on')) || bts[0], false)).observe(el);
   };
   // lente que se arrasta: passa por cima de qualquer coisa e aumenta o que está embaixo
@@ -1117,7 +1156,9 @@
     document.querySelectorAll('.e-indice').forEach(EclipseUI.indice);
     document.querySelectorAll('[data-e-tema]').forEach(b => b.addEventListener('click', e => EclipseUI.tema(e)));
     if (document.querySelector('[data-e-revela],[data-e-rola]')) EclipseUI.revela();
-    document.querySelectorAll('.e-liquido:not(.e-gota-vidro)').forEach(el => EclipseUI.liquido(el));
+    // data-e-desfoque, data-e-borda e data-e-forca ajustam o vidro sem JS (desfoque em px: suba em barras com texto por baixo)
+    const num = v => v == null || v === '' ? undefined : +v;
+    document.querySelectorAll('.e-liquido:not(.e-gota-vidro)').forEach(el => EclipseUI.liquido(el, Object.fromEntries(Object.entries({ borda: num(el.dataset.eBorda), forca: num(el.dataset.eForca), desfoque: num(el.dataset.eDesfoque) }).filter(([, v]) => v !== undefined))));
     document.querySelectorAll('.e-abas-vidro').forEach(EclipseUI.abasVidro);
     document.querySelectorAll('.e-lente').forEach(EclipseUI.lente);
     document.querySelectorAll('.e-desliza-vidro').forEach(EclipseUI.deslizanteVidro);

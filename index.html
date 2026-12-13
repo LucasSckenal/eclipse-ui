@@ -141,6 +141,7 @@ a{color:inherit}
 .vit-capa p{margin:0;color:var(--eui-tinta-2);font-size:16px;max-width:26ch}
 .vit-capa .mono-capa{font:500 11px var(--eui-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--vit-c);margin-top:8px}
 .vit-capa:not(.vit-on){cursor:pointer}
+.vit-capa-link{align-self:flex-start;margin-top:6px}
 .vit-fim{align-items:flex-start;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--eui-destaque) 20%,transparent),transparent 62%),var(--eui-janela)}
 .vit-fim-acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 /* o cartão virado */
@@ -893,7 +894,7 @@ body{overflow-x:clip}
 <section class="modelos" id="modelos">
   <header><h2 class="e-titulo" data-e-revela="palavras">Modelos</h2><p class="e-fraco" data-e-revela="sobe" style="--e-atraso:.2s">Páginas inteiras, prontas. Copie, ponha os dois arquivos ao lado e use.</p></header>
   <div class="mod-barra" data-e-revela="sobe" style="--e-atraso:.3s">
-    <div class="e-abas" id="mod-abas" aria-label="Escolha um modelo"><button class="e-on" data-mod="painel-do-agente">Painel do agente</button><button data-mod="chat">Chat com IA</button><button data-mod="projeto">Projeto</button><button data-mod="meu-dia">Meu dia</button><button data-mod="ajustes">Ajustes</button><button data-mod="entrar">Entrar</button></div>
+    <div class="e-abas" id="mod-abas" aria-label="Escolha um modelo"><button class="e-on" data-mod="painel-do-agente">Painel do agente</button><button data-mod="chat">Chat com IA</button><button data-mod="projeto">Projeto</button><button data-mod="meu-dia">Meu dia</button><button data-mod="ajustes">Ajustes</button><button data-mod="entrar">Entrar</button><button data-mod="produto">Produto</button><button data-mod="precos">Preços</button><button data-mod="perfil">Perfil</button></div>
     <div class="e-seletor" id="mod-tela" aria-label="Tamanho da tela"><button class="e-on" data-w="">Computador</button><button data-w="390">Celular</button></div>
   </div>
   <div class="mod-quadro e-janela" id="mod-quadro" data-e-revela="cortina" style="--e-atraso:.35s">
@@ -967,7 +968,7 @@ const vit = (() => {
     'do-eclipse': { cor: '#C9C9CE', fundo: '#2A2A2E,#0E0E10', frase: 'Para conversar com quem trabalha por você.', ic: '<circle cx="12" cy="12" r="6.5" fill="currentColor" stroke="none"/>' },
     'da-ilha-viva': { cor: '#FF9F0A', fundo: '#64A8FF,#2F6FD6', frase: 'Dock, portal, camadas: o que faz parecer vivo.', ic: '<path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="3.2"/>' },
     'o-agente': { cor: '#FF6B8A', fundo: '#3DDC97,#1FA572', frase: 'Ver, deixar e acompanhar um agente.', ic: '<path d="M5 7h3M5 12h3M5 17h3"/><circle cx="12" cy="7" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="17" r="1.3"/><path d="M15 7h4M15 12h4M15 17h3"/>' },
-    'vidro-liquido': { cor: '#7FD1FF', fundo: '#BFE8FF,#4AA8E0', frase: 'Lentes de verdade: o que está atrás entorta na borda.', ic: '<path d="M12 3.5c3 4 6 7.2 6 10.5a6 6 0 01-12 0c0-3.3 3-6.5 6-10.5z"/>' },
+    'vidro-liquido': { cor: '#7FD1FF', fundo: '#BFE8FF,#4AA8E0', frase: 'Lentes de verdade: o que está atrás entorta na borda.', link: ['vidro.html', 'A lente sobre fotos'], ic: '<path d="M12 3.5c3 4 6 7.2 6 10.5a6 6 0 01-12 0c0-3.3 3-6.5 6-10.5z"/>' },
     'dos-apps': { cor: '#F5C451', fundo: '#F5C451,#D89A1E', frase: 'Abas, mês, carrossel, calculadora e mais.', ic: '<path d="M7 4h8l3 3v13H7z"/><path d="M10 11h5M10 15h3"/>' }
   };
   const secoes = mains.map(m => ({ id: m.id, nome: m.querySelector('h2').textContent.trim(), pecas: [...m.querySelectorAll('.peca')], ...(info[m.id] || {}) }));
@@ -995,7 +996,7 @@ const vit = (() => {
   secoes.forEach((s, si) => {
     // a capa da seção: a lua numa fase, o nome e uma frase
     const capa = document.createElement('article'); capa.className = 'vit-capa'; capa.dataset.secao = si; capa.dataset.grupo = s.nome; capa.dataset.nome = s.nome; capa.style.setProperty('--vit-c', s.cor);
-    capa.innerHTML = `<eui-lua tamanho="96" sombra="${(si / (secoes.length - 1)).toFixed(2)}"></eui-lua><span class="mono-capa">${String(si + 1).padStart(2, '0')} · ${s.pecas.length} peças</span><h2>${s.nome}</h2><p>${s.frase || ''}</p>`;
+    capa.innerHTML = `<eui-lua tamanho="96" sombra="${(si / (secoes.length - 1)).toFixed(2)}"></eui-lua><span class="mono-capa">${String(si + 1).padStart(2, '0')} · ${s.pecas.length} peças</span><h2>${s.nome}</h2><p>${s.frase || ''}</p>${s.link ? `<a class="e-bt e-sec e-pq vit-capa-link" href="${s.link[0]}">${s.link[1]}</a>` : ''}`;
     s.inicio = quadros.length; fita.appendChild(capa); quadros.push(capa);
     s.pecas.forEach(pc => {
       const r = pc.querySelector('.pe .e-rotulo'), nome = r ? r.textContent.split(' · ')[0].trim() : 'Peça';
@@ -1526,6 +1527,9 @@ EclipseUI.revela();
     'meu-dia': 'O dia de alguém: a hora, o mês, as tarefas, a nota da Ayla e o timer de foco.',
     'ajustes': 'Configurações de um app: seções, interruptores, tema de verdade e a área de perigo.',
     'entrar': 'Entrar e criar conta, com a lua olhando e os campos que sobem.',
+    'produto': 'A página de um produto: o app vivo num cartão de vidro sobre a aurora e a lua que enche ao rolar.',
+    'precos': 'Planos e preços: mensal ou anual nas abas de vidro, os números que rolam, a tabela e as perguntas.',
+    'perfil': 'O perfil de alguém: o cartão de vidro sobre a aurora, Seguir, abas, nível e as horas da semana.',
   };
   const frame = $('#mod-frame'), palco = frame.parentElement; let atual = 'painel-do-agente', visto = false;
   const url = m => `modelos/${m}.html`;

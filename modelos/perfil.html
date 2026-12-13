@@ -1,0 +1,298 @@
+<!doctype html>
+<!-- Eclipse UI · modelo "Perfil". Ponha eclipse-ui.css e eclipse-ui.js na mesma pasta. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iara Lins · Perfil</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../eclipse-ui.css">
+<style>
+  /* Só layout. Toda cor vem dos tokens da lib, então o tema claro funciona sozinho. */
+  html { background: var(--eui-fundo); color: var(--eui-tinta); }
+  body { margin: 0; font: 14px/1.5 var(--eui-fonte); }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  .pagina { max-width: 1120px; margin: 0 auto; padding: 32px 40px 96px; }
+
+  /* a capa: a aurora atrás e o cartão de vidro por cima */
+  .capa { min-height: 420px; padding: 20px 20px 24px; border-radius: var(--eui-canto-janela); display: flex; flex-direction: column; justify-content: space-between; gap: 64px; }
+  .capa .barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px; }
+  .capa .barra > div { display: flex; gap: 4px; }
+  .capa .e-ic { color: var(--eui-tinta); }
+  .pessoa { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 24px; max-width: 760px; padding: 22px 24px; border-radius: calc(26px * var(--eui-arredonda)); }
+  .pessoa .e-avatar { width: 84px; height: 84px; font: 600 26px var(--eui-fonte-titulo); letter-spacing: -.01em; background: color-mix(in srgb, var(--eui-destaque) 30%, var(--eui-elevado)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--eui-janela) 70%, transparent); }
+  .pessoa .e-avatar[data-estado]::after { width: 16px; height: 16px; right: 2px; bottom: 2px; box-shadow: 0 0 0 3px var(--eui-janela); }
+  .pessoa h1 { margin: 0; font: 600 30px/1.15 var(--eui-fonte-titulo); letter-spacing: -.02em; }
+  .pessoa p { margin: 6px 0 0; color: var(--eui-tinta-2); font-size: 14.5px; }
+  .pessoa .acoes { display: flex; gap: 10px; }
+  .pessoa .acoes .e-bt { min-width: 112px; }
+
+  /* os números */
+  .numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 40px 0 56px; }
+  .numeros > div { display: grid; gap: 8px; padding: 4px 28px; border-left: 1px solid var(--eui-fio); }
+  .numeros > div:first-child { padding-left: 4px; border-left: 0; }
+  .numeros eui-digitos { --t: 44px; }
+  .numeros small { color: var(--eui-tinta-3); font-size: 13px; }
+
+  /* o corpo: as abas à esquerda, nível e uso à direita */
+  .corpo { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .painel { padding-top: 28px; }
+  .lado { display: grid; gap: 24px; }
+  .cartao { padding: 24px; min-width: 0; }
+  .cartao > header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  .cartao > header h2 { margin: 0; font: 600 16px var(--eui-fonte-titulo); }
+  .cartao .e-conquistas { margin-top: 16px; }
+
+  /* projetos: a grade de cartões, cada um com uma capa feita só de tokens */
+  .projetos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .projeto { display: grid; padding: 0; overflow: hidden; color: inherit; text-decoration: none; transition: transform var(--eui-tempo-troca) var(--eui-mola), box-shadow var(--eui-tempo-troca); }
+  .projeto:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px var(--eui-elevado-toque), 0 18px 40px -24px rgba(0,0,0,.5); }
+  .projeto:focus-visible { outline: 2px solid var(--eui-tinta); outline-offset: 3px; }
+  .projeto .arte { position: relative; aspect-ratio: 16 / 10; display: grid; place-items: center; color: color-mix(in srgb, var(--eui-tinta) 55%, transparent); background:
+      radial-gradient(70% 90% at var(--x, 30%) 20%, color-mix(in srgb, var(--eui-destaque) var(--forca, 26%), transparent), transparent 70%),
+      var(--eui-elevado); }
+  .projeto .arte svg { width: 46%; height: auto; transition: transform .8s var(--eui-curva); }
+  .projeto:hover .arte svg { transform: scale(1.06) rotate(-2deg); }
+  .projeto .texto { display: grid; gap: 2px; padding: 16px 18px 18px; }
+  .projeto b { font: 600 15px var(--eui-fonte-titulo); }
+  .projeto .texto > span { display: flex; justify-content: space-between; gap: 12px; color: var(--eui-tinta-3); font-size: 12.5px; }
+
+  /* sobre */
+  .sobre { display: grid; gap: 28px; max-width: 560px; }
+  .sobre p { margin: 0; font-size: 16px; line-height: 1.65; color: var(--eui-tinta-2); }
+  .sobre .e-linha { padding: 0 2px; gap: 14px; }
+  .sobre .e-linha svg { color: var(--eui-tinta-3); }
+
+  .menu-perfil { min-width: 200px; }
+  .revisa { --e-cor: color-mix(in srgb, var(--eui-destaque) 30%, var(--eui-elevado-toque)); }
+
+  @media (max-width: 960px) {
+    .corpo { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .lado { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 720px) {
+    .pagina { padding: 16px 16px 72px; }
+    .capa { min-height: 0; padding: 14px 12px 12px; gap: 72px; }
+    .pessoa { grid-template-columns: auto minmax(0, 1fr); gap: 16px; padding: 18px; }
+    .pessoa .e-avatar { width: 64px; height: 64px; font-size: 21px; }
+    .pessoa h1 { font-size: 24px; }
+    .pessoa p { font-size: 13.5px; }
+    .pessoa .acoes { grid-column: 1 / -1; }
+    .pessoa .acoes .e-bt { flex: 1; min-width: 0; }
+    .numeros { margin: 28px 0 40px; }
+    .numeros > div { padding: 2px 14px; }
+    .numeros eui-digitos { --t: 30px; }
+    .numeros small { font-size: 12px; }
+    .projetos { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .projeto .arte { aspect-ratio: 2 / 1; }
+    .projeto .arte svg { width: 34%; }
+    .lado { grid-template-columns: minmax(0, 1fr); }
+    .cartao { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<main class="pagina">
+
+  <!-- a capa: aurora e o cartão da pessoa em vidro líquido -->
+  <section class="capa e-aurora" aria-label="Iara Lins">
+    <div class="barra">
+      <span class="e-rotulo">Perfil</span>
+      <div>
+        <button class="e-ic" data-e-tema data-e-dica="Claro ou escuro">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+        </button>
+        <button class="e-ic" popovertarget="mais" data-e-dica="Mais opções">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg>
+        </button>
+        <div class="e-menu menu-perfil" popover id="mais">
+          <button id="copiar-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>Copiar link
+          </button>
+          <hr>
+          <button class="e-perigo" id="denunciar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>Denunciar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pessoa e-liquido">
+      <span class="e-avatar" data-estado="on" role="img" aria-label="Iara Lins, disponível">IL</span>
+      <div>
+        <h1>Iara Lins</h1>
+        <p>Desenha interfaces calmas em Recife.</p>
+      </div>
+      <div class="acoes">
+        <button class="e-bt e-destaque" id="seguir" aria-pressed="false">Seguir</button>
+        <button class="e-bt e-sec" id="mensagem">Mensagem</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- os números rolam até o valor -->
+  <section class="numeros" aria-label="Números">
+    <div><eui-digitos id="n-seguidores" valor="0.000"></eui-digitos><small>seguidores</small></div>
+    <div><eui-digitos id="n-projetos" valor="00"></eui-digitos><small>projetos</small></div>
+    <div><eui-digitos id="n-dias" valor="00"></eui-digitos><small>dias seguidos</small></div>
+  </section>
+
+  <div class="corpo">
+    <div>
+      <div class="e-abas" id="abas" aria-label="Seções do perfil">
+        <button class="e-on" data-vai="projetos" aria-controls="projetos">Projetos</button><button data-vai="atividade" aria-controls="atividade">Atividade</button><button data-vai="sobre" aria-controls="sobre">Sobre</button>
+      </div>
+
+      <!-- Projetos -->
+      <section class="painel" id="projetos" role="tabpanel" aria-label="Projetos">
+        <div class="projetos" data-e-revela="filhos">
+          <a class="e-cartao projeto" href="#projetos">
+            <div class="arte" style="--x:25%;--forca:34%">
+              <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="60" cy="40" r="26"/><path d="M60 14a26 26 0 0 1 0 52" fill="currentColor" stroke="none" opacity=".35"/><path d="M14 66h92"/></svg>
+            </div>
+            <div class="texto"><b>Maré</b><span><span>App de sono</span><span>2026</span></span></div>
+          </a>
+          <a class="e-cartao projeto" href="#projetos">
+            <div class="arte" style="--x:70%;--forca:22%">
+              <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="14" width="80" height="52" rx="8"/><path d="M20 30h80M36 44h30M36 54h48"/></svg>
+            </div>
+            <div class="texto"><b>Caderno Aberto</b><span><span>Site de uma editora</span><span>2026</span></span></div>
+          </a>
+          <a class="e-cartao projeto" href="#projetos">
+            <div class="arte" style="--x:50%;--forca:30%">
+              <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 50c14-22 26-22 40 0s26 22 40 0 18-14 20-10"/><path d="M10 62c14-14 26-14 40 0s26 14 40 0" opacity=".5"/></svg>
+            </div>
+            <div class="texto"><b>Ondas</b><span><span>Player de rádio</span><span>2025</span></span></div>
+          </a>
+          <a class="e-cartao projeto" href="#projetos">
+            <div class="arte" style="--x:80%;--forca:18%">
+              <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M28 66V36M50 66V22M72 66V44M94 66V30"/><path d="M18 66h86"/></svg>
+            </div>
+            <div class="texto"><b>Feira Viva</b><span><span>Painel para feirantes</span><span>2025</span></span></div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Atividade: o histórico abre um dia por vez -->
+      <section class="painel" id="atividade" role="tabpanel" aria-label="Atividade" hidden>
+        <div class="e-historico">
+          <div class="e-aberto"><button aria-expanded="true"><i></i><small>Hoje</small><span>Publicou o Maré</span><em>14h</em></button><section><div><p>Versão final com o modo noturno e a tela de alarme suave.</p></div></section></div>
+          <div><button aria-expanded="false"><i></i><small>Ontem</small><span>Comentou em Caderno Aberto</span><em>18h</em></button><section><div><p>Sugeriu trocar a fonte do sumário por uma com números alinhados.</p></div></section></div>
+          <div><button aria-expanded="false"><i></i><small>Quinta</small><span>Ganhou "Cem dias"</span><em>9h</em></button><section><div><p>Cem dias publicando alguma coisa, mesmo que pequena.</p></div></section></div>
+          <div><button aria-expanded="false"><i></i><small>Terça</small><span>Começou o Ondas 2</span><em>11h</em></button><section><div><p>Primeiros esboços da tela de estações, ainda em papel.</p></div></section></div>
+          <div><button aria-expanded="false"><i></i><small>8 dez</small><span>Seguiu Caio Prado</span><em>16h</em></button><section><div><p>Os dois estão no time do Feira Viva.</p></div></section></div>
+        </div>
+      </section>
+
+      <!-- Sobre -->
+      <section class="painel" id="sobre" role="tabpanel" aria-label="Sobre" hidden>
+        <div class="sobre">
+          <p>Trabalho com produtos que pedem pouco de quem usa. Gosto de telas vazias, números grandes e movimentos que não chamam atenção.</p>
+          <div>
+            <div class="e-linha">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Recife, PE
+            </div>
+            <div class="e-linha">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>No app desde março de 2023
+            </div>
+            <div class="e-linha">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><a class="e-link" href="#sobre">iaralins.exemplo</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="lado">
+      <!-- nível e conquistas -->
+      <section class="e-cartao cartao" aria-labelledby="t-nivel" data-e-revela="sobe">
+        <header><h2 id="t-nivel">Nível</h2></header>
+        <div class="e-nivel"><div><b>Nível 7</b><small>62% para o 8</small><i><u style="--e-p:62%"></u></i></div><em>1.240 pts</em></div>
+        <div class="e-conquistas">
+          <span class="e-ok" style="--i:0">Primeiro projeto</span>
+          <span class="e-ok" style="--i:1">Cem dias</span>
+          <span class="e-ok" style="--i:2">Mil seguidores</span>
+          <span>Dez projetos no ano</span>
+        </div>
+      </section>
+
+      <!-- uso por dia -->
+      <section class="e-cartao cartao" aria-labelledby="t-uso" data-e-revela="sobe" style="--e-atraso:.12s">
+        <header><h2 id="t-uso">Horas na semana</h2></header>
+        <div class="e-uso">
+          <div class="e-uso-tot"><span><b id="uso-hoje">4,5 h</b><small>hoje</small></span><span><b id="uso-semana">23 h</b><small>na semana</small></span></div>
+          <div class="e-pilhas" id="pilhas"></div>
+          <div class="e-legenda-pq"><span><i style="--e-cor:var(--eui-destaque)"></i>Criando</span><span><i class="revisa"></i>Revisando</span></div>
+        </div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<script src="../eclipse-ui.js"></script>
+<script>
+  const $ = s => document.querySelector(s);
+  const milhar = n => n.toLocaleString('pt-BR');
+
+  // ---- os números: começam em zero e rolam até o valor ----
+  let seguidores = 2481;
+  const numeros = () => {
+    $('#n-seguidores').setAttribute('valor', milhar(seguidores));
+    $('#n-projetos').setAttribute('valor', '36');
+    $('#n-dias').setAttribute('valor', '48');
+  };
+  setTimeout(numeros, 350);
+
+  // ---- seguir: o único destaque; depois de seguir ele vira secundário ----
+  const seguir = $('#seguir');
+  function segue(sim) {
+    seguir.classList.toggle('e-destaque', !sim);
+    seguir.classList.toggle('e-sec', sim);
+    seguir.textContent = sim ? 'Seguindo' : 'Seguir';
+    seguir.setAttribute('aria-pressed', sim);
+    seguidores += sim ? 1 : -1;
+    $('#n-seguidores').setAttribute('valor', milhar(seguidores));
+  }
+  seguir.addEventListener('click', () => {
+    const sim = seguir.getAttribute('aria-pressed') !== 'true';
+    segue(sim);
+    if (sim) EclipseUI.aviso('Seguindo a Iara', { acao: 'Desfazer', aoClicar: () => segue(false) });
+  });
+  $('#mensagem').addEventListener('click', () => EclipseUI.aviso('Conversa aberta com a Iara'));
+
+  // ---- o menu de mais opções ----
+  $('#copiar-link').addEventListener('click', async () => {
+    $('#mais').hidePopover();
+    const ok = await EclipseUI.copia(location.href.split('#')[0]);
+    EclipseUI.aviso(ok ? 'Link copiado' : 'Não deu para copiar o link');
+  });
+  $('#denunciar').addEventListener('click', () => {
+    $('#mais').hidePopover();
+    EclipseUI.aviso('Denúncia enviada. Obrigado por avisar.');
+  });
+
+  // ---- as abas trocam o painel ----
+  const abas = $('#abas');
+  abas.addEventListener('escolheu', () => {
+    const vai = abas.querySelector('.e-on').dataset.vai;
+    document.querySelectorAll('.painel').forEach(p => p.hidden = p.id !== vai);
+    const alvo = $('#' + vai).firstElementChild;
+    EclipseUI.coreografia(alvo, { passo: 50 });
+  });
+
+  // ---- uso por dia: duas séries empilhadas, o dia mais cheio é 100% ----
+  const semana = [['S', 3, 1], ['T', 4, 1.5], ['Q', 2, 1], ['Q', 5, 1], ['S', 3.5, 0.5], ['S', 1, 0.5], ['D', 3, 1.5]];
+  const hoje = (new Date().getDay() + 6) % 7; // segunda = 0
+  const maior = Math.max(...semana.map(d => d[1] + d[2]));
+  $('#pilhas').innerHTML = semana.map(([dia, cria, revisa], i) => {
+    const tot = cria + revisa;
+    return `<div${i === hoje ? ' class="e-hoje"' : ''} title="${String(tot).replace('.', ',')} h"><span style="--i:${i};--e-h:${tot / maior * 100}%"><i style="--e-p:${cria / tot * 100}%;--e-cor:var(--eui-destaque)"></i><i class="revisa" style="--e-p:${revisa / tot * 100}%"></i></span><small>${dia}</small></div>`;
+  }).join('');
+  const h = n => String(n).replace('.', ',') + ' h';
+  $('#uso-hoje').textContent = h(semana[hoje][1] + semana[hoje][2]);
+  $('#uso-semana').textContent = h(semana.reduce((a, d) => a + d[1] + d[2], 0));
+</script>
+</body>
+</html>

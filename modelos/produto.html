@@ -1,0 +1,408 @@
+<!doctype html>
+<!-- Eclipse UI · modelo "Produto". Ponha eclipse-ui.css e eclipse-ui.js na mesma pasta. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fase · Foco em ciclos, com a Ayla</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../eclipse-ui.css">
+<style>
+  /* Só o layout. Cores, cantos e fontes vêm dos tokens da lib, então o tema claro funciona sozinho. */
+  html { background: var(--eui-fundo); color: var(--eui-tinta); scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; font: 15px/1.55 var(--eui-fonte); overflow-x: clip; }
+  * { box-sizing: border-box; }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2, h3 { text-wrap: balance; }
+  .largura { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 40px; }
+
+  /* ---- topo ---- */
+  .topo { position: relative; z-index: 2; display: flex; align-items: center; gap: 28px; height: 76px; }
+  .marca { display: flex; align-items: center; gap: 10px; color: var(--eui-tinta); text-decoration: none; font: 600 17px var(--eui-fonte-titulo); letter-spacing: -.01em; }
+  .topo nav { display: flex; gap: 26px; margin-left: 12px; }
+  .topo nav a { color: var(--eui-tinta-2); text-decoration: none; font-size: 14px; transition: color var(--eui-tempo-toque); }
+  .topo nav a:hover { color: var(--eui-tinta); }
+  .topo nav a:focus-visible, .marca:focus-visible { outline: 2px solid var(--eui-destaque); outline-offset: 4px; border-radius: 6px; }
+  .topo .lado { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+
+  /* ---- herói: a aurora atrás, um véu do lado do texto para ler bem ---- */
+  .heroi { padding-bottom: 120px; }
+  /* o véu fica por cima dos dois brilhos da aurora (::before e ::after), o conteúdo por cima dele */
+  .heroi > .veu { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background:
+      linear-gradient(90deg, var(--eui-fundo) 8%, color-mix(in srgb, var(--eui-fundo) 78%, transparent) 38%, transparent 68%),
+      linear-gradient(0deg, var(--eui-fundo) 0%, transparent 26%),
+      linear-gradient(180deg, color-mix(in srgb, var(--eui-fundo) 60%, transparent) 0%, transparent 18%); }
+  .heroi > .largura { z-index: 2; }
+  .heroi-grade { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 56px; align-items: center; min-height: min(720px, calc(100dvh - 76px)); padding-top: 24px; }
+  .heroi h1 { font: 600 clamp(40px, 6vw, 70px)/1.02 var(--eui-fonte-titulo); letter-spacing: -.035em; max-width: 9.5em; }
+  .heroi .sub { margin-top: 24px; max-width: 30em; color: var(--eui-tinta-2); font-size: 17px; line-height: 1.6; }
+  .chamar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 36px; }
+  .chamar .e-bt { height: 46px; padding: 0 24px; font-size: 14.5px; }
+  .chamar svg { width: 16px; height: 16px; }
+  .miudo { margin-top: 18px; color: var(--eui-tinta-3); font-size: 13px; }
+
+  /* o app vivo, num cartão de vidro líquido */
+  .vitrine { position: relative; justify-self: center; width: 100%; max-width: 380px; }
+  .app { border-radius: 30px; padding: 22px 22px 18px; background: color-mix(in srgb, var(--eui-janela) 30%, transparent); }
+  .app-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .app-cab .e-rotulo { font-variant-numeric: tabular-nums; }
+  .e-selo:has(.e-ponto)::before { display: none; }
+  .relogio { display: grid; justify-items: center; gap: 18px; padding: 30px 0 26px; }
+  .relogio eui-digitos { font: 500 46px/1 var(--eui-mono); letter-spacing: -.02em; color: var(--eui-tinta); }
+  .tarefa { display: grid; gap: 2px; text-align: center; }
+  .tarefa b { font: 600 16px/1.3 var(--eui-fonte-titulo); }
+  .tarefa span { color: var(--eui-tinta-2); font-size: 13px; }
+  .app-pe { display: flex; align-items: center; justify-content: space-between; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--eui-fio); }
+  .fases { display: flex; align-items: center; gap: 8px; }
+  .app-pe .botoes { display: flex; gap: 4px; }
+
+  /* a Ayla avisa por cima, também de vidro */
+  .nota { position: absolute; left: -64px; bottom: -66px; display: flex; align-items: center; gap: 12px; max-width: 290px; padding: 12px 16px 12px 12px; border-radius: 20px; font-size: 13px; line-height: 1.4; background: color-mix(in srgb, var(--eui-janela) 40%, transparent); }
+  .nota b { display: block; font-size: 12.5px; }
+  .nota span { color: var(--eui-tinta-2); }
+
+  /* ---- seções ---- */
+  .secao { padding: 140px 0 0; }
+  .secao-cab { display: grid; gap: 14px; max-width: 34em; margin-bottom: 64px; }
+  .secao h2 { font: 600 clamp(30px, 4.2vw, 48px)/1.06 var(--eui-fonte-titulo); letter-spacing: -.03em; }
+  .secao-cab p { color: var(--eui-tinta-2); font-size: 16px; }
+
+  /* qualidades: quatro, curtas, sem cartão */
+  .qualidades { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; padding: 0; margin: 0; list-style: none; }
+  .qualidades li { display: grid; gap: 10px; align-content: start; }
+  .qualidades .icone { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 8px; border-radius: 13px; background: var(--eui-elevado); box-shadow: inset 0 0 0 .7px var(--eui-fio); color: var(--eui-tinta); }
+  .qualidades b { font: 600 16px var(--eui-fonte-titulo); }
+  .qualidades p { color: var(--eui-tinta-2); font-size: 14px; }
+
+  /* como funciona: a lua enche enquanto você rola */
+  .historia { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
+  .palco { position: sticky; top: calc(50vh - 170px); align-self: start; display: grid; justify-items: center; gap: 22px; padding: 20px 0; }
+  .palco eui-lua { scale: calc(.86 + var(--e-rola, .5) * .28); }
+  .palco .e-rotulo { min-width: 12ch; text-align: center; transition: color .4s; }
+  .passos { display: grid; padding: 0; margin: 0; list-style: none; counter-reset: passo; }
+  .passos li { display: grid; align-content: center; gap: 12px; min-height: 62vh; padding: 20px 0; }
+  .passos h3 { font: 600 28px/1.15 var(--eui-fonte-titulo); letter-spacing: -.02em; }
+  .passos p { max-width: 26em; color: var(--eui-tinta-2); font-size: 16px; }
+
+  /* o dia em fases */
+  .dia { max-width: 760px; margin: 0 auto; padding: 28px; }
+  .dia-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .dia-cab .e-fraco { font-variant-numeric: tabular-nums; }
+  .ciclos { padding: 0; margin: 0 0 22px; list-style: none; }
+  .ciclos li { display: grid; grid-template-columns: 52px 30px minmax(0, 1fr) auto; align-items: center; gap: 14px; min-height: 58px; border-top: 1px solid var(--eui-fio); }
+  .ciclos li:first-child { border-top: 0; }
+  .ciclos time { color: var(--eui-tinta-3); font: 12.5px var(--eui-mono); font-variant-numeric: tabular-nums; }
+  .ciclos span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .ciclos .feito span { color: var(--eui-tinta-2); }
+
+  /* chamada final: a aurora de novo, com o convite no vidro */
+  .final { margin-top: 160px; border-radius: calc(var(--eui-canto-janela) * 2); }
+  .final-dentro { display: grid; place-items: center; padding: 110px 24px; }
+  .convite { display: grid; justify-items: center; gap: 16px; width: 100%; max-width: 520px; padding: 48px 40px 40px; border-radius: 32px; text-align: center; background: color-mix(in srgb, var(--eui-janela) 45%, transparent); }
+  .convite h2 { font: 600 clamp(28px, 4vw, 40px)/1.08 var(--eui-fonte-titulo); letter-spacing: -.03em; margin-top: 6px; }
+  .convite p { color: var(--eui-tinta-2); }
+  .convite .e-bt { height: 48px; padding: 0 28px; margin-top: 12px; font-size: 15px; }
+
+  /* rodapé */
+  .rodape { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 28px; padding: 48px 0 56px; color: var(--eui-tinta-3); font-size: 13px; }
+  .rodape .marca { font-size: 15px; }
+  .rodape nav { display: flex; gap: 22px; margin-left: auto; }
+  .rodape .e-link { color: var(--eui-tinta-2); }
+
+  @media (max-width: 960px) {
+    .heroi-grade { grid-template-columns: minmax(0, 1fr); gap: 72px; min-height: 0; padding-top: 40px; }
+    .heroi > .veu { background: linear-gradient(180deg, var(--eui-fundo) 0%, color-mix(in srgb, var(--eui-fundo) 82%, transparent) 34%, transparent 54%, transparent 84%, var(--eui-fundo) 100%); }
+    .nota { left: -20px; }
+    .qualidades { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; }
+    .historia { gap: 24px; }
+  }
+  @media (max-width: 640px) {
+    .largura { padding: 0 24px; }
+    .topo { height: 68px; }
+    .topo nav { display: none; }
+    .heroi { padding-bottom: 96px; }
+    .heroi-grade { padding-top: 28px; gap: 56px; }
+    .heroi .sub { font-size: 16px; }
+    .chamar .e-bt { flex: 1 1 auto; }
+    .nota { position: relative; left: auto; bottom: auto; margin: -18px 16px 0; max-width: none; }
+    .secao { padding-top: 104px; }
+    .secao-cab { margin-bottom: 44px; }
+    .qualidades { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+    .qualidades li { grid-template-columns: 42px minmax(0, 1fr); column-gap: 16px; row-gap: 4px; }
+    .qualidades .icone { grid-row: span 2; margin: 0; }
+    .historia { grid-template-columns: minmax(0, 1fr); }
+    .palco { position: relative; top: auto; }
+    .palco eui-lua { --t: 160px !important; }
+    .passos li { min-height: 0; padding: 28px 0; }
+    .passos h3 { font-size: 24px; }
+    .dia { padding: 20px; }
+    .ciclos li { grid-template-columns: 44px 26px minmax(0, 1fr); gap: 12px; }
+    .ciclos .e-selo { display: none; }
+    .final { margin: 120px 12px 0; }
+    .final-dentro { padding: 64px 14px; }
+    .convite { padding: 36px 22px 28px; }
+    .convite .e-bt { width: 100%; }
+    .rodape nav { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ herói ============ -->
+<header class="heroi e-aurora">
+  <div class="veu"></div>
+  <div class="largura">
+    <div class="topo">
+      <a class="marca" href="#"><eui-lua tamanho="26"></eui-lua>Fase</a>
+      <nav aria-label="Seções">
+        <a href="#qualidades">Por que</a>
+        <a href="#como">Como funciona</a>
+        <a href="#dia">O seu dia</a>
+      </nav>
+      <div class="lado">
+        <button class="e-ic" data-e-tema data-e-dica="Claro ou escuro">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+        </button>
+        <button class="e-bt e-sec e-pq" id="entrar">Entrar</button>
+      </div>
+    </div>
+
+    <div class="heroi-grade">
+      <div>
+        <h1 data-e-revela="palavras">Foco em fases, como a lua.</h1>
+        <p class="sub" data-e-revela="sobe">O Fase divide o dia em ciclos curtos. A Ayla segura as distrações enquanto você termina uma coisa de cada vez.</p>
+        <div class="chamar" data-e-revela="sobe" style="--e-atraso:.12s">
+          <!-- O destaque desta tela. O outro mora na chamada final, bem longe daqui. -->
+          <button class="e-bt e-destaque" data-e-estados id="baixar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+            Baixar grátis
+          </button>
+          <a class="e-bt e-sec" href="#como">Como funciona</a>
+        </div>
+        <p class="miudo" data-e-revela="sobe" style="--e-atraso:.2s">Celular e computador. Sem conta para começar.</p>
+      </div>
+
+      <div class="vitrine" data-e-revela="inclina" style="--e-atraso:.15s">
+        <div class="app e-liquido" aria-label="O Fase rodando: um ciclo de foco">
+          <div class="app-cab">
+            <span class="e-rotulo" id="ciclo-nome">Ciclo 2 de 4</span>
+            <span class="e-selo"><span class="e-ponto e-vivo"></span><span id="estado">Focando</span></span>
+          </div>
+          <div class="relogio">
+            <eui-lua id="lua-app" tamanho="112" sombra="0.25"></eui-lua>
+            <eui-digitos id="tempo" valor="18:45" role="timer" aria-label="Tempo que falta"></eui-digitos>
+            <div class="tarefa"><b>Escrever o capítulo 3</b><span>Tese · até 10h35</span></div>
+          </div>
+          <div class="app-pe">
+            <div class="fases" id="fases" aria-label="Ciclos de hoje">
+              <eui-lua tamanho="16" sombra="1"></eui-lua><eui-lua tamanho="16" sombra="0.25"></eui-lua><eui-lua tamanho="16" sombra="0"></eui-lua><eui-lua tamanho="16" sombra="0"></eui-lua>
+            </div>
+            <div class="botoes">
+              <button class="e-ic" id="pausar" data-e-dica="Pausar">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+              </button>
+              <button class="e-ic" id="pular" data-e-dica="Terminar o ciclo">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l8 6-8 6zM18 6v12"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="nota e-liquido" role="status">
+          <eui-lua tamanho="30" humor="feliz"></eui-lua>
+          <p><b>Ayla</b><span id="nota-tx">Guardei a ideia do capítulo 4 para o próximo ciclo.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ qualidades ============ -->
+  <section class="secao largura" id="qualidades">
+    <div class="secao-cab">
+      <span class="e-rotulo">Por que o Fase</span>
+      <h2 data-e-revela="palavras">Menos lista. Mais feito.</h2>
+    </div>
+    <ul class="qualidades" data-e-revela="filhos">
+      <li>
+        <span class="icone"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2.5h4"/></svg></span>
+        <b>Ciclos curtos</b>
+        <p>Vinte e cinco minutos de uma coisa só. Dá para começar sem coragem.</p>
+      </li>
+      <li>
+        <span class="icone"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-4-6 4V4.5a1 1 0 0 1 1-1z"/></svg></span>
+        <b>Nada se perde</b>
+        <p>Lembrou de outra coisa? Conte para a Ayla e volte. Ela guarda.</p>
+      </li>
+      <li>
+        <span class="icone"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 9.5-4.9M18 11v5l1.5 2H8M10 21h4M3 3l18 18"/></svg></span>
+        <b>Silêncio de verdade</b>
+        <p>Os avisos esperam o ciclo acabar. Chegam todos juntos, na pausa.</p>
+      </li>
+      <li>
+        <span class="icone"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="13" height="10" rx="1.5"/><path d="M5 19h8"/><rect x="17.5" y="9" width="4.5" height="10" rx="1.2"/></svg></span>
+        <b>Onde você estiver</b>
+        <p>Começa no computador, termina no celular. No mesmo ritmo.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ como funciona: a lua enche com a rolagem ============ -->
+  <section class="secao largura" id="como">
+    <div class="secao-cab">
+      <span class="e-rotulo">Como funciona</span>
+      <h2 data-e-revela="palavras">A lua enche enquanto você trabalha.</h2>
+    </div>
+    <div class="historia" id="historia" data-e-rola>
+      <div class="palco">
+        <eui-lua id="lua-rola" tamanho="240" sombra="0"></eui-lua>
+        <span class="e-rotulo" id="fase-nome" aria-live="polite">Lua nova</span>
+      </div>
+      <ol class="passos">
+        <li data-e-revela="sobe">
+          <span class="e-rotulo">01</span>
+          <h3>Escolha uma coisa</h3>
+          <p>Uma tarefa por ciclo. O resto espera do lado de fora, anotado.</p>
+        </li>
+        <li data-e-revela="sobe">
+          <span class="e-rotulo">02</span>
+          <h3>Fique com ela</h3>
+          <p>A lua cresce no canto da tela. Sem placar, sem barulho, sem pressa.</p>
+        </li>
+        <li data-e-revela="sobe">
+          <span class="e-rotulo">03</span>
+          <h3>Descanse de verdade</h3>
+          <p>Lua cheia, cinco minutos longe da tela. A Ayla chama quando for a hora de voltar.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ o dia em fases ============ -->
+  <section class="secao largura" id="dia">
+    <div class="secao-cab">
+      <span class="e-rotulo">O seu dia</span>
+      <h2 data-e-revela="palavras">Uma manhã inteira, em quatro luas.</h2>
+    </div>
+    <div class="dia e-janela" data-e-revela="inclina">
+      <div class="dia-cab">
+        <b>Hoje</b>
+        <span class="e-fraco">1 de 4 cheias · 25 min de foco</span>
+      </div>
+      <ol class="ciclos" data-e-revela="filhos">
+        <li class="feito"><time>08:30</time><eui-lua tamanho="26" sombra="1"></eui-lua><span>Ler o artigo da orientadora</span><span class="e-selo">Feito</span></li>
+        <li><time>09:10</time><eui-lua tamanho="26" sombra="0.6"></eui-lua><span>Escrever o capítulo 3</span><span class="e-selo"><span class="e-ponto e-vivo"></span>Agora</span></li>
+        <li><time>09:50</time><eui-lua tamanho="26" sombra="0"></eui-lua><span>Revisar as referências</span></li>
+        <li><time>10:30</time><eui-lua tamanho="26" sombra="0"></eui-lua><span>Responder os e-mails da semana</span></li>
+      </ol>
+      <div class="e-nota-ayla">Você rende mais antes das 11h. Deixei a parte difícil para o segundo ciclo.</div>
+    </div>
+  </section>
+
+  <!-- ============ chamada final ============ -->
+  <div class="largura">
+    <section class="final e-aurora" aria-labelledby="final-titulo">
+      <div class="final-dentro">
+        <div class="convite e-liquido" data-e-revela="sobe">
+          <eui-lua tamanho="64" humor="feliz"></eui-lua>
+          <h2 id="final-titulo">Comece a primeira lua hoje.</h2>
+          <p>Grátis no básico. Leva um minuto para instalar.</p>
+          <button class="e-bt e-destaque" data-e-estados id="baixar-final">Baixar o Fase</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="largura">
+  <div class="rodape">
+    <a class="marca" href="#"><eui-lua tamanho="20"></eui-lua>Fase</a>
+    <span>© 2026 · modelo de demonstração, nada é baixado.</span>
+    <nav aria-label="Rodapé">
+      <a class="e-link" href="#">Privacidade</a>
+      <a class="e-link" href="#">Termos</a>
+      <a class="e-link" href="#">Contato</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../eclipse-ui.js"></script>
+<script>
+  const $ = s => document.querySelector(s);
+
+  // ---- o app vivo no herói: o tempo corre e a lua enche ----
+  const TOTAL = 25 * 60;
+  const lua = $('#lua-app'), tempo = $('#tempo'), fases = [...$('#fases').children];
+  let falta = 18 * 60 + 45, ciclo = 2, parado = false, folga = false;
+  const mmss = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  const desenha = () => {
+    const feito = (1 - falta / TOTAL).toFixed(3);
+    tempo.setAttribute('valor', mmss(falta));
+    lua.setAttribute('sombra', feito);
+    fases[ciclo - 1].setAttribute('sombra', feito);
+  };
+  setInterval(() => { if (!parado && !folga && falta > 0) { falta--; desenha(); } }, 1000);
+
+  const pausar = $('#pausar');
+  const icones = { pausa: '<path d="M9 6v12M15 6v12"/>', segue: '<path d="M8 5.5v13l10.5-6.5z"/>' };
+  pausar.addEventListener('click', () => {
+    parado = !parado;
+    pausar.querySelector('svg').innerHTML = parado ? icones.segue : icones.pausa;
+    pausar.dataset.eDica = parado ? 'Continuar' : 'Pausar';
+    pausar.setAttribute('aria-label', pausar.dataset.eDica);
+    $('#estado').textContent = parado ? 'Pausado' : 'Focando';
+    if (parado) lua.setAttribute('humor', 'dorme'); else lua.removeAttribute('humor');
+  });
+
+  // Terminar o ciclo: a lua fica cheia, sorri, e o próximo começa depois da pausa
+  $('#pular').addEventListener('click', () => {
+    if (folga) return;
+    folga = true; falta = 0; desenha();
+    lua.setAttribute('humor', 'feliz');
+    $('#estado').textContent = 'Pausa';
+    $('#nota-tx').textContent = `Ciclo ${ciclo} feito. Cinco minutos longe da tela.`;
+    setTimeout(() => {
+      ciclo = ciclo % 4 + 1;
+      if (ciclo === 1) fases.forEach(f => f.setAttribute('sombra', '0'));
+      falta = TOTAL; folga = false; parado = false;
+      pausar.querySelector('svg').innerHTML = icones.pausa;
+      lua.removeAttribute('humor');
+      $('#ciclo-nome').textContent = `Ciclo ${ciclo} de 4`;
+      $('#estado').textContent = 'Focando';
+      $('#nota-tx').textContent = 'Pode voltar. O que você deixou está guardado.';
+      desenha();
+    }, 2600);
+  });
+
+  // ---- a lua de "Como funciona" enche do primeiro passo ao último, no ritmo da rolagem ----
+  const passos = [...document.querySelectorAll('.passos li')], luaRola = $('#lua-rola'), faseNome = $('#fase-nome');
+  const nomes = [[.05, 'Lua nova'], [.4, 'Crescente'], [.6, 'Quarto crescente'], [.97, 'Quase cheia'], [1.01, 'Cheia']];
+  const meio = el => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
+  let ultimo = -1;
+  const acompanha = () => {
+    const a = meio(passos[0]), b = meio(passos[passos.length - 1]), c = innerHeight / 2;
+    const p = Math.max(0, Math.min(1, (c - a) / (b - a)));
+    if (Math.abs(p - ultimo) < .004) return;
+    ultimo = p;
+    luaRola.setAttribute('sombra', p.toFixed(3));
+    faseNome.textContent = nomes.find(([ate]) => p < ate)[1];
+    if (p >= .97) luaRola.setAttribute('humor', 'feliz'); else luaRola.removeAttribute('humor');
+  };
+  addEventListener('scroll', () => requestAnimationFrame(acompanha), { passive: true });
+  addEventListener('resize', acompanha);
+  requestAnimationFrame(acompanha);
+
+  // ---- botões: é só demonstração, nada é baixado ----
+  ['#baixar', '#baixar-final'].forEach(id => {
+    const el = $(id), b = EclipseUI.botao(el);
+    el.addEventListener('click', () => {
+      b.carregar();
+      setTimeout(() => { b.pronto(); EclipseUI.aviso('Modelo de demonstração: nada é baixado'); }, 1100);
+    });
+  });
+  $('#entrar').addEventListener('click', () => EclipseUI.aviso('Aqui abriria a tela de entrar'));
+</script>
+</body>
+</html>

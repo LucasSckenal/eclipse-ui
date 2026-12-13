@@ -93,8 +93,11 @@ Funções mais usadas:
 - `EclipseUI.copia(texto)`: devolve `true` só quando copiou de verdade.
 - `EclipseUI.coreografia(container ou lista, { de: 'baixo'|'cima'|'esquerda'|'direita'|'perto', passo: 45 })`: entradas em sequência, para quando algo aparece em grupo (cartões, resultados, uma tela nova). Use uma vez por momento, não em tudo.
 - Revelar ao rolar: `data-e-revela="palavras|sobe|cortina|inclina|filhos"` nos elementos (a lib liga sozinha; para o que entrou depois, `EclipseUI.revela()`). `data-e-rola` escreve `--e-rola` (0 a 1) para efeitos presos à rolagem. Poucos por tela: títulos (palavras), imagens (cortina), listas (filhos).
-- Vidro líquido: `e-liquido` em qualquer caixa sobre algo colorido (`e-aurora` é um fundo vivo pronto). Peças: `e-lente`, `e-abas-vidro`, `e-interruptor-vidro`, `e-desliza-vidro`. Refração de verdade só no Chrome; nos outros, vidro fosco. Vidro sobre fundo liso não aparece: precisa de cor atrás.
+- Vidro líquido: `e-liquido` em qualquer caixa sobre algo colorido (`e-aurora` é um fundo vivo pronto). Peças: `e-lente`, `e-abas-vidro`, `e-interruptor-vidro`, `e-desliza-vidro`. Refração de verdade só no Chrome; nos outros, vidro fosco. Vidro sobre fundo liso não aparece: precisa de cor atrás. Numa barra presa no alto com texto passando por baixo, ponha `data-e-desfoque="16"` e um fundo meio opaco (`color-mix(in srgb, var(--eui-fundo) 50%, transparent)`), senão as letras de baixo brigam com as de cima.
 - Link: `<a class="e-link">`.
+- Lista com certinho: `<ul class="e-checks"><li>Inclui</li><li class="e-nao">Não inclui</li></ul>`.
+- Avatar grande (perfil): `e-avatar e-gd` (72px). Texto só para leitor de tela: `e-so-leitor`.
+- Abas de vidro só com texto (sem svg): a altura baixa sozinha para 40px.
 - `EclipseUI.atividade(ol).passo('Bash', 'testes')`: o trilho do agente.
 - `EclipseUI.som.ligar(true)`: som nas peças (começa desligado).
 - `class="e-dorme"` num container para as animações de dentro.
@@ -112,7 +115,7 @@ O resto (abas, seletor, kanban, gaveta, portal, dock…) está no código de cad
 - **Sino** (`e-sino` + `e-avisos-lista`): ligue com `EclipseUI.sino(botao, lista)`. A posição da lista é do seu CSS (ex.: `position:absolute` embaixo do botão).
 - **Seletor**: dispara `escolheu` no `.e-seletor` com o texto do botão em `detail`.
 - **Campo que sobe** (`e-flutua`): erro é `e-erro` no `label` (treme) e a mensagem vai no `<small>`; certo é `e-certo`. Para tremer de novo: tire a classe, `void label.offsetWidth`, ponha de novo.
-- **Kanban**: `moveu` dispara na `section` de destino com a tarefa em `detail`; o contador do `header span` se atualiza sozinho. Tarefa criada depois: `EclipseUI.kanban(quadro).liga(tarefa)`.
+- **Kanban**: `moveu` dispara na `section` de destino com a tarefa em `detail`; o contador do `header span` se atualiza sozinho. Tarefa criada depois: `EclipseUI.kanban(quadro).liga(tarefa)`. O teclado já vem pronto (Espaço pega, setas levam, Espaço solta, Esc desfaz, com aviso para o leitor de tela): não escreva outro.
 - **Lua**: sem `sombra` (ou `sombra="1"`) é a lua cheia; `sombra="0"` é coberta. `olha` faz os olhos seguirem o mouse. `humor`: `pensa` (carregando), `feliz`, `dorme`.
 - **Conversa**: a resposta com a lua é `<div class="e-ela e-com-lua"><eui-lua></eui-lua><span>texto</span></div>`; a sua é `<p class="e-eu">texto</p>`.
 - **Gaveta** (`e-gaveta[id]` + `data-e-gaveta`): a lib já liga; não chame `EclipseUI.gaveta` de novo. Para fechar por código, tire `e-aberta`.
@@ -130,7 +133,7 @@ Sirva a pasta por http (por exemplo `npx --yes serve -l 5250 .` ou `python -m ht
 
 Para o celular, use a emulação (`Emulation.setDeviceMetricsOverride` no protocolo de depuração, ou o modo de dispositivo do DevTools): o Chrome sem janela não desenha abaixo de uns 500px com `--window-size`.
 
-Para começar de uma página inteira, veja os modelos em `modelos/` no projeto da lib (painel do agente, chat, projeto, meu dia, ajustes, entrar).
+Para começar de uma página inteira, veja os modelos em `modelos/` no projeto da lib (painel do agente, chat, projeto, meu dia, ajustes, entrar, produto, preços, perfil).
 
 ## Erros comuns
 
