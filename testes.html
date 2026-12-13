@@ -48,6 +48,10 @@ document.getElementById('vitrine').addEventListener('load', () => setTimeout(() 
   item('Nenhum id repetido', !dup.length, dup.slice(0, 3).join(', '));
   const sem = [...d.querySelectorAll('button')].filter(b => !b.closest('[inert]') && !(b.textContent.trim() || b.getAttribute('aria-label') || b.title));
   item('Todo botão tem nome', sem.length ? 'aviso' : true, sem.length ? sem.length + ' sem nome' : '');
+  // o clique chega de verdade: nada invisível pode estar por cima dos botões
+  const visiveis = [...d.querySelectorAll('.abre .e-bt, .canto button')].filter(b => { const r = b.getBoundingClientRect(); return r.width && r.height && r.top >= 0 && r.bottom <= w.innerHeight; });
+  const tapados = visiveis.filter(b => { const r = b.getBoundingClientRect(); const e = d.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !(e && (e === b || b.contains(e))); });
+  item('Os botões recebem o clique', !tapados.length, tapados.length ? tapados.length + ' tapados por algo invisível' : visiveis.length + ' conferidos');
 
   grupo('A lib');
   ['eui-lua', 'eui-ascii', 'eui-anel', 'eui-digitos', 'eui-orbita', 'eui-onda', 'eui-gota', 'eui-tempo', 'eui-fluxo', 'eui-galaxia'].forEach(n => item(`<${n}> definido`, !!w.customElements.get(n)));
