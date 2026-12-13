@@ -170,13 +170,27 @@ As peças comuns têm vida própria, sem nada a mais para escrever:
 A lua é o eclipse: `sombra` vai de 0 (coberta) a 1 (cheia), então ela também serve de andamento.
 `humor="pensa"` faz o eclipse passar sem parar (carregando); `humor="feliz"` fecha os olhos num sorriso; `humor="dorme"` respira devagar.
 
+## Para montar o seu app
+
+| Peça | Como usar |
+| --- | --- |
+| Comandos (Ctrl K) | `EclipseUI.comandos([{ nome, grupo, palavras, dica, acao }])` abre a busca com Ctrl K (⌘K no Mac); ↑ ↓ e Enter |
+| Índice | `<nav class="e-indice"><a href="#secao">Nome</a>…</nav>`: a marca anda até a seção que está na tela |
+| Tema em círculo | `<button data-e-tema>` ou `EclipseUI.tema(evento, 'claro')`: o tema novo abre em círculo de onde foi o clique |
+| Código colorido | `pre.innerHTML = EclipseUI.colore(texto)` num `<pre class="e-codigo">` (HTML, CSS e JS) |
+| A lua olha | `<eui-lua olha>`: os olhos seguem o mouse |
+| A ilha se mede | mudar o texto dentro de `.e-ilha` já faz ela crescer ou encolher |
+
 ## Do seu jeito
 
 Tudo vem de variáveis. Troque no seu `:root` (ou só dentro de um container):
 
 ```css
-:root { --eui-destaque: #64A8FF; --eui-canto-cartao: 18px; }
+:root { --eui-destaque: #64A8FF; --eui-arredonda: 1.4; }
 ```
+
+`--eui-arredonda` multiplica todos os cantos de uma vez (0 deixa tudo reto, 2 deixa tudo redondo).
+O estúdio da vitrine monta esse bloco para você copiar.
 
 Tema claro: `data-eui="claro"` em qualquer elemento (vale para tudo dentro dele).
 

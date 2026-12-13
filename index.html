@@ -63,6 +63,56 @@ a{color:inherit}
 .tokens:hover .trilho i,.tokens.anda .trilho i{left:calc(100% - 14px);transition:left 1.1s var(--t)}
 @media (max-width:860px){.tokens{grid-template-columns:1fr}}
 
+/* o índice do lado */
+.lado{position:fixed;left:20px;top:50%;z-index:9;transform:translate(-14px,-50%);opacity:0;pointer-events:none;transition:opacity .4s,transform .6s var(--eui-curva)}
+.lado .e-indice.e-ve{pointer-events:auto}
+.lado:has(.e-ve){opacity:1;transform:translate(0,-50%)}
+.lado:has(.e-ve) .e-indice{pointer-events:auto}
+@media (max-width:1380px){.lado{display:none}}
+.canto kbd{margin:0 4px 0 -2px}
+.atalho{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 10px 0 14px;border:0;border-radius:999px;background:none;color:var(--eui-tinta-2);font:13px var(--eui-fonte);cursor:pointer;transition:background .2s,color .2s}
+.atalho:hover{background:var(--eui-toque);color:var(--eui-tinta)}
+
+/* uma tela inteira, montada com as peças */
+.tela{max-width:1120px;margin:0 auto;padding:40px 24px 120px}
+.tela>header{margin:0 6px 26px}
+.tela>header .e-fraco{margin:6px 0 0}
+.mesa{position:relative;aspect-ratio:16/10;border-radius:calc(26px * var(--eui-arredonda));overflow:hidden;isolation:isolate;background:radial-gradient(120% 80% at 18% 0%,color-mix(in srgb,var(--eui-destaque) 22%,transparent),transparent 55%),radial-gradient(90% 70% at 100% 100%,rgba(100,168,255,.18),transparent 60%),linear-gradient(160deg,#17171B,#0B0B0D);box-shadow:inset 0 0 0 1px var(--eui-fio),var(--eui-sombra)}
+.mesa::after{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px;mask:radial-gradient(80% 70% at 50% 40%,#000,transparent)}
+.mesa-ilha{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:3}
+.mesa-jan{position:absolute;left:6%;top:15%;width:min(470px,52%);--e-raio:calc(22px * var(--eui-arredonda))}
+.mesa-dentro{padding:16px 18px 18px;min-height:300px;display:flex;flex-direction:column;gap:14px}
+.mesa-dentro>header{display:flex;align-items:center;gap:12px}
+.mesa-dentro>header b{font:600 13.5px var(--eui-fonte);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mesa-dentro>header small{font:12px var(--eui-mono);color:var(--eui-tinta-3);font-variant-numeric:tabular-nums}
+.mesa-dentro .e-atividade{flex:1}
+.mesa-dentro .e-pergunta{opacity:0;transform:translateY(10px) scale(.98);transition:opacity .35s,transform .55s var(--eui-mola);pointer-events:none}
+.mesa-dentro .e-pergunta.on{opacity:1;transform:none;pointer-events:auto}
+.mesa-lado{position:absolute;right:6%;top:15%;width:min(300px,34%);display:grid;gap:12px}
+.mesa-lado .e-janela{padding:14px 16px}
+.mesa-lado .e-permissoes{background:none;box-shadow:none;padding:0}
+.mesa-dock{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3}
+.mesa .e-janela{background:color-mix(in srgb,var(--eui-janela) 86%,transparent);backdrop-filter:blur(20px)}
+@media (max-width:600px){.atalho kbd{display:none}.mesa-dock{transform:translateX(-50%) scale(.68);transform-origin:50% 100%}}
+@media (max-width:860px){.mesa{aspect-ratio:auto;padding:70px 14px 110px;display:grid;gap:14px}.mesa-jan,.mesa-lado{position:relative;left:auto;right:auto;top:auto;width:100%}}
+
+.peca.achada{animation:achada 1.6s var(--eui-curva)}
+@keyframes achada{0%,40%{box-shadow:inset 0 0 0 1px var(--eui-fio),0 0 0 2px var(--eui-destaque),0 0 40px -6px var(--eui-destaque)}}
+/* a gaveta do código e o estúdio */
+.gav-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px}
+.gav-cab h3{margin:0;font:600 17px var(--eui-fonte-titulo)}
+.e-gaveta .e-codigo{max-height:calc(100vh - 220px);font-size:12.5px}
+.e-gaveta.largo{width:min(560px,calc(100vw - 24px))}
+.est{display:grid;gap:22px}
+.est>div{display:grid;gap:10px}
+.est .cores-est{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.cor-livre{position:relative;overflow:hidden}
+.cor-livre::before{background:conic-gradient(#FF453A,#FF9F0A,#FFD60A,#30D158,#64A8FF,#BF5AF2,#FF453A)!important}
+.cor-livre input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.est .e-desliza{width:100%}
+.est pre{margin:0}
+.est>.est-amostra{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:16px;border-radius:var(--eui-canto-cartao);background:var(--eui-fundo)}
+
 footer{padding:40px 24px 60px;text-align:center;color:var(--eui-tinta-3);font-size:13px}
 footer eui-lua{--t:22px;margin-right:8px}
 .copiado{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:opacity .25s,transform .45s var(--eui-mola);z-index:20}
@@ -71,25 +121,46 @@ footer eui-lua{--t:22px;margin-right:8px}
 </style>
 </head>
 <body>
-<div class="canto" aria-label="Tema e cor">
-  <button class="cor" style="--c:#3DDC97" aria-pressed="true" aria-label="Verde"></button>
-  <button class="cor" style="--c:#64A8FF" aria-pressed="false" aria-label="Azul"></button>
-  <button class="cor" style="--c:#FF9F0A" aria-pressed="false" aria-label="Laranja"></button>
-  <button class="cor" style="--c:#F5F5F7" aria-pressed="false" aria-label="Branco"></button>
-  <button class="e-ic" id="tema" data-e-dica="Claro ou escuro" aria-label="Trocar entre claro e escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg></button>
+<div class="canto" aria-label="Busca, estúdio e tema">
+  <button class="atalho" id="abre-busca" aria-label="Procurar uma peça">Procurar <kbd class="e-tecla">Ctrl K</kbd></button>
+  <button class="e-ic" data-e-gaveta="estudio" data-e-dica="Estúdio" aria-label="Abrir o estúdio de tema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+  <button class="e-ic" id="tema" data-e-tema data-e-dica="Claro ou escuro" aria-label="Trocar entre claro e escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg></button>
 </div>
+
+<div class="lado"><nav class="e-indice" aria-label="Seções">
+  <a href="#tela">Uma tela</a><a href="#pecas">As peças</a><a href="#da-ilha">Da Ilha</a><a href="#do-eclipse">Do Eclipse</a><a href="#da-ilha-viva">Ao vivo</a><a href="#o-agente">O agente</a><a href="#dos-apps">Dos apps</a><a href="#tokens">Tokens</a>
+</nav></div>
 
 <section class="abre">
   <div>
-    <eui-lua id="lua-grande" tamanho="220" sombra="0"></eui-lua>
+    <eui-lua id="lua-grande" tamanho="220" sombra="0" olha></eui-lua>
     <h1>Eclipse UI</h1>
     <p>Componentes calmos para interfaces escuras.</p>
     <div class="acoes">
       <span class="instala"><span>&lt;link href="eclipse-ui.css"&gt;</span><button class="e-ic" data-copia="&lt;link rel=&quot;stylesheet&quot; href=&quot;eclipse-ui.css&quot;&gt;&#10;&lt;script src=&quot;eclipse-ui.js&quot;&gt;&lt;/script&gt;" aria-label="Copiar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></span>
-      <a class="e-bt" href="#pecas">Ver as peças</a>
+      <a class="e-bt" href="#tela">Ver as peças</a>
     </div>
   </div>
   <span class="desce">role</span>
+</section>
+
+<section class="tela" id="tela">
+  <header><h2 class="e-titulo">Uma tela inteira.</h2><p class="e-fraco">Nada aqui é imagem: cada pedaço é uma peça da lib.</p></header>
+  <div class="mesa" id="mesa">
+    <div class="mesa-ilha"><div class="e-ilha" id="mesa-ilha"><div class="e-curta"><eui-lua tamanho="24" humor="pensa" id="mesa-lua"></eui-lua><span id="mesa-diz">Eclipse · trabalhando</span></div><div class="e-aberta-dentro" style="width:300px"><p class="e-titulo" style="font-size:16px;color:#F5F5F7;margin:0 0 6px">Trocar o vidro do Dock</p><p style="margin:0;color:#A1A1A6;font-size:13px">Ele lê, muda e testa sozinho. Só pergunta antes de apagar.</p></div></div></div>
+    <div class="e-aura mesa-jan" id="mesa-aura" data-estado="pensando">
+      <div class="e-janela mesa-dentro">
+        <header><span class="e-janela-pilula"><button aria-label="Fechar"></button><button aria-label="Minimizar"></button><button aria-label="Maximizar"></button></span><b>Missão · trocar o vidro do Dock</b><small id="mesa-tempo">0:00</small></header>
+        <ol class="e-atividade" id="mesa-ativ"></ol>
+        <div class="e-pergunta" id="mesa-perg"></div>
+      </div>
+    </div>
+    <div class="mesa-lado">
+      <div class="e-janela"><section class="e-permissoes"><header><b>Pode usar</b><small>1 de 3</small></header><div class="e-grade-perm" style="grid-template-columns:1fr"><div class="e-perm" style="--e-cor:#64A8FF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-4 5 4 5M15 7l4 5-4 5"/></svg><span>GitHub</span><label class="e-interruptor"><input type="checkbox" checked aria-label="GitHub"><i></i></label></div><div class="e-perm"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h9l4 4v12H6z"/><path d="M14 4v5h5"/></svg><span>Ler as Notas</span><label class="e-interruptor"><input type="checkbox" aria-label="Ler as Notas"><i></i></label></div><div class="e-perm"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 5v12l5-3"/></svg><span>A Vela</span><label class="e-interruptor"><input type="checkbox" aria-label="A Vela"><i></i></label></div></div></section></div>
+      <div class="e-janela" style="display:flex;align-items:center;gap:14px"><eui-anel id="mesa-anel" valor="0" texto="0%" tamanho="46"></eui-anel><div><b style="font:600 13px var(--eui-fonte)">Testes</b><p class="e-fraco" style="margin:2px 0 0;font-size:12.5px" id="mesa-testes">Esperando a mudança</p></div></div>
+    </div>
+    <div class="mesa-dock"><div class="e-dock" id="mesa-dock-el"><button data-nome="Notas" aria-label="Notas" style="--e-fundo:linear-gradient(160deg,#F5C451,#D89A1E)" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h8l3 3v13H7z"/><path d="M10 11h5M10 15h3"/></svg></button><button data-nome="Vela" aria-label="Vela" style="--e-fundo:linear-gradient(160deg,#4A4A50,#1C1C1F)" class="e-aberto"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 5v11l4-2.5"/></svg></button><button data-nome="Música" aria-label="Música" style="--e-fundo:linear-gradient(160deg,#FF6B8A,#C2304F)" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button><button data-nome="Eclipse" aria-label="Eclipse" style="--e-fundo:linear-gradient(160deg,#2A2A2E,#0E0E10)" class="e-aberto"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6" fill="currentColor" stroke="none"/><circle cx="15" cy="11" r="5.2" fill="#0E0E10" stroke="none"/></svg></button><button data-nome="Farol" aria-label="Farol" style="--e-fundo:linear-gradient(160deg,#64A8FF,#2F6BD9)" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 21l1-12h2l1 12M8 9h8M12 3v3"/><path d="M5 6l3 1.5M19 6l-3 1.5"/></svg></button><hr><button data-nome="Calculadora" aria-label="Calculadora" style="--e-fundo:linear-gradient(160deg,#FF9F0A,#C76E00)" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg></button><button data-nome="Ajustes" aria-label="Ajustes" style="--e-fundo:linear-gradient(160deg,#8E8E93,#4A4A4F)" class=""><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></button></div></div>
+  </div>
 </section>
 
 <main class="pecas" id="pecas">
@@ -572,6 +643,29 @@ footer eui-lua{--t:22px;margin-right:8px}
 <footer><eui-lua sombra="1"></eui-lua>MIT · Lucas Sckenal</footer>
 <div class="copiado e-bt e-pq" id="copiado" aria-live="polite">Copiado</div>
 
+<aside class="e-gaveta largo" id="codigo" aria-label="Código da peça">
+  <div class="gav-cab"><h3 id="codigo-nome">Código</h3><span><button class="e-ic" id="codigo-copia" data-e-dica="Copiar" aria-label="Copiar o código"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button><button class="e-ic" id="codigo-fecha" aria-label="Fechar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
+  <pre class="e-codigo" id="codigo-pre"></pre>
+</aside>
+
+<aside class="e-gaveta" id="estudio" aria-label="Estúdio de tema">
+  <div class="gav-cab"><h3>Estúdio</h3><button class="e-ic" data-e-gaveta="estudio" aria-label="Fechar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="est">
+    <div><span class="e-rotulo">Cor</span><div class="cores-est">
+      <button class="cor" style="--c:#3DDC97" aria-pressed="true" aria-label="Verde"></button>
+      <button class="cor" style="--c:#64A8FF" aria-pressed="false" aria-label="Azul"></button>
+      <button class="cor" style="--c:#FF9F0A" aria-pressed="false" aria-label="Laranja"></button>
+      <button class="cor" style="--c:#FF6B8A" aria-pressed="false" aria-label="Rosa"></button>
+      <button class="cor" style="--c:#F5F5F7" aria-pressed="false" aria-label="Branco"></button>
+      <label class="cor cor-livre" style="--c:#fff" aria-label="Qualquer cor"><input type="color" id="cor-livre" value="#3DDC97"></label>
+    </div></div>
+    <div><span class="e-rotulo">Cantos</span><label class="e-desliza"><span class="e-bolha"></span><input type="range" class="e-deslizante" id="cantos" min="0" max="200" value="100" step="5" data-sufixo="%" aria-label="Cantos"></label></div>
+    <div><span class="e-rotulo">Tema</span><div class="e-seletor" id="est-tema"><button class="e-on">Escuro</button><button>Claro</button></div></div>
+    <div class="est-amostra"><button class="e-bt e-destaque e-pq">Salvar</button><button class="e-bt e-sec e-pq">Cancelar</button><label class="e-interruptor"><input type="checkbox" checked aria-label="Exemplo"><i></i></label><eui-lua tamanho="30" sombra="0.5"></eui-lua></div>
+    <div><span class="e-rotulo">O seu tema</span><pre class="e-codigo" id="est-css"></pre><button class="e-bt e-destaque" id="est-copia" style="justify-self:start">Copiar o tema</button></div>
+  </div>
+</aside>
+
 <script src="eclipse-ui.js"></script>
 <script>
 const $ = s => document.querySelector(s);
@@ -696,14 +790,105 @@ $('#ped-h').onclick = e => { const b = e.currentTarget; b.textContent = b.textCo
 $('#aura-sel').addEventListener('click', e => { const b = e.target.closest('button'); if (b) $('#aura').dataset.estado = { Ouvindo: 'ouvindo', Pensando: 'pensando', Falando: 'falando' }[b.textContent]; });
 $('#bt-portal').onclick = () => EclipseUI.portal($('#foto-portal'), $('#portal-a'), $('#portal-b'));
 
-// tema e cor
-$('#tema').onclick = () => { const r = document.documentElement; r.dataset.eui = r.dataset.eui === 'claro' ? 'escuro' : 'claro'; };
-document.querySelectorAll('.cor').forEach(b => b.onclick = () => {
-  document.querySelectorAll('.cor').forEach(x => x.setAttribute('aria-pressed', x === b));
-  const c = getComputedStyle(b).getPropertyValue('--c').trim();
-  document.documentElement.style.setProperty('--eui-destaque', c);
-  document.documentElement.style.setProperty('--eui-tinta-no-destaque', c === '#F5F5F7' ? '#111113' : '#08130E');
-});
+// ======== 0.8 ========
+// uma tela inteira: o agente trabalha, pergunta, você permite, ele termina
+(() => {
+  const ol = $('#mesa-ativ'), ativ = EclipseUI.atividade(ol, 5), perg = $('#mesa-perg'), aura = $('#mesa-aura'), anel = $('#mesa-anel'), testes = $('#mesa-testes'), lua = $('#mesa-lua'), diz = $('#mesa-diz'), tempo = $('#mesa-tempo');
+  const passos = [['Read', 'dock.rs'], ['Grep', '"vidro" em 4 arquivos'], ['Edit', 'Desfoque mais leve no Dock'], ['Bash', 'cargo build'], ['Read', 'visual.rs']];
+  let t0 = 0, i = 0, fase = 'anda', relogio;
+  const mostraTempo = () => { const s = Math.floor((performance.now() - t0) / 1000); tempo.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  const pergunta = () => {
+    perg.classList.remove('e-respondida');
+    perg.innerHTML = '<p>Posso apagar a pasta <b>build</b>?<small>1,2 GB, volta no próximo teste.</small></p><div><button>Negar</button><button class="e-sim">Permitir</button></div>';
+    perg.classList.add('on'); ativ.espera(); aura.dataset.estado = 'ouvindo'; lua.setAttribute('humor', ''); diz.textContent = 'Eclipse · esperando você';
+    fase = 'pergunta'; clearTimeout(perg._auto); perg._auto = setTimeout(() => fase === 'pergunta' && perg.querySelector('.e-sim').click(), 6000);
+  };
+  perg.addEventListener('respondeu', e => {
+    clearTimeout(perg._auto); fase = 'fim'; const sim = e.detail === 'Permitir';
+    aura.dataset.estado = 'pensando'; lua.setAttribute('humor', 'pensa'); diz.textContent = 'Eclipse · terminando';
+    setTimeout(() => { perg.classList.remove('on'); ativ.passo('Bash', sim ? 'Rodando os testes' : 'Testes sem apagar'); }, 900);
+    let v = 0; const sobe = setInterval(() => {
+      v = Math.min(1, v + .1); anel.setAttribute('valor', v); anel.setAttribute('texto', Math.round(v * 100) + '%'); testes.textContent = v < 1 ? 'Rodando…' : '24 de 24 passaram';
+      if (v >= 1) { clearInterval(sobe); ativ.feito(); aura.dataset.estado = 'falando'; lua.setAttribute('humor', 'feliz'); diz.textContent = 'Eclipse · pronto'; clearInterval(relogio); setTimeout(comeca, 4200); }
+    }, 220);
+  });
+  const anda = () => {
+    if (fase !== 'anda' || document.hidden) return;
+    if (i === passos.length) { pergunta(); return; }
+    if (i) ativ.feito(); ativ.passo(...passos[i++]);
+    setTimeout(anda, 1500);
+  };
+  function comeca() {
+    ol.innerHTML = ''; i = 0; fase = 'anda'; t0 = performance.now(); clearInterval(relogio); relogio = setInterval(mostraTempo, 1000); mostraTempo();
+    anel.setAttribute('valor', 0); anel.setAttribute('texto', '0%'); testes.textContent = 'Esperando a mudança';
+    aura.dataset.estado = 'pensando'; lua.setAttribute('humor', 'pensa'); diz.textContent = 'Eclipse · trabalhando';
+    anda();
+  }
+  // só começa quando a tela aparece; volta a andar ao reaparecer
+  let comecou = false;
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !comecou) { comecou = true; comeca(); } else if (e.isIntersecting && fase === 'anda') anda(); }), { threshold: .3 }).observe($('#mesa'));
+})();
+
+// procurar uma peça (Ctrl K)
+(() => {
+  const icone = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="4"/></svg>';
+  const itens = [];
+  document.querySelectorAll('main.pecas').forEach(m => {
+    const grupo = m.querySelector('h2') ? m.querySelector('h2').textContent.trim() : '';
+    m.querySelectorAll('.peca').forEach(pc => {
+      const r = pc.querySelector('.pe .e-rotulo'); if (!r) return;
+      const [nome, resto] = r.textContent.split(' · ');
+      itens.push({ nome: nome.trim(), grupo, palavras: (resto || '') + ' ' + (pc.querySelector('[data-copia]') || {}).dataset?.copia, icone, dica: 'Ir', acao: () => {
+        pc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        pc.classList.remove('achada'); void pc.offsetWidth; pc.classList.add('achada');
+      } });
+    });
+  });
+  itens.push({ nome: 'Estúdio de tema', grupo: 'Página', palavras: 'cor cantos tema', icone, dica: 'Abrir', acao: () => $('#estudio').classList.add('e-aberta') });
+  itens.push({ nome: 'Claro ou escuro', grupo: 'Página', palavras: 'tema', icone, dica: 'Trocar', acao: () => EclipseUI.tema(null) });
+  const c = EclipseUI.comandos(itens, { dica: 'Procurar uma peça' });
+  $('#abre-busca').onclick = c.abrir;
+})();
+
+// ver o código de cada peça
+(() => {
+  const g = EclipseUI.gaveta($('#codigo')), pre = $('#codigo-pre'), nome = $('#codigo-nome');
+  let atual = '';
+  const svg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg>';
+  document.querySelectorAll('.peca .pe [data-copia]').forEach(b => {
+    const v = document.createElement('button'); v.className = 'e-ic'; v.dataset.eDica = 'Ver o código'; v.dataset.eGaveta = 'codigo-x';
+    const r = b.closest('.pe').querySelector('.e-rotulo'), n = r ? r.textContent.split(' · ')[0] : 'Código';
+    v.setAttribute('aria-label', 'Ver o código: ' + n); v.innerHTML = svg;
+    v.onclick = () => { atual = b.dataset.copia; nome.textContent = n; pre.innerHTML = EclipseUI.colore(atual); g.abrir(); };
+    const caixa = document.createElement('span'); caixa.style.display = 'flex'; b.replaceWith(caixa); caixa.append(v, b);
+  });
+  $('#codigo-fecha').onclick = g.fechar;
+  $('#codigo-copia').onclick = async () => { try { await navigator.clipboard.writeText(atual); } catch {} EclipseUI.toast('Código copiado'); };
+})();
+
+// estúdio: cor, cantos e tema, e o CSS para levar
+(() => {
+  const r = document.documentElement, css = $('#est-css'), cantos = $('#cantos');
+  const tinta = c => { const n = parseInt(c.slice(1), 16), l = (.299 * (n >> 16) + .587 * (n >> 8 & 255) + .114 * (n & 255)) / 255; return l > .6 ? '#111113' : '#FFFFFF'; };
+  let cor = '#3DDC97';
+  const escreve = () => {
+    const linhas = [':root {', `  --eui-destaque: ${cor};`, `  --eui-tinta-no-destaque: ${tinta(cor)};`, `  --eui-arredonda: ${(cantos.value / 100).toFixed(2)};`, '}'];
+    if (r.dataset.eui === 'claro') linhas.push('<html data-eui="claro">');
+    css.innerHTML = EclipseUI.colore(linhas.join('\n'));
+  };
+  const poeCor = c => { cor = c.toUpperCase(); r.style.setProperty('--eui-destaque', cor); r.style.setProperty('--eui-tinta-no-destaque', tinta(cor)); escreve(); };
+  document.querySelectorAll('.cores-est .cor').forEach(b => b.addEventListener('click', e => {
+    document.querySelectorAll('.cores-est .cor').forEach(x => x.setAttribute('aria-pressed', x === b));
+    if (!b.classList.contains('cor-livre')) poeCor(getComputedStyle(b).getPropertyValue('--c').trim());
+  }));
+  $('#cor-livre').addEventListener('input', e => { e.target.parentElement.style.setProperty('--c', e.target.value); poeCor(e.target.value); });
+  cantos.addEventListener('input', () => { r.style.setProperty('--eui-arredonda', cantos.value / 100); escreve(); });
+  const sel = $('#est-tema');
+  sel.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const q = b.textContent === 'Claro' ? 'claro' : 'escuro'; if ((r.dataset.eui || 'escuro') !== q) EclipseUI.tema(e, q); setTimeout(escreve, 50); });
+  new MutationObserver(() => { const claro = r.dataset.eui === 'claro'; [...sel.querySelectorAll('button')].forEach(b => { if ((b.textContent === 'Claro') === claro && !b.classList.contains('e-on')) b.click(); }); escreve(); }).observe(r, { attributes: true, attributeFilter: ['data-eui'] });
+  $('#est-copia').onclick = async () => { try { await navigator.clipboard.writeText(css.textContent.replace(/\n?<html.*$/, '')); } catch {} const b = EclipseUI.botao($('#est-copia')); b.pronto(); setTimeout(b.voltar, 1400); };
+  escreve();
+})();
 </script>
 </body>
 </html>
