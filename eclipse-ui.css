@@ -1401,7 +1401,7 @@ eui-lua[olha] .e-lua-olho{translate:calc(var(--e-ox,0) * var(--t,40px) * .07) ca
 @keyframes e-aurora{50%{transform:translate(6%,-5%) rotate(8deg) scale(1.08)}100%{transform:translate(-5%,6%) rotate(-6deg)}}
 /* abas de vidro: <nav class="e-abas-vidro"><button class="e-on"><svg/>Início</button>…</nav> */
 .e-abas-vidro{position:relative;display:inline-flex;gap:2px;padding:5px;border-radius:999px;background:color-mix(in srgb,var(--eui-janela) 50%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 0 0 .5px var(--eui-fio),inset 0 1px 0 rgba(255,255,255,.12),var(--eui-sombra)}
-.e-abas-vidro>button{display:grid;place-items:center;gap:3px;min-width:68px;height:54px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--eui-tinta-2);font:600 11px var(--eui-fonte);cursor:pointer;transition:color .3s}
+.e-abas-vidro>button{position:relative;z-index:3;display:grid;place-items:center;gap:3px;min-width:68px;height:54px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--eui-tinta-2);font:600 11px var(--eui-fonte);cursor:pointer;transition:color .3s}
 .e-abas-vidro>button svg{width:22px;height:22px}
 .e-abas-vidro>button:not(:has(svg,span)){height:40px;padding:0 18px;font-size:13px}
 .e-abas-vidro>button.e-on{color:var(--eui-tinta)}
