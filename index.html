@@ -426,7 +426,8 @@ body{overflow-x:clip}
 .fim-noite .comecar>header{position:relative}
 .fim-titulo{font-size:clamp(56px,9vw,120px)!important;letter-spacing:-.05em;line-height:.95;color:#fff}
 .fim-noite .comecar>header .e-fraco{color:rgba(255,255,255,.78)}
-.fim-lente{width:150px;height:150px;left:clamp(120px,22vw,320px);top:-10px}
+.fim-lente{width:150px;height:150px;left:auto;right:4%;top:-30px}
+@media (max-width:700px){.fim-lente{display:none}}
 [data-eui="claro"] .fim-titulo{color:var(--eui-tinta)}
 [data-eui="claro"] .fim-noite .comecar>header .e-fraco{color:var(--eui-tinta-2)}
 
@@ -516,6 +517,25 @@ body{overflow-x:clip}
 @media (min-width:1001px){.modo-catalogo .cat-secoes{display:none}}
 @media (max-width:1000px){.cat-corpo{grid-template-columns:minmax(0,1fr)}.cat-trilho{display:none}}
 @media (max-width:560px){.cat-largo{grid-column:span 2}}
+
+/* ---- polish do ritual no site publicado ---- */
+/* a barra do canto some quando se rola para baixo e volta quando se rola para cima */
+.canto{transition:transform .45s var(--eui-curva),opacity .3s}
+.canto.some{transform:translateY(-140%);opacity:0;pointer-events:none}
+/* celular: uma coluna, miniaturas grandes; nada de colunas tortas */
+@media (max-width:600px){.cat-grade{grid-template-columns:minmax(0,1fr)!important;gap:18px}.cat-largo{grid-column:auto}.cat-largo .vit-mini-vista>.palco{width:420px;margin-left:-210px}.cat-secoes{top:0}}
+/* a página da peça: ao vivo ou vídeo no mesmo lugar */
+.pg-palco-caixa{display:grid;gap:12px;align-self:start;justify-items:center}
+.pg-palco-caixa>.pg-palco{width:100%}
+.pg-video-v{display:block;width:100%;border-radius:var(--eui-canto-janela);background:#141416}
+.pg-video-v[hidden],.pg-palco[hidden]{display:none}
+[data-eui="claro"] .pg-cab .e-rotulo,[data-eui="claro"] .cat-sec em{color:color-mix(in oklab,var(--vit-cor,var(--vit-c,var(--eui-destaque))) 45%,#000)}
+[data-eui="claro"] .cat-sec em{color:color-mix(in oklab,var(--vit-c) 45%,#000)}
+/* Começar: o código não quebra no meio da palavra */
+.passos3 .e-codigo>span{white-space:pre;overflow-wrap:normal}
+.cat-nada .e-link{margin-left:6px}
+.cat-secoes{transition:top .45s var(--eui-curva)}
+@media (max-width:1000px){.canto:not(.some)~.vitrine .cat-secoes{top:62px}}
 
 </style>
 </head>
@@ -1107,7 +1127,7 @@ body{overflow-x:clip}
 </section>
 
 <div class="fim-noite e-noite" style="--e-lua-x:82%;--e-lua-y:24%"><section class="comecar" id="comecar">
-  <header><div class="e-lente fim-lente" aria-label="Lente: arraste ou use as setas"></div><h2 class="e-titulo fim-titulo" data-e-revela="palavras">Começar</h2><p class="e-fraco" data-e-revela="sobe" style="--e-atraso:.2s">Três passos. Nenhum build.</p></header>
+  <header><h2 class="e-titulo fim-titulo" data-e-revela="palavras">Começar</h2><p class="e-fraco" data-e-revela="sobe" style="--e-atraso:.2s">Três passos. Nenhum build.</p></header>
   <ol class="passos3" data-e-revela="filhos">
     <li class="e-cartao"><span class="num3">1</span><h3>Baixe</h3><p class="e-fraco">Dois arquivos, nada mais.</p><div class="linha3"><a class="e-bt e-sec e-pq" href="eclipse-ui.css" download>eclipse-ui.css</a><a class="e-bt e-sec e-pq" href="eclipse-ui.js" download>eclipse-ui.js</a></div></li>
     <li class="e-cartao"><span class="num3">2</span><h3>Ligue</h3><p class="e-fraco">No &lt;head&gt; da sua página.</p><pre class="e-codigo" id="passo2"></pre></li>
@@ -1175,11 +1195,11 @@ const vit = (() => {
   const noCatalogo = () => el.classList.contains('modo-catalogo'); el.id = 'vitrine'; el.setAttribute('aria-label', 'As peças');
   el.innerHTML = `<section class="cat" id="catalogo" aria-labelledby="cat-t">
     <header class="cat-cab"><div><h2 class="e-titulo" id="cat-t">As peças</h2><p class="e-fraco">${total} peças vivas. Clique numa para ver de perto, copiar o código e baixar o vídeo.</p></div>
-      <div class="cat-ferr"><label class="cat-busca"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="cat-q" placeholder="Procurar peça" aria-label="Procurar peça" autocomplete="off"></label><button class="e-bt e-sec e-pq" id="cat-monta">Montar</button><button class="e-bt e-sec e-pq" id="cat-fita">Ver uma a uma</button></div></header>
+      <div class="cat-ferr"><label class="cat-busca"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="cat-q" placeholder="Filtrar peças" aria-label="Filtrar as peças do catálogo" autocomplete="off"></label><button class="e-bt e-sec e-pq" id="cat-monta">Montar</button><button class="e-bt e-sec e-pq" id="cat-fita">Ver uma a uma</button></div></header>
     <div class="cat-secoes" id="cat-secoes" role="group" aria-label="Seções"></div>
     <div class="cat-corpo">
       <aside class="cat-trilho" aria-label="Seções do catálogo"><eui-lua id="cat-lua" tamanho="112" sombra="0"></eui-lua><p class="cat-onde" id="cat-onde">O básico</p><nav id="cat-nav"></nav></aside>
-      <div><div class="cat-grade" id="cat-grade"></div><p class="cat-nada e-fraco" id="cat-nada" hidden>Nenhuma peça com esse nome.</p></div>
+      <div><div class="cat-grade" id="cat-grade"></div><p class="cat-nada e-fraco" id="cat-nada" hidden>Nenhuma peça com esse nome. <button class="e-link" id="cat-limpa">Limpar a busca</button></p></div>
     </div>
   </section>
   <div class="vit-fixa">
@@ -1293,6 +1313,8 @@ const vit = (() => {
   const agenda = () => { if (!pend) { pend = true; requestAnimationFrame(anda); } };
   if (toque) janela.addEventListener('scroll', agenda, { passive: true }); else addEventListener('scroll', agenda, { passive: true });
   addEventListener('resize', mede);
+  { const canto = document.querySelector('.canto'); let ultimo = scrollY;
+    if (canto) addEventListener('scroll', () => { const y = scrollY, desce = y > ultimo + 4, sobe = y < ultimo - 4; if ((desce && y > 240) || sobe || y < 240) canto.classList.toggle('some', desce && y > 240 && !canto.contains(document.activeElement)); if (desce || sobe) ultimo = y; }, { passive: true }); }
   { const bm = el.querySelector('#vit-modo');
     if (bm) bm.addEventListener('click', () => {
       const aqui = atual, ilha = el.classList.toggle('modo-ilha');
@@ -1392,9 +1414,9 @@ const vit = (() => {
   const pg = document.createElement('div'); pg.className = 'vit-pagina'; pg.id = 'vit-pagina'; pg.hidden = true;
   pg.setAttribute('role', 'dialog'); pg.setAttribute('aria-modal', 'true'); pg.setAttribute('aria-labelledby', 'pg-nome');
   pg.innerHTML = `<div class="pg-cab"><span class="e-rotulo" id="pg-onde"></span><h2 id="pg-nome"></h2><button class="e-ic" id="pg-fecha" data-e-dica="Fechar (Esc)" aria-label="Fechar a página">${svg('<path d="M6 6l12 12M18 6L6 18"/>', 16)}</button></div>
-    <div class="pg-corpo"><div class="pg-palco e-janela" id="pg-palco"></div>
+    <div class="pg-corpo"><div class="pg-palco-caixa"><div class="pg-palco e-janela" id="pg-palco"></div><video class="pg-video-v e-janela" id="pg-video-v" muted loop playsinline preload="none" aria-label="Vídeo curto da peça" hidden></video><div class="e-seletor e-pq pg-modo" id="pg-modo" hidden><button class="e-on" data-m="vivo">Ao vivo</button><button data-m="video">Vídeo</button></div></div>
       <div class="pg-lado"><section><span class="e-rotulo">Quando usar</span><p id="pg-quando"></p><p class="e-fraco" id="pg-dica"></p><span class="e-selo" id="pg-js" hidden>Precisa do eclipse-ui.js</span></section>
-        <section class="pg-video" id="pg-video-caixa" hidden><span class="e-rotulo">O vídeo</span><video id="pg-video-v" muted loop playsinline preload="none" aria-label="Vídeo curto da peça"></video></section>
+        <section class="pg-video" id="pg-video-caixa" hidden></section>
         <section><div class="vit-jeitos" id="pg-jeitos"><button class="e-chip e-on" data-j="html">HTML</button><button class="e-chip" data-j="react">React</button><button class="e-chip" data-j="vue">Vue</button></div><pre class="e-codigo" id="pg-cod"></pre>
           <div class="pg-acoes"><button class="e-bt e-destaque e-pq" id="pg-copia">Copiar o código</button><button class="e-bt e-sec e-pq" id="pg-ant">Anterior</button><button class="e-bt e-sec e-pq" id="pg-prox">Próxima</button><a class="e-bt e-sec e-pq" id="pg-video" download>Baixar o vídeo</a></div></section></div></div>`;
   document.body.appendChild(pg);
@@ -1418,7 +1440,8 @@ const vit = (() => {
     pg.querySelector('#pg-cod').innerHTML = EclipseUI.colore(pgCodigo());
     const l = pecas(), k = l.indexOf(q); pg.querySelector('#pg-ant').disabled = k <= 0; pg.querySelector('#pg-prox').disabled = k >= l.length - 1;
     { const v = pg.querySelector('#pg-video'), u = 'video/pecas/' + q.dataset.slug + '.mp4', cx = pg.querySelector('#pg-video-caixa'), vid = pg.querySelector('#pg-video-v'); v.href = u; v.download = 'eclipse-ui-' + q.dataset.slug + '.mp4'; v.hidden = true; cx.hidden = true; vid.pause(); vid.removeAttribute('src');
-      fetch(u, { method: 'HEAD' }).then(r => { v.hidden = !r.ok; cx.hidden = !r.ok; if (r.ok) { vid.src = u; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) vid.play().catch(() => {}); else vid.controls = true; } }).catch(() => {}); }
+      const md = pg.querySelector('#pg-modo'); pgModo('vivo'); md.hidden = true;
+      fetch(u, { method: 'HEAD' }).then(r => { v.hidden = !r.ok; md.hidden = !r.ok; if (r.ok) vid.dataset.src = u; }).catch(() => {}); }
     if (pg.hidden) { pg.hidden = false; document.documentElement.style.overflow = 'hidden'; requestAnimationFrame(() => pg.classList.add('e-ve')); }
     EclipseUI.coreografia(pg.querySelectorAll('.pg-cab, .pg-palco, .pg-lado > section'), { passo: 60 });
     history.replaceState(null, '', '#peca/' + q.dataset.slug);
@@ -1435,6 +1458,15 @@ const vit = (() => {
   pg.querySelector('#pg-fecha').onclick = fechaPagina;
   pg.querySelector('#pg-jeitos').addEventListener('click', e => { const b = e.target.closest('[data-j]'); if (!b) return; pgJeito = b.dataset.j; pg.querySelectorAll('#pg-jeitos [data-j]').forEach(x => x.classList.toggle('e-on', x === b)); pg.querySelector('#pg-cod').innerHTML = EclipseUI.colore(pgCodigo()); });
   pg.querySelector('#pg-copia').onclick = async () => { if (await EclipseUI.copia(pgCodigo())) EclipseUI.toast('Código copiado'); else { getSelection().selectAllChildren(pg.querySelector('#pg-cod')); EclipseUI.toast('Não deu para copiar. O código ficou selecionado.'); } };
+  // a página mostra a peça ao vivo ou o vídeo dela, no mesmo lugar (nunca as duas juntas)
+  function pgModo(m) {
+    const vid = pg.querySelector('#pg-video-v'), pal = pg.querySelector('#pg-palco'), md = pg.querySelector('#pg-modo');
+    const video = m === 'video'; vid.hidden = !video; pal.hidden = video;
+    md.querySelectorAll('button').forEach(b => { const on = b.dataset.m === m; b.classList.toggle('e-on', on); b.setAttribute('aria-pressed', on); });
+    if (video) { if (vid.dataset.src && vid.getAttribute('src') !== vid.dataset.src) vid.src = vid.dataset.src; if (calmo) vid.controls = true; else vid.play().catch(() => {}); } else vid.pause();
+    if (EclipseUI.seletor && !md._eSel) { md._eSel = 1; EclipseUI.seletor(md); }
+  }
+  pg.querySelector('#pg-modo').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) pgModo(b.dataset.m); });
   const vizinha = passo => { const l = pecas(), k = l.indexOf(naPagina) + passo; if (l[k]) abrePagina(l[k]); };
   pg.querySelector('#pg-ant').onclick = () => vizinha(-1); pg.querySelector('#pg-prox').onclick = () => vizinha(1);
   pg.addEventListener('keydown', e => {
@@ -1488,6 +1520,12 @@ const vit = (() => {
   // ---- o catálogo: o início da vitrine. Cada peça numa miniatura; clicar abre a página dela ----
   const semAcento = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   let catMontado = false, catSec = -1;
+  // no celular não há mouse: a miniatura no meio da tela toca o vídeo dela
+  const olhoToque = toque ? new IntersectionObserver(es => es.forEach(e => {
+    const t = e.target, vista = t.querySelector('.vit-mini-vista'); let v = vista.querySelector('video');
+    if (e.isIntersecting) { if (!v) { v = document.createElement('video'); v.className = 'cat-video'; v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('aria-hidden', 'true'); v.src = 'video/pecas/' + t.dataset.slug + '.mp4'; v.addEventListener('playing', () => v.classList.add('e-on')); v.addEventListener('error', () => v.remove()); vista.appendChild(v); } v.play().catch(() => {}); }
+    else if (v) { v.pause(); }
+  }), { rootMargin: '-35% 0px -35% 0px' }) : null;
   function montaCatalogo() {
     if (catMontado) return; catMontado = true;
     const cg = el.querySelector('#cat-grade'), cs = el.querySelector('#cat-secoes');
@@ -1506,7 +1544,7 @@ const vit = (() => {
       const t = document.createElement('button'); t.className = 'vit-mini cat-mini' + (q.matches('.mais,.cheio') ? ' cat-largo' : ''); t.dataset.slug = q.dataset.slug; t.dataset.sec = q.dataset.secao;
       t.dataset.busca = semAcento(q.dataset.nome + ' ' + q.dataset.grupo + ' ' + ((q.querySelector('.pe .e-rotulo') || {}).textContent || ''));
       const vista = document.createElement('span'); vista.className = 'vit-mini-vista e-luz'; vista.appendChild(clonaPalco(q.querySelector('.palco')));
-      const nome = document.createElement('span'); nome.className = 'vit-mini-nome'; nome.innerHTML = `<b>${q.dataset.nome}</b><small>${String(q.dataset.n).padStart(2, '0')}</small>`;
+      const nome = document.createElement('span'); nome.className = 'vit-mini-nome'; nome.innerHTML = `<b>${q.dataset.nome}</b>`;
       t.append(vista, nome); t.setAttribute('aria-label', q.dataset.nome + ', abrir a peça');
       // no mouse, o vídeo de verdade da peça toca por cima da miniatura
       if (!toque && !calmo) {
@@ -1514,6 +1552,7 @@ const vit = (() => {
         t.addEventListener('pointerenter', () => { if (!v) { v = document.createElement('video'); v.className = 'cat-video'; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.src = 'video/pecas/' + q.dataset.slug + '.mp4'; v.setAttribute('aria-hidden', 'true'); v.addEventListener('playing', () => v.classList.add('e-on')); v.addEventListener('error', () => v.remove()); vista.appendChild(v); } v.currentTime = 0; v.play().catch(() => {}); });
         t.addEventListener('pointerleave', () => { if (v) { v.classList.remove('e-on'); setTimeout(() => v && !v.classList.contains('e-on') && v.pause(), 300); } });
       }
+      if (toque && !calmo) olhoToque.observe(t);
       // abrir: a miniatura cresce e vira a página (View Transitions, onde houver)
       t.addEventListener('click', () => {
         if (!document.startViewTransition || calmo) return abrePagina(q);
@@ -1530,6 +1569,7 @@ const vit = (() => {
       el.querySelector('#cat-nada').hidden = vistas > 0; ajustaCat();
     };
     el.querySelector('#cat-q').addEventListener('input', filtra);
+    el.querySelector('#cat-limpa').addEventListener('click', () => { const i = el.querySelector('#cat-q'); i.value = ''; filtra(); i.focus(); });
     const lua = el.querySelector('#cat-lua'), onde = el.querySelector('#cat-onde'), cat = el.querySelector('#catalogo');
     const marca = si => { el.querySelectorAll('#cat-nav button').forEach(b => b.classList.toggle('e-on', +b.dataset.sec === si)); lua.setAttribute('sombra', (si / Math.max(1, secoes.length - 1)).toFixed(2)); onde.textContent = secoes[si].nome; cat.style.setProperty('--vit-c', secoes[si].cor); };
     const olho = new IntersectionObserver(es => { const vis = es.filter(e => e.isIntersecting); if (vis.length) marca(+vis[vis.length - 1].target.dataset.sec); }, { rootMargin: '-20% 0px -70% 0px' });
