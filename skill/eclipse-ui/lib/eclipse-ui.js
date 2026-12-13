@@ -98,6 +98,23 @@
       m.style.top = (r.bottom + 8) + 'px';
     });
     m.addEventListener('click', e => { if (e.target.closest('button')) m.hidePopover(); });
+    // teclado: abre com o foco no primeiro item, setas andam, Home e End vão às pontas, fechar devolve o foco
+    m.setAttribute('role', 'menu');
+    const itens = () => [...m.querySelectorAll(':scope > button:not([disabled])')];
+    itens().forEach(b => { b.setAttribute('role', 'menuitem'); b.tabIndex = -1; });
+    m.addEventListener('toggle', e => {
+      const dono = document.querySelector(`[popovertarget="${m.id}"]`);
+      if (dono) dono.setAttribute('aria-expanded', e.newState === 'open');
+      if (e.newState === 'open') requestAnimationFrame(() => itens()[0]?.focus());
+      else if (dono && m.contains(document.activeElement || null)) dono.focus();
+    });
+    m.addEventListener('keydown', e => {
+      const l = itens(), i = l.indexOf(document.activeElement);
+      const vai = k => { e.preventDefault(); l[(k + l.length) % l.length]?.focus(); };
+      if (e.key === 'ArrowDown') vai(i + 1); else if (e.key === 'ArrowUp') vai(i - 1);
+      else if (e.key === 'Home') vai(0); else if (e.key === 'End') vai(l.length - 1);
+      else if (e.key === 'Tab') m.hidePopover();
+    });
   };
   // o deslizante pinta o trilho até onde está
   EclipseUI.deslizante = d => {
@@ -191,6 +208,13 @@
     };
     bts.forEach(b => { b.setAttribute('role', 'tab'); b.addEventListener('click', () => { bts.forEach(x => { x.classList.toggle('e-on', x === b); x.setAttribute('aria-selected', x === b); }); por(b); el.dispatchEvent(new CustomEvent('escolheu', { detail: b.textContent.trim() })); }); });
     el.setAttribute('role', 'tablist');
+    const marca = () => bts.forEach(x => { const on = x.classList.contains('e-on'); x.tabIndex = on ? 0 : -1; x.setAttribute('aria-selected', on); });
+    el.addEventListener('escolheu', marca); marca();
+    el.addEventListener('keydown', e => {
+      const i = bts.indexOf(document.activeElement); if (i < 0) return;
+      const k = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: bts.length - 1 }[e.key]; if (k === undefined) return;
+      e.preventDefault(); const b = bts[(k + bts.length) % bts.length]; b.focus(); b.click();
+    });
     requestAnimationFrame(() => por(bts.find(b => b.classList.contains('e-on')) || bts[0]));
   };
   // ---- número: o − e o + ----
@@ -626,6 +650,15 @@
       el.dispatchEvent(new CustomEvent('mudou', { detail: b.dataset.v || b.textContent }));
     });
   };
+  // ---- coreografia: as coisas entram uma depois da outra, como numa dança ----
+  // EclipseUI.coreografia(container ou lista, { de: 'baixo'|'cima'|'esquerda'|'direita'|'perto', passo: 45, dura: 550 })
+  EclipseUI.coreografia = (alvo, { de = 'baixo', passo = 45, dura = 550, atraso = 0 } = {}) => {
+    const l = alvo instanceof Element ? [...alvo.children] : [...alvo];
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve();
+    const ini = { baixo: 'translateY(16px)', cima: 'translateY(-16px)', esquerda: 'translateX(-20px)', direita: 'translateX(20px)', perto: 'scale(.9)' }[de] || 'translateY(16px)';
+    const curva = getComputedStyle(document.documentElement).getPropertyValue('--eui-curva').trim() || 'cubic-bezier(.16,1,.3,1)';
+    return Promise.all(l.map((el, i) => el.animate([{ opacity: 0, transform: ini, filter: 'blur(4px)' }, { opacity: 1, transform: 'none', filter: 'none' }], { duration: dura, delay: atraso + i * passo, easing: curva, fill: 'backwards' }).finished.catch(() => {})));
+  };
   // ---- copiar: devolve true só quando copiou de verdade (http, permissão negada e navegador velho caem no plano B) ----
   EclipseUI.copia = async texto => {
     try { await navigator.clipboard.writeText(texto); return true; } catch {}
@@ -647,6 +680,15 @@
   EclipseUI.fila = el => el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const s = b.parentElement; s.classList.add('e-saindo'); setTimeout(() => s.remove(), 300); });
   // ---- solte aqui: liga quando um arquivo entra na área ----
   EclipseUI.soltar = (area, aviso) => {
+    // sem aviso (a peça simples): a própria área acende com e-em-cima e pulsa ao soltar
+    if (!(aviso instanceof Element)) {
+      let k = 0;
+      area.addEventListener('dragenter', e => { e.preventDefault(); k++; area.classList.add('e-em-cima'); });
+      area.addEventListener('dragover', e => e.preventDefault());
+      area.addEventListener('dragleave', () => { if (--k <= 0) { k = 0; area.classList.remove('e-em-cima'); } });
+      area.addEventListener('drop', e => { e.preventDefault(); k = 0; area.classList.remove('e-em-cima', 'e-soltou'); void area.offsetWidth; area.classList.add('e-soltou'); area.dispatchEvent(new CustomEvent('soltou', { detail: e.dataTransfer.files })); });
+      return;
+    }
     let n = 0;
     area.addEventListener('dragenter', e => { e.preventDefault(); n++; aviso.classList.add('e-on'); });
     area.addEventListener('dragover', e => { e.preventDefault(); aviso.classList.add('e-perto'); });
@@ -910,7 +952,7 @@
     document.querySelectorAll('.e-ilha').forEach(EclipseUI.ilha);
     document.querySelectorAll('.e-abas').forEach(EclipseUI.abas);
     document.querySelectorAll('.e-numero').forEach(EclipseUI.numero);
-    document.querySelectorAll('.e-soltar').forEach(EclipseUI.soltar);
+    document.querySelectorAll('.e-soltar:not(:has(>b))').forEach(el => EclipseUI.soltar(el));
     document.querySelectorAll('.e-busca:not([data-e-sozinho])').forEach(EclipseUI.busca);
     document.querySelectorAll('.e-pronto').forEach(EclipseUI.pronto);
     document.querySelectorAll('.e-segurar').forEach(b => EclipseUI.segurar(b));

@@ -138,6 +138,8 @@ a{color:inherit}
 .vit-capa p{margin:0;color:var(--eui-tinta-2);font-size:16px;max-width:26ch}
 .vit-capa .mono-capa{font:500 11px var(--eui-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--vit-c);margin-top:8px}
 .vit-capa:not(.vit-on){cursor:pointer}
+.vit-fim{align-items:flex-start;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--eui-destaque) 20%,transparent),transparent 62%),var(--eui-janela)}
+.vit-fim-acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 /* o cartão virado */
 .vit-fita>.peca.vit-virado>:not(.vit-verso){display:none}
 .vit-verso{display:none}
@@ -150,7 +152,7 @@ a{color:inherit}
 .vit-geral.e-ve{opacity:1}
 .vit-geral-cab{display:flex;align-items:baseline;gap:14px;margin:0 0 24px}
 .vit-geral-cab b{font:600 26px var(--eui-fonte-titulo);letter-spacing:-.02em}
-.vit-geral-cab{position:sticky;top:-84px;z-index:2;align-items:center;padding:14px 0}
+.vit-geral-cab{position:sticky;top:-84px;z-index:2;align-items:center;margin:0 calc(-1 * clamp(16px,4vw,56px)) 24px;padding:18px clamp(16px,4vw,56px);background:linear-gradient(var(--eui-fundo) 62%,transparent)}
 .vit-geral-fecha{margin-left:auto}
 .vit-geral-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px 16px}
 @media (max-width:560px){.vit-geral-grade{grid-template-columns:repeat(2,1fr);gap:12px}}
@@ -161,6 +163,7 @@ a{color:inherit}
 .vit-mini-vista>.palco{position:absolute;left:50%;top:50%;width:420px;height:290px;margin:-145px 0 0 -210px;transform:scale(.56);display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;pointer-events:none}
 .vit-mini:hover,.vit-mini:focus-visible{color:var(--eui-tinta);outline:0}
 .vit-mini:hover .vit-mini-vista,.vit-mini:focus-visible .vit-mini-vista{transform:translateY(-3px);box-shadow:inset 0 0 0 1px var(--eui-fio),0 0 0 2px var(--eui-destaque)}
+.vit-mini-vista .e-conversa>*,.monta-conteudo .e-conversa>*{animation:none}
 .vit-mini.vit-aqui .vit-mini-vista{box-shadow:inset 0 0 0 1px var(--eui-fio),0 0 0 2px var(--eui-tinta)}
 /* no celular: a fita desliza com o dedo e para em cada peça */
 .vitrine.toque{height:100svh}
@@ -197,12 +200,33 @@ a{color:inherit}
 .vit-corte span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;font:600 11px var(--eui-mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .vit-corte span i{font-style:normal;padding:3px 7px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff}
 .vit-corte span b{width:18px;height:18px;border-radius:50%;background:var(--eui-destaque);box-shadow:0 0 0 4px color-mix(in srgb,var(--eui-destaque) 30%,transparent)}
+.vit-fita>.peca.vit-gravando{box-shadow:inset 0 0 0 1px var(--eui-fio),0 0 0 2px var(--eui-perigo)}
+.vit-pagina{position:fixed;inset:0;z-index:58;display:flex;flex-direction:column;gap:22px;padding:28px clamp(16px,4vw,56px);overflow:auto;background:color-mix(in srgb,var(--eui-fundo) 94%,transparent);backdrop-filter:blur(22px);opacity:0;transition:opacity .28s}
+.vit-pagina.e-ve{opacity:1}.vit-pagina[hidden]{display:none}
+.pg-cab{display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 16px;max-width:1180px;width:100%;margin:0 auto}
+.pg-cab .e-rotulo{grid-column:1;color:var(--vit-cor,var(--eui-destaque))}
+.pg-cab h2{grid-column:1;margin:0;font:600 clamp(32px,4vw,52px)/1.02 var(--eui-fonte-titulo);letter-spacing:-.03em}
+.pg-cab .e-ic{grid-column:2;grid-row:1/3;align-self:start}
+.pg-corpo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;max-width:1180px;width:100%;margin:0 auto;flex:1;min-height:0}
+.pg-palco{display:grid;place-items:center;align-self:start;min-height:min(62vh,560px);padding:28px;overflow:auto}
+.pg-palco>.palco{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.pg-lado{display:grid;align-content:start;gap:26px}
+.pg-lado section{display:grid;gap:10px}
+.pg-lado p{margin:0;font-size:16px;line-height:1.6;max-width:52ch}
+.pg-lado p code{font:13px var(--eui-mono);padding:1px 5px;border-radius:5px;background:var(--eui-elevado)}
+.pg-lado .e-selo{justify-self:start}
+.pg-lado pre{max-height:320px;font-size:12.5px}
+.pg-acoes{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:860px){.pg-corpo{grid-template-columns:1fr}.pg-palco{min-height:300px}.pg-lado pre>span{white-space:pre-wrap;overflow-wrap:anywhere}}
 .vit-monta{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;gap:18px;padding:28px clamp(16px,3vw,40px);background:color-mix(in srgb,var(--eui-fundo) 90%,transparent);backdrop-filter:blur(22px);opacity:0;transition:opacity .3s}
 .vit-monta.e-ve{opacity:1}
 .vit-monta[hidden],.vit-geral[hidden]{display:none}
 .monta-cab{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .monta-cab b{font:600 24px var(--eui-fonte-titulo);letter-spacing:-.02em}
 .monta-acoes{margin-left:auto;display:flex;gap:8px;align-items:center}
+.monta-modelos{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.monta-modelos .e-rotulo{margin-right:6px}
+@media (max-width:760px){.monta-modelos{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.monta-modelos>*{flex:none}}
 .monta-corpo{flex:1;min-height:0;display:grid;grid-template-columns:260px 1fr;gap:18px}
 .monta-lista{overflow:auto;display:grid;align-content:start;gap:10px;padding-right:6px;scrollbar-width:thin}
 .monta-item{display:grid;gap:6px;padding:0;border:0;background:none;color:var(--eui-tinta-2);font:12.5px var(--eui-fonte);text-align:left;cursor:grab}
@@ -721,7 +745,7 @@ body{overflow-x:clip}
     </article>
     <article class="peca e-luz e-cartao ">
       <div class="palco" style=""><div id="area-soltar" style="position:relative;width:100%;height:170px;border-radius:16px;background:var(--eui-fundo);display:grid;place-items:center;color:var(--eui-tinta-3);font:13px var(--eui-fonte)">Arraste um arquivo para cá<div class="e-soltar" id="aviso-soltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M5 15v4h14v-4"/></svg><b>Solte aqui</b><small>Vai para a conversa</small></div></div></div>
-      <div class="pe"><span class="e-rotulo">Solte aqui · arraste um arquivo</span><button class="e-ic" data-copia="&lt;div class=&quot;e-soltar&quot;&gt;&lt;svg&gt;…&lt;/svg&gt;&lt;b&gt;Solte aqui&lt;/b&gt;&lt;small&gt;frase&lt;/small&gt;&lt;/div&gt;&#10;EclipseUI.soltar(area, aviso);" data-e-dica="Copiar o código" aria-label="Copiar o código: Solte aqui · arraste um arquivo"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
+      <div class="pe"><span class="e-rotulo">Solte o arquivo · arraste um</span><button class="e-ic" data-copia="&lt;div class=&quot;e-soltar&quot;&gt;&lt;svg&gt;…&lt;/svg&gt;&lt;b&gt;Solte aqui&lt;/b&gt;&lt;small&gt;frase&lt;/small&gt;&lt;/div&gt;&#10;EclipseUI.soltar(area, aviso);" data-e-dica="Copiar o código" aria-label="Copiar o código: Solte aqui · arraste um arquivo"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
     </article>
     <article class="peca e-luz e-cartao cheio">
       <div class="palco" style=""><div style="display:grid;gap:16px;width:100%;max-width:440px"><div class="e-proposta"><header><i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/></svg></i>Aprendi: você prefere respostas curtas.</header><pre class="e-diff" style="margin:0"><span class="e-rem">Explica cada passo com calma.</span><span class="e-add">Responde em uma frase.</span></pre><div><button class="e-bt e-sec e-pq">Recusar</button><button class="e-bt e-pq">Aplicar</button></div></div><div style="display:flex;align-items:center;gap:18px"><div class="e-cores"><button class="e-on" style="--e-cor:#3DDC97" aria-label="Verde"></button><button style="--e-cor:#64A8FF" aria-label="Azul"></button><button style="--e-cor:#FF9F0A" aria-label="Laranja"></button><button style="--e-cor:#FF6B8A" aria-label="Rosa"></button><button style="--e-cor:#F5F5F7" aria-label="Branco"></button></div><div class="e-travado" style="width:90px;height:60px;border-radius:12px"><div style="height:100%;border-radius:12px;background:linear-gradient(135deg,#3A6FE0,#2E8B6A)"></div><span class="e-trava"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Nível 4</span></div></div></div></div>
@@ -786,7 +810,8 @@ body{overflow-x:clip}
 <aside class="e-gaveta" id="gaveta"><p class="e-rotulo">Detalhe</p><h3 class="e-titulo" style="margin:8px 0 6px">Vidro do Dock</h3><p class="e-fraco">A gaveta entra pela direita com mola. Esc ou clique fora fecha.</p><ol class="e-trilha" style="margin-top:18px"><li class="e-feito">lendo dock.rs</li><li class="e-agora">escrevendo</li><li>testando</li></ol></aside>
 
 <div class="vit-monta" id="vit-monta" role="dialog" aria-modal="true" aria-label="Montar uma tela" hidden>
-  <div class="monta-cab"><b>Monte a sua tela</b><span class="e-fraco">Arraste as peças para a mesa. Clique também põe.</span><span class="monta-acoes"><button class="e-bt e-sec e-pq" id="monta-limpa">Limpar</button><button class="e-bt e-destaque e-pq" id="monta-copia">Copiar a tela</button><button class="e-ic" id="monta-fecha" aria-label="Fechar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
+  <div class="monta-cab"><b>Monte a sua tela</b><span class="e-fraco">Arraste as peças para a mesa, ou comece de um modelo.</span><span class="monta-acoes"><button class="e-bt e-sec e-pq" id="monta-limpa">Limpar</button><button class="e-bt e-destaque e-pq" id="monta-copia">Copiar a tela</button><button class="e-ic" id="monta-fecha" aria-label="Fechar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
+  <div class="monta-modelos" id="monta-modelos" role="group" aria-label="Modelos prontos"></div>
   <div class="monta-corpo"><div class="monta-lista" id="monta-lista"></div><div class="monta-mesa e-janela" id="monta-mesa"><p class="monta-vazia">Solte uma peça aqui.</p></div></div>
 </div>
 
@@ -845,6 +870,14 @@ body{overflow-x:clip}
 <script src="eclipse-ui.js"></script>
 <script>
 const $ = s => document.querySelector(s);
+// a cópia de um palco para miniatura: sem ids, inerte e com o desenho dos canvas junto (a galáxia, o céu)
+const clonaPalco = palco => {
+  const c = palco ? palco.cloneNode(true) : document.createElement('div');
+  c.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); c.removeAttribute('id'); c.inert = true;
+  ['margin', 'width', 'max-width'].forEach(k => c.style.removeProperty(k)); // a miniatura centraliza o palco sozinha
+  if (palco) { const de = palco.querySelectorAll('canvas'), para = c.querySelectorAll('canvas'); de.forEach((o, k) => { try { const d = para[k]; d.width = o.width; d.height = o.height; d.getContext('2d').drawImage(o, 0, 0); } catch {} }); }
+  return c;
+};
 // ======== a vitrine: um computador, e as peças passam como uma fita ========
 const vit = (() => {
   const mains = [...document.querySelectorAll('section.pecas')];
@@ -894,6 +927,12 @@ const vit = (() => {
     b.addEventListener('click', () => ir(s.inicio)); dock.appendChild(b);
     const m = document.createElement('button'); m.className = 'e-rotulo'; m.textContent = s.nome; m.addEventListener('click', () => ir(s.inicio)); marcas.appendChild(m);
   });
+  // o fecho: depois da última peça, a Ayla feliz leva para o começo de verdade
+  const fim = document.createElement('article'); fim.className = 'vit-capa vit-fim'; fim.dataset.secao = secoes.length - 1; fim.dataset.grupo = 'Fim'; fim.dataset.nome = 'Fim';
+  fim.style.setProperty('--vit-c', 'var(--eui-destaque)');
+  fim.innerHTML = `<eui-lua tamanho="96" sombra="1" humor="feliz"></eui-lua><span class="mono-capa">${total} de ${total}</span><h2>Agora é com você.</h2><p>Dois arquivos e qualquer tela.</p><div class="vit-fim-acoes"><a class="e-bt e-destaque e-pq" href="#comecar">Começar</a><button class="e-bt e-sec e-pq" data-fim="monta">Montar uma tela</button></div>`;
+  fim.querySelector('[data-fim="monta"]').addEventListener('click', () => document.getElementById('vit-monta-bt').click());
+  fita.appendChild(fim); quadros.push(fim);
   mains.forEach(m => m.remove());
   const lua = el.querySelector('#vit-lua'), diz = el.querySelector('#vit-diz'), num = el.querySelector('#vit-n'), pos = el.querySelector('#vit-pos'), barra = el.querySelector('#vit-barra'), sr = el.querySelector('#vit-sr'), ilhaEl = el.querySelector('#vit-ilha');
   let centros = [], atual = -1, secAtual = -1, pend = false, pronto = false;
@@ -930,11 +969,12 @@ const vit = (() => {
     el.dispatchEvent(new CustomEvent('vit-foco', { detail: { antes, agora: quadros[i] } }));
     if (antes) { antes.classList.remove('vit-on'); [...antes.children].forEach(c => c.inert = true); desvira(antes); }
     atual = i; const q = quadros[i]; q.classList.add('vit-on'); [...q.children].forEach(c => c.inert = false);
-    const capa = q.classList.contains('vit-capa');
+    const capa = q.classList.contains('vit-capa'), eFim = q.classList.contains('vit-fim');
     num.textContent = capa ? '' : q.dataset.nome; fixa.classList.toggle('vit-na-capa', capa);
-    pos.textContent = capa ? `Seção ${+q.dataset.secao + 1} de ${secoes.length}` : `${String(q.dataset.n).padStart(2, '0')} / ${total}`;
-    diz.textContent = q.dataset.grupo;
-    sr.textContent = capa ? 'Seção ' + q.dataset.grupo : `Peça ${q.dataset.n} de ${total}: ${q.dataset.nome}`;
+    pos.textContent = eFim ? `${total} de ${total}` : capa ? `Seção ${+q.dataset.secao + 1} de ${secoes.length}` : `${String(q.dataset.n).padStart(2, '0')} / ${total}`;
+    diz.textContent = eFim ? 'Você viu todas' : q.dataset.grupo;
+    if (eFim && pronto && !calmo) EclipseUI.coreografia(q.children, { passo: 80 });
+    sr.textContent = eFim ? `Fim: você viu as ${total} peças` : capa ? 'Seção ' + q.dataset.grupo : `Peça ${q.dataset.n} de ${total}: ${q.dataset.nome}`;
     const si = +q.dataset.secao;
     if (si !== secAtual) {
       secAtual = si;
@@ -961,10 +1001,12 @@ const vit = (() => {
   const naVitrine = () => { const r = el.getBoundingClientRect(); return r.top <= 1 && r.bottom >= innerHeight - 1; };
   addEventListener('keydown', e => {
     if ((e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) || document.querySelector('dialog[open]')) return;
+    if (!pg.hidden) return;
     if (geralAberta()) { if (e.key === 'Escape') { e.preventDefault(); fechaGeral(); } return; }
     if (!naVitrine()) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); ir(atual + 1); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); ir(atual - 1); }
+    else if ((e.key === 'p' || e.key === 'P') && !e.ctrlKey && !e.metaKey && !e.altKey && quadros[atual] && quadros[atual].classList.contains('peca')) { e.preventDefault(); abrePagina(quadros[atual]); }
     else if ((e.key === 'c' || e.key === 'C') && !e.ctrlKey && !e.metaKey && !e.altKey && quadros[atual] && quadros[atual].classList.contains('peca')) { e.preventDefault(); vira(quadros[atual]); }
     else if (e.key === 'Escape' && !document.querySelector('.e-gaveta.e-aberta')) { e.preventDefault(); abreGeral(); }
   });
@@ -988,13 +1030,15 @@ const vit = (() => {
     if (!v) {
       const cod = (q.querySelector('[data-copia]') || {}).dataset?.copia || '';
       v = document.createElement('div'); v.className = 'vit-verso';
-      v.innerHTML = `<div class="vit-verso-cab"><span class="e-rotulo">${q.dataset.grupo} · ${q.dataset.n} de ${total}</span><h3></h3></div><div class="vit-jeitos" role="tablist"><button class="e-chip e-on" data-j="html" role="tab">HTML</button><button class="e-chip" data-j="react" role="tab">React</button><button class="e-chip" data-j="vue" role="tab">Vue</button></div><pre class="e-codigo"></pre><div class="vit-verso-pe"><button class="e-bt e-destaque e-pq" data-v="copia">Copiar o código</button><button class="e-bt e-sec e-pq" data-v="link">Copiar o link</button><button class="e-bt e-sec e-pq" data-v="volta">Voltar</button></div>`;
-      v.querySelector('h3').textContent = q.dataset.nome; v.querySelector('pre').innerHTML = EclipseUI.colore(cod);
+      v.innerHTML = `<div class="vit-verso-cab"><span class="e-rotulo">${q.dataset.grupo} · ${q.dataset.n} de ${total}</span><h3></h3></div><div class="vit-jeitos" role="tablist"><button class="e-chip e-on" data-j="html" role="tab">HTML</button><button class="e-chip" data-j="react" role="tab">React</button><button class="e-chip" data-j="vue" role="tab">Vue</button></div><pre class="e-codigo"></pre><div class="vit-verso-pe"><button class="e-bt e-destaque e-pq" data-v="copia">Copiar o código</button><button class="e-bt e-sec e-pq" data-v="link">Copiar o link</button><button class="e-bt e-sec e-pq" data-v="pagina">A página</button><button class="e-bt e-sec e-pq" data-v="video">Gravar vídeo</button><button class="e-bt e-sec e-pq" data-v="volta">Voltar</button></div>`;
+      v.querySelector('h3').textContent = q.dataset.nome; if (toque || !navigator.mediaDevices?.getDisplayMedia) v.querySelector('[data-v="video"]').remove(); v.querySelector('pre').innerHTML = EclipseUI.colore(cod);
       let jeito = 'html'; const emJeito = () => jeitos[jeito](cod, q.dataset.nome);
       v.addEventListener('click', async e => {
         const b = e.target.closest('button'); if (!b) return;
         if (b.dataset.j) { jeito = b.dataset.j; v.querySelectorAll('[data-j]').forEach(x => { x.classList.toggle('e-on', x === b); x.setAttribute('aria-selected', x === b); }); v.querySelector('pre').innerHTML = EclipseUI.colore(emJeito()); return; }
         if (b.dataset.v === 'volta') return desvira(q);
+        if (b.dataset.v === 'pagina') return abrePagina(q);
+        if (b.dataset.v === 'video') return grava(q);
         const texto = b.dataset.v === 'copia' ? emJeito() : location.href.split('#')[0] + '#p/' + q.dataset.slug;
         if (await EclipseUI.copia(texto)) EclipseUI.toast(b.dataset.v === 'copia' ? 'Código copiado' : 'Link da peça copiado');
         else { const pre = v.querySelector('pre'); getSelection().selectAllChildren(pre); EclipseUI.toast('Não deu para copiar. O código ficou selecionado.'); }
@@ -1011,6 +1055,82 @@ const vit = (() => {
       meio(); q.animate([{ transform: base + ' perspective(1200px) rotateY(-90deg)' }, { transform: base + ' perspective(1200px) rotateY(0)' }], { duration: 420, easing: 'cubic-bezier(.3,1.4,.45,1)' });
     };
   }
+  // ---- gravar a peça: a aba grava só o quadro (Chrome: recorte da região), 6 s, e baixa um WebM ----
+  let gravando = false;
+  async function grava(q, segundos = 6) {
+    if (gravando) return;
+    if (!navigator.mediaDevices?.getDisplayMedia || !window.MediaRecorder) return EclipseUI.toast('Este navegador não grava a aba. No Chrome dá.');
+    desvira(q);
+    let fluxo;
+    try { fluxo = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 60 }, audio: false, preferCurrentTab: true, selfBrowserSurface: 'include' }); }
+    catch { return EclipseUI.toast('Gravação cancelada.'); }
+    const trilha = fluxo.getVideoTracks()[0];
+    if (window.CropTarget && trilha.cropTo) { try { await trilha.cropTo(await CropTarget.fromElement(q)); } catch {} }
+    const tipo = ['video/webm;codecs=vp9', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t)) || '';
+    const rec = new MediaRecorder(fluxo, tipo ? { mimeType: tipo, videoBitsPerSecond: 8e6 } : undefined), partes = [];
+    rec.ondataavailable = e => e.data.size && partes.push(e.data);
+    rec.onstop = () => {
+      fluxo.getTracks().forEach(t => t.stop()); gravando = false; q.classList.remove('vit-gravando');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(partes, { type: 'video/webm' })); a.download = `eclipse-ui-${q.dataset.slug}.webm`; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000); diz.textContent = q.dataset.grupo; EclipseUI.toast(`Vídeo baixado · <b>${q.dataset.nome}</b>`);
+    };
+    trilha.addEventListener('ended', () => rec.state === 'recording' && rec.stop());
+    gravando = true; q.classList.add('vit-gravando'); rec.start();
+    for (let s = segundos; s > 0 && rec.state === 'recording'; s--) { diz.textContent = `Gravando · ${s}`; await new Promise(r => setTimeout(r, 1000)); }
+    if (rec.state === 'recording') rec.stop();
+  }
+  // ---- a página da peça: a peça viva, quando usar, o código e as vizinhas ----
+  let quando = null, naPagina = null;
+  const pg = document.createElement('div'); pg.className = 'vit-pagina'; pg.id = 'vit-pagina'; pg.hidden = true;
+  pg.setAttribute('role', 'dialog'); pg.setAttribute('aria-modal', 'true'); pg.setAttribute('aria-labelledby', 'pg-nome');
+  pg.innerHTML = `<div class="pg-cab"><span class="e-rotulo" id="pg-onde"></span><h2 id="pg-nome"></h2><button class="e-ic" id="pg-fecha" data-e-dica="Fechar (Esc)" aria-label="Fechar a página">${svg('<path d="M6 6l12 12M18 6L6 18"/>', 16)}</button></div>
+    <div class="pg-corpo"><div class="pg-palco e-janela" id="pg-palco"></div>
+      <div class="pg-lado"><section><span class="e-rotulo">Quando usar</span><p id="pg-quando"></p><p class="e-fraco" id="pg-dica"></p><span class="e-selo" id="pg-js" hidden>Precisa do eclipse-ui.js</span></section>
+        <section><div class="vit-jeitos" id="pg-jeitos"><button class="e-chip e-on" data-j="html">HTML</button><button class="e-chip" data-j="react">React</button><button class="e-chip" data-j="vue">Vue</button></div><pre class="e-codigo" id="pg-cod"></pre>
+          <div class="pg-acoes"><button class="e-bt e-destaque e-pq" id="pg-copia">Copiar o código</button><button class="e-bt e-sec e-pq" id="pg-ant">Anterior</button><button class="e-bt e-sec e-pq" id="pg-prox">Próxima</button></div></section></div></div>`;
+  document.body.appendChild(pg);
+  const pgPalco = pg.querySelector('#pg-palco'); let pgJeito = 'html', pgFoco = null;
+  const pecas = () => quadros.filter(x => x.classList.contains('peca'));
+  const devolve = () => { if (!naPagina) return; const pc = pgPalco.firstElementChild; if (pc) naPagina.prepend(pc); naPagina = null; };
+  const pgCodigo = () => { const q = naPagina; if (!q) return ''; const c = (q.querySelector('[data-copia]') || {}).dataset?.copia || ''; return jeitos[pgJeito](c, q.dataset.nome); };
+  async function abrePagina(q) {
+    if (!quando) { try { quando = await (await fetch('skill/quando.json')).json(); } catch { quando = {}; } }
+    if (pg.hidden) pgFoco = document.activeElement;
+    devolve(); desvira(q); naPagina = q;
+    const palco = q.querySelector(':scope > .palco'); if (palco) pgPalco.appendChild(palco);
+    [...pgPalco.children].forEach(c => c.inert = false);
+    const r = q.querySelector('.pe .e-rotulo'), dica = r ? r.textContent.split(' · ').slice(1).join(' · ') : '';
+    const cod = (q.querySelector('[data-copia]') || {}).dataset?.copia || '';
+    pg.querySelector('#pg-onde').textContent = `${q.dataset.grupo} · ${q.dataset.n} de ${total}`;
+    pg.querySelector('#pg-nome').textContent = q.dataset.nome;
+    pg.querySelector('#pg-quando').innerHTML = (quando[q.dataset.slug] || 'Uma peça da lib.').replace(/</g, '&lt;').replace(/`([^`]+)`/g, '<code>$1</code>');
+    const d = pg.querySelector('#pg-dica'); d.textContent = dica ? 'Experimente: ' + dica + '.' : ''; d.hidden = !dica;
+    pg.querySelector('#pg-js').hidden = !/EclipseUI\.|<script|<eui-/.test(cod);
+    pg.querySelector('#pg-cod').innerHTML = EclipseUI.colore(pgCodigo());
+    const l = pecas(), k = l.indexOf(q); pg.querySelector('#pg-ant').disabled = k <= 0; pg.querySelector('#pg-prox').disabled = k >= l.length - 1;
+    if (pg.hidden) { pg.hidden = false; document.documentElement.style.overflow = 'hidden'; requestAnimationFrame(() => pg.classList.add('e-ve')); }
+    EclipseUI.coreografia(pg.querySelectorAll('.pg-cab, .pg-palco, .pg-lado > section'), { passo: 60 });
+    history.replaceState(null, '', '#peca/' + q.dataset.slug);
+    pg.querySelector('#pg-fecha').focus();
+  }
+  function fechaPagina() {
+    if (pg.hidden) return; const q = naPagina; devolve();
+    pg.classList.remove('e-ve'); document.documentElement.style.overflow = '';
+    setTimeout(() => { pg.hidden = true; }, calmo ? 0 : 280);
+    if (q) { ir(quadros.indexOf(q), false); history.replaceState(null, '', '#p/' + q.dataset.slug); }
+    if (pgFoco && pgFoco.focus) pgFoco.focus({ preventScroll: true });
+  }
+  pg.querySelector('#pg-fecha').onclick = fechaPagina;
+  pg.querySelector('#pg-jeitos').addEventListener('click', e => { const b = e.target.closest('[data-j]'); if (!b) return; pgJeito = b.dataset.j; pg.querySelectorAll('#pg-jeitos [data-j]').forEach(x => x.classList.toggle('e-on', x === b)); pg.querySelector('#pg-cod').innerHTML = EclipseUI.colore(pgCodigo()); });
+  pg.querySelector('#pg-copia').onclick = async () => { if (await EclipseUI.copia(pgCodigo())) EclipseUI.toast('Código copiado'); else { getSelection().selectAllChildren(pg.querySelector('#pg-cod')); EclipseUI.toast('Não deu para copiar. O código ficou selecionado.'); } };
+  const vizinha = passo => { const l = pecas(), k = l.indexOf(naPagina) + passo; if (l[k]) abrePagina(l[k]); };
+  pg.querySelector('#pg-ant').onclick = () => vizinha(-1); pg.querySelector('#pg-prox').onclick = () => vizinha(1);
+  pg.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); fechaPagina(); }
+    else if (e.key === 'Tab') { const f = [...pg.querySelectorAll('button:not([disabled]),a[href],input,select,textarea,[tabindex="0"]')].filter(x => x.offsetParent); if (!f.length) return; const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+  });
+  const daPagina = () => { const m = location.hash.match(/^#peca\/(.+)$/); return m ? quadros.find(q => q.dataset.slug === m[1] && q.classList.contains('peca')) : null; };
+  addEventListener('hashchange', () => { const q = daPagina(); if (q) abrePagina(q); });
   // o botão de código de cada quadro vira o cartão (na fita, a gaveta não precisa abrir)
   fita.addEventListener('click', e => { const b = e.target.closest('[data-e-dica="Ver o código"]'); if (b) { e.stopImmediatePropagation(); e.preventDefault(); vira(b.closest('.peca')); } }, true);
 
@@ -1022,10 +1142,10 @@ const vit = (() => {
     montada = true;
     let sAtual = -1;
     quadros.forEach((q, i) => {
+      if (q.classList.contains('vit-fim')) return;
       if (q.classList.contains('vit-capa')) { const h = document.createElement('p'); h.className = 'e-rotulo vit-geral-sec'; h.textContent = q.dataset.grupo; h.style.setProperty('--vit-c', secoes[+q.dataset.secao].cor); grade.appendChild(h); return; }
       const t = document.createElement('button'); t.className = 'vit-mini'; t.style.setProperty('--i', i % 24);
-      const palco = q.querySelector('.palco'), copia = palco ? palco.cloneNode(true) : document.createElement('div');
-      copia.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); copia.removeAttribute('id'); copia.inert = true;
+      const copia = clonaPalco(q.querySelector('.palco'));
       const vista = document.createElement('span'); vista.className = 'vit-mini-vista'; vista.appendChild(copia);
       const nome = document.createElement('span'); nome.className = 'vit-mini-nome'; nome.textContent = q.dataset.n + ' · ' + q.dataset.nome;
       t.append(vista, nome); t.setAttribute('aria-label', q.dataset.nome);
@@ -1052,7 +1172,7 @@ const vit = (() => {
   // começa: todos os quadros com o conteúdo inerte, menos o do meio; o link direto leva até a peça
   quadros.forEach(q => { q.tabIndex = -1; [...q.children].forEach(c => c.inert = true); });
   const doLink = () => { const m = location.hash.match(/^#p\/(.+)$/); if (!m) return -1; return quadros.findIndex(q => q.dataset.slug === m[1]); };
-  const comeca = () => { mede(); const i = doLink(); if (i >= 0) { ir(i, false); requestAnimationFrame(() => { anda(); pronto = true; }); } else pronto = true; };
+  const comeca = () => { mede(); const qp = daPagina(); if (qp) { pronto = true; ir(quadros.indexOf(qp), false); setTimeout(() => abrePagina(qp), 300); return; } const i = doLink(); if (i >= 0) { ir(i, false); requestAnimationFrame(() => { anda(); pronto = true; }); } else pronto = true; };
   requestAnimationFrame(comeca); addEventListener('load', mede);
   addEventListener('hashchange', () => { const i = doLink(); if (i >= 0) { const longe = !naVitrine() || Math.abs(i - atual) > 12; ir(i, !longe); } });
   return { ir: q => ir(quadros.indexOf(q)), quadros: quadros.filter(q => q.classList.contains('peca')), todos: quadros, el, abreGeral, secoes, svg };
@@ -1408,14 +1528,14 @@ const tour = (() => {
     montado = true;
     vit.quadros.forEach((q, i) => {
       const t = document.createElement('button'); t.className = 'monta-item'; t.draggable = true; t.dataset.i = i;
-      const v = document.createElement('span'); v.className = 'vit-mini-vista'; const p = q.querySelector('.palco').cloneNode(true); p.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); p.removeAttribute('id'); p.inert = true; v.appendChild(p);
+      const v = document.createElement('span'); v.className = 'vit-mini-vista'; v.appendChild(clonaPalco(q.querySelector('.palco')));
       const n = document.createElement('span'); n.textContent = q.dataset.nome; t.append(v, n);
       t.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', i); e.dataTransfer.effectAllowed = 'copy'; });
       t.addEventListener('click', () => poe(i, mesa.clientWidth / 2, mesa.clientHeight / 2));
       lista.appendChild(t);
     });
   }
-  function poe(i, x, y) {
+  function poe(i, x, y, quieto) {
     const q = vit.quadros[i], p = q.querySelector('.palco').cloneNode(true);
     p.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); p.removeAttribute('id'); p.classList.remove('palco');
     const w = document.createElement('div'); w.className = 'monta-peca'; w.dataset.i = i; w.style.zIndex = ++z;
@@ -1423,8 +1543,8 @@ const tour = (() => {
     p.className = 'monta-conteudo'; w.appendChild(p); mesa.appendChild(w);
     const r = w.getBoundingClientRect();
     w.style.left = Math.max(0, x - r.width / 2) + 'px'; w.style.top = Math.max(0, y - r.height / 2) + 'px';
-    w.animate([{ transform: 'scale(.85)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.3,1.4,.45,1)' });
-    mesa.classList.add('tem'); EclipseUI.som.toca('pop');
+    if (!quieto) { w.animate([{ transform: 'scale(.85)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.3,1.4,.45,1)' }); EclipseUI.som.toca('pop'); }
+    mesa.classList.add('tem'); return w;
   }
   mesa.addEventListener('dragover', e => { e.preventDefault(); mesa.classList.add('perto'); });
   mesa.addEventListener('dragleave', () => mesa.classList.remove('perto'));
@@ -1446,6 +1566,41 @@ const tour = (() => {
     const texto = `<div class="e-janela" style="position:relative;width:${mesa.clientWidth}px;height:${mesa.clientHeight}px">\n${corpo}\n</div>` + (js.length ? `\n<script>\n${js.join('\n')}\n<\/script>` : '');
     if (await EclipseUI.copia(texto)) EclipseUI.toast(`Tela copiada · <b>${ps.length} peças</b>`); else EclipseUI.toast('Não deu para copiar a tela.');
   };
+  // ---- modelos prontos: telas inteiras para a pessoa ter ideias (colunas de peças, cada uma empilhada) ----
+  const modelos = [
+    { nome: 'Painel do agente', frase: 'O que ele faz, o que pede e quanto já usou.', cols: [['trilho-do-agente', 'pergunta-do-agente', 'limite'], ['o-que-ele-pode-fazer']] },
+    { nome: 'Chat com IA', frase: 'A lista de conversas e a conversa aberta.', cols: [['conversas', 'agentes-ao-vivo'], ['conversa-escrever-e-brilho', 'acoes-da-mensagem']] },
+    { nome: 'Meu dia', frase: 'Hora, mês, a frase da Ayla e o que falta.', cols: [['digitos-e-anel', 'mes-calendario'], ['nota-da-ayla-horas-e-faixa', 'lista']] },
+    { nome: 'Música', frase: 'O que toca, os destaques e o que continuar.', cols: [['tocando-e-onda', 'cartao-de-midia'], ['carrossel-farol']] },
+    { nome: 'Ajustes', frase: 'Controles rápidos e as preferências.', cols: [['centro-de-controle'], ['seletor', 'interruptor', 'deslizante-e-marcar']] },
+    { nome: 'Projeto', frase: 'As tarefas, o número que importa e os avisos.', cols: [['kanban'], ['metrica', 'sino-e-avisos', 'mudancas-diff-e-commit']] },
+  ];
+  const porSlug = slug => vit.quadros.findIndex(q => q.dataset.slug === slug);
+  function usaModelo(m, bt) {
+    if (!montado) monta();
+    const antes = [...mesa.querySelectorAll('.monta-peca')]; antes.forEach(w => w.remove());
+    const W = mesa.clientWidth, H = mesa.clientHeight, larg = W / m.cols.length, novas = [];
+    m.cols.forEach((col, c) => {
+      const ws = col.map(porSlug).filter(i => i >= 0).map(i => poe(i, 0, 0, true));
+      const esc = ws.map(w => Math.min(1, (larg - 24) / w.offsetWidth));
+      const altura = ws.reduce((h, w, k) => h + w.offsetHeight * esc[k], 0) + (ws.length - 1) * 12;
+      const caber = Math.min(1, (H - 32) / altura);
+      let y = Math.max(16, (H - altura * caber) / 2);
+      ws.forEach((w, k) => {
+        const e = esc[k] * caber;
+        if (e < 1) { w.style.transform = `scale(${e.toFixed(3)})`; w.style.transformOrigin = '50% 0'; }
+        w.style.left = Math.max(0, c * larg + (larg - w.offsetWidth) / 2) + 'px'; w.style.top = y + 'px';
+        y += w.offsetHeight * e + 12 * caber; novas.push(w);
+      });
+    });
+    mesa.classList.toggle('tem', novas.length > 0);
+    document.querySelectorAll('#monta-modelos .e-chip').forEach(x => x.classList.toggle('e-on', x === bt));
+    EclipseUI.coreografia(novas, { de: 'perto', passo: 70 }); EclipseUI.som.toca('sopro');
+    EclipseUI.toast(`${m.nome} · <b>${novas.length} peças</b>`, antes.length ? 'Desfazer' : '', () => { novas.forEach(w => w.remove()); antes.forEach(w => mesa.appendChild(w)); mesa.classList.toggle('tem', antes.length > 0); });
+  }
+  const caixaModelos = $('#monta-modelos');
+  caixaModelos.innerHTML = '<span class="e-rotulo">Modelos</span>';
+  modelos.forEach(m => { const b = document.createElement('button'); b.className = 'e-chip'; b.textContent = m.nome; b.title = m.frase; b.onclick = () => usaModelo(m, b); caixaModelos.appendChild(b); });
   $('#monta-limpa').onclick = () => {
     const ps = [...mesa.querySelectorAll('.monta-peca')]; if (!ps.length) return;
     ps.forEach(w => w.remove()); mesa.classList.remove('tem');

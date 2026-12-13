@@ -626,7 +626,7 @@ Na vitrine: clique.
 
 ## Agentes
 
-Trilho do agente · Pergunta do agente · O que ele pode fazer · Quando ele roda · Rotina · Linha do tempo da missão · Uso por dia · Limite · Nível e conquistas · Histórico que abre · Personalidade · A frase do agente · Fala e conversa entre agentes · Quem responde · Enquanto você estava fora · Toast, fila e passos · Vazio e carregando · Solte aqui · Proposta, cores e travado
+Trilho do agente · Pergunta do agente · O que ele pode fazer · Quando ele roda · Rotina · Linha do tempo da missão · Uso por dia · Limite · Nível e conquistas · Histórico que abre · Personalidade · A frase do agente · Fala e conversa entre agentes · Quem responde · Enquanto você estava fora · Toast, fila e passos · Vazio e carregando · Solte o arquivo · Proposta, cores e travado
 
 ### Trilho do agente
 
@@ -810,11 +810,11 @@ Vazio com sugestões clicáveis, e esqueleto enquanto carrega. Precisa do `eclip
 <div class="e-esqueleto"><i></i><i style="--e-w:70%"></i></div>
 ```
 
-### Solte aqui
+### Solte o arquivo
 
 Área grande de soltar arquivos com ícone, título e frase.
 
-Na vitrine: arraste um arquivo. Precisa do `eclipse-ui.js`.
+Na vitrine: arraste um. Precisa do `eclipse-ui.js`.
 
 ```html
 <div class="e-soltar"><svg>…</svg><b>Solte aqui</b><small>frase</small></div>

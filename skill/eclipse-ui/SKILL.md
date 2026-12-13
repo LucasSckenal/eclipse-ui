@@ -91,6 +91,7 @@ Funções mais usadas:
 - `EclipseUI.comandos([{ nome, grupo, palavras, dica, acao }])`: busca com Ctrl K.
 - `EclipseUI.tema(evento, 'claro')`: troca o tema abrindo em círculo.
 - `EclipseUI.copia(texto)`: devolve `true` só quando copiou de verdade.
+- `EclipseUI.coreografia(container ou lista, { de: 'baixo'|'cima'|'esquerda'|'direita'|'perto', passo: 45 })`: entradas em sequência, para quando algo aparece em grupo (cartões, resultados, uma tela nova). Use uma vez por momento, não em tudo.
 - `EclipseUI.atividade(ol).passo('Bash', 'testes')`: o trilho do agente.
 - `EclipseUI.som.ligar(true)`: som nas peças (começa desligado).
 - `class="e-dorme"` num container para as animações de dentro.
@@ -104,6 +105,8 @@ O resto (abas, seletor, kanban, gaveta, portal, dock…) está no código de cad
 - **Trilho** (`e-atividade`): cada `li` é `<span>ferramenta</span><i></i><p>texto</p>`; o `<i>` é o ponto da linha (vira a lua girando no `li.e-rodando`). `EclipseUI.atividade(ol)` devolve `passo(ferramenta, texto)` (fecha o anterior sozinho), `feito()`, `erro()` e `espera()`.
 - **Tema**: `EclipseUI.tema(evento)` alterna; com `'claro'` ou `'escuro'` força. Grava `data-eui` no `<html>` e devolve o tema novo. Não guarda entre visitas: se quiser, salve o retorno em `localStorage` e chame `EclipseUI.tema(null, salvo)` ao abrir. Botão de tema: `<button class="e-ic" data-e-tema data-e-dica="Claro ou escuro">` com um ícone de meia lua; o `data-e-tema` já liga o clique.
 - **Ilha**: mudar o texto dentro de `.e-ilha` faz ela crescer ou encolher.
+- **Menu e abas**: o teclado já funciona (menu abre com foco no primeiro item, setas, Home, End; abas trocam com as setas e só a escolhida entra no Tab).
+- **Solte aqui**: `<div class="e-soltar">` simples acende sozinha ao arrastar e dispara `soltou`. A forma com `<b>` é o aviso que cobre uma área e precisa de `EclipseUI.soltar(area, aviso)`.
 
 ## Uma forma para cada coisa
 
