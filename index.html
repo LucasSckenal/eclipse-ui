@@ -467,6 +467,42 @@ body{overflow-x:clip}
 .cat-mini .vit-mini-nome{padding:0 4px}
 @media (max-width:560px){.cat-secoes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 8px;padding:10px 16px}.cat-secoes>*{flex:none}.cat{padding-top:56px}.cat-grade{grid-template-columns:repeat(2,1fr);gap:14px 10px}.cat-busca{flex:1}.cat-busca input{width:100%}.cat-ferr{width:100%}}
 
+/* ---- o catálogo da Eclipse: trilho da lua, grade variada, vídeo no mouse, transição contínua ---- */
+.cat{position:relative;max-width:1320px;--vit-c:#3DDC97}
+.cat::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;pointer-events:none;background:radial-gradient(70% 55% at 85% 0%,color-mix(in srgb,var(--vit-c) 14%,transparent),transparent 70%),radial-gradient(60% 50% at 0% 100%,rgba(100,168,255,.06),transparent 70%);transition:background 1s}
+@property --vit-c{syntax:"<color>";inherits:true;initial-value:#3DDC97}
+.cat{transition:--vit-c 1.2s var(--eui-curva)}
+.cat-corpo{display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px;align-items:start}
+.cat-trilho{position:sticky;top:28px;display:grid;justify-items:start;gap:14px;padding-top:30px}
+.cat-trilho eui-lua{margin-bottom:6px;filter:drop-shadow(0 0 40px color-mix(in srgb,var(--vit-c) 30%,transparent))}
+.cat-onde{margin:0;font:500 11.5px var(--eui-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--vit-c);transition:color 1s}
+[data-eui="claro"] .cat-onde{color:color-mix(in oklab,var(--vit-c) 45%,#000)}
+#cat-nav{display:grid;gap:2px;width:100%}
+#cat-nav button{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:7px 10px;margin:0 -10px;border:0;border-radius:10px;background:none;color:var(--eui-tinta-3);font:500 14px var(--eui-fonte);text-align:left;cursor:pointer;transition:color .25s,background .25s}
+#cat-nav button small{font:500 11.5px var(--eui-mono)}
+#cat-nav button:hover{color:var(--eui-tinta);background:var(--eui-toque)}
+#cat-nav button.e-on{color:var(--eui-tinta)}
+#cat-nav button.e-on span::before{content:"";display:inline-block;width:6px;height:6px;margin:0 8px 1px 0;border-radius:50%;background:var(--vit-c)}
+.cat-grade{grid-auto-flow:row dense;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.cat-largo{grid-column:span 2}
+.cat-largo .vit-mini-vista>.palco{width:866px;margin-left:-433px}
+.cat-sec{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;margin:46px 4px 6px;padding-bottom:14px;border-bottom:1px solid var(--eui-fio)}
+.cat-sec::before{display:none}
+.cat-sec-tx b{display:block;font:600 clamp(24px,2.6vw,34px)/1.05 var(--eui-fonte-titulo);letter-spacing:-.03em}
+.cat-sec-tx small{display:block;margin-top:4px;font:400 14px var(--eui-fonte);color:var(--eui-tinta-2)}
+.cat-sec em{font:500 12px var(--eui-mono);font-style:normal;color:var(--vit-c)}
+.cat-grade>.cat-sec:first-child{margin-top:12px}
+.cat-mini .vit-mini-vista{isolation:isolate}
+.cat-mini .vit-mini-nome{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.cat-mini .vit-mini-nome small{font:500 11.5px var(--eui-mono);color:var(--eui-tinta-3)}
+.cat-video{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;object-position:50% 38%;opacity:0;transform:scale(1.04);transition:opacity .35s,transform .6s var(--eui-curva);pointer-events:none;border-radius:inherit}
+.cat-video.e-on{opacity:1;transform:none}
+.cat-mini:hover .vit-mini-vista{transform:translateY(-4px);box-shadow:inset 0 0 0 1px var(--eui-fio),0 0 0 2px var(--vit-c),0 24px 50px -24px color-mix(in srgb,var(--vit-c) 60%,transparent)}
+::view-transition-group(cat-peca){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+@media (min-width:1001px){.modo-catalogo .cat-secoes{display:none}}
+@media (max-width:1000px){.cat-corpo{grid-template-columns:minmax(0,1fr)}.cat-trilho{display:none}}
+@media (max-width:560px){.cat-largo{grid-column:span 2}}
+
 </style>
 </head>
 <body>
@@ -1127,8 +1163,10 @@ const vit = (() => {
     <header class="cat-cab"><div><h2 class="e-titulo" id="cat-t">As peças</h2><p class="e-fraco">${total} peças vivas. Clique numa para ver de perto, copiar o código e baixar o vídeo.</p></div>
       <div class="cat-ferr"><label class="cat-busca"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="cat-q" placeholder="Procurar peça" aria-label="Procurar peça" autocomplete="off"></label><button class="e-bt e-sec e-pq" id="cat-monta">Montar</button><button class="e-bt e-sec e-pq" id="cat-fita">Ver uma a uma</button></div></header>
     <div class="cat-secoes" id="cat-secoes" role="group" aria-label="Seções"></div>
-    <div class="cat-grade" id="cat-grade"></div>
-    <p class="cat-nada e-fraco" id="cat-nada" hidden>Nenhuma peça com esse nome.</p>
+    <div class="cat-corpo">
+      <aside class="cat-trilho" aria-label="Seções do catálogo"><eui-lua id="cat-lua" tamanho="112" sombra="0"></eui-lua><p class="cat-onde" id="cat-onde">O básico</p><nav id="cat-nav"></nav></aside>
+      <div><div class="cat-grade" id="cat-grade"></div><p class="cat-nada e-fraco" id="cat-nada" hidden>Nenhuma peça com esse nome.</p></div>
+    </div>
   </section>
   <div class="vit-fixa">
     <div class="vit-fundo"><div class="vit-ceu e-noite" aria-hidden="true"></div></div>
@@ -1443,13 +1481,32 @@ const vit = (() => {
     chip('Todas', -1); secoes.forEach((s, si) => chip(s.nome, si));
     quadros.forEach(q => {
       if (q.classList.contains('vit-fim')) return;
-      if (q.classList.contains('vit-capa')) { const h = document.createElement('h3'); h.className = 'cat-sec'; h.id = 'cat-sec-' + q.dataset.secao; h.dataset.sec = q.dataset.secao; h.style.setProperty('--vit-c', secoes[+q.dataset.secao].cor); h.innerHTML = `<span>${q.dataset.grupo}</span><small>${secoes[+q.dataset.secao].frase || ''}</small>`; cg.appendChild(h); return; }
-      const t = document.createElement('button'); t.className = 'vit-mini cat-mini'; t.dataset.slug = q.dataset.slug; t.dataset.sec = q.dataset.secao;
+      if (q.classList.contains('vit-capa')) {
+        const si = +q.dataset.secao, h = document.createElement('h3'); h.className = 'cat-sec'; h.id = 'cat-sec-' + si; h.dataset.sec = si; h.style.setProperty('--vit-c', secoes[si].cor);
+        h.innerHTML = `<eui-lua tamanho="34" sombra="${(si / Math.max(1, secoes.length - 1)).toFixed(2)}"></eui-lua><span class="cat-sec-tx"><b data-e-revela="palavras">${q.dataset.grupo}</b><small data-e-revela="sobe">${secoes[si].frase || ''}</small></span><em>${String(si + 1).padStart(2, '0')}</em>`;
+        cg.appendChild(h);
+        const n = document.createElement('button'); n.dataset.sec = si; n.style.setProperty('--vit-c', secoes[si].cor); n.innerHTML = `<span>${q.dataset.grupo}</span><small>${secoes[si].pecas.length}</small>`;
+        n.addEventListener('click', () => h.scrollIntoView({ behavior: calmo ? 'instant' : 'smooth', block: 'start' })); el.querySelector('#cat-nav').appendChild(n);
+        return;
+      }
+      const t = document.createElement('button'); t.className = 'vit-mini cat-mini' + (q.matches('.mais,.cheio') ? ' cat-largo' : ''); t.dataset.slug = q.dataset.slug; t.dataset.sec = q.dataset.secao;
       t.dataset.busca = semAcento(q.dataset.nome + ' ' + q.dataset.grupo + ' ' + ((q.querySelector('.pe .e-rotulo') || {}).textContent || ''));
-      const vista = document.createElement('span'); vista.className = 'vit-mini-vista'; vista.appendChild(clonaPalco(q.querySelector('.palco')));
-      const nome = document.createElement('span'); nome.className = 'vit-mini-nome'; nome.textContent = q.dataset.nome;
+      const vista = document.createElement('span'); vista.className = 'vit-mini-vista e-luz'; vista.appendChild(clonaPalco(q.querySelector('.palco')));
+      const nome = document.createElement('span'); nome.className = 'vit-mini-nome'; nome.innerHTML = `<b>${q.dataset.nome}</b><small>${String(q.dataset.n).padStart(2, '0')}</small>`;
       t.append(vista, nome); t.setAttribute('aria-label', q.dataset.nome + ', abrir a peça');
-      t.addEventListener('click', () => abrePagina(q));
+      // no mouse, o vídeo de verdade da peça toca por cima da miniatura
+      if (!toque && !calmo) {
+        let v = null;
+        t.addEventListener('pointerenter', () => { if (!v) { v = document.createElement('video'); v.className = 'cat-video'; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.src = 'video/pecas/' + q.dataset.slug + '.mp4'; v.setAttribute('aria-hidden', 'true'); v.addEventListener('playing', () => v.classList.add('e-on')); v.addEventListener('error', () => v.remove()); vista.appendChild(v); } v.currentTime = 0; v.play().catch(() => {}); });
+        t.addEventListener('pointerleave', () => { if (v) { v.classList.remove('e-on'); setTimeout(() => v && !v.classList.contains('e-on') && v.pause(), 300); } });
+      }
+      // abrir: a miniatura cresce e vira a página (View Transitions, onde houver)
+      t.addEventListener('click', () => {
+        if (!document.startViewTransition || calmo) return abrePagina(q);
+        vista.style.viewTransitionName = 'cat-peca';
+        const vt = document.startViewTransition(async () => { vista.style.viewTransitionName = ''; pgPalco.style.viewTransitionName = 'cat-peca'; await abrePagina(q); });
+        vt.finished.finally(() => { pgPalco.style.viewTransitionName = ''; });
+      });
       cg.appendChild(t);
     });
     const filtra = () => {
@@ -1459,6 +1516,11 @@ const vit = (() => {
       el.querySelector('#cat-nada').hidden = vistas > 0; ajustaCat();
     };
     el.querySelector('#cat-q').addEventListener('input', filtra);
+    const lua = el.querySelector('#cat-lua'), onde = el.querySelector('#cat-onde'), cat = el.querySelector('#catalogo');
+    const marca = si => { el.querySelectorAll('#cat-nav button').forEach(b => b.classList.toggle('e-on', +b.dataset.sec === si)); lua.setAttribute('sombra', (si / Math.max(1, secoes.length - 1)).toFixed(2)); onde.textContent = secoes[si].nome; cat.style.setProperty('--vit-c', secoes[si].cor); };
+    const olho = new IntersectionObserver(es => { const vis = es.filter(e => e.isIntersecting); if (vis.length) marca(+vis[vis.length - 1].target.dataset.sec); }, { rootMargin: '-20% 0px -70% 0px' });
+    cg.querySelectorAll('.cat-sec').forEach(h => olho.observe(h)); marca(0);
+    if (EclipseUI.revela) EclipseUI.revela(cg);
     cs.addEventListener('click', e => { const b = e.target.closest('[data-sec]'); if (!b) return; catSec = +b.dataset.sec; cs.querySelectorAll('.e-chip').forEach(x => x.classList.toggle('e-on', x === b)); filtra(); });
     el.querySelector('#cat-monta').addEventListener('click', () => el.querySelector('#vit-monta-bt').click());
     el.querySelector('#cat-fita').addEventListener('click', () => vaiFita(0));
