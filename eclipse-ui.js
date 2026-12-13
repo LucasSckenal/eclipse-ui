@@ -536,6 +536,216 @@
     el.addEventListener('pointerleave', () => { r.classList.remove('e-ve'); primeira = true; });
   };
 
+  // ---- trilho de atividade: passo('Bash', 'Rodando os testes'), feito(), erro(), espera() ----
+  EclipseUI.atividade = (ol, max = 7) => {
+    const atual = () => ol.querySelector(':scope > li.e-rodando');
+    const passo = (rot, tx) => {
+      const a = atual(); if (a) a.classList.remove('e-rodando');
+      const li = document.createElement('li'); li.className = 'e-rodando e-novo';
+      li.innerHTML = '<span></span><i></i><p></p>'; li.children[0].textContent = rot; li.children[2].textContent = tx;
+      ol.appendChild(li); setTimeout(() => li.classList.remove('e-novo'), 600);
+      const vivos = [...ol.children].filter(x => !x.classList.contains('e-saindo'));
+      if (vivos.length > max) { const v = vivos[0]; v.classList.add('e-saindo'); setTimeout(() => v.remove(), 360); }
+      return li;
+    };
+    const muda = c => { const a = atual(); if (a) { a.classList.remove('e-rodando'); if (c) a.classList.add(c); } };
+    return { passo, feito: () => muda(''), erro: () => muda('e-erro'), espera: () => muda('e-espera') };
+  };
+  // ---- permissões: a linha inteira liga e desliga, e o contador de cada grupo rola ----
+  EclipseUI.permissoes = sec => {
+    const conta = sec.querySelector(':scope > header > small');
+    const caixas = [...sec.querySelectorAll('.e-perm input[type=checkbox]')];
+    let antes = -1;
+    const atual = () => {
+      const n = caixas.filter(c => c.checked).length;
+      sec.querySelectorAll('.e-perm').forEach(p => p.classList.toggle('e-on', p.querySelector('input').checked));
+      if (conta) {
+        if (!conta.querySelector('em')) conta.innerHTML = '<em></em>&nbsp;de ' + caixas.length;
+        const em = conta.querySelector('em'); em.textContent = n;
+        if (antes >= 0 && n !== antes) { em.classList.remove('e-sobe', 'e-desce'); void em.offsetWidth; em.classList.add(n > antes ? 'e-sobe' : 'e-desce'); }
+      }
+      antes = n;
+    };
+    sec.addEventListener('click', e => {
+      const p = e.target.closest('.e-perm'); if (!p || e.target.closest('label')) return;
+      const c = p.querySelector('input'); c.checked = !c.checked; c.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    sec.addEventListener('change', atual); atual();
+  };
+  // ---- hora: a roda, as setas ou arrastar mudam; os números rolam ----
+  EclipseUI.hora = el => {
+    let [h, m] = (el.dataset.valor || '09:00').split(':').map(Number);
+    const passoMin = +(el.dataset.passo || 5);
+    if (!el.querySelector('.e-h')) el.innerHTML = '<span class="e-h"><b></b></span>:<span class="e-m"><b></b></span><small></small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>';
+    const H = el.querySelector('.e-h'), M = el.querySelector('.e-m'), S = el.querySelector('small');
+    const rola = (x, c) => { x.classList.remove('e-sobe', 'e-desce'); void x.offsetWidth; x.classList.add(c); };
+    const mostra = (d) => {
+      const h12 = ((h + 11) % 12) + 1, hs = String(h12).padStart(2, '0'), ms = String(m).padStart(2, '0');
+      if (H.textContent !== hs) { H.firstChild.textContent = hs; if (d) rola(H, d > 0 ? 'e-sobe' : 'e-desce'); }
+      if (M.textContent !== ms) { M.firstChild.textContent = ms; if (d) rola(M, d > 0 ? 'e-sobe' : 'e-desce'); }
+      S.textContent = h < 12 ? 'AM' : 'PM';
+      el.dataset.valor = String(h).padStart(2, '0') + ':' + ms;
+      el.setAttribute('aria-label', 'Hora: ' + el.dataset.valor);
+    };
+    const anda = d => { let t = (h * 60 + m + d * passoMin + 1440) % 1440; h = Math.floor(t / 60); m = t % 60; mostra(d); el.dispatchEvent(new CustomEvent('mudou', { detail: el.dataset.valor })); };
+    el.tabIndex = 0;
+    el.addEventListener('wheel', e => { e.preventDefault(); anda(e.deltaY < 0 ? 1 : -1); }, { passive: false });
+    el.addEventListener('keydown', e => { if (e.key === 'ArrowUp') { e.preventDefault(); anda(1); } if (e.key === 'ArrowDown') { e.preventDefault(); anda(-1); } });
+    let y0 = null;
+    el.addEventListener('pointerdown', e => { y0 = e.clientY; el.setPointerCapture(e.pointerId); });
+    el.addEventListener('pointermove', e => { if (y0 === null) return; const d = Math.trunc((y0 - e.clientY) / 12); if (d) { anda(d > 0 ? 1 : -1); y0 = e.clientY; } });
+    el.addEventListener('pointerup', () => { y0 = null; });
+    mostra(0);
+  };
+  // ---- dias da semana: cada um liga e desliga ----
+  EclipseUI.dias = el => el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; b.classList.toggle('e-on'); b.setAttribute('aria-pressed', b.classList.contains('e-on')); el.dispatchEvent(new CustomEvent('mudou', { detail: [...el.children].map(x => x.classList.contains('e-on')) })); });
+
+  // ---- pergunta do agente: o botão responde, e a caixa vira o recado ----
+  EclipseUI.pergunta = el => el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.parentElement.parentElement !== el || el.classList.contains('e-respondida')) return;
+    const p = el.querySelector(':scope > p'); el.classList.add('e-respondida');
+    p.innerHTML = (b.dataset.depois || (b.classList.contains('e-sim') ? 'Permitido. Ele continua.' : 'Negado. Ele segue sem isso.'));
+    el.dispatchEvent(new CustomEvent('respondeu', { detail: b.dataset.v || b.textContent }));
+  });
+  // ---- histórico: abre um por vez ----
+  EclipseUI.historico = el => el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || !b.parentElement || b.parentElement.parentElement !== el) return;
+    const d = b.parentElement, ab = !d.classList.contains('e-aberto');
+    el.querySelectorAll(':scope > div.e-aberto').forEach(x => x.classList.remove('e-aberto'));
+    d.classList.toggle('e-aberto', ab); b.setAttribute('aria-expanded', ab);
+  });
+  // ---- jeitos: escolher troca a frase de exemplo ----
+  EclipseUI.jeitos = el => {
+    const ex = el.nextElementSibling && el.nextElementSibling.matches('.e-exemplo') ? el.nextElementSibling.querySelector('p') : null;
+    el.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      el.querySelectorAll('button').forEach(x => { x.classList.toggle('e-on', x === b); x.setAttribute('aria-checked', x === b); });
+      if (ex && b.dataset.exemplo) { ex.textContent = b.dataset.exemplo; ex.classList.remove('e-troca'); void ex.offsetWidth; ex.classList.add('e-troca'); }
+      el.dispatchEvent(new CustomEvent('mudou', { detail: b.dataset.v || b.textContent }));
+    });
+  };
+  // ---- toast: EclipseUI.toast('Salvo <b>agora</b>', 'Mostrar', () => …) ----
+  EclipseUI.toast = (html, botao, acao, ms = 4200) => {
+    let t = document.querySelector('.e-toast[data-e-sozinho]');
+    if (!t) { t = document.createElement('div'); t.className = 'e-toast'; t.dataset.eSozinho = ''; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.innerHTML = '<span></span>'; t.firstChild.innerHTML = html;
+    if (botao) { const b = document.createElement('button'); b.textContent = botao; b.onclick = () => { t.classList.remove('e-ve'); acao && acao(); }; t.appendChild(b); }
+    requestAnimationFrame(() => t.classList.add('e-ve'));
+    clearTimeout(t._tm); t._tm = setTimeout(() => t.classList.remove('e-ve'), ms);
+  };
+  // ---- fila: o × tira a mensagem ----
+  EclipseUI.fila = el => el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const s = b.parentElement; s.classList.add('e-saindo'); setTimeout(() => s.remove(), 300); });
+  // ---- solte aqui: liga quando um arquivo entra na área ----
+  EclipseUI.soltar = (area, aviso) => {
+    let n = 0;
+    area.addEventListener('dragenter', e => { e.preventDefault(); n++; aviso.classList.add('e-on'); });
+    area.addEventListener('dragover', e => { e.preventDefault(); aviso.classList.add('e-perto'); });
+    area.addEventListener('dragleave', () => { if (--n <= 0) { n = 0; aviso.classList.remove('e-on', 'e-perto'); } });
+    area.addEventListener('drop', e => { e.preventDefault(); n = 0; aviso.classList.remove('e-on', 'e-perto'); area.dispatchEvent(new CustomEvent('soltou', { detail: e.dataTransfer.files })); });
+  };
+  // ---- escolhas simples: membros (vários) e cores (uma) ----
+  EclipseUI.escolha = (el, varias) => el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.parentElement !== el) return;
+    if (varias) b.classList.toggle('e-on'); else el.querySelectorAll(':scope > button').forEach(x => x.classList.toggle('e-on', x === b));
+    el.dispatchEvent(new CustomEvent('mudou', { detail: [...el.querySelectorAll(':scope > .e-on')].map(x => x.dataset.v || x.textContent.trim()) }));
+  });
+  // ---- fala: o botão de ouvir lê a frase (voz do navegador) ----
+  EclipseUI.fala = el => { const b = el.querySelector('button'); if (!b) return; b.addEventListener('click', () => {
+    const s = window.speechSynthesis; if (!s) return; s.cancel();
+    const u = new SpeechSynthesisUtterance(el.querySelector('span').textContent); u.lang = document.documentElement.lang || 'pt-BR';
+    u.onend = u.onerror = () => el.classList.remove('e-falando'); el.classList.add('e-falando'); s.speak(u);
+  }); };
+
+  // ---- Dock: cresce perto do mouse; o clique faz pular e acende o ponto ----
+  EclipseUI.dock = (el, max = 1.55, alcance = 150) => {
+    const itens = [...el.querySelectorAll(':scope > button')];
+    let raf = 0, mx = null, base = null, x0 = 0;
+    // os centros de quando tudo está pequeno: medir de novo a cada quadro faria o Dock tremer
+    const mede = () => { x0 = 0; base = itens.map(b => { const r = b.getBoundingClientRect(); return r.left + r.width / 2; }); };
+    const desenha = () => { raf = 0; itens.forEach((b, i) => { let z = 1; if (mx !== null && base) { const d = Math.abs(mx - (x0 + base[i])); z = 1 + (max - 1) * Math.max(0, Math.cos(Math.min(1, d / alcance) * Math.PI / 2)); } b.style.setProperty('--e-z', z.toFixed(3)); }); };
+    el.addEventListener('pointerenter', () => { if (!base || mx === null) mede(); });
+    el.addEventListener('pointermove', e => { if (!base) mede(); mx = e.clientX; if (!raf) raf = requestAnimationFrame(desenha); });
+    el.addEventListener('pointerleave', () => { mx = null; base = null; if (!raf) raf = requestAnimationFrame(desenha); });
+    el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.parentElement !== el) return; if (!b.classList.contains('e-aberto')) { b.classList.remove('e-pulando'); void b.offsetWidth; b.classList.add('e-pulando'); setTimeout(() => { b.classList.remove('e-pulando'); b.classList.add('e-aberto'); }, 900); } else b.classList.remove('e-aberto'); });
+  };
+  // ---- Centro de Controle: os círculos e blocos ligam; as barras se arrastam ----
+  EclipseUI.centro = el => {
+    el.addEventListener('click', e => { const r = e.target.closest('.e-redondo, button.e-bloco:not(.e-grade-2)'); if (!r) return; r.classList.toggle('e-on'); r.setAttribute('aria-pressed', r.classList.contains('e-on')); });
+    el.querySelectorAll('.e-barra-cc').forEach(b => {
+      const larga = b.classList.contains('e-larga');
+      const poe = e => { const r = b.getBoundingClientRect(); const v = larga ? (e.clientX - r.left) / r.width : 1 - (e.clientY - r.top) / r.height; const p = Math.max(0, Math.min(1, v)); b.style.setProperty('--e-v', p * 100 + '%'); b.setAttribute('aria-valuenow', Math.round(p * 100)); b.dispatchEvent(new CustomEvent('mudou', { detail: p })); };
+      b.setAttribute('role', 'slider'); b.tabIndex = 0;
+      b.addEventListener('pointerdown', e => { b.setPointerCapture(e.pointerId); poe(e); b.onpointermove = poe; });
+      b.addEventListener('pointerup', () => { b.onpointermove = null; });
+      b.addEventListener('keydown', e => { const v = parseFloat(b.style.getPropertyValue('--e-v')) || 50; const d = { ArrowUp: 5, ArrowRight: 5, ArrowDown: -5, ArrowLeft: -5 }[e.key]; if (d) { e.preventDefault(); b.style.setProperty('--e-v', Math.max(0, Math.min(100, v + d)) + '%'); } });
+    });
+  };
+  // ---- portal: leva um elemento de um anel ao outro (uma cópia voa; o original fica) ----
+  EclipseUI.portal = (coisa, de, para) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve();
+    const r = coisa.getBoundingClientRect(), a = de.getBoundingClientRect(), b = para.getBoundingClientRect();
+    const c = coisa.cloneNode(true); Object.assign(c.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', margin: 0, zIndex: 999, pointerEvents: 'none' });
+    document.body.appendChild(c);
+    const ax = a.left + a.width / 2 - (r.left + r.width / 2), ay = a.top + a.height / 2 - (r.top + r.height / 2);
+    const bx = b.left + b.width / 2 - (r.left + r.width / 2), by = b.top + b.height / 2 - (r.top + r.height / 2);
+    de.classList.remove('e-engole'); void de.offsetWidth; de.classList.add('e-engole');
+    const ida = c.animate([{ transform: 'none', opacity: 1, filter: 'blur(0)' }, { transform: `translate(${ax}px,${ay}px) scale(.08) rotate(220deg)`, opacity: .2, filter: 'blur(4px)' }], { duration: 620, easing: 'cubic-bezier(.55,0,.75,.2)', fill: 'forwards' });
+    return ida.finished.then(() => {
+      para.classList.remove('e-engole'); void para.offsetWidth; para.classList.add('e-engole');
+      return c.animate([{ transform: `translate(${bx}px,${by}px) scale(.08) rotate(-200deg)`, opacity: .2, filter: 'blur(4px)' }, { transform: `translate(${bx}px,${by - r.height * .9}px) scale(1.06) rotate(-4deg)`, opacity: 1, filter: 'blur(0)', offset: .75 }, { transform: `translate(${bx}px,${by - r.height * .8}px) scale(1) rotate(0)`, opacity: 1, filter: 'blur(0)' }], { duration: 760, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'forwards' }).finished;
+    }).then(() => c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, delay: 700, fill: 'forwards' }).finished).then(() => c.remove());
+  };
+  // ---- Alt+Tab: setas, Tab ou o mouse andam com o anel ----
+  EclipseUI.alttab = el => {
+    const bs = () => [...el.querySelectorAll(':scope > button')];
+    const vai = b => { bs().forEach(x => x.classList.toggle('e-on', x === b)); el.dispatchEvent(new CustomEvent('mudou', { detail: b.textContent.trim() })); };
+    el.addEventListener('pointerover', e => { const b = e.target.closest('button'); if (b && b.parentElement === el) vai(b); });
+    el.addEventListener('keydown', e => { const l = bs(), i = l.findIndex(x => x.classList.contains('e-on')); const d = e.key === 'ArrowRight' || (e.key === 'Tab' && !e.shiftKey) ? 1 : e.key === 'ArrowLeft' || (e.key === 'Tab' && e.shiftKey) ? -1 : 0; if (d) { e.preventDefault(); const n = l[(i + d + l.length) % l.length]; vai(n); n.focus(); } });
+  };
+  // ---- bolha do timer: clique começa e pausa; o anel esvazia ----
+  EclipseUI.bolhaTempo = el => {
+    const total = +(el.dataset.segundos || 60); let resta = total, t = null, ult = 0;
+    const tx = el.querySelector('b') || el.appendChild(document.createElement('b'));
+    const mostra = () => { const s = Math.ceil(resta); tx.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); el.style.setProperty('--e-p', (resta / total).toFixed(4)); };
+    const passo = agora => { resta = Math.max(0, resta - (agora - ult) / 1000); ult = agora; mostra(); if (resta <= 0) { t = null; el.classList.add('e-fim'); el.dispatchEvent(new Event('acabou')); return; } t = requestAnimationFrame(passo); };
+    el.addEventListener('click', () => { if (t) { cancelAnimationFrame(t); t = null; el.classList.add('e-pausa'); return; } if (resta <= 0) { resta = total; el.classList.remove('e-fim'); } el.classList.remove('e-pausa'); ult = performance.now(); t = requestAnimationFrame(passo); });
+    mostra();
+  };
+  // ---- <eui-galaxia>: as notas como estrelas, ligadas; parada quando fora da tela ----
+  class EuiGalaxia extends HTMLElement {
+    connectedCallback() {
+      if (this._c) return;
+      const c = this._c = document.createElement('canvas'), dica = document.createElement('span'); this.append(c, dica);
+      const nomes = (this.getAttribute('nomes') || 'Cálculo,Derivadas,Prova,Ilha,Ayla,Vela,Dock,Vidro,Site,KERN,Cliente,TCC,Ideias,Canal,Nico,Música,Notas,Cérebro').split(',');
+      let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+      const n = +(this.getAttribute('quantas') || 46);
+      const P = [...Array(n)].map((_, i) => ({ a: rnd() * 6.283, r: .12 + Math.pow(rnd(), .7) * .4, v: (.00008 + rnd() * .00018) * (rnd() < .5 ? -1 : 1), t: i < nomes.length ? 1.9 + rnd() * 1.4 : .8 + rnd() * .9, nome: nomes[i] || '', f: rnd() * 6.283 }));
+      const L = []; P.forEach((p, i) => { for (let k = 0; k < 2; k++) { const j = Math.floor(rnd() * n); if (j !== i) L.push([i, j]); } });
+      const ctx = c.getContext('2d'); let w = 0, h = 0, dpr = 1, mx = -1e3, my = -1e3, raf = 0, vivo = false, t0 = performance.now();
+      const tam = () => { dpr = Math.min(2, devicePixelRatio || 1); w = this.clientWidth; h = this.clientHeight; c.width = w * dpr; c.height = h * dpr; };
+      const cor = getComputedStyle(this).getPropertyValue('--eui-destaque').trim() || '#3DDC97';
+      const quadro = agora => {
+        raf = 0; const dt = agora - t0; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+        const cx = w / 2, cy = h / 2;
+        const pos = P.map(p => { const a = p.a + p.v * dt; return [cx + Math.cos(a) * p.r * w * .92, cy + Math.sin(a) * p.r * h * 1.55]; });
+        let perto = -1, dmin = 26; pos.forEach((q, i) => { const d = Math.hypot(q[0] - mx, q[1] - my); if (d < dmin) { dmin = d; perto = i; } });
+        L.forEach(([i, j]) => { const on = i === perto || j === perto; ctx.strokeStyle = on ? cor : 'rgba(255,255,255,.07)'; ctx.globalAlpha = on ? .8 : 1; ctx.lineWidth = on ? 1.2 : 1; ctx.beginPath(); ctx.moveTo(...pos[i]); ctx.lineTo(...pos[j]); ctx.stroke(); });
+        ctx.globalAlpha = 1;
+        pos.forEach((q, i) => { const p = P[i], on = i === perto, br = .65 + .35 * Math.sin(dt * .002 + p.f); const r = p.t * (on ? 1.8 : 1);
+          const g = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], r * 5); g.addColorStop(0, on ? cor : `rgba(255,255,255,${.35 * br})`); g.addColorStop(1, 'transparent'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q[0], q[1], r * 5, 0, 6.283); ctx.fill();
+          ctx.fillStyle = on ? '#fff' : `rgba(245,245,247,${.55 + .45 * br})`; ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, 6.283); ctx.fill(); });
+        if (perto >= 0 && P[perto].nome) { dica.textContent = P[perto].nome; dica.style.left = pos[perto][0] + 'px'; dica.style.top = pos[perto][1] + 'px'; dica.style.opacity = 1; } else dica.style.opacity = 0;
+        if (vivo && !matchMedia('(prefers-reduced-motion: reduce)').matches) raf = requestAnimationFrame(quadro);
+      };
+      tam(); new ResizeObserver(() => { tam(); if (!raf) raf = requestAnimationFrame(quadro); }).observe(this);
+      new IntersectionObserver(es => { vivo = es[0].isIntersecting; if (vivo && !raf) raf = requestAnimationFrame(quadro); }).observe(this);
+      this.addEventListener('pointermove', e => { const r = this.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; if (!raf) raf = requestAnimationFrame(quadro); });
+      this.addEventListener('pointerleave', () => { mx = my = -1e3; });
+      raf = requestAnimationFrame(quadro);
+    }
+  }
+  if (!customElements.get('eui-galaxia')) customElements.define('eui-galaxia', EuiGalaxia);
+
   window.EclipseUI = EclipseUI;
   const comecar = () => {
     document.querySelectorAll('.e-seletor').forEach(EclipseUI.seletor);
@@ -556,6 +766,20 @@
     document.querySelectorAll('.e-calc').forEach(EclipseUI.calculadora);
     document.querySelectorAll('[data-e-deslize], .e-menu, .e-resultados, .e-avisos-lista').forEach(el => EclipseUI.deslize(el));
     document.querySelectorAll('[data-e-estados]').forEach(EclipseUI.botao);
+    document.querySelectorAll('.e-permissoes').forEach(EclipseUI.permissoes);
+    document.querySelectorAll('.e-hora').forEach(EclipseUI.hora);
+    document.querySelectorAll('.e-dias').forEach(EclipseUI.dias);
+    document.querySelectorAll('.e-pergunta').forEach(EclipseUI.pergunta);
+    document.querySelectorAll('.e-historico').forEach(EclipseUI.historico);
+    document.querySelectorAll('.e-jeitos').forEach(EclipseUI.jeitos);
+    document.querySelectorAll('.e-fila').forEach(EclipseUI.fila);
+    document.querySelectorAll('.e-membros').forEach(el => EclipseUI.escolha(el, true));
+    document.querySelectorAll('.e-cores').forEach(el => EclipseUI.escolha(el, false));
+    document.querySelectorAll('.e-fala').forEach(EclipseUI.fala);
+    document.querySelectorAll('.e-dock').forEach(el => EclipseUI.dock(el));
+    document.querySelectorAll('.e-centro').forEach(EclipseUI.centro);
+    document.querySelectorAll('.e-alttab').forEach(EclipseUI.alttab);
+    document.querySelectorAll('.e-bolha-tempo').forEach(EclipseUI.bolhaTempo);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', comecar); else comecar();
 })();

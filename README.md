@@ -108,6 +108,43 @@ As peças comuns têm vida própria, sem nada a mais para escrever:
 | Ao vivo, fio, digitando, girando | `.e-ao-vivo` (`.e-calma`), `.e-fio`, `.e-digitando` (3 `<i>`), `.e-girando` |
 | Ações da mensagem, ir ao fim | `.e-com-acoes > .e-acoes-msg`, `.e-ir-fim` (`EclipseUI.irFim(rola, bt)`) |
 
+### O agente
+
+| Peça | Como |
+| --- | --- |
+| Trilho de atividade | `<ol class="e-atividade">` com `li` (`span` ferramenta, `i`, `p`); `.e-rodando` põe a lua girando. `EclipseUI.atividade(ol).passo("Bash", "testes")` |
+| O que ele pode fazer | `.e-permissoes > header (b + small) + .e-grade-perm > .e-perm` (ícone, texto, interruptor); o contador "1 de 10" rola sozinho |
+| Hora e dias | `<button class="e-hora" data-valor="09:00">` (roda, setas ou arrastar) e `.e-dias > button.e-on`; `.e-dobra.e-aberta` para mostrar |
+| Pergunta do agente | `.e-pergunta > p + div > button.e-sim` (evento `respondeu`) |
+| Rotina | `.e-rotina > li[style="--e-n:1;--e-cor:…"] > i + span (small + b)` e o `.e-selo.e-ligada` |
+| Linha do tempo | `.e-gantt > div > span + p[style="--e-de;--e-ate;--e-cor"] > i + em`, `.e-trabalhando`, `.e-agora[style="--e-t:.6"]` |
+| Uso por dia | `.e-uso-tot`, `.e-pilhas > div > span[style="--e-h"] > i[style="--e-p;--e-cor"]` e `.e-legenda-pq` |
+| Limite | `.e-limite > span > b + small + i > u[style="--e-p:40%"]` (`.e-cheio`) |
+| Nível e conquistas | `.e-nivel` (barra `u`, selo `em`) e `.e-conquistas > span.e-ok` |
+| Histórico | `.e-historico > div > button + section > div > p` (abre um por vez) |
+| Personalidade | `.e-jeitos > button[data-exemplo]` + `.e-exemplo > small + p` |
+| Frase do agente | `.e-frase` com `button.e-pedaco` (`.e-mudou` pisca) |
+| Fala e conversa | `.e-fala` (o botão lê em voz alta), `.e-papo > div` |
+| Quem responde | `.e-membros > button.e-on` e `.e-corrente` |
+| Enquanto você estava fora | `.e-chegada` |
+| Toast, fila, passos | `EclipseUI.toast(html, botão, ação)`, `.e-fila`, `.e-passos-chip` |
+| Vazio e carregando | `.e-vazio`, `.e-esqueleto > i` |
+| Solte aqui | `.e-soltar` + `EclipseUI.soltar(area, aviso)` |
+| Proposta, cores, travado | `.e-proposta`, `.e-cores > button[style="--e-cor"]`, `.e-travado > … + .e-trava` |
+
+### Da Ilha, ao vivo
+
+| Peça | Como |
+| --- | --- |
+| Dock | `.e-dock > button[data-nome][style="--e-fundo:…"]`: cresce perto do mouse, pula ao abrir, ganha o ponto |
+| Aura | `.e-aura[data-estado="ouvindo|pensando|falando"]`: a borda acende e gira na cor do estado |
+| Centro de Controle | `.e-centro` com `.e-bloco`, `.e-redondo`, `.e-barra-cc` (arrastar; `.e-larga` deitada) |
+| Portal | `.e-portal` + `EclipseUI.portal(coisa, de, para)` |
+| Camadas em 3D | `.e-camadas3d > div > i[style="--i;--e-fundo"] > b`: separam no toque |
+| Galáxia | `<eui-galaxia nomes="…" quantas="46">`: para sozinha fora da tela |
+| Alt+Tab | `.e-alttab > button > span` (setas, Tab ou mouse) |
+| Bolha do timer | `<button class="e-bolha-tempo" data-segundos="300">` |
+
 ### Dos apps
 
 | Peça | Como |
