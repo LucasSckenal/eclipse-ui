@@ -114,6 +114,29 @@ a{color:inherit}
 
 .peca.achada{animation:achada 1.6s var(--eui-curva)}
 @keyframes achada{0%,40%{box-shadow:inset 0 0 0 1px var(--eui-fio),0 0 0 2px var(--eui-destaque),0 0 40px -6px var(--eui-destaque)}}
+/* a vitrine: um computador com a fita de peças */
+.vitrine{position:relative}
+.vit-fixa{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate}
+.vit-fundo{position:absolute;inset:0;z-index:-1;background:radial-gradient(90% 70% at 12% 0%,color-mix(in srgb,var(--eui-destaque) 16%,transparent),transparent 55%),radial-gradient(80% 70% at 100% 100%,rgba(100,168,255,.14),transparent 60%),var(--eui-fundo)}
+.vit-fundo::after{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--eui-tinta) 7%,transparent) 1px,transparent 1px);background-size:24px 24px;mask:radial-gradient(70% 60% at 50% 50%,#000,transparent)}
+.vit-ilha{position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:3}
+.vit-num{position:absolute;left:clamp(20px,4vw,48px);top:clamp(64px,10vh,96px);display:flex;align-items:baseline;gap:10px;font:600 clamp(64px,10vw,128px)/.9 var(--eui-fonte-titulo);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.vit-num small{font:500 16px var(--eui-mono);color:var(--eui-tinta-3);letter-spacing:0}
+.vit-dica{position:absolute;right:clamp(20px,4vw,48px);top:clamp(80px,12vh,118px);margin:0;color:var(--eui-tinta-2);font-size:14px}
+.vit-janela{position:absolute;left:0;right:0;top:50%;transform:translateY(-44%)}
+.vit-fita{display:flex;align-items:center;gap:26px;width:max-content;padding:0 50vw;will-change:transform}
+.vit-fita>.peca{flex:none;width:min(420px,84vw);height:clamp(300px,54vh,540px);min-height:0;overflow:auto;scrollbar-width:none;transition:box-shadow .4s;transform-origin:50% 60%}
+.vit-fita>.peca.largo{width:min(540px,86vw)}.vit-fita>.peca.mais{width:min(660px,88vw)}.vit-fita>.peca.cheio{width:min(860px,90vw)}
+.vit-fita>.peca:not(.vit-on){cursor:pointer}
+.vit-fita>.peca:not(.vit-on) *{pointer-events:none}
+.vit-fita>.peca.vit-on{box-shadow:inset 0 0 0 1px var(--eui-fio),0 40px 90px -36px rgba(0,0,0,.85),0 0 0 1px color-mix(in srgb,var(--eui-destaque) 30%,transparent)}
+.vit-tempo{position:absolute;left:clamp(20px,4vw,48px);right:clamp(20px,4vw,48px);bottom:108px}
+.vit-marcas{position:relative;height:26px;margin-top:10px}
+.vit-marcas>button{position:absolute;top:0;transform:translateX(-50%);border:0;background:none;padding:4px 0;cursor:pointer;color:var(--eui-tinta-3);white-space:nowrap;transition:color .25s}
+.vit-marcas>button:first-child{transform:none}.vit-marcas>button:hover,.vit-marcas>button.e-on{color:var(--eui-tinta)}
+.vit-dock{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3}
+@media (max-width:760px){.vit-ilha{top:72px;max-width:calc(100vw - 32px)}.vit-num{top:132px}.vit-dica,.vit-marcas{display:none}.vit-tempo{bottom:96px}.vit-dock .e-dock{transform:scale(.78);transform-origin:50% 100%}}
+
 /* a gaveta do código e o estúdio */
 .gav-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px}
 .gav-cab h3{margin:0;font:600 17px var(--eui-fonte-titulo)}
@@ -143,9 +166,6 @@ footer eui-lua{--t:22px;margin-right:8px}
   <button class="e-ic" id="tema" data-e-tema data-e-dica="Claro ou escuro" aria-label="Trocar entre claro e escuro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg></button>
 </div>
 
-<div class="lado"><nav class="e-indice" aria-label="Seções">
-  <a href="#tela">Uma tela</a><a href="#pecas">As peças</a><a href="#da-ilha">Da Ilha</a><a href="#do-eclipse">Do Eclipse</a><a href="#da-ilha-viva">Ao vivo</a><a href="#o-agente">O agente</a><a href="#dos-apps">Dos apps</a><a href="#tokens">Tokens</a>
-</nav></div>
 
 <section class="abre" id="abre" data-eui="escuro">
   <canvas class="ceu" id="ceu" aria-hidden="true"></canvas>
@@ -686,6 +706,98 @@ footer eui-lua{--t:22px;margin-right:8px}
 <script src="eclipse-ui.js"></script>
 <script>
 const $ = s => document.querySelector(s);
+// ======== a vitrine: um computador, e as peças passam como uma fita ========
+const vit = (() => {
+  const mains = [...document.querySelectorAll('main.pecas')];
+  const secoes = mains.map(m => ({ id: m.id, nome: m.querySelector('h2').textContent.trim(), pecas: [...m.querySelectorAll('.peca')] }));
+  const icones = {
+    'pecas': '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+    'da-ilha': '<rect x="4" y="9" width="16" height="6" rx="3"/>',
+    'do-eclipse': '<circle cx="12" cy="12" r="6.5" fill="currentColor" stroke="none"/>',
+    'da-ilha-viva': '<path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="3.2"/>',
+    'o-agente': '<path d="M5 7h3M5 12h3M5 17h3"/><circle cx="12" cy="7" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="17" r="1.3"/><path d="M15 7h4M15 12h4M15 17h3"/>',
+    'dos-apps': '<path d="M7 4h8l3 3v13H7z"/><path d="M10 11h5M10 15h3"/>'
+  };
+  const fundos = { 'pecas': '#4A4A50,#1C1C1F', 'da-ilha': '#2A2A2E,#000', 'do-eclipse': '#2A2A2E,#0E0E10', 'da-ilha-viva': '#64A8FF,#2F6FD6', 'o-agente': '#3DDC97,#1FA572', 'dos-apps': '#F5C451,#D89A1E' };
+  const total = secoes.reduce((n, s) => n + s.pecas.length, 0);
+  const el = document.createElement('section'); el.className = 'vitrine'; el.id = 'vitrine'; el.setAttribute('aria-label', 'As peças');
+  el.innerHTML = `<div class="vit-fixa">
+    <div class="vit-fundo"></div>
+    <div class="vit-ilha"><div class="e-ilha" id="vit-ilha"><div class="e-curta"><eui-lua id="vit-lua" tamanho="24" sombra="0"></eui-lua><span id="vit-diz"></span></div><div class="e-aberta-dentro" style="width:280px"><p style="margin:0;color:#A1A1A6;font-size:13px;line-height:1.6">Role ou use ← → para andar.<br>Ctrl K procura qualquer peça.</p></div></div></div>
+    <div class="vit-num" aria-live="polite"><b id="vit-n">01</b><small>/ ${total}</small></div>
+    <p class="vit-dica">Role para o lado. Setas também.</p>
+    <div class="vit-janela"><div class="vit-fita" id="vit-fita"></div></div>
+    <div class="vit-tempo"><div class="e-andamento" id="vit-barra"><i></i></div><div class="vit-marcas" id="vit-marcas"></div></div>
+    <div class="vit-dock"><div class="e-dock" id="vit-dock"></div></div>
+  </div>`;
+  mains[0].before(el);
+  const fita = el.querySelector('#vit-fita'), marcas = el.querySelector('#vit-marcas'), dock = el.querySelector('#vit-dock');
+  const quadros = [];
+  secoes.forEach((s, si) => {
+    s.inicio = quadros.length;
+    s.pecas.forEach(pc => { pc.dataset.grupo = s.nome; pc.dataset.secao = si; pc.classList.add('ve'); fita.appendChild(pc); quadros.push(pc); });
+    const b = document.createElement('button'); b.dataset.nome = s.nome; b.setAttribute('aria-label', 'Ir para ' + s.nome);
+    b.style.setProperty('--e-fundo', `linear-gradient(160deg,${fundos[s.id] || '#3A3A3E,#1E1E21'})`);
+    b.innerHTML = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icones[s.id] || ''}</svg>`;
+    b.addEventListener('click', () => ir(s.inicio)); dock.appendChild(b);
+    const m = document.createElement('button'); m.className = 'e-rotulo'; m.textContent = s.nome; m.addEventListener('click', () => ir(s.inicio)); marcas.appendChild(m);
+  });
+  mains.forEach(m => m.remove());
+  const lua = el.querySelector('#vit-lua'), diz = el.querySelector('#vit-diz'), num = el.querySelector('#vit-n'), barra = el.querySelector('#vit-barra');
+  let centros = [], largura = 0, atual = -1, pend = false;
+  const mede = () => {
+    fita.style.transform = 'none';
+    centros = quadros.map(q => q.offsetLeft + q.offsetWidth / 2);
+    largura = fita.scrollWidth;
+    el.style.height = (centros[centros.length - 1] - centros[0]) + innerHeight + 'px';
+    secoes.forEach((s, i) => { marcas.children[i].style.left = (centros[s.inicio] - centros[0]) / (centros[centros.length - 1] - centros[0]) * 100 + '%'; });
+    anda();
+  };
+  const curso = () => Math.max(1, el.offsetHeight - innerHeight);
+  function anda() {
+    pend = false;
+    const p = Math.max(0, Math.min(1, (scrollY - el.offsetTop) / curso()));
+    const x = centros[0] + p * (centros[centros.length - 1] - centros[0]);
+    fita.style.transform = `translate3d(${(innerWidth / 2 - x).toFixed(1)}px,0,0)`;
+    let perto = 0, melhor = 1e9;
+    quadros.forEach((q, i) => {
+      const d = Math.abs(centros[i] - x), f = Math.min(1, d / (innerWidth * .55));
+      if (d > innerWidth * 1.2) return;
+      q.style.transform = `scale(${(1 - f * .1).toFixed(3)})`; q.style.opacity = (1 - f * .62).toFixed(3);
+      if (d < melhor) { melhor = d; perto = i; }
+    });
+    EclipseUI.andamento(barra, p); lua.setAttribute('sombra', p.toFixed(3)); lua.setAttribute('humor', p >= .999 ? 'feliz' : '');
+    if (perto !== atual) {
+      if (atual >= 0) quadros[atual].classList.remove('vit-on');
+      atual = perto; const q = quadros[atual]; q.classList.add('vit-on');
+      num.textContent = String(atual + 1).padStart(2, '0');
+      const r = q.querySelector('.pe .e-rotulo'); diz.textContent = q.dataset.grupo + ' · ' + (r ? r.textContent.split(' · ')[0] : '');
+      const si = +q.dataset.secao;
+      [...dock.children].forEach((b, i) => b.classList.toggle('e-aberto', i === si));
+      [...marcas.children].forEach((m, i) => m.classList.toggle('e-on', i === si));
+    }
+  }
+  function ir(i, suave = true) {
+    i = Math.max(0, Math.min(quadros.length - 1, i));
+    const p = (centros[i] - centros[0]) / (centros[centros.length - 1] - centros[0]);
+    scrollTo({ top: el.offsetTop + p * curso(), behavior: suave ? 'smooth' : 'auto' });
+  }
+  addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(anda); } }, { passive: true });
+  addEventListener('resize', mede);
+  // deslizar de lado no trackpad também anda a fita
+  el.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); scrollBy(0, e.deltaX); } }, { passive: false });
+  addEventListener('keydown', e => {
+    if ((e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) || document.querySelector('dialog[open]')) return;
+    const r = el.getBoundingClientRect(); if (r.top > 1 || r.bottom < innerHeight - 1) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); ir(atual + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); ir(atual - 1); }
+  });
+  // clicar num quadro de lado traz ele para o meio
+  fita.addEventListener('click', e => { const q = e.target.closest('.peca'); if (q && !q.classList.contains('vit-on')) { e.preventDefault(); e.stopPropagation(); ir(quadros.indexOf(q)); } }, true);
+  requestAnimationFrame(mede); addEventListener('load', mede);
+  return { ir: q => ir(quadros.indexOf(q)), quadros };
+})();
+
 // ======== a entrada: um eclipse total ========
 const grande = $('#lua-grande'), abre = $('#abre'), ceu = $('#ceu'), cx2 = ceu.getContext('2d');
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -943,17 +1055,16 @@ $('#bt-portal').onclick = () => EclipseUI.portal($('#foto-portal'), $('#portal-a
 (() => {
   const icone = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="4"/></svg>';
   const itens = [];
-  document.querySelectorAll('main.pecas').forEach(m => {
-    const grupo = m.querySelector('h2') ? m.querySelector('h2').textContent.trim() : '';
-    m.querySelectorAll('.peca').forEach(pc => {
+  {
+    vit.quadros.forEach(pc => { const grupo = pc.dataset.grupo;
       const r = pc.querySelector('.pe .e-rotulo'); if (!r) return;
       const [nome, resto] = r.textContent.split(' · ');
       itens.push({ nome: nome.trim(), grupo, palavras: (resto || '') + ' ' + (pc.querySelector('[data-copia]') || {}).dataset?.copia, icone, dica: 'Ir', acao: () => {
-        pc.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        pc.classList.remove('achada'); void pc.offsetWidth; pc.classList.add('achada');
+        vit.ir(pc);
+        setTimeout(() => { pc.classList.remove('achada'); void pc.offsetWidth; pc.classList.add('achada'); }, 500);
       } });
     });
-  });
+  }
   itens.push({ nome: 'Estúdio de tema', grupo: 'Página', palavras: 'cor cantos tema', icone, dica: 'Abrir', acao: () => $('#estudio').classList.add('e-aberta') });
   itens.push({ nome: 'Claro ou escuro', grupo: 'Página', palavras: 'tema', icone, dica: 'Trocar', acao: () => EclipseUI.tema(null) });
   const c = EclipseUI.comandos(itens, { dica: 'Procurar uma peça' });
