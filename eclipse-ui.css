@@ -1660,3 +1660,12 @@ a.e-bt{text-decoration:none}
 /* selo de erro no escuro: o vermelho um tom mais claro passa de 4,5:1 */
 [data-eui="escuro"] .e-selo.e-perigo,[data-eui="escuro"] .e-selo.e-erro,:root:not([data-eui="claro"]) .e-selo.e-perigo,:root:not([data-eui="claro"]) .e-selo.e-erro{color:#FF7A72}
 .e-selo>.e-avatar{font-size:10px}
+
+/* ---- a estrela da Ayla tem a forma do Dock: quatro pontas de lados curvos (astroide), um pouco mais alta que larga,
+   esmeralda com o miolo claro. Vale para a lua e para o eclipse do céu ---- */
+:root{--eui-estrela:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M96.00 50.00 L95.71 50.01 L94.83 50.11 L93.40 50.37 L91.46 50.87 L89.06 51.66 L86.27 52.80 L83.19 54.33 L79.88 56.25 L76.44 58.57 L72.97 61.28 L69.55 64.33 L66.26 67.68 L63.19 71.25 L60.38 74.97 L57.89 78.74 L55.75 82.48 L53.98 86.07 L52.58 89.43 L51.53 92.45 L50.80 95.06 L50.34 97.17 L50.10 98.73 L50.01 99.68 L50.00 100.00 L49.99 99.68 L49.90 98.73 L49.66 97.17 L49.20 95.06 L48.47 92.45 L47.42 89.43 L46.02 86.07 L44.25 82.48 L42.11 78.74 L39.62 74.97 L36.81 71.25 L33.74 67.68 L30.45 64.33 L27.03 61.28 L23.56 58.57 L20.12 56.25 L16.81 54.33 L13.73 52.80 L10.94 51.66 L8.54 50.87 L6.60 50.37 L5.17 50.11 L4.29 50.01 L4.00 50.00 L4.29 49.99 L5.17 49.89 L6.60 49.63 L8.54 49.13 L10.94 48.34 L13.73 47.20 L16.81 45.67 L20.12 43.75 L23.56 41.43 L27.03 38.72 L30.45 35.67 L33.74 32.32 L36.81 28.75 L39.62 25.03 L42.11 21.26 L44.25 17.52 L46.02 13.93 L47.42 10.57 L48.47 7.55 L49.20 4.94 L49.66 2.83 L49.90 1.27 L49.99 0.32 L50.00 0.00 L50.01 0.32 L50.10 1.27 L50.34 2.83 L50.80 4.94 L51.53 7.55 L52.58 10.57 L53.98 13.93 L55.75 17.52 L57.89 21.26 L60.38 25.03 L63.19 28.75 L66.26 32.32 L69.55 35.67 L72.97 38.72 L76.44 41.43 L79.88 43.75 L83.19 45.67 L86.27 47.20 L89.06 48.34 L91.46 49.13 L93.40 49.63 L94.83 49.89 L95.71 49.99Z'/%3E%3C/svg%3E")}
+.e-lua-estrela,.e-ne-estrela::before{clip-path:none;-webkit-mask:var(--eui-estrela) center/contain no-repeat;mask:var(--eui-estrela) center/contain no-repeat}
+.e-lua-estrela{background:radial-gradient(circle at 50% 50%,#D8FFEE 0 14%,#3DDC97 26%)}
+.e-ne-estrela::before{background:radial-gradient(circle at 50% 50%,#EFFFF8 0 14%,#3DDC97 28%)}
+[data-eui="claro"] .e-lua-estrela{background:radial-gradient(circle at 50% 50%,#B8F5DA 0 12%,#1FA572 24%,#147D56)}
+[data-eui="claro"] .e-ne-estrela::before{background:radial-gradient(circle at 50% 50%,#B8F5DA 0 12%,#1FA572 24%,#147D56)}
