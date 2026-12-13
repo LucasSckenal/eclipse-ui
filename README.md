@@ -195,6 +195,10 @@ Vidro que entorta o que está atrás na borda, como uma lente. No Chrome a refra
 
 A página [vidro.html](vidro.html) mostra a lente sobre fotos (ou uma foto sua, que não sai do computador), com os ajustes ao vivo e o código para copiar.
 
+## Vídeos das peças
+
+Cada peça tem um vídeo curto (6 s, sem som) em `video/pecas/<nome>.mp4`, e a página da peça na vitrine tem Baixar o vídeo. Para gravar de novo: sirva a pasta (`npx serve -l 5250 .`) e rode `node video/pecas.mjs` (ou `node video/pecas.mjs botao seletor` para só algumas). Precisa do Chrome e do ffmpeg.
+
 ## Modelos
 
 Páginas inteiras em `modelos/`: Painel do agente, Chat com IA, Projeto, Meu dia, Ajustes, Entrar, Produto, Preços e Perfil. Copie uma (ou use Copiar a página na vitrine), ponha `eclipse-ui.css` e `eclipse-ui.js` na mesma pasta e troque `../eclipse-ui` por `eclipse-ui`.

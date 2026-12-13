@@ -167,7 +167,8 @@ a{color:inherit}
 .vit-mini-vista>.palco{position:absolute;left:50%;top:50%;width:420px;height:290px;margin:-145px 0 0 -210px;transform:scale(.56);display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;pointer-events:none}
 .vit-mini:hover,.vit-mini:focus-visible{color:var(--eui-tinta);outline:0}
 .vit-mini:hover .vit-mini-vista,.vit-mini:focus-visible .vit-mini-vista{transform:translateY(-3px);box-shadow:inset 0 0 0 1px var(--eui-fio),0 0 0 2px var(--eui-destaque)}
-.revela-demo{width:100%;height:100%;max-height:100%;overflow-y:auto;padding:24px 26px 60px;scrollbar-width:thin;display:grid;gap:18px;align-content:start}
+.palco:has(>.revela-demo){position:relative}
+.revela-demo{position:absolute;inset:0;width:100%;height:100%;max-height:100%;overflow-y:auto;padding:24px 26px 60px;scrollbar-width:thin;display:grid;gap:18px;align-content:start}
 .revela-demo>.e-rotulo{margin:0;padding-bottom:40vh}
 .revela-demo h3{margin:0;font:600 30px/1.05 var(--eui-fonte-titulo);letter-spacing:-.03em}
 .revela-demo p{margin:0}
@@ -1237,7 +1238,7 @@ const vit = (() => {
     <div class="pg-corpo"><div class="pg-palco e-janela" id="pg-palco"></div>
       <div class="pg-lado"><section><span class="e-rotulo">Quando usar</span><p id="pg-quando"></p><p class="e-fraco" id="pg-dica"></p><span class="e-selo" id="pg-js" hidden>Precisa do eclipse-ui.js</span></section>
         <section><div class="vit-jeitos" id="pg-jeitos"><button class="e-chip e-on" data-j="html">HTML</button><button class="e-chip" data-j="react">React</button><button class="e-chip" data-j="vue">Vue</button></div><pre class="e-codigo" id="pg-cod"></pre>
-          <div class="pg-acoes"><button class="e-bt e-destaque e-pq" id="pg-copia">Copiar o código</button><button class="e-bt e-sec e-pq" id="pg-ant">Anterior</button><button class="e-bt e-sec e-pq" id="pg-prox">Próxima</button></div></section></div></div>`;
+          <div class="pg-acoes"><button class="e-bt e-destaque e-pq" id="pg-copia">Copiar o código</button><button class="e-bt e-sec e-pq" id="pg-ant">Anterior</button><button class="e-bt e-sec e-pq" id="pg-prox">Próxima</button><a class="e-bt e-sec e-pq" id="pg-video" download>Baixar o vídeo</a></div></section></div></div>`;
   document.body.appendChild(pg);
   const pgPalco = pg.querySelector('#pg-palco'); let pgJeito = 'html', pgFoco = null;
   const pecas = () => quadros.filter(x => x.classList.contains('peca'));
@@ -1258,6 +1259,7 @@ const vit = (() => {
     pg.querySelector('#pg-js').hidden = !/EclipseUI\.|<script|<eui-/.test(cod);
     pg.querySelector('#pg-cod').innerHTML = EclipseUI.colore(pgCodigo());
     const l = pecas(), k = l.indexOf(q); pg.querySelector('#pg-ant').disabled = k <= 0; pg.querySelector('#pg-prox').disabled = k >= l.length - 1;
+    { const v = pg.querySelector('#pg-video'), u = 'video/pecas/' + q.dataset.slug + '.mp4'; v.href = u; v.download = 'eclipse-ui-' + q.dataset.slug + '.mp4'; v.hidden = true; fetch(u, { method: 'HEAD' }).then(r => { v.hidden = !r.ok; }).catch(() => {}); }
     if (pg.hidden) { pg.hidden = false; document.documentElement.style.overflow = 'hidden'; requestAnimationFrame(() => pg.classList.add('e-ve')); }
     EclipseUI.coreografia(pg.querySelectorAll('.pg-cab, .pg-palco, .pg-lado > section'), { passo: 60 });
     history.replaceState(null, '', '#peca/' + q.dataset.slug);
