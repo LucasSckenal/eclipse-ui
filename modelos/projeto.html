@@ -1,0 +1,259 @@
+<!doctype html>
+<!-- Eclipse UI · modelo "Projeto". Ponha eclipse-ui.css e eclipse-ui.js na mesma pasta. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loja Orvalho · Projeto</title>
+<link rel="stylesheet" href="../eclipse-ui.css">
+<style>
+  /* Só layout. Toda cor vem dos tokens da lib, então o tema claro funciona sozinho. */
+  html { background: var(--eui-fundo); color: var(--eui-tinta); }
+  body { margin: 0; font: 14px/1.5 var(--eui-fonte); }
+  * { box-sizing: border-box; }
+
+  .pagina { max-width: 1240px; margin: 0 auto; padding: 48px 48px 72px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+
+  /* cabeçalho: nome à esquerda, time e ferramentas à direita */
+  .topo { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .topo h1 { margin: 10px 0 6px; font: 600 32px/1.15 var(--eui-fonte-titulo); letter-spacing: -.02em; }
+  .topo .e-fraco { margin: 0; }
+  .ferramentas { display: flex; align-items: center; gap: 10px; }
+  .ferramentas .e-avatares { margin-right: 10px; }
+  .procurar { gap: 10px; }
+  .procurar .e-tecla { margin-right: -8px; }
+  .sino-caixa { position: relative; }
+  .sino-caixa .e-avisos-lista { position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; }
+
+  /* cada pessoa do time com um tom tirado dos tokens */
+  .tom-1 { background: color-mix(in srgb, var(--eui-destaque) 34%, var(--eui-elevado)); }
+  .tom-2 { background: color-mix(in srgb, var(--eui-perigo) 30%, var(--eui-elevado)); }
+  .tom-3 { background: color-mix(in srgb, var(--eui-tinta) 18%, var(--eui-elevado)); }
+
+  .metricas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+
+  .corpo { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .bloco { display: grid; gap: 14px; }
+  .bloco > header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .bloco > header .e-fraco { font-size: 12.5px; }
+  .lado { display: grid; gap: 32px; }
+
+  .quadro .e-kanban { gap: 14px; }
+  .quadro .e-kanban > section { min-height: 340px; padding: 10px; }
+  .quadro .e-cartoes { display: grid; gap: 10px; }
+  .quadro .e-tarefa { line-height: 1.45; }
+  /* a tarefa achada pelo Ctrl K acende por um instante */
+  .achada { box-shadow: inset 0 0 0 1.5px var(--eui-destaque), 0 0 0 6px color-mix(in srgb, var(--eui-destaque) 16%, transparent); }
+
+  .diff-caixa { display: grid; gap: 10px; }
+  .historia { padding: 20px 22px; }
+  .historia .e-trilha > li { padding: 7px 0; }
+  .historia small { display: block; color: var(--eui-tinta-3); font: 11.5px var(--eui-fonte); }
+
+  @media (max-width: 1100px) {
+    .pagina { padding: 40px 32px 64px; }
+    .corpo { grid-template-columns: minmax(0, 1fr); }
+    .lado { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  }
+  @media (max-width: 720px) {
+    .pagina { padding: 28px 20px 56px; gap: 32px; }
+    .topo h1 { font-size: 26px; }
+    .ferramentas { width: 100%; flex-wrap: wrap; row-gap: 16px; }
+    /* o botão principal ganha a linha inteira embaixo */
+    #nova { order: 9; flex: 1 1 100%; }
+    .ferramentas .e-avatares { margin-right: auto; }
+    .procurar .rotulo-procurar, .procurar .e-tecla { display: none; }
+    .procurar { width: 38px; padding: 0; }
+    .metricas { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .lado { grid-template-columns: minmax(0, 1fr); }
+    /* no celular as colunas ficam uma embaixo da outra */
+    .quadro .e-kanban { grid-auto-flow: row; grid-auto-columns: auto; }
+    .quadro .e-kanban > section { min-height: 0; }
+    /* a lista de avisos ocupa a largura da linha de ferramentas */
+    .ferramentas { position: relative; }
+    .sino-caixa { position: static; }
+    .sino-caixa .e-avisos-lista { left: 0; right: 0; width: auto; top: 46px; }
+  }
+</style>
+</head>
+<body>
+<main class="pagina">
+
+  <header class="topo">
+    <div>
+      <span class="e-rotulo">Projeto · entrega em 20 de dezembro</span>
+      <h1>Loja Orvalho</h1>
+      <p class="e-fraco">O site novo da loja de plantas: vitrine, carrinho e frete.</p>
+    </div>
+    <div class="ferramentas">
+      <span class="e-avatares" aria-label="Time: Lucas, Marina e Davi">
+        <span class="e-avatar tom-1" style="--i:0" title="Lucas">LS</span>
+        <span class="e-avatar tom-2" style="--i:1" title="Marina">MR</span>
+        <span class="e-avatar tom-3" style="--i:2" title="Davi">DV</span>
+      </span>
+      <button class="e-bt e-sec procurar" id="abrir-busca" aria-label="Procurar tarefas">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+        <span class="rotulo-procurar">Procurar</span>
+        <kbd class="e-tecla">Ctrl K</kbd>
+      </button>
+      <div class="sino-caixa">
+        <button class="e-ic e-sino" id="sino" data-e-dica="Avisos">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 004 0"/></svg>
+          <span class="e-conta">2</span>
+        </button>
+        <div class="e-avisos-lista" id="avisos" hidden>
+          <button class="e-nova">Marina pediu revisão no carrinho<span>agora</span></button>
+          <button class="e-nova">O frete passou nos testes<span>há 20 min</span></button>
+          <button>Davi subiu as fotos dos vasos<span>ontem</span></button>
+        </div>
+      </div>
+      <button class="e-ic" data-e-tema data-e-dica="Claro ou escuro">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>
+      </button>
+      <button class="e-bt e-destaque" id="nova">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        Nova tarefa
+      </button>
+    </div>
+  </header>
+
+  <section class="metricas" aria-label="Números do projeto">
+    <div class="e-metrica"><span>Abertas</span><b id="m-abertas">5<small>tarefas</small></b>
+      <svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0,6 L16,9 L32,8 L48,14 L64,13 L80,19 L100,22"/></svg></div>
+    <div class="e-metrica"><span>Prontas</span><b id="m-prontas">2<small>de 7</small></b>
+      <svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0,26 L16,24 L32,25 L48,18 L64,17 L80,11 L100,8"/></svg></div>
+    <div class="e-metrica"><span>Faltam</span><b>7<small>dias</small></b>
+      <svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0,4 L20,8 L40,12 L60,17 L80,21 L100,25"/></svg></div>
+  </section>
+
+  <div class="corpo">
+    <section class="bloco quadro" aria-label="Tarefas">
+      <header><span class="e-rotulo">Tarefas</span><span class="e-fraco">Arraste entre as colunas</span></header>
+      <div class="e-kanban" id="kanban">
+        <section data-coluna="fazer"><header>A fazer <span></span></header>
+          <div class="e-cartoes">
+            <article class="e-tarefa">Fotos dos vasos<br><span class="e-selo">média</span></article>
+            <article class="e-tarefa">Texto da página Sobre</article>
+            <article class="e-tarefa">Cupom de primeira compra</article>
+          </div>
+        </section>
+        <section data-coluna="fazendo"><header>Fazendo <span></span></header>
+          <div class="e-cartoes">
+            <article class="e-tarefa">Carrinho no celular<br><span class="e-selo e-destaque">em revisão</span></article>
+            <article class="e-tarefa">Cálculo do frete<br><span class="e-selo e-perigo">urgente</span></article>
+          </div>
+        </section>
+        <section data-coluna="pronto"><header>Pronto <span></span></header>
+          <div class="e-cartoes">
+            <article class="e-tarefa">Logo nova</article>
+            <article class="e-tarefa">Página de produto</article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <aside class="lado">
+      <section class="bloco" aria-label="Últimas mudanças">
+        <header><span class="e-rotulo">Últimas mudanças</span><span class="e-fraco">ramo carrinho</span></header>
+        <div class="diff-caixa">
+          <div class="e-mudancas">
+            <header><b>3 arquivos mudaram</b><span class="e-mais">+58</span><span class="e-menos">−12</span></header>
+            <div class="e-arquivo"><code>src/carrinho.js</code><span class="e-mais">+41</span><span class="e-menos">−9</span><button>Descartar</button></div>
+            <div class="e-arquivo"><code>css/loja.css</code><span class="e-mais">+14</span><span class="e-menos">−3</span><button>Descartar</button></div>
+            <div class="e-arquivo"><code>paginas/produto.html</code><span class="e-mais">+3</span><button>Descartar</button></div>
+            <div class="e-commit"><input class="e-campo" id="msg-commit" aria-label="Mensagem do commit" value="Carrinho: frete pelo CEP"><button class="e-bt e-sec e-pq" id="commit">Commit</button></div>
+          </div>
+          <pre class="e-diff"><span class="e-cab">@@ carrinho.js</span><span class="e-rem">const frete = 0;</span><span class="e-add">const frete = calculaFrete(cep);</span><span>total += frete;</span></pre>
+        </div>
+      </section>
+
+      <section class="bloco" aria-label="O que aconteceu">
+        <header><span class="e-rotulo">O que aconteceu</span><span class="e-fraco">hoje</span></header>
+        <div class="e-cartao historia">
+          <ol class="e-trilha" id="trilha">
+            <li class="e-feito">Davi subiu 12 fotos<small>09:10</small></li>
+            <li class="e-feito">Lucas mudou o carrinho<small>10:42</small></li>
+            <li class="e-feito">O frete passou nos testes<small>11:05</small></li>
+            <li class="e-agora">Marina revisando o carrinho<small>agora</small></li>
+          </ol>
+        </div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<script src="../eclipse-ui.js"></script>
+<script>
+  const $ = s => document.querySelector(s);
+  let kanban = $('#kanban');
+
+  // O sino abre e fecha a lista (a lib tira o contador ao abrir)
+  EclipseUI.sino($('#sino'), $('#avisos'));
+  // clicar fora fecha a lista
+  document.addEventListener('click', e => { if (!e.target.closest('.sino-caixa')) $('#avisos').hidden = true; });
+
+  // Recalcula as métricas a partir do que está em cada coluna
+  function atualizaNumeros() {
+    const n = col => kanban.querySelectorAll(`[data-coluna="${col}"] .e-tarefa`).length;
+    const total = kanban.querySelectorAll('.e-tarefa').length;
+    $('#m-abertas').firstChild.textContent = n('fazer') + n('fazendo');
+    $('#m-prontas').firstChild.textContent = n('pronto');
+    $('#m-prontas small').textContent = 'de ' + total;
+  }
+
+  // Quando uma tarefa muda de coluna: números novos, uma linha na trilha e um aviso curto
+  function ligaColunas() {
+    kanban.querySelectorAll(':scope > section').forEach(coluna => {
+      coluna.addEventListener('moveu', e => {
+        atualizaNumeros();
+        const nome = e.detail.firstChild.textContent.trim();
+        const destino = coluna.querySelector('header').firstChild.textContent.trim();
+        const li = document.createElement('li');
+        li.className = 'e-feito';
+        li.innerHTML = '<span></span><small>agora</small>';
+        li.firstChild.textContent = `${nome} foi para ${destino}`;
+        $('#trilha').insertBefore(li, $('#trilha .e-agora'));
+        EclipseUI.aviso(`${nome} · ${destino}`);
+      });
+    });
+  }
+  ligaColunas();
+
+  // Ctrl K: procurar tarefas; escolher uma acende o cartão dela
+  const tarefas = [...kanban.querySelectorAll('.e-tarefa')].map(t => ({
+    nome: t.firstChild.textContent.trim(),
+    grupo: 'Tarefas',
+    dica: t.closest('section').querySelector('header').firstChild.textContent.trim(),
+    acao: it => {
+      // procura no quadro de agora (ele é refeito quando entra tarefa nova)
+      const t = [...kanban.querySelectorAll('.e-tarefa')].find(x => x.firstChild.textContent.trim() === it.nome);
+      if (!t) return;
+      t.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      t.classList.add('achada');
+      setTimeout(() => t.classList.remove('achada'), 1600);
+    },
+  }));
+  const busca = EclipseUI.comandos(tarefas, { dica: 'Procurar tarefa' });
+  $('#abrir-busca').addEventListener('click', () => busca.abrir());
+
+  // Demonstração: nada é enviado para lugar nenhum
+  $('#commit').addEventListener('click', () => EclipseUI.aviso('Commit feito', { acao: 'Desfazer', aoClicar: () => EclipseUI.aviso('Commit desfeito') }));
+  // Nova tarefa entra no topo de "A fazer". O quadro é ligado de novo para ela poder ser arrastada.
+  $('#nova').addEventListener('click', () => {
+    const copia = kanban.cloneNode(true);
+    const t = document.createElement('article');
+    t.className = 'e-tarefa';
+    t.innerHTML = 'Tarefa sem nome<br><span class="e-selo">rascunho</span>';
+    copia.querySelector('[data-coluna="fazer"] .e-cartoes').prepend(t);
+    kanban.replaceWith(copia);
+    kanban = copia;
+    EclipseUI.kanban(kanban);
+    ligaColunas();
+    atualizaNumeros();
+    EclipseUI.coreografia([t], { de: 'cima' });
+  });
+
+  atualizaNumeros();
+</script>
+</body>
+</html>

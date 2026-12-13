@@ -975,6 +975,7 @@ eui-fluxo .e-no.e-trabalhando{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(-
 .e-atividade>li.e-rodando>i::after{content:"";position:absolute;inset:-.5px;border-radius:50%;background:var(--eui-janela);animation:e-eclipse-gira 1.8s cubic-bezier(.65,0,.35,1) infinite}
 .e-atividade>li.e-rodando>i::before{content:"";position:absolute;right:-6px;top:-6px;width:8px;height:8px;background:var(--eui-destaque);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:e-estrela-pisca 1.8s ease-in-out infinite}
 .e-atividade>li.e-rodando>i{clip-path:none}
+[data-eui="claro"] .e-atividade>li.e-rodando>i{background:radial-gradient(circle at 35% 30%,#fff,#D9D9DF);box-shadow:0 0 0 4px var(--eui-janela),0 0 0 5px color-mix(in srgb,var(--eui-tinta) 18%,transparent)}
 @keyframes e-eclipse-gira{0%{clip-path:circle(50% at -60% 50%)}50%{clip-path:circle(50% at 50% 50%)}100%{clip-path:circle(50% at 160% 50%)}}
 @keyframes e-estrela-pisca{0%,100%{transform:scale(.6) rotate(0);opacity:.6}50%{transform:scale(1.15) rotate(45deg);opacity:1}}
 .e-atividade>li.e-rodando>p{color:transparent;background:linear-gradient(90deg,var(--eui-tinta-2) 0%,var(--eui-tinta-2) 35%,var(--eui-tinta) 50%,var(--eui-tinta-2) 65%,var(--eui-tinta-2) 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;animation:e-brilho-tx 1.8s linear infinite}
@@ -999,7 +1000,7 @@ eui-fluxo .e-no.e-trabalhando{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(-
 .e-perm>svg{width:17px;height:17px;flex:none;color:var(--eui-tinta-2);transition:color .3s,transform .4s var(--eui-mola)}
 .e-perm>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .e-perm.e-on>svg{color:var(--e-cor,var(--eui-destaque));transform:scale(1.1)}
-.e-perm:hover>span{color:#fff}
+.e-perm:hover>span{color:var(--eui-tinta)}
 
 /* ---- repetir: o seletor (Todo dia / Alguns dias), a hora e os dias da semana ---- */
 .e-agenda{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
@@ -1046,7 +1047,7 @@ eui-fluxo .e-no.e-trabalhando{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(-
 .e-rotina>li small{font:500 11.5px var(--eui-fonte);color:var(--eui-tinta-3)}
 .e-rotina>li b{font:500 14px var(--eui-fonte);color:var(--eui-tinta)}
 .e-selo{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:calc(7px * var(--eui-arredonda));font:500 12px var(--eui-fonte);background:color-mix(in srgb,var(--eui-tinta) 8%,transparent);color:var(--eui-tinta-2)}
-.e-selo::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.e-selo:not(:has(.e-ponto))::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .e-selo.e-ligada{background:color-mix(in srgb,var(--eui-certo) 15%,transparent);color:var(--eui-certo)}
 .e-selo.e-erro{background:color-mix(in srgb,var(--eui-perigo) 14%,transparent);color:var(--eui-perigo)}
 

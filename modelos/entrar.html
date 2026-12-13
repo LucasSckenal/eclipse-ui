@@ -1,0 +1,145 @@
+<!doctype html>
+<!-- Eclipse UI · modelo "Entrar". Ponha eclipse-ui.css e eclipse-ui.js na mesma pasta. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entrar</title>
+<link rel="stylesheet" href="../eclipse-ui.css">
+<style>
+  /* Só layout. Toda cor vem dos tokens da lib, então o tema claro funciona sozinho. */
+  html { background: var(--eui-fundo); color: var(--eui-tinta); }
+  body { margin: 0; font: 14px/1.5 var(--eui-fonte); }
+  * { box-sizing: border-box; }
+
+  .tema { position: fixed; top: 20px; right: 20px; }
+
+  .entrar { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 72px 24px; }
+  .caixa { width: 100%; max-width: 360px; display: grid; justify-items: center; text-align: center; }
+
+  .caixa eui-lua { margin-bottom: 36px; }
+  .caixa h1 { margin: 0; font: 600 28px/1.2 var(--eui-fonte-titulo); letter-spacing: -.02em; }
+  .caixa > .e-fraco { margin: 10px 0 32px; }
+  .caixa .e-seletor { margin-bottom: 28px; }
+
+  form { width: 100%; display: grid; gap: 6px; text-align: left; }
+  form [hidden] { display: none; }
+  form .e-bt { width: 100%; height: 46px; margin-top: 12px; font-size: 14.5px; }
+
+  /* "Esqueci a senha" é um link discreto, alinhado à direita embaixo da senha */
+  .esqueci { justify-self: end; margin: -8px 4px 0; padding: 4px 0; border: 0; background: none; color: var(--eui-tinta-2); font: 13px var(--eui-fonte); cursor: pointer; text-decoration: underline; text-decoration-color: var(--eui-fio); text-underline-offset: 3px; }
+  .esqueci:hover { color: var(--eui-tinta); text-decoration-color: currentColor; }
+  .esqueci:focus-visible { outline: 2px solid var(--eui-destaque); outline-offset: 3px; border-radius: 4px; }
+
+  .rodape { margin: 40px 0 0; color: var(--eui-tinta-3); font-size: 12.5px; }
+
+  @media (max-width: 480px) {
+    .entrar { padding: 64px 24px 48px; place-items: start center; }
+    .caixa eui-lua { margin-bottom: 28px; }
+    .caixa h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<button class="e-ic tema" data-e-tema data-e-dica="Claro ou escuro">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>
+</button>
+
+<main class="entrar">
+  <div class="caixa">
+    <eui-lua id="lua" tamanho="132" olha></eui-lua>
+    <h1 id="titulo">Que bom te ver</h1>
+    <p class="e-fraco" id="frase">Entre para continuar de onde parou.</p>
+
+    <div class="e-seletor" id="modo" aria-label="Entrar ou criar conta">
+      <button class="e-on" aria-pressed="true">Entrar</button><button aria-pressed="false">Criar conta</button>
+    </div>
+
+    <form id="form" novalidate>
+      <label class="e-flutua" id="campo-nome" hidden>
+        <input type="text" name="nome" placeholder=" " autocomplete="name"><span>Seu nome</span><small></small>
+      </label>
+      <label class="e-flutua" id="campo-email">
+        <input type="email" name="email" placeholder=" " autocomplete="email" aria-describedby="msg-email"><span>E-mail</span><small id="msg-email"></small>
+      </label>
+      <label class="e-flutua" id="campo-senha">
+        <input type="password" name="senha" placeholder=" " autocomplete="current-password" aria-describedby="msg-senha"><span>Senha</span><small id="msg-senha"></small>
+      </label>
+      <button type="button" class="esqueci" id="esqueci">Esqueci a senha</button>
+      <button class="e-bt e-destaque" data-e-estados id="enviar">Entrar</button>
+    </form>
+
+    <p class="rodape">Modelo de demonstração: nada é enviado.</p>
+  </div>
+</main>
+
+<script src="../eclipse-ui.js"></script>
+<script>
+  const $ = s => document.querySelector(s);
+  const lua = $('#lua'), form = $('#form'), botao = EclipseUI.botao($('#enviar'));
+  const email = $('#campo-email'), senha = $('#campo-senha');
+  let criando = false;
+
+  // Os textos de cada modo
+  const textos = {
+    entrar: { titulo: 'Que bom te ver', frase: 'Entre para continuar de onde parou.', botao: 'Entrar' },
+    criar:  { titulo: 'Vamos começar', frase: 'Uma conta leva menos de um minuto.', botao: 'Criar conta' },
+  };
+
+  // Marca um campo como errado (ele treme) ou limpa o estado
+  function marca(campo, erro) {
+    campo.classList.remove('e-erro', 'e-certo');
+    campo.querySelector('small').textContent = erro || '';
+    if (erro) { void campo.offsetWidth; campo.classList.add('e-erro'); }
+  }
+  const emailOk = v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+
+  // Seletor Entrar / Criar conta: troca títulos e campos
+  $('#modo').addEventListener('escolheu', e => {
+    criando = e.detail === 'Criar conta';
+    const t = textos[criando ? 'criar' : 'entrar'];
+    $('#titulo').textContent = t.titulo;
+    $('#frase').textContent = t.frase;
+    $('#enviar .e-bt-tx').textContent = t.botao;
+    $('#campo-nome').hidden = !criando;
+    $('#esqueci').hidden = criando;
+    senha.querySelector('input').autocomplete = criando ? 'new-password' : 'current-password';
+    [email, senha].forEach(c => marca(c));
+    EclipseUI.coreografia(form, { de: 'baixo', passo: 40 });
+  });
+
+  // O e-mail confere ao sair do campo
+  email.querySelector('input').addEventListener('blur', e => {
+    const v = e.target.value.trim();
+    marca(email, v && !emailOk(v) ? 'Falta o @ ou o domínio.' : '');
+  });
+
+  // A lua fecha os olhos enquanto você digita a senha
+  senha.querySelector('input').addEventListener('focus', () => lua.setAttribute('humor', 'dorme'));
+  senha.querySelector('input').addEventListener('blur', () => lua.removeAttribute('humor'));
+
+  // Enviar: confere, carrega e confirma. É só demonstração, nada sai daqui.
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = email.querySelector('input').value.trim();
+    const s = senha.querySelector('input').value;
+    if (!emailOk(v)) { marca(email, v ? 'Falta o @ ou o domínio.' : 'Escreva o seu e-mail.'); botao.falhar(); email.querySelector('input').focus(); return; }
+    if (s.length < 6) { marca(senha, 'A senha tem pelo menos 6 letras ou números.'); botao.falhar(); senha.querySelector('input').focus(); return; }
+    marca(email); marca(senha);
+    botao.carregar();
+    lua.setAttribute('humor', 'pensa');
+    setTimeout(() => {
+      botao.pronto();
+      lua.setAttribute('humor', 'feliz');
+      EclipseUI.aviso(criando ? 'Conta criada' : 'Você entrou');
+      setTimeout(() => lua.removeAttribute('humor'), 2400);
+    }, 1300);
+  });
+
+  $('#esqueci').addEventListener('click', () => {
+    const v = email.querySelector('input').value.trim();
+    EclipseUI.aviso(emailOk(v) ? `Mandaríamos um link para ${v}` : 'Escreva o e-mail e peça de novo');
+  });
+</script>
+</body>
+</html>

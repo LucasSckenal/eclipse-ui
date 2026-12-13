@@ -249,6 +249,20 @@ a{color:inherit}
 .abre.a4 .agora{opacity:1}
 @media (max-width:760px){.abre .agora{left:0;right:0;bottom:58px;text-align:center}}
 .abre.dia{background:radial-gradient(120% 90% at 50% 38%,#121826,#06070B 70%)}
+.modelos{max-width:1180px;margin:0 auto;padding:80px 24px 40px}
+.modelos>header{margin:0 6px 22px}.modelos>header .e-fraco{margin:6px 0 0}
+.mod-barra{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 16px}
+.mod-quadro{padding:0;overflow:hidden}
+.mod-topo{display:flex;align-items:center;gap:14px;height:42px;padding:0 16px;border-bottom:1px solid var(--eui-fio)}
+.mod-end{font:12px var(--eui-mono);color:var(--eui-tinta-3)}
+.mod-palco{display:flex;justify-content:center;background:var(--eui-fundo)}
+.mod-palco iframe{display:block;width:100%;height:min(76vh,720px);border:0;background:var(--eui-fundo);transition:width .5s var(--eui-curva)}
+.mod-palco.celular iframe{width:390px;height:min(80vh,780px);border-inline:1px solid var(--eui-fio)}
+.mod-pe{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:16px 6px 0}
+.mod-pe p{margin:0;max-width:56ch}
+.mod-acoes{display:flex;gap:8px;flex-wrap:wrap}
+.mod-acoes a{text-decoration:none}
+@media (max-width:760px){.mod-barra .e-abas{max-width:100%;overflow-x:auto;scrollbar-width:none}.mod-barra .e-seletor{display:none}.mod-palco iframe{height:70vh}}
 .comecar,.mudou{max-width:1120px;margin:0 auto;padding:80px 24px 40px}
 .comecar>header,.mudou>header{margin:0 6px 26px}
 .comecar>header .e-fraco,.mudou>header .e-fraco{margin:6px 0 0}
@@ -822,6 +836,19 @@ body{overflow-x:clip}
     <li class="e-cartao"><span class="num3">2</span><h3>Ligue</h3><p class="e-fraco">No &lt;head&gt; da sua página.</p><pre class="e-codigo" id="passo2"></pre></li>
     <li class="e-cartao"><span class="num3">3</span><h3>Use</h3><p class="e-fraco">A primeira peça já funciona.</p><pre class="e-codigo" id="passo3"></pre><div class="linha3 ao-vivo"><button class="e-bt e-destaque" id="bt-primeira" data-e-estados>Salvar</button><eui-lua tamanho="34" sombra="0.6"></eui-lua></div></li>
   </ol>
+</section>
+
+<section class="modelos" id="modelos">
+  <header><h2 class="e-titulo">Modelos</h2><p class="e-fraco">Páginas inteiras, prontas. Copie, ponha os dois arquivos ao lado e use.</p></header>
+  <div class="mod-barra">
+    <div class="e-abas" id="mod-abas" aria-label="Escolha um modelo"><button class="e-on" data-mod="painel-do-agente">Painel do agente</button><button data-mod="chat">Chat com IA</button><button data-mod="projeto">Projeto</button><button data-mod="meu-dia">Meu dia</button><button data-mod="ajustes">Ajustes</button><button data-mod="entrar">Entrar</button></div>
+    <div class="e-seletor" id="mod-tela" aria-label="Tamanho da tela"><button class="e-on" data-w="">Computador</button><button data-w="390">Celular</button></div>
+  </div>
+  <div class="mod-quadro e-janela" id="mod-quadro">
+    <div class="mod-topo"><span class="e-janela-pilula" aria-hidden="true"><button tabindex="-1"></button><button tabindex="-1"></button><button tabindex="-1"></button></span><span class="mod-end" id="mod-end">modelos/painel-do-agente.html</span></div>
+    <div class="mod-palco"><iframe id="mod-frame" title="Modelo: Painel do agente" loading="lazy"></iframe></div>
+  </div>
+  <div class="mod-pe"><p class="e-fraco" id="mod-frase"></p><span class="mod-acoes"><button class="e-bt e-destaque e-pq" id="mod-copia">Copiar a página</button><a class="e-bt e-sec e-pq" id="mod-baixa" download>Baixar</a><a class="e-bt e-sec e-pq" id="mod-abre" target="_blank" rel="noopener">Abrir</a></span></div>
 </section>
 
 <section class="mudou" id="mudou">
@@ -1434,6 +1461,47 @@ $('#bt-portal').onclick = () => EclipseUI.portal($('#foto-portal'), $('#portal-a
   new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !comecou) { comecou = true; comeca(); } else if (e.isIntersecting && fase === 'anda') anda(); }), { threshold: .3 }).observe($('#mesa'));
 })();
 
+// ---- modelos: páginas inteiras para copiar e usar ----
+(() => {
+  const frases = {
+    'painel-do-agente': 'O agente trabalhando: o que ele faz agora, o que pede, o que pode e quanto já usou.',
+    'chat': 'Um chat com IA: as conversas do lado, a conversa no meio e a caixa que cresce.',
+    'projeto': 'O quadro de um projeto: métricas, o kanban de arrastar e as últimas mudanças.',
+    'meu-dia': 'O dia de alguém: a hora, o mês, as tarefas, a nota da Ayla e o timer de foco.',
+    'ajustes': 'Configurações de um app: seções, interruptores, tema de verdade e a área de perigo.',
+    'entrar': 'Entrar e criar conta, com a lua olhando e os campos que sobem.',
+  };
+  const frame = $('#mod-frame'), palco = frame.parentElement; let atual = 'painel-do-agente', visto = false;
+  const url = m => `modelos/${m}.html`;
+  // o código que a pessoa leva: a lib fica na mesma pasta, não um nível acima
+  const pronto = async m => (await (await fetch(url(m))).text()).replace(/(["'])\.\.\/eclipse-ui\./g, '$1eclipse-ui.');
+  const tema = () => { try { frame.contentDocument.documentElement.dataset.eui = document.documentElement.dataset.eui || 'escuro'; } catch {} };
+  function mostra(m) {
+    atual = m; const nome = $(`#mod-abas [data-mod="${m}"]`).textContent;
+    if (visto) frame.src = url(m);
+    frame.title = 'Modelo: ' + nome; $('#mod-end').textContent = url(m); $('#mod-frase').textContent = frases[m] || '';
+    $('#mod-abre').href = url(m); $('#mod-baixa').removeAttribute('href');
+  }
+  frame.addEventListener('load', tema);
+  new MutationObserver(tema).observe(document.documentElement, { attributes: true, attributeFilter: ['data-eui'] });
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { visto = true; frame.src = url(atual); o.disconnect(); } }, { rootMargin: '400px' }).observe($('#mod-quadro'));
+  $('#mod-abas').addEventListener('click', e => { const b = e.target.closest('[data-mod]'); if (b) mostra(b.dataset.mod); });
+  $('#mod-tela').addEventListener('click', e => { const b = e.target.closest('button'); if (b) palco.classList.toggle('celular', !!b.dataset.w); });
+  $('#mod-copia').onclick = async () => {
+    const b = EclipseUI.botao($('#mod-copia')); b.carregar();
+    try { const t = await pronto(atual); if (await EclipseUI.copia(t)) { b.pronto(); EclipseUI.toast(`Página copiada · <b>${$('#mod-end').textContent.split('/')[1]}</b>`); } else { b.falhar(); EclipseUI.toast('Não deu para copiar. Use Baixar.'); } }
+    catch { b.falhar(); EclipseUI.toast('Não deu para ler o modelo.'); }
+  };
+  // baixar: o mesmo código pronto, num arquivo
+  $('#mod-baixa').addEventListener('click', async e => {
+    if ($('#mod-baixa').getAttribute('href')) return;
+    e.preventDefault();
+    try { const a = $('#mod-baixa'); a.href = URL.createObjectURL(new Blob([await pronto(atual)], { type: 'text/html' })); a.download = atual + '.html'; a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.removeAttribute('href'); }, 3000); }
+    catch { EclipseUI.toast('Não deu para baixar o modelo.'); }
+  });
+  mostra(atual);
+})();
+
 // procurar uma peça (Ctrl K)
 (() => {
   const icone = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="4"/></svg>';
@@ -1449,6 +1517,7 @@ $('#bt-portal').onclick = () => EclipseUI.portal($('#foto-portal'), $('#portal-a
       } });
     });
   }
+  document.querySelectorAll('#mod-abas [data-mod]').forEach(b => itens.push({ nome: b.textContent, grupo: 'Modelos', palavras: 'modelo página pronta copiar ' + b.dataset.mod, icone, dica: 'Ver', acao: () => { b.click(); $('#modelos').scrollIntoView({ behavior: 'smooth' }); } }));
   itens.push({ nome: 'Estúdio de tema', grupo: 'Página', palavras: 'cor cantos tema', icone, dica: 'Abrir', acao: () => $('#estudio').classList.add('e-aberta') });
   itens.push({ nome: 'Claro ou escuro', grupo: 'Página', palavras: 'tema', icone, dica: 'Trocar', acao: () => EclipseUI.tema(null) });
   const c = EclipseUI.comandos(itens, { dica: 'Procurar uma peça' });

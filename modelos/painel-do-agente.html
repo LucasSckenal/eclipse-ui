@@ -1,0 +1,212 @@
+<!doctype html>
+<!-- Eclipse UI · modelo "Painel do agente". Ponha eclipse-ui.css e eclipse-ui.js na mesma pasta. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lince · Painel do agente</title>
+<link rel="stylesheet" href="../eclipse-ui.css">
+<style>
+  /* Só o layout. Cores, cantos e fontes vêm dos tokens da lib. */
+  html { background: var(--eui-fundo); color: var(--eui-tinta); }
+  body { margin: 0; font: 14px/1.5 var(--eui-fonte); }
+  * { box-sizing: border-box; }
+
+  .pagina { max-width: 1100px; margin: 0 auto; padding: 32px 40px 64px; }
+
+  /* cabeçalho: a lua, o nome, o selo e o tema */
+  .topo { display: flex; align-items: center; gap: 14px; margin-bottom: 36px; }
+  .topo .nome { display: grid; gap: 2px; min-width: 0; }
+  .topo .nome .e-titulo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .topo .nome .e-fraco { margin: 0; }
+  .topo .e-ic { margin-left: auto; }
+
+  /* duas colunas: o trabalho à esquerda, os ajustes à direita */
+  .grade { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .coluna { display: grid; gap: 24px; min-width: 0; }
+
+  .e-cartao { padding: 24px; }
+  .cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  .cab .e-fraco { margin: 0; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 6px; }
+  .cab eui-digitos { font: 500 13px var(--eui-mono); color: var(--eui-tinta-2); }
+
+  .tarefa { margin: 0 0 22px; font: 600 18px/1.35 var(--eui-fonte-titulo); letter-spacing: -.01em; }
+  .e-atividade { min-height: 214px; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--eui-fio); }
+
+  .bloco > .e-rotulo { display: block; margin: 0 4px 12px; }
+  .e-limite:last-child { border-bottom: 0; }
+
+  /* o selo já desenha um ponto; com o ponto que pulsa, fica só ele */
+  .e-selo:has(.e-ponto)::before { display: none; }
+  /* a lib pinta o nome da permissão de branco no mouse; no claro isso some */
+  [data-eui="claro"] .e-perm:hover > span { color: var(--eui-tinta); }
+  /* e a lua branca do passo atual some no cartão branco: um contorno fino */
+  [data-eui="claro"] .e-atividade > li.e-rodando > i { box-shadow: 0 0 0 1px color-mix(in srgb, var(--eui-tinta) 22%, transparent), 0 0 0 4px var(--eui-janela); }
+
+  @media (max-width: 900px) {
+    .grade { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .pagina { padding: 20px 20px 48px; }
+    .topo { margin-bottom: 24px; }
+    .topo .e-titulo { font-size: 19px; }
+    .e-cartao { padding: 20px; }
+    .e-atividade { --e-rot: 64px; }
+    .acoes .e-bt { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="pagina">
+
+  <header class="topo">
+    <eui-lua tamanho="40"></eui-lua>
+    <div class="nome">
+      <h1 class="e-titulo">Lince <span class="e-selo e-destaque" id="selo"><span class="e-ponto e-vivo"></span><span id="selo-tx">Ao vivo</span></span></h1>
+      <p class="e-fraco">Agente de pesquisa · relatório de vendas da semana</p>
+    </div>
+    <button class="e-ic" data-e-tema data-e-dica="Claro ou escuro">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    </button>
+  </header>
+
+  <main class="grade">
+    <div class="coluna">
+
+      <!-- o que ele está fazendo agora -->
+      <section class="e-cartao" aria-labelledby="agora">
+        <div class="cab">
+          <span class="e-rotulo" id="agora">Agora</span>
+          <span class="e-fraco">há <eui-digitos id="tempo" valor="04:12"></eui-digitos></span>
+        </div>
+        <p class="tarefa">Montando o relatório de vendas da semana</p>
+        <ol class="e-atividade" id="trilho" aria-live="polite">
+          <li><span>Read</span><i></i><p><code>vendas-semana.csv</code></p></li>
+          <li><span>Grep</span><i></i><p>"devolução" em 214 linhas</p></li>
+          <li class="e-rodando"><span>Bash</span><i></i><p>Somando as vendas por loja</p></li>
+        </ol>
+        <div class="acoes">
+          <button class="e-bt e-destaque" id="entregar" data-e-estados>Entregar agora</button>
+          <button class="e-bt e-sec" id="pausar">Pausar</button>
+        </div>
+      </section>
+
+      <!-- ele precisa de você -->
+      <div class="bloco">
+        <span class="e-rotulo">Ele precisa de você</span>
+        <div class="e-pergunta" id="pergunta">
+          <p>Posso mandar o relatório para o time de vendas?<small>12 pessoas na lista vendas@ · sai às 18h</small></p>
+          <div>
+            <button data-v="negou" data-depois="Negado. O relatório fica só com você.">Negar</button>
+            <button class="e-sim" data-v="permitiu" data-depois="Permitido. Ele manda às 18h.">Permitir</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="coluna">
+
+      <!-- o que ele pode fazer -->
+      <div class="bloco">
+        <span class="e-rotulo">O que ele pode fazer</span>
+        <section class="e-permissoes">
+          <header><b>Pode usar</b><small>2 de 4</small></header>
+          <div class="e-grade-perm">
+            <div class="e-perm"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.5h7.5A2.5 2.5 0 0 1 21 10v6.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z"/></svg><span>Ler a pasta Vendas</span><label class="e-interruptor"><input type="checkbox" aria-label="Ler a pasta Vendas" checked><i></i></label></div>
+            <div class="e-perm"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 10l3 2.5L7 15M13 15h4"/></svg><span>Rodar comandos</span><label class="e-interruptor"><input type="checkbox" aria-label="Rodar comandos" checked><i></i></label></div>
+            <div class="e-perm"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg><span>Internet</span><label class="e-interruptor"><input type="checkbox" aria-label="Internet"><i></i></label></div>
+            <div class="e-perm"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><span>Mandar e-mail</span><label class="e-interruptor"><input type="checkbox" aria-label="Mandar e-mail"><i></i></label></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- quanto já gastou -->
+      <section class="e-cartao" aria-labelledby="uso">
+        <span class="e-rotulo" id="uso">Limite de uso</span>
+        <div class="e-limite"><span><b>Hoje</b><small>38 mil de 100 mil tokens</small><i><u style="--e-p:38%"></u></i></span></div>
+        <div class="e-limite"><span><b>Esta semana</b><small>410 mil de 500 mil tokens</small><i><u style="--e-p:82%"></u></i></span></div>
+      </section>
+
+      <!-- o que ele já fez -->
+      <section class="e-cartao" aria-labelledby="hist">
+        <span class="e-rotulo" id="hist">Histórico</span>
+        <div class="e-historico" style="margin-top:12px">
+          <div class="e-aberto"><button aria-expanded="true"><i></i><small>Ontem</small><span>Resumo das devoluções</span><em>3 min</em></button><section><div><p>23 devoluções, quase todas da loja Centro. Motivo mais comum: tamanho errado.</p></div></section></div>
+          <div><button aria-expanded="false"><i></i><small>Seg</small><span>Preços da concorrência</span><em>6 min</em></button><section><div><p>Três lojas baixaram o preço do tênis de corrida. A planilha está na pasta Vendas.</p></div></section></div>
+          <div class="e-erro"><button aria-expanded="false"><i></i><small>Sex</small><span>Relatório do mês</span><em>falhou</em></button><section><div><p>A planilha de março estava aberta em outro computador. Ele tenta de novo amanhã.</p></div></section></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script src="../eclipse-ui.js"></script>
+<script>
+  // O tema escolhido fica guardado entre visitas
+  const temaSalvo = localStorage.getItem('tema');
+  if (temaSalvo) EclipseUI.tema(null, temaSalvo);
+  document.querySelector('[data-e-tema]').addEventListener('click', () =>
+    setTimeout(() => localStorage.setItem('tema', document.documentElement.dataset.eui), 0));
+
+  // O trilho anda sozinho: um passo novo a cada poucos segundos
+  const trilho = EclipseUI.atividade(document.getElementById('trilho'));
+  const passos = [
+    ['Read', 'metas-por-loja.xlsx'],
+    ['Bash', 'Comparando com a semana passada'],
+    ['Write', 'grafico-vendas.svg'],
+    ['Edit', 'Escrevendo o resumo do relatório'],
+    ['Grep', '"cancelado" em 3 arquivos'],
+    ['Read', 'vendas-semana.csv'],
+    ['Bash', 'Somando as vendas por loja'],
+  ];
+  let n = 0, pausado = false;
+  setInterval(() => {
+    if (pausado) return;
+    const [ferramenta, texto] = passos[n++ % passos.length];
+    trilho.passo(ferramenta, texto);
+  }, 2800);
+
+  // O relógio de quanto tempo ele está trabalhando
+  const tempo = document.getElementById('tempo');
+  let segundos = 4 * 60 + 12;
+  setInterval(() => {
+    if (pausado) return;
+    segundos++;
+    const mm = String(Math.floor(segundos / 60)).padStart(2, '0');
+    const ss = String(segundos % 60).padStart(2, '0');
+    tempo.setAttribute('valor', mm + ':' + ss);
+  }, 1000);
+
+  // Pausar e continuar: o trilho para, e o selo diz isso
+  const pausar = document.getElementById('pausar');
+  const selo = document.getElementById('selo');
+  pausar.addEventListener('click', () => {
+    pausado = !pausado;
+    pausar.textContent = pausado ? 'Continuar' : 'Pausar';
+    selo.classList.toggle('e-destaque', !pausado);
+    selo.querySelector('.e-ponto').classList.toggle('e-vivo', !pausado);
+    document.getElementById('selo-tx').textContent = pausado ? 'Pausado' : 'Ao vivo';
+    if (pausado) trilho.espera(); else trilho.passo('Read', 'Voltando de onde parou');
+  });
+
+  // A resposta da pergunta vira um passo no trilho
+  document.getElementById('pergunta').addEventListener('respondeu', e => {
+    trilho.passo('Send', e.detail === 'permitiu' ? 'Relatório na fila das 18h' : 'Relatório guardado só para você');
+  });
+
+  // O botão principal: carrega, entrega e confirma
+  const entregar = document.getElementById('entregar');
+  const botao = EclipseUI.botao(entregar);
+  entregar.addEventListener('click', () => {
+    botao.carregar();
+    setTimeout(() => {
+      botao.pronto();
+      trilho.passo('Write', 'relatorio-semana.pdf');
+      EclipseUI.aviso('Relatório entregue', { acao: 'Abrir', aoClicar: () => {} });
+    }, 1600);
+  });
+</script>
+</body>
+</html>

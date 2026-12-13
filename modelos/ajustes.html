@@ -1,0 +1,383 @@
+<!doctype html>
+<!-- Eclipse UI · modelo "Ajustes". Ponha eclipse-ui.css e eclipse-ui.js na mesma pasta. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ajustes</title>
+<link rel="stylesheet" href="../eclipse-ui.css">
+<style>
+  html { background: var(--eui-fundo); color: var(--eui-tinta); }
+  body { margin: 0; font: 14px/1.5 var(--eui-fonte); }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  .pagina { max-width: 1040px; margin: 0 auto; padding: 56px 40px 96px; }
+  .topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 48px; }
+  .topo .e-titulo { font-size: 32px; }
+  .topo p { margin: 6px 0 0; }
+
+  /* navegação lateral no computador, abas no celular */
+  .corpo { display: grid; grid-template-columns: 210px 1fr; gap: 56px; align-items: start; }
+  .nav { position: sticky; top: 32px; display: grid; gap: 4px; }
+  .nav .e-linha { min-height: 44px; padding: 0 12px; border-top: 0; border-radius: var(--eui-canto-controle); color: var(--eui-tinta-2); }
+  .nav .e-linha[aria-current="page"] { background: var(--eui-toque); color: var(--eui-tinta); }
+  .nav svg { flex: none; }
+  .abas-celular { display: none; margin-bottom: 32px; }
+
+  .painel { display: grid; gap: 36px; }
+  .painel > header h2 { font-size: 24px; }
+  .painel > header p { margin: 6px 0 0; }
+  .grupo { display: grid; gap: 12px; }
+  .grupo > .e-cartao { padding: 4px 24px; }
+
+  /* uma linha de ajuste: o texto à esquerda, o controle no fim */
+  .ajuste { gap: 24px; padding: 16px 0; }
+  .e-cartao > .ajuste:first-child { border-top: 0; }
+  .ajuste .txt { display: grid; gap: 2px; min-width: 0; }
+  .ajuste .txt b { font-weight: 500; font-size: 14.5px; }
+  .ajuste .txt small { color: var(--eui-tinta-2); font-size: 13px; line-height: 1.45; }
+  .ajuste .e-fim { display: flex; align-items: center; gap: 10px; flex: none; }
+  .ajuste .e-desliza { width: 220px; }
+
+  .perfil { display: flex; align-items: center; gap: 18px; padding: 24px 0 8px; }
+  .perfil .e-avatar { width: 56px; height: 56px; font-size: 18px; }
+  .campos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 20px 0 24px; }
+  .acoes { display: flex; gap: 10px; justify-content: flex-end; padding: 0 0 24px; }
+
+  .perigo { padding: 24px; border-radius: var(--eui-canto-cartao); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--eui-perigo) 35%, transparent); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .perigo b { color: var(--eui-perigo); font-size: 15px; font-weight: 600; }
+  .perigo p { margin: 4px 0 0; max-width: 46ch; }
+  .perigo .e-segurar { flex: none; }
+
+  @media (max-width: 1100px) {
+    .pagina { padding: 48px 32px 80px; }
+    .corpo { grid-template-columns: 180px 1fr; gap: 40px; }
+  }
+  @media (max-width: 760px) {
+    .pagina { padding: 28px 20px 64px; }
+    .topo { margin-bottom: 28px; }
+    .topo .e-titulo { font-size: 28px; }
+    .corpo { grid-template-columns: 1fr; }
+    .nav { display: none; }
+    .abas-celular { display: flex; }
+    .grupo > .e-cartao { padding: 4px 18px; }
+    .ajuste.empilha { flex-wrap: wrap; row-gap: 12px; }
+    .ajuste.empilha .e-fim { width: 100%; margin-left: 0; }
+    .ajuste.empilha .e-desliza, .ajuste.empilha .e-escolha, .ajuste.empilha select { width: 100%; }
+    .campos { grid-template-columns: 1fr; }
+    .acoes { justify-content: stretch; }
+    .acoes .e-bt { flex: 1; }
+    .perigo { flex-direction: column; align-items: stretch; }
+  }
+</style>
+</head>
+<body>
+<main class="pagina">
+
+  <header class="topo">
+    <div>
+      <h1 class="e-titulo">Ajustes</h1>
+      <p class="e-fraco">Cada mudança vale na hora.</p>
+    </div>
+    <button class="e-ic" data-e-tema data-e-dica="Claro ou escuro">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+    </button>
+  </header>
+
+  <div class="corpo">
+    <!-- navegação: lateral no computador -->
+    <nav class="nav" aria-label="Seções dos ajustes">
+      <button class="e-linha" data-vai="conta" aria-current="page">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg>Conta
+      </button>
+      <button class="e-linha" data-vai="aparencia">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/><path d="M12 8h5M12 12h6.5M12 16h5"/></svg>Aparência
+      </button>
+      <button class="e-linha" data-vai="avisos">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>Avisos
+      </button>
+      <button class="e-linha" data-vai="privacidade">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Privacidade
+      </button>
+    </nav>
+
+    <div>
+      <!-- navegação: abas no celular -->
+      <div class="e-abas abas-celular" aria-label="Seções dos ajustes">
+        <button class="e-on" data-vai="conta">Conta</button><button data-vai="aparencia">Aparência</button><button data-vai="avisos">Avisos</button><button data-vai="privacidade">Privacidade</button>
+      </div>
+
+      <!-- Conta -->
+      <section class="painel" id="conta" aria-labelledby="t-conta">
+        <header><h2 class="e-titulo" id="t-conta">Conta</h2><p class="e-fraco">Como você aparece para quem trabalha com você.</p></header>
+        <div class="grupo">
+          <span class="e-rotulo">Perfil</span>
+          <div class="e-cartao">
+            <div class="perfil">
+              <span class="e-avatar">MS</span>
+              <div><b>Marina Souza</b><div class="e-fraco">Plano Pessoal desde março de 2025</div></div>
+            </div>
+            <div class="campos">
+              <label class="e-flutua"><input type="text" value="Marina Souza" placeholder=" " autocomplete="name"><span>Nome</span></label>
+              <label class="e-flutua"><input type="email" value="marina@exemplo.com.br" placeholder=" " autocomplete="email"><span>E-mail</span></label>
+            </div>
+            <div class="acoes">
+              <button class="e-bt e-destaque" data-e-estados id="salvar-perfil">Salvar alterações</button>
+            </div>
+          </div>
+        </div>
+        <div class="grupo">
+          <span class="e-rotulo">Plano</span>
+          <div class="e-cartao">
+            <div class="e-linha ajuste">
+              <div class="txt"><b>Plano Pessoal</b><small>Até 3 projetos e 5 GB de arquivos.</small></div>
+              <span class="e-fim"><button class="e-bt e-sec e-pq" id="ver-planos">Ver planos</button></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Aparência -->
+      <section class="painel" id="aparencia" aria-labelledby="t-aparencia" hidden>
+        <header><h2 class="e-titulo" id="t-aparencia">Aparência</h2><p class="e-fraco">O tema e os cantos mudam a tela inteira.</p></header>
+        <div class="grupo">
+          <span class="e-rotulo">Tela</span>
+          <div class="e-cartao">
+            <div class="e-linha ajuste empilha">
+              <div class="txt"><b>Tema</b><small>Sistema segue o seu computador.</small></div>
+              <span class="e-fim">
+                <div class="e-seletor" id="tema" role="group" aria-label="Tema">
+                  <button class="e-on" data-tema="escuro">Escuro</button><button data-tema="claro">Claro</button><button data-tema="sistema">Sistema</button>
+                </div>
+              </span>
+            </div>
+            <div class="e-linha ajuste empilha">
+              <div class="txt"><b>Cantos</b><small>De retos a bem redondos.</small></div>
+              <span class="e-fim">
+                <label class="e-desliza"><span class="e-bolha"></span><input type="range" class="e-deslizante" id="cantos" min="0" max="200" step="10" value="100" data-sufixo="%" aria-label="Cantos"></label>
+              </span>
+            </div>
+            <div class="e-linha ajuste">
+              <div class="txt"><b id="t-calma">Pausar animações</b><small>A lua e as peças vivas ficam paradas.</small></div>
+              <span class="e-fim"><label class="e-interruptor"><input type="checkbox" id="calma" aria-labelledby="t-calma"><i></i></label></span>
+            </div>
+          </div>
+        </div>
+        <div class="grupo">
+          <span class="e-rotulo">Região</span>
+          <div class="e-cartao">
+            <div class="e-linha ajuste empilha">
+              <div class="txt"><b id="t-idioma">Idioma</b><small>Datas e números seguem o idioma.</small></div>
+              <span class="e-fim">
+                <span class="e-escolha"><select aria-labelledby="t-idioma"><option>Português (Brasil)</option><option>English</option><option>Español</option></select></span>
+              </span>
+            </div>
+            <div class="e-linha ajuste empilha">
+              <div class="txt"><b id="t-semana">A semana começa no</b><small>Vale para o calendário.</small></div>
+              <span class="e-fim">
+                <span class="e-escolha"><select aria-labelledby="t-semana"><option>Domingo</option><option>Segunda-feira</option></select></span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Avisos -->
+      <section class="painel" id="avisos" aria-labelledby="t-avisos" hidden>
+        <header><h2 class="e-titulo" id="t-avisos">Avisos</h2><p class="e-fraco">Só o que vale a sua atenção.</p></header>
+        <div class="grupo">
+          <span class="e-rotulo">No app</span>
+          <div class="e-cartao">
+            <div class="e-linha ajuste">
+              <div class="txt"><b id="t-lembrete">Lembrete de tarefas</b><small>15 minutos antes do horário marcado.</small></div>
+              <span class="e-fim"><label class="e-interruptor"><input type="checkbox" checked aria-labelledby="t-lembrete"><i></i></label></span>
+            </div>
+            <div class="e-linha ajuste">
+              <div class="txt"><b id="t-mencao">Quando alguém citar você</b><small>Em comentários e notas divididas.</small></div>
+              <span class="e-fim"><label class="e-interruptor"><input type="checkbox" checked aria-labelledby="t-mencao"><i></i></label></span>
+            </div>
+            <div class="e-linha ajuste">
+              <div class="txt"><b id="t-novidades">Novidades do app</b><small>Uma vez por mês, no máximo.</small></div>
+              <span class="e-fim"><label class="e-interruptor"><input type="checkbox" aria-labelledby="t-novidades"><i></i></label></span>
+            </div>
+          </div>
+        </div>
+        <div class="grupo">
+          <span class="e-rotulo">Por e-mail</span>
+          <div class="e-cartao">
+            <div class="e-linha ajuste empilha">
+              <div class="txt"><b id="t-resumo">Resumo do dia</b><small>As tarefas e as reuniões, numa mensagem só.</small></div>
+              <span class="e-fim">
+                <span class="e-escolha"><select aria-labelledby="t-resumo"><option>Às 7h</option><option selected>Às 8h</option><option>Às 9h</option><option>Não mandar</option></select></span>
+              </span>
+            </div>
+            <div class="e-linha ajuste">
+              <div class="txt"><b id="t-silencio">Não perturbe à noite</b><small>Sem avisos das 22h às 7h.</small></div>
+              <span class="e-fim"><label class="e-interruptor"><input type="checkbox" checked aria-labelledby="t-silencio"><i></i></label></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Privacidade -->
+      <section class="painel" id="privacidade" aria-labelledby="t-privacidade" hidden>
+        <header><h2 class="e-titulo" id="t-privacidade">Privacidade</h2><p class="e-fraco">Você decide o que sai daqui.</p></header>
+        <div class="grupo">
+          <span class="e-rotulo">Quem vê</span>
+          <div class="e-cartao">
+            <div class="e-linha ajuste empilha">
+              <div class="txt"><b id="t-encontrar">Quem pode me encontrar</b><small>Pelo nome ou pelo e-mail.</small></div>
+              <span class="e-fim">
+                <span class="e-escolha"><select aria-labelledby="t-encontrar"><option>Todos</option><option selected>Só os meus contatos</option><option>Ninguém</option></select></span>
+              </span>
+            </div>
+            <div class="e-linha ajuste">
+              <div class="txt"><b id="t-online">Mostrar quando estou on-line</b><small>O ponto verde ao lado da sua foto.</small></div>
+              <span class="e-fim"><label class="e-interruptor"><input type="checkbox" checked aria-labelledby="t-online"><i></i></label></span>
+            </div>
+            <div class="e-linha ajuste">
+              <div class="txt"><b id="t-uso">Ajudar a melhorar o app</b><small>Dados de uso anônimos, sem o conteúdo.</small></div>
+              <span class="e-fim"><label class="e-interruptor"><input type="checkbox" aria-labelledby="t-uso"><i></i></label></span>
+            </div>
+          </div>
+        </div>
+        <div class="grupo">
+          <span class="e-rotulo">Seus dados</span>
+          <div class="e-cartao">
+            <div class="e-linha ajuste">
+              <div class="txt"><b>Baixar uma cópia</b><small>Notas, tarefas e arquivos num .zip.</small></div>
+              <span class="e-fim"><button class="e-bt e-sec e-pq" id="copia">Pedir cópia</button></span>
+            </div>
+          </div>
+        </div>
+        <div class="grupo">
+          <span class="e-rotulo">Área de perigo</span>
+          <div class="perigo">
+            <div>
+              <b>Apagar a conta</b>
+              <p class="e-fraco">Some tudo: notas, tarefas e ajustes. Você tem 30 dias para voltar atrás.</p>
+            </div>
+            <button class="e-segurar" id="apagar">Segure para apagar</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="../eclipse-ui.js"></script>
+<script>
+  // ---- trocar de seção (a lateral e as abas do celular mostram o mesmo painel) ----
+  const paineis = [...document.querySelectorAll('.painel')];
+  const nav = [...document.querySelectorAll('.nav [data-vai]')];
+  const abas = document.querySelector('.abas-celular');
+
+  function mostra(id) {
+    paineis.forEach(p => p.hidden = p.id !== id);
+    nav.forEach(b => b.dataset.vai === id ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+    // o seletor que estava escondido não sabe o próprio tamanho: mede a pílula de novo
+    requestAnimationFrame(() => document.querySelectorAll(`#${id} .e-seletor .e-on`).forEach(b => { quieto = true; b.click(); quieto = false; }));
+  }
+  nav.forEach(b => b.addEventListener('click', () => {
+    mostra(b.dataset.vai);
+    const aba = abas.querySelector(`[data-vai="${b.dataset.vai}"]`);
+    if (!aba.classList.contains('e-on')) aba.click(); // deixa as abas iguais
+  }));
+  abas.addEventListener('escolheu', () => mostra(abas.querySelector('.e-on').dataset.vai));
+  // as abas ficam escondidas no computador: ao virar celular, o traço se mede de novo
+  matchMedia('(max-width: 760px)').addEventListener('change', e => { if (e.matches) abas.querySelector('.e-on').click(); });
+
+  // ---- o aviso "Salvo" com Desfazer, para qualquer mudança ----
+  const salvo = desfazer => EclipseUI.aviso('Salvo', { acao: 'Desfazer', aoClicar: desfazer });
+
+  // interruptores
+  document.querySelectorAll('.e-interruptor input').forEach(i => i.addEventListener('change', () => {
+    aplica(i);
+    salvo(() => { i.checked = !i.checked; aplica(i); });
+  }));
+  function aplica(i) {
+    if (i.id === 'calma') document.body.classList.toggle('e-dorme', i.checked);
+  }
+
+  // escolhas (select): guarda o valor de antes para o Desfazer
+  document.querySelectorAll('.e-escolha select').forEach(s => {
+    s.dataset.antes = s.value;
+    s.addEventListener('change', () => {
+      const antes = s.dataset.antes; s.dataset.antes = s.value;
+      salvo(() => { s.value = antes; s.dataset.antes = antes; });
+    });
+  });
+
+  // cantos: mexe no --eui-arredonda da página inteira
+  const cantos = document.getElementById('cantos');
+  let cantosAntes = cantos.value;
+  const poeCantos = () => document.documentElement.style.setProperty('--eui-arredonda', cantos.value / 100);
+  cantos.addEventListener('input', poeCantos);
+  cantos.addEventListener('change', () => {
+    const antes = cantosAntes; cantosAntes = cantos.value;
+    salvo(() => { cantos.value = cantosAntes = antes; cantos.dispatchEvent(new Event('input')); });
+  });
+
+  // ---- tema de verdade: Escuro, Claro ou Sistema (guardado para a próxima visita) ----
+  const tema = document.getElementById('tema');
+  const doSistema = () => matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro';
+  let escolhaTema = localStorage.getItem('tema') || 'escuro';
+  let quieto = false; // true quando o seletor muda por código (sem aviso)
+
+  function poeTema(qual, ev) {
+    escolhaTema = qual;
+    localStorage.setItem('tema', qual);
+    EclipseUI.tema(ev || null, qual === 'sistema' ? doSistema() : qual);
+  }
+  function marcaSeletor(qual) {
+    const b = tema.querySelector(`[data-tema="${qual}"]`);
+    if (b.classList.contains('e-on')) return;
+    quieto = true; b.click(); quieto = false;
+  }
+  tema.querySelectorAll('button').forEach(b => b.addEventListener('click', ev => {
+    if (quieto) return;
+    const antes = escolhaTema;
+    poeTema(b.dataset.tema, ev);
+    salvo(() => { poeTema(antes); marcaSeletor(antes); });
+  }));
+  // o botão de meia lua no topo também troca: o seletor acompanha
+  document.querySelector('[data-e-tema]').addEventListener('click', () => {
+    setTimeout(() => {
+      escolhaTema = document.documentElement.dataset.eui;
+      localStorage.setItem('tema', escolhaTema);
+      marcaSeletor(escolhaTema);
+    });
+  });
+  // ao abrir: volta o tema da última visita, sem animação
+  document.documentElement.dataset.eui = escolhaTema === 'sistema' ? doSistema() : escolhaTema;
+  marcaSeletor(escolhaTema);
+
+  // ---- conta: salvar o perfil (o botão carrega e confirma) ----
+  const salvar = document.getElementById('salvar-perfil');
+  const botao = EclipseUI.botao(salvar);
+  salvar.addEventListener('click', () => {
+    botao.carregar();
+    setTimeout(() => { botao.pronto(); EclipseUI.aviso('Perfil salvo'); }, 900);
+  });
+  document.getElementById('ver-planos').addEventListener('click', () => EclipseUI.aviso('Os planos abrem numa nova página'));
+
+  // ---- privacidade ----
+  document.getElementById('copia').addEventListener('click', () => EclipseUI.aviso('O link chega no seu e-mail em alguns minutos'));
+
+  // apagar a conta: segurar confirma, sem diálogo; dá para desfazer
+  const apagar = document.getElementById('apagar');
+  apagar.addEventListener('segurou', () => {
+    apagar.textContent = 'Conta marcada para apagar';
+    EclipseUI.aviso('A conta some em 30 dias', {
+      acao: 'Desfazer', duracao: 6000,
+      aoClicar: () => {
+        apagar.classList.remove('e-foi');
+        apagar.style.setProperty('--e-p', 0);
+        apagar.textContent = 'Segure para apagar';
+      }
+    });
+  });
+</script>
+</body>
+</html>

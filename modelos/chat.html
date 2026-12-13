@@ -1,0 +1,242 @@
+<!doctype html>
+<!-- Eclipse UI · modelo "Chat com IA". Ponha eclipse-ui.css e eclipse-ui.js na mesma pasta. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conversa com a Ayla</title>
+<link rel="stylesheet" href="../eclipse-ui.css">
+<style>
+  /* Só o layout. Cores, cantos e fontes vêm dos tokens da lib. */
+  html { background: var(--eui-fundo); color: var(--eui-tinta); }
+  body { margin: 0; font: 14px/1.5 var(--eui-fonte); }
+  * { box-sizing: border-box; }
+
+  .app { display: grid; grid-template-columns: 300px minmax(0, 1fr); height: 100dvh; }
+
+  /* a lista de conversas: coluna fixa no computador, gaveta no celular */
+  .lista { display: flex; flex-direction: column; gap: 18px; }
+  .lista-cab { display: flex; align-items: center; gap: 10px; }
+  .lista-cab b { font: 600 16px var(--eui-fonte-titulo); }
+  .lista .e-bt { width: 100%; }
+  .grupo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .grupo > .e-rotulo { margin: 0 10px 6px; }
+  .lista nav { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 20px; overflow: hidden auto; flex: 1; margin: 0 -6px; padding: 0 6px; }
+  @media (min-width: 861px) {
+    #conversas.e-gaveta { position: static; inset: auto; z-index: auto; width: auto; height: 100dvh; transform: none; border-radius: 0; padding: 24px 18px; background: var(--eui-fundo); box-shadow: inset -1px 0 0 var(--eui-fio); }
+    .so-celular { display: none; }
+  }
+
+  /* a conversa no meio */
+  .principal { display: flex; flex-direction: column; min-width: 0; height: 100dvh; }
+  .barra { display: flex; align-items: center; gap: 8px; padding: 14px 24px; border-bottom: 1px solid var(--eui-fio); }
+  .barra h1 { flex: 1; min-width: 0; margin: 0; font: 600 15px var(--eui-fonte); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rolagem { flex: 1; overflow-y: auto; }
+  .coluna { max-width: 720px; margin: 0 auto; padding: 40px 32px; }
+  .e-conversa { gap: 22px; }
+  .vazio-lugar { min-height: 100%; display: grid; place-items: center; }
+  .e-vazio > b { font-size: 22px; }
+
+  .rodape { padding: 0 32px 20px; }
+  .rodape > * { max-width: 720px; margin-inline: auto; }
+  .rodape .e-fraco { margin-top: 10px; text-align: center; font-size: 12px; }
+
+  @media (max-width: 860px) {
+    .app { grid-template-columns: minmax(0, 1fr); }
+    #conversas { display: flex; }
+  }
+  @media (max-width: 560px) {
+    .barra { padding: 10px 12px 10px 8px; }
+    .coluna { padding: 28px 20px; }
+    .rodape { padding: 0 12px 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- conversas: no celular vira gaveta (o botão da barra abre) -->
+  <aside class="e-gaveta lista" id="conversas" aria-label="Conversas">
+    <div class="lista-cab">
+      <eui-lua tamanho="26"></eui-lua>
+      <b>Ayla</b>
+      <button class="e-ic so-celular" data-e-gaveta="conversas" data-e-dica="Fechar" style="margin-left:auto">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <button class="e-bt e-sec" id="nova">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      Nova conversa
+    </button>
+    <nav id="lista"></nav>
+  </aside>
+
+  <main class="principal">
+    <header class="barra">
+      <button class="e-ic so-celular" data-e-gaveta="conversas" data-e-dica="Conversas">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+      <h1 id="titulo">Plano de estudos</h1>
+      <button class="e-ic" data-e-tema data-e-dica="Claro ou escuro">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+    </header>
+
+    <div class="rolagem" id="rolagem">
+      <div class="coluna" id="coluna"></div>
+    </div>
+
+    <div class="rodape">
+      <form class="e-escrever" id="escrever">
+        <textarea rows="1" placeholder="Pergunte à Ayla" aria-label="Mensagem"></textarea>
+        <button aria-label="Mandar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+      </form>
+      <p class="e-fraco">A Ayla pode errar. Confira o que for importante.</p>
+    </div>
+  </main>
+</div>
+
+<script src="../eclipse-ui.js"></script>
+<script>
+  // As conversas de exemplo. No seu projeto, isto vem do servidor.
+  const conversas = [
+    { id: 1, grupo: 'Hoje', titulo: 'Plano de estudos', quando: '14:02', msgs: [
+      ['eu', 'Tenho três provas na semana. Por onde começo?'],
+      ['ela', 'Pela de Cálculo, que é quinta. Separei o capítulo 4 e duas listas de exercícios.'],
+      ['eu', 'E quanto tempo por dia?'],
+      ['ela', 'Uma hora e meia de manhã. À tarde, meia hora de revisão rápida.'],
+    ]},
+    { id: 2, grupo: 'Hoje', titulo: 'E-mail para o cliente', quando: '10:41', msgs: [
+      ['eu', 'Escreve um e-mail curto avisando que a entrega atrasa dois dias.'],
+      ['ela', 'Pronto: "Oi, Marta. A entrega vai para sexta. Mando a prévia amanhã cedo."'],
+    ]},
+    { id: 3, grupo: 'Esta semana', titulo: 'Receita com o que tem', quando: 'ter', msgs: [
+      ['eu', 'Tenho ovo, arroz e cenoura.'],
+      ['ela', 'Dá um arroz de forno. Rale a cenoura e misture dois ovos batidos.'],
+    ]},
+    { id: 4, grupo: 'Esta semana', titulo: 'Viagem para Paraty', quando: 'seg', msgs: [
+      ['eu', 'Vale ir em março?'],
+      ['ela', 'Vale. Chove menos que em janeiro e as pousadas ficam mais baratas.'],
+    ]},
+  ];
+
+  // Frases prontas que a Ayla responde (troque pela sua IA)
+  const respostas = [
+    'Boa pergunta. Fiz uma lista curta: comece pelo que vence primeiro.',
+    'Entendi. Quer que eu transforme isso em tarefas com data?',
+    'Pronto. Guardei aqui e te lembro amanhã às 9h.',
+    'Posso resumir em três pontos, se ajudar.',
+  ];
+  let proxima = 0, atual = conversas[0];
+
+  const lista = document.getElementById('lista');
+  const coluna = document.getElementById('coluna');
+  const rolagem = document.getElementById('rolagem');
+  const titulo = document.getElementById('titulo');
+  const form = document.getElementById('escrever');
+  const campo = form.querySelector('textarea');
+  // A lib já liga a gaveta e os botões data-e-gaveta; aqui só fechamos ao escolher
+  const gaveta = { fechar: () => document.getElementById('conversas').classList.remove('e-aberta') };
+
+  // Cria um elemento a partir de um pedaço de HTML
+  const criar = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
+
+  // Uma mensagem: a sua no balão, a da Ayla com a lua ao lado
+  function balao(quem, texto) {
+    if (quem === 'eu') { const p = criar('<p class="e-eu"></p>'); p.textContent = texto; return p; }
+    const d = criar('<div class="e-ela e-com-lua"><eui-lua></eui-lua><span></span></div>');
+    d.querySelector('span').textContent = texto;
+    return d;
+  }
+
+  // A lista à esquerda, agrupada por dia
+  function desenharLista() {
+    lista.innerHTML = '';
+    [...new Set(conversas.map(c => c.grupo))].forEach(g => {
+      const grupo = criar('<div class="grupo"><span class="e-rotulo"></span></div>');
+      grupo.firstChild.textContent = g;
+      conversas.filter(c => c.grupo === g).forEach(c => {
+        const ultima = c.msgs.length ? c.msgs[c.msgs.length - 1][1] : 'Ainda sem mensagens';
+        const b = criar('<button class="e-conversa-item"><span class="e-tx"><b></b><span></span></span><small></small></button>');
+        b.querySelector('b').textContent = c.titulo;
+        b.querySelector('.e-tx span').textContent = c.pensando ? 'Pensando…' : ultima;
+        b.querySelector('small').textContent = c.quando;
+        b.classList.toggle('e-on', c === atual);
+        b.classList.toggle('e-viva', !!c.pensando);
+        if (c === atual) b.setAttribute('aria-current', 'true');
+        b.addEventListener('click', () => { abrir(c); gaveta.fechar(); });
+        grupo.appendChild(b);
+      });
+      lista.appendChild(grupo);
+    });
+  }
+
+  // A conversa no meio; sem mensagens, o estado vazio com sugestões
+  function desenharConversa() {
+    titulo.textContent = atual.titulo;
+    coluna.innerHTML = '';
+    if (!atual.msgs.length) {
+      coluna.classList.add('vazio-lugar');
+      const vazio = criar(`<div class="e-vazio"><eui-lua humor="dorme"></eui-lua><b>Sobre o que vamos falar?</b>
+        <p>Pergunte qualquer coisa. Ela lembra do que vocês já conversaram.</p>
+        <div><button>Organizar minha semana</button><button>Resumir um texto</button><button>Ideia de jantar</button></div></div>`);
+      vazio.querySelectorAll('div > button').forEach(b => b.addEventListener('click', () => enviar(b.textContent)));
+      coluna.appendChild(vazio);
+      return;
+    }
+    coluna.classList.remove('vazio-lugar');
+    const conversa = criar('<div class="e-conversa" aria-live="polite"></div>');
+    atual.msgs.forEach(([quem, texto]) => conversa.appendChild(balao(quem, texto)));
+    coluna.appendChild(conversa);
+    rolagem.scrollTop = rolagem.scrollHeight;
+  }
+
+  function abrir(c) { atual = c; desenharLista(); desenharConversa(); campo.focus({ preventScroll: true }); }
+
+  // Mandar: a mensagem entra, aparece "Pensando…" e a Ayla responde
+  function enviar(texto) {
+    texto = texto.trim();
+    if (!texto || atual.pensando) return;
+    const c = atual;
+    if (!c.msgs.length) c.titulo = texto.length > 32 ? texto.slice(0, 30) + '…' : texto;
+    c.msgs.push(['eu', texto]);
+    c.pensando = true; c.quando = 'agora';
+    desenharLista(); desenharConversa();
+
+    const pensando = criar('<div class="e-ela e-com-lua"><eui-lua humor="pensa"></eui-lua><span class="e-brilho">Pensando…</span></div>');
+    coluna.querySelector('.e-conversa').appendChild(pensando);
+    rolagem.scrollTop = rolagem.scrollHeight;
+
+    setTimeout(() => {
+      c.msgs.push(['ela', respostas[proxima++ % respostas.length]]);
+      c.pensando = false;
+      desenharLista();
+      if (atual === c) desenharConversa();
+    }, 1600);
+  }
+
+  form.addEventListener('submit', e => { e.preventDefault(); enviar(campo.value); campo.value = ''; crescer(); });
+  // Enter manda; Shift+Enter pula linha
+  campo.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+
+  // A caixa cresce com o texto (navegadores sem field-sizing)
+  function crescer() { if (CSS.supports('field-sizing', 'content')) return; campo.style.height = 'auto'; campo.style.height = campo.scrollHeight + 'px'; }
+  campo.addEventListener('input', crescer);
+
+  // Nova conversa: começa vazia, no topo da lista
+  document.getElementById('nova').addEventListener('click', () => {
+    let c = conversas.find(x => !x.msgs.length);
+    if (!c) { c = { id: Date.now(), grupo: 'Hoje', titulo: 'Conversa nova', quando: 'agora', msgs: [] }; conversas.unshift(c); }
+    abrir(c); gaveta.fechar();
+  });
+
+  // O tema escolhido fica guardado entre visitas
+  const temaSalvo = localStorage.getItem('tema');
+  if (temaSalvo) EclipseUI.tema(null, temaSalvo);
+  document.querySelector('[data-e-tema]').addEventListener('click', () =>
+    setTimeout(() => localStorage.setItem('tema', document.documentElement.dataset.eui), 0));
+
+  abrir(atual);
+</script>
+</body>
+</html>
