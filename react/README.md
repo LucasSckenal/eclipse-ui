@@ -5,23 +5,23 @@ Os componentes da [Eclipse UI](../README.md) para React. Ficam por cima da lib: 
 ## Instalar (quando for publicado)
 
 ```sh
-npm install @lucassckenal/eclipse-ui-react @lucassckenal/eclipse-ui
+npm install @lucas.sckenal/eclipse-ui-react @lucas.sckenal/eclipse-ui
 ```
 
-Por enquanto, use local: `"@lucassckenal/eclipse-ui-react": "file:caminho/eclipse-ui/react"` e `"@lucassckenal/eclipse-ui": "file:caminho/eclipse-ui"`.
+Por enquanto, use local: `"@lucas.sckenal/eclipse-ui-react": "file:caminho/eclipse-ui/react"` e `"@lucas.sckenal/eclipse-ui": "file:caminho/eclipse-ui"`.
 
 O CSS é da lib. Importe uma vez no app:
 
 ```ts
-import '@lucassckenal/eclipse-ui/eclipse-ui.css';
+import '@lucas.sckenal/eclipse-ui/eclipse-ui.css';
 ```
 
 ## Com Vite
 
 ```tsx
 import { createRoot } from 'react-dom/client';
-import { EclipseProvider, Botao, aviso } from '@lucassckenal/eclipse-ui-react';
-import '@lucassckenal/eclipse-ui/eclipse-ui.css';
+import { EclipseProvider, Botao, aviso } from '@lucas.sckenal/eclipse-ui-react';
+import '@lucas.sckenal/eclipse-ui/eclipse-ui.css';
 
 createRoot(document.getElementById('raiz')!).render(
   <EclipseProvider tema="escuro">
@@ -38,9 +38,9 @@ Todo arquivo do pacote começa com `'use client'`, e nada mexe em `window` no im
 
 ```tsx
 // app/layout.tsx
-import '@lucassckenal/eclipse-ui/eclipse-ui.css';
+import '@lucas.sckenal/eclipse-ui/eclipse-ui.css';
 import type { ReactNode } from 'react';
-import { EclipseProvider } from '@lucassckenal/eclipse-ui-react';
+import { EclipseProvider } from '@lucas.sckenal/eclipse-ui-react';
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
@@ -106,7 +106,7 @@ npm install && npm run build   # dist/ com ESM e .d.ts
 ## Gráficos, ícones e tempo (0.13)
 
 ```tsx
-import { Icone, Barras, Rosca, Area, Calor, Medidor, Funil, Data, Cronograma } from '@lucassckenal/eclipse-ui-react';
+import { Icone, Barras, Rosca, Area, Calor, Medidor, Funil, Data, Cronograma } from '@lucas.sckenal/eclipse-ui-react';
 
 <Icone nome="sino" vivo />
 <Barras valores={[2.5, 3, 1.5, 4]} rotulos={['seg', 'ter', 'qua', 'qui']} sufixo="h" />
@@ -122,7 +122,7 @@ import { Icone, Barras, Rosca, Area, Calor, Medidor, Funil, Data, Cronograma } f
 ## Formulários e a cara da Eclipse (0.14)
 
 ```tsx
-import { Avaliacao, Contador, Tendencia, Carrega, estrelas } from '@lucassckenal/eclipse-ui-react';
+import { Avaliacao, Contador, Tendencia, Carrega, estrelas } from '@lucas.sckenal/eclipse-ui-react';
 
 <Avaliacao valor={3} onEscolheu={n => salvar(n)} />
 <Contador valor={12480} prefixo="R$ " />

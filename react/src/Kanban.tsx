@@ -1,7 +1,7 @@
 'use client';
 import { forwardRef, useEffect, useRef, useState } from 'react';
 import type { ForwardedRef, HTMLAttributes, ReactNode } from 'react';
-import type { EclipseUIKanban } from '@lucassckenal/eclipse-ui';
+import type { EclipseUIKanban } from '@lucas.sckenal/eclipse-ui';
 import { cx, juntaRefs, useEfeitoDeLayout, useEvento, useLiga } from './nucleo.js';
 
 export interface KanbanTarefa {

@@ -12,7 +12,7 @@ Botão · Interruptor · A lua · Seletor · Andamento · Ícone e dica · Lista
 
 A ação de uma tela. Uma só `e-destaque` por tela; o resto `e-sec`; `e-perigo` só para o que apaga. Com `data-e-estados` ele carrega (eclipse girando), confirma (certinho) ou treme (falhou): use quando a ação demora.
 
-Na vitrine: clique: carrega e confirma. Precisa do `eclipse-ui.js`.
+Na vitrine: clique, ele carrega e confirma. Precisa do `eclipse-ui.js`.
 
 ```html
 <button class="e-bt e-destaque" data-e-estados>Salvar</button>

@@ -1,9 +1,9 @@
 # Publicar no npm
 
 O nome `eclipse-ui` no npm já é de outra pessoa, então os pacotes saem com o seu nome na frente:
-`@lucassckenal/eclipse-ui` (a lib) e `@lucassckenal/eclipse-ui-react` (o React). É grátis.
+`@lucas.sckenal/eclipse-ui` (a lib) e `@lucas.sckenal/eclipse-ui-react` (o React). É grátis.
 
-Se o seu usuário no npm não for `lucassckenal`, troque esse nome nos dois `package.json`, nos imports de `react/src` e no README antes de publicar.
+O escopo é o seu usuário no npm (`lucas.sckenal`).
 
 ## Uma vez só
 
@@ -23,4 +23,4 @@ npm run build
 npm publish
 ```
 
-Depois de publicar, o Começar › React pode trocar o `git clone` por `npm install @lucassckenal/eclipse-ui-react @lucassckenal/eclipse-ui`.
+Depois de publicar, o Começar › React pode trocar o `git clone` por `npm install @lucas.sckenal/eclipse-ui-react @lucas.sckenal/eclipse-ui`.

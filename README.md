@@ -214,12 +214,12 @@ Para ver como vai ficar antes: `node site.mjs` e sirva a pasta `_site` (um servi
 O pacote já está pronto (`package.json` com `exports`, `style` e `types`), mas ainda não foi publicado. Quando for:
 
 ```bash
-npm install @lucassckenal/eclipse-ui
+npm install @lucas.sckenal/eclipse-ui
 ```
 
 ```js
 import 'eclipse-ui';            // liga as peças sozinho
-import '@lucassckenal/eclipse-ui/eclipse-ui.css';
+import '@lucas.sckenal/eclipse-ui/eclipse-ui.css';
 ```
 
 Os tipos (`eclipse-ui.d.ts`) cobrem o `EclipseUI` global, os elementos `eui-*` e os eventos (`moveu`, `escolheu`, `segurou`…). Em TypeScript: `import type { EclipseUI } from 'eclipse-ui'`.

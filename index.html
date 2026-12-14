@@ -938,6 +938,16 @@ footer a:hover{color:var(--eui-tinta)}
 .fim-noite .comecar>header .e-fraco{min-height:3em}
 footer a{white-space:nowrap}
 .app-titulo p code{white-space:nowrap}
+.est-acoes{display:flex;flex-wrap:wrap;gap:8px}
+.est-dica{margin:6px 0 0;font-size:12.5px}
+
+/* a aba Opções do painel do código */
+#app-cod.e-opcoes{display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-content:start;gap:10px;padding:4px 2px;white-space:normal;font:13px var(--eui-fonte);counter-reset:none}
+#app-cod.e-opcoes *::before{content:none!important}
+.app-op{display:grid;grid-template-columns:78px minmax(0,1fr);gap:8px;align-items:baseline}
+.app-op b{color:var(--eui-tinta-3);font:600 11.5px var(--eui-mono);letter-spacing:.06em;text-transform:uppercase}
+.app-op span{display:flex;flex-wrap:wrap;gap:5px}
+.app-op code{padding:2px 7px;border-radius:7px;background:var(--eui-toque);color:var(--eui-tinta);font:12.5px var(--eui-mono)}
 </style>
 </head>
 <body>
@@ -1709,8 +1719,8 @@ footer a{white-space:nowrap}
     </div></div>
     <div><span class="e-rotulo">Cantos</span><label class="e-desliza"><span class="e-bolha"></span><input type="range" class="e-deslizante" id="cantos" min="0" max="200" value="100" step="5" data-sufixo="%" aria-label="Cantos"></label></div>
     <div><span class="e-rotulo">Tema</span><div class="e-seletor" id="est-tema"><button class="e-on">Escuro</button><button>Claro</button></div></div>
-    <div class="est-amostra"><button class="e-bt e-destaque e-pq">Salvar</button><button class="e-bt e-sec e-pq">Cancelar</button><label class="e-interruptor"><input type="checkbox" checked aria-label="Exemplo"><i></i></label><eui-lua tamanho="30" sombra="0.5"></eui-lua></div>
-    <div><span class="e-rotulo">O seu tema</span><pre class="e-codigo" id="est-css"></pre><button class="e-bt e-destaque" id="est-copia" style="justify-self:start">Copiar o tema</button></div>
+    <div class="est-amostra"><button class="e-bt e-destaque e-pq">Salvar</button><button class="e-bt e-sec e-pq">Cancelar</button><label class="e-interruptor"><input type="checkbox" checked aria-label="Exemplo"><i></i></label><eui-lua class="e-ayla" sombra="0.48" tamanho="30" sombra="0.5"></eui-lua></div>
+    <div><span class="e-rotulo">O seu tema</span><pre class="e-codigo" id="est-css"></pre><div class="est-acoes"><button class="e-bt e-destaque e-pq" id="est-copia">Copiar o tema</button><button class="e-bt e-sec e-pq" id="est-baixa"><eui-icone nome="baixar" vivo tamanho="15"></eui-icone>Baixar tema.css</button><button class="e-bt e-sec e-pq" id="est-link"><eui-icone nome="link" vivo tamanho="15"></eui-icone>Copiar o link</button></div><p class="e-fraco est-dica">O link abre o site já com o seu tema.</p></div>
   </div>
 </aside>
 
@@ -1775,7 +1785,7 @@ const vit = (() => {
           <div class="app-vivo" id="app-vivo"></div>
           <div class="app-busca-caixa"><label class="app-busca"><span class="app-busca-ic"><eui-lua class="e-ayla" tamanho="22" sombra="0.48"></eui-lua></span><input type="search" id="app-q" placeholder="Pergunte à Ayla ou procure uma peça" aria-label="Procurar uma peça" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="app-res"></label><div class="app-res" id="app-res" role="listbox" hidden></div></div>
         </div>
-        <section class="app-chips app-codigo" id="app-chips-caixa" aria-label="Código da peça"><header><div class="app-jeitos" id="app-jeitos"><button class="e-chip e-on" data-j="html">HTML</button><button class="e-chip" data-j="react">React</button><button class="e-chip" data-j="vue">Vue</button></div><button class="e-bt e-destaque e-pq" id="app-copia2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg><span class="app-copia-tx">Copiar</span></button></header><pre class="e-codigo" id="app-cod"></pre></section>
+        <section class="app-chips app-codigo" id="app-chips-caixa" aria-label="Código da peça"><header><div class="app-jeitos" id="app-jeitos"><button class="e-chip e-on" data-j="html">HTML</button><button class="e-chip" data-j="react">React</button><button class="e-chip" data-j="vue">Vue</button><button class="e-chip" data-j="opcoes">Opções</button></div><button class="e-bt e-destaque e-pq" id="app-copia2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg><span class="app-copia-tx">Copiar</span></button></header><pre class="e-codigo" id="app-cod"></pre></section>
       </div>
       <aside class="app-lado">
         <button class="app-copia" id="app-copia">Copiar o código</button>
@@ -1932,8 +1942,8 @@ const vit = (() => {
   const nomeC = n => (n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9 ]/g, ' ').split(' ').filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join('') || 'Peca');
   const jeitos = {
     html: c => c,
-    react: (c, n) => { const { html, js } = separa(c); return `import '@lucassckenal/eclipse-ui/eclipse-ui.css';\n` + (js ? `import { useEffect } from 'react';\n` : '') + `\nexport function ${nomeC(n)}() {\n` + (js ? `  useEffect(() => {\n${js.split('\n').map(x => '    ' + x).join('\n')}\n  }, []);\n` : '') + `  return (\n    <>\n${jsx(html).split('\n').map(x => '      ' + x).join('\n')}\n    </>\n  );\n}`; },
-    vue: c => { const { html, js } = separa(c); return `<template>\n${html.split('\n').map(x => '  ' + x).join('\n')}\n</template>\n\n<script setup>\nimport '@lucassckenal/eclipse-ui/eclipse-ui.css';` + (js ? `\nimport { onMounted } from 'vue';\nonMounted(() => {\n${js.split('\n').map(x => '  ' + x).join('\n')}\n});` : '') + `\n<\/script>`; }
+    react: (c, n) => { const { html, js } = separa(c); return `import '@lucas.sckenal/eclipse-ui/eclipse-ui.css';\n` + (js ? `import { useEffect } from 'react';\n` : '') + `\nexport function ${nomeC(n)}() {\n` + (js ? `  useEffect(() => {\n${js.split('\n').map(x => '    ' + x).join('\n')}\n  }, []);\n` : '') + `  return (\n    <>\n${jsx(html).split('\n').map(x => '      ' + x).join('\n')}\n    </>\n  );\n}`; },
+    vue: c => { const { html, js } = separa(c); return `<template>\n${html.split('\n').map(x => '  ' + x).join('\n')}\n</template>\n\n<script setup>\nimport '@lucas.sckenal/eclipse-ui/eclipse-ui.css';` + (js ? `\nimport { onMounted } from 'vue';\nonMounted(() => {\n${js.split('\n').map(x => '  ' + x).join('\n')}\n});` : '') + `\n<\/script>`; }
   };
   // ---- virar o cartão: atrás ficam o código, o link e o copiar ----
   function vira(q) {
@@ -2175,7 +2185,21 @@ const vit = (() => {
   const app = el.querySelector('#app'); let appQ = null, appJeito = 'html', appMontado = false; const appVistas = new Set();
   const noApp = () => el.classList.contains('modo-app');
   const appDevolve = () => { if (!appQ) return; const pc = el.querySelector('#app-vivo').firstElementChild; if (pc) { pc.style.zoom = ''; appQ.prepend(pc); } };
-  const appCodigo = () => { if (!appQ) return ''; const c = (appQ.querySelector('[data-copia]') || {}).dataset?.copia || ''; return jeitos[appJeito](c, appQ.dataset.nome); };
+  // a ficha de opções de cada peça: tirada do próprio código (classes, atributos, elementos, funções) e dos eventos citados no Quando usar
+  const appOpcoes = () => {
+    const c = (appQ.querySelector('[data-copia]') || {}).dataset?.copia || '', q = (quando && quando[appQ.dataset.slug]) || '';
+    const uniq = a => [...new Set(a)];
+    const classes = uniq([...c.matchAll(/class="([^"]*)"/g)].flatMap(m => m[1].split(/\s+/)).filter(x => /^e-/.test(x)));
+    const elementos = uniq([...c.matchAll(/<(eui-[a-z-]+)/g)].map(m => m[1]));
+    const atributos = uniq([...c.matchAll(/\s(data-[a-z-]+|vivo|cheio|olha|legenda|valor|valores|rotulos|cores|series|sufixo|prefixo|texto|tamanho|sombra|humor|forma|destaque|total|rotulo|alerta|casas|fim)(?==|[\s>])/g)].map(m => m[1]).filter(a => a !== 'data-copia'));
+    const funcoes = uniq([...(c + ' ' + q).matchAll(/EclipseUI\.([a-zA-Z]+)/g)].map(m => 'EclipseUI.' + m[1] + '()'));
+    const eventos = uniq([...q.matchAll(/`([a-z]+)`/g)].map(m => m[1]).filter(w => ['escolheu', 'mudou', 'completou', 'terminou', 'cancelou', 'soltou', 'moveu', 'abriu', 'fechou', 'aceitou', 'negou', 'enviou'].includes(w)));
+    const esc = t => t.replace(/[&<>]/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[x]));
+    const linha = (rot, it) => it.length ? `<div class="app-op"><b>${rot}</b><span>${it.map(x => `<code>${esc(x)}</code>`).join('')}</span></div>` : '';
+    const h = linha('Elementos', elementos.map(x => '<' + x + '>')) + linha('Classes', classes) + linha('Atributos', atributos) + linha('Funções', funcoes) + linha('Eventos', eventos);
+    return h || '<p class="e-fraco">Esta peça é só HTML e as classes do código.</p>';
+  };
+  const appCodigo = () => { if (!appQ) return ''; const c = (appQ.querySelector('[data-copia]') || {}).dataset?.copia || ''; return (jeitos[appJeito] || jeitos.html)(c, appQ.dataset.nome); };
   async function appMostra(q, foco, semLink) {
     if (!q || !q.classList.contains('peca')) return;
     if (!quando) { try { quando = await (await fetch('skill/quando.json')).json(); } catch { quando = {}; } }
@@ -2188,7 +2212,7 @@ const vit = (() => {
     const rot = q.querySelector('.pe .e-rotulo'), dica = rot ? rot.textContent.split(' · ').slice(1).join(' · ') : '';
     el.querySelector('#app-quando').innerHTML = (quando[q.dataset.slug] || 'Uma peça da lib.').replace(/</g, '&lt;').replace(/`([^`]+)`/g, '<code>$1</code>');
     el.querySelector('#app-dica').textContent = dica ? 'Experimente: ' + dica + '.' : '';
-    el.querySelector('#app-cod').innerHTML = EclipseUI.colore(appCodigo());
+    { const cod = el.querySelector('#app-cod'); cod.classList.toggle('e-opcoes', appJeito === 'opcoes'); cod.innerHTML = appJeito === 'opcoes' ? appOpcoes() : EclipseUI.colore(appCodigo()); }
     const u = 'video/pecas/' + q.dataset.slug + '.mp4', v = el.querySelector('#app-video'); v.pause(); v.dataset.src = u; v.src = u + '#t=0.4'; el.querySelector('#app-baixa').href = u; el.querySelector('#app-baixa').download = 'eclipse-ui-' + q.dataset.slug + '.mp4';
     // o trilho, o botão que desliza até a seção e os chips da seção
     el.querySelectorAll('#app-secoes .app-sec-it').forEach((it, k) => { const on = k === si; it.classList.toggle('e-on', on); if (on && !it.classList.contains('e-on-antes')) it.classList.remove('e-fechada'); it.classList.toggle('e-on-antes', on); const b = it.querySelector('.app-sec-bt'); b.classList.toggle('e-on', on); b.tabIndex = on ? 0 : -1; b.setAttribute('aria-current', on ? 'true' : 'false'); it.querySelectorAll('.app-folha').forEach(f => { f.classList.toggle('e-on', f.dataset.slug === q.dataset.slug); f.tabIndex = f.dataset.slug === q.dataset.slug ? 0 : -1; f.classList.toggle('e-vista', appVistas.has(f.dataset.slug)); if (f.dataset.slug === q.dataset.slug) f.setAttribute('aria-current', 'true'); else f.removeAttribute('aria-current'); }); });
@@ -2285,7 +2309,7 @@ const vit = (() => {
     ['pointerenter', 'focusin'].forEach(ev => vc.addEventListener(ev, appVideo)); ['pointerleave', 'focusout'].forEach(ev => vc.addEventListener(ev, () => el.querySelector('#app-video').pause()));
     const ca = el.querySelector('#app-canto-abas'); if (ca && EclipseUI.seletor) EclipseUI.seletor(ca);
     if (ca) ca.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; ca.querySelectorAll('button').forEach(x => x.classList.toggle('e-on', x === b)); el.querySelectorAll('.app-canto-vista').forEach(v => v.hidden = v.dataset.v !== b.dataset.v); el.querySelector('#app-sec-conta').hidden = b.dataset.v !== 'secao'; });
-    el.querySelector('#app-jeitos').addEventListener('click', e => { const b = e.target.closest('[data-j]'); if (!b) return; appJeito = b.dataset.j; el.querySelectorAll('#app-jeitos [data-j]').forEach(x => x.classList.toggle('e-on', x === b)); el.querySelector('#app-cod').innerHTML = EclipseUI.colore(appCodigo()); });
+    el.querySelector('#app-jeitos').addEventListener('click', e => { const b = e.target.closest('[data-j]'); if (!b) return; appJeito = b.dataset.j; el.querySelectorAll('#app-jeitos [data-j]').forEach(x => x.classList.toggle('e-on', x === b)); const cod = el.querySelector('#app-cod'); cod.classList.toggle('e-opcoes', appJeito === 'opcoes'); cod.innerHTML = appJeito === 'opcoes' ? appOpcoes() : EclipseUI.colore(appCodigo()); });
     const appCopia = async () => { if (await EclipseUI.copia(appCodigo())) EclipseUI.toast(`Código copiado · <b>${appQ.dataset.nome}</b>`); else { getSelection().selectAllChildren(el.querySelector('#app-cod')); EclipseUI.toast('Não deu para copiar. O código ficou selecionado.'); } };
     el.querySelector('#app-copia').addEventListener('click', appCopia); el.querySelector('#app-copia2').addEventListener('click', appCopia);
     el.querySelector('#app-ant').addEventListener('click', () => { const l = pecas(); appMostra(l[l.indexOf(appQ) - 1]); });
@@ -2972,7 +2996,7 @@ const tour = (() => {
 const comecarCod = {
   html: ['', '<link rel="stylesheet" href="eclipse-ui.css">\n<script src="eclipse-ui.js"><\/script>', '<button class="e-bt e-destaque" data-e-estados>\n  Salvar\n</button>\n<eui-lua class="e-ayla" olha></eui-lua>'],
   claude: ['# no Claude Code\n/plugin install eclipse-ui --marketplace LucasSckenal/eclipse-ui\n# ou no terminal\nnpx github:LucasSckenal/eclipse-ui skill', 'Monta uma tela de login com a Eclipse UI: entrar com Google, e-mail e senha, e a Ayla olhando o campo.', 'Agora deixa no tema claro e põe a força da senha ao criar conta.'],
-  react: ['git clone https://github.com/LucasSckenal/eclipse-ui\nnpm install ./eclipse-ui/react ./eclipse-ui', "import '@lucassckenal/eclipse-ui/eclipse-ui.css';\nimport { EclipseProvider } from '@lucassckenal/eclipse-ui-react';\n<EclipseProvider tema=\"escuro\">\n  <App />\n</EclipseProvider>", "import { Botao, Lua } from '@lucassckenal/eclipse-ui-react';\n<Botao destaque estados>Salvar</Botao>\n<Lua className=\"e-ayla\" olha />"]
+  react: ['git clone https://github.com/LucasSckenal/eclipse-ui\nnpm install ./eclipse-ui/react ./eclipse-ui', "import '@lucas.sckenal/eclipse-ui/eclipse-ui.css';\nimport { EclipseProvider } from '@lucas.sckenal/eclipse-ui-react';\n<EclipseProvider tema=\"escuro\">\n  <App />\n</EclipseProvider>", "import { Botao, Lua } from '@lucas.sckenal/eclipse-ui-react';\n<Botao destaque estados>Salvar</Botao>\n<Lua className=\"e-ayla\" olha />"]
 };
 const comecarJeito = j => {
   const c = comecarCod[j];
@@ -3028,6 +3052,12 @@ document.querySelectorAll('[data-faz]').forEach(b => b.addEventListener('click',
   sel.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const q = b.textContent === 'Claro' ? 'claro' : 'escuro'; if ((r.dataset.eui || 'escuro') !== q) EclipseUI.tema(e, q); setTimeout(escreve, 50); });
   new MutationObserver(() => { const claro = r.dataset.eui === 'claro'; [...sel.querySelectorAll('button')].forEach(b => { if ((b.textContent === 'Claro') === claro && !b.classList.contains('e-on')) b.click(); }); escreve(); }).observe(r, { attributes: true, attributeFilter: ['data-eui'] });
   $('#est-copia').onclick = async () => { try { await navigator.clipboard.writeText(css.textContent.replace(/\n?<html.*$/, '')); } catch {} const b = EclipseUI.botao($('#est-copia')); b.pronto(); setTimeout(b.voltar, 1400); };
+  // baixar o tema como arquivo, e o link que abre o site com ele (#tema=cor,cantos,claro|escuro)
+  $('#est-baixa').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['/* o seu tema da Eclipse UI: ponha depois do eclipse-ui.css */\n' + css.textContent.replace(/\n?<html.*$/, '') + '\n'], { type: 'text/css' })); a.download = 'tema.css'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); EclipseUI.toast('tema.css baixado'); };
+  const link = () => location.origin + location.pathname + '#tema=' + [cor.slice(1), cantos.value, r.dataset.eui === 'claro' ? 'claro' : 'escuro'].join(',');
+  $('#est-link').onclick = async () => { if (await EclipseUI.copia(link())) EclipseUI.toast('Link do tema copiado'); };
+  { const m = location.hash.match(/^#tema=([0-9a-fA-F]{6}),(\d{1,3}),(claro|escuro)$/);
+    if (m) { poeCor('#' + m[1]); cantos.value = Math.min(200, +m[2]); cantos.dispatchEvent(new Event('input')); if ((r.dataset.eui || 'escuro') !== m[3]) EclipseUI.tema(null, m[3]); $('#cor-livre').value = '#' + m[1]; document.querySelectorAll('.cores-est .cor').forEach(x => x.setAttribute('aria-pressed', getComputedStyle(x).getPropertyValue('--c').trim().toUpperCase() === '#' + m[1].toUpperCase())); setTimeout(() => EclipseUI.toast('Você está vendo um tema compartilhado'), 900); } }
   escreve();
 })();
 </script>
