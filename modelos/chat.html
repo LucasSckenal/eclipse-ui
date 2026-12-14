@@ -57,6 +57,38 @@
     .rodape { padding: 0 12px 12px; }
   }
   body{overflow-x:clip} /* a gaveta fora da tela não alarga a página */
+  /* cara de app de verdade: busca, você no pé da lista, o jeito da Ayla, respostas com lista e quadro, ações nas respostas */
+  .lista { gap: 14px; }
+  #nova { justify-content: flex-start; gap: 10px; }
+  #nova kbd { margin-left: auto; font: 500 11px var(--eui-mono); color: var(--eui-tinta-3); }
+  .busca { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border-radius: 12px; background: var(--eui-toque); color: var(--eui-tinta-3); }
+  .busca input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--eui-tinta); font: 13.5px var(--eui-fonte); }
+  .grupo[hidden], .e-conversa-item[hidden] { display: none; }
+  .eu-pe { display: flex; align-items: center; gap: 10px; padding: 12px 4px 0; border-top: 1px solid var(--eui-fio); }
+  .eu-tx { display: grid; flex: 1; min-width: 0; line-height: 1.25; }
+  .eu-tx b { font-size: 13.5px; } .eu-tx small { color: var(--eui-tinta-3); font-size: 12px; }
+  .modelo-ia { display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px; border: 0; border-radius: 10px; background: none; color: var(--eui-tinta-2); font: 500 13px var(--eui-fonte); cursor: pointer; }
+  .modelo-ia:hover { background: var(--eui-toque); color: var(--eui-tinta); }
+  .fala { display: grid; gap: 8px; min-width: 0; line-height: 1.6; }
+  .fala p { margin: 0; } .fala ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+  .fala b { color: var(--eui-tinta); font-weight: 600; }
+  .quadro { overflow-x: auto; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--eui-fio); }
+  .quadro table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .quadro th, .quadro td { padding: 9px 14px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--eui-fio); }
+  .quadro thead th { color: var(--eui-tinta-3); font-weight: 500; font-size: 12px; background: var(--eui-toque); }
+  .quadro tbody th { font-weight: 600; } .quadro tr:last-child > * { border-bottom: 0; }
+  .feito { display: inline-flex; align-items: center; gap: 8px; justify-self: start; padding: 6px 12px; border-radius: 999px; background: color-mix(in srgb, var(--eui-destaque) 14%, transparent); color: var(--eui-destaque); font-size: 12.5px; font-weight: 500; }
+  .acoes-msg { display: flex; gap: 2px; margin-left: -8px; opacity: .55; transition: opacity .2s; }
+  .e-ela:hover .acoes-msg, .acoes-msg:focus-within { opacity: 1; }
+  .acoes-msg .e-ic { width: 30px; height: 30px; }
+  .acoes-msg [aria-pressed="true"] { color: var(--eui-destaque); }
+  .e-escrever { flex-wrap: wrap; }
+  .e-escrever textarea { flex: 1 1 100%; }
+  .ferr { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; }
+  .ferr .voz { margin-left: auto; }
+  .chip-ferr { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border: 0; border-radius: 999px; background: var(--eui-toque); color: var(--eui-tinta-2); font: 500 12.5px var(--eui-fonte); cursor: pointer; white-space: nowrap; transition: background .2s, color .2s; }
+  .chip-ferr[aria-pressed="true"] { background: color-mix(in srgb, var(--eui-destaque) 18%, transparent); color: var(--eui-destaque); }
+  @media (max-width: 560px) { .chip-ferr { display: none; } #compartilhar { display: none; } }
 </style>
 </head>
 <body>
@@ -72,10 +104,15 @@
       </button>
     </div>
     <button class="e-bt e-sec" id="nova">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-      Nova conversa
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+      Nova conversa<kbd>Ctrl K</kbd>
     </button>
+    <label class="busca"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="busca" placeholder="Procurar nas conversas" aria-label="Procurar nas conversas"></label>
     <nav id="lista"></nav>
+    <div class="eu-pe">
+      <span class="e-avatar">MS</span><span class="eu-tx"><b>Marina Souza</b><small>Plano Pessoal</small></span>
+      <button class="e-ic" data-e-dica="Ajustes" aria-label="Ajustes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 13.1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    </div>
   </aside>
 
   <main class="principal">
@@ -84,6 +121,8 @@
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
       </button>
       <h1 id="titulo">Plano de estudos</h1>
+      <button class="modelo-ia" id="modelo-ia" aria-label="Trocar o jeito da Ayla">Ayla · <span id="modo-ia">pensa com calma</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <button class="e-bt e-sec e-pq" id="compartilhar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12M7 8l5-5 5 5"/></svg>Compartilhar</button>
       <button class="e-ic" data-e-tema data-e-dica="Claro ou escuro">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
       </button>
@@ -96,6 +135,12 @@
     <div class="rodape">
       <form class="e-escrever e-liquido" id="escrever" data-e-desfoque="8">
         <textarea rows="1" placeholder="Pergunte à Ayla" aria-label="Mensagem"></textarea>
+        <div class="ferr">
+          <button type="button" class="e-ic" data-e-dica="Anexar um arquivo" aria-label="Anexar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7-7l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4L15.6 7.5"/></svg></button>
+          <button type="button" class="chip-ferr" aria-pressed="false" id="pesquisa"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Pesquisar na web</button>
+          <button type="button" class="chip-ferr" aria-pressed="false" id="notas"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/></svg>Usar minhas notas</button>
+          <button type="button" class="e-ic voz" data-e-dica="Falar" aria-label="Falar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        </div>
         <button aria-label="Mandar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
       </form>
       <p class="e-fraco">A Ayla pode errar. Confira o que for importante.</p>
@@ -109,9 +154,11 @@
   const conversas = [
     { id: 1, grupo: 'Hoje', titulo: 'Plano de estudos', quando: '14:02', msgs: [
       ['eu', 'Tenho três provas na semana. Por onde começo?'],
-      ['ela', 'Pela de Cálculo, que é quinta. Separei o capítulo 4 e duas listas de exercícios.'],
+      ['ela', 'Pela de **Cálculo**, que é quinta e vale mais. A ordem que eu sugiro:\n- **Cálculo** (qui): capítulo 4 e as listas 3 e 4\n- **Física** (sex): os exercícios de cinemática que você errou na P1\n- **Inglês** (sáb): só revisão, você já está bem'],
       ['eu', 'E quanto tempo por dia?'],
-      ['ela', 'Uma hora e meia de manhã. À tarde, meia hora de revisão rápida.'],
+      ['ela', 'Montei a semana. Dá para seguir assim:', { quadro: [['', 'Manhã', 'Tarde'], ['Seg', 'Cálculo · 1h30', 'Revisão · 30min'], ['Ter', 'Cálculo · 1h30', 'Física · 1h'], ['Qua', 'Física · 1h30', 'Simulado'], ['Qui', 'Prova de Cálculo', 'Inglês · 40min']] }],
+      ['eu', 'Coloca isso na minha agenda?'],
+      ['ela', 'Pronto: **8 blocos** na sua agenda, com aviso 10 minutos antes. Se algum horário não der, é só me dizer.', { feito: '8 eventos criados na Agenda' }],
     ]},
     { id: 2, grupo: 'Hoje', titulo: 'E-mail para o cliente', quando: '10:41', msgs: [
       ['eu', 'Escreve um e-mail curto avisando que a entrega atrasa dois dias.'],
@@ -149,10 +196,25 @@
   const criar = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
 
   // Uma mensagem: a sua no balão, a da Ayla com a lua ao lado
-  function balao(quem, texto) {
+  // texto simples com **negrito** e listas com "- "; escapa o resto
+  const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  function rico(texto) {
+    const linhas = esc(texto).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').split('\n');
+    let html = '', lista = false;
+    linhas.forEach(l => { if (l.startsWith('- ')) { if (!lista) { html += '<ul>'; lista = true; } html += `<li>${l.slice(2)}</li>`; } else { if (lista) { html += '</ul>'; lista = false; } html += `<p>${l}</p>`; } });
+    return html + (lista ? '</ul>' : '');
+  }
+  function balao(quem, texto, extra) {
     if (quem === 'eu') { const p = criar('<p class="e-eu"></p>'); p.textContent = texto; return p; }
-    const d = criar('<div class="e-ela e-com-lua"><eui-lua class="e-ayla" sombra="0.48"></eui-lua><span></span></div>');
-    d.querySelector('span').textContent = texto;
+    const d = criar('<div class="e-ela e-com-lua"><eui-lua class="e-ayla" sombra="0.48"></eui-lua><div class="fala"></div></div>');
+    const f = d.querySelector('.fala'); f.innerHTML = rico(texto);
+    if (extra && extra.quadro) { const [cab, ...linhas] = extra.quadro; f.insertAdjacentHTML('beforeend', `<div class="quadro"><table><thead><tr>${cab.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${linhas.map(l => `<tr>${l.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`); }
+    if (extra && extra.feito) f.insertAdjacentHTML('beforeend', `<p class="feito"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>${esc(extra.feito)}</p>`);
+    f.insertAdjacentHTML('beforeend', `<div class="acoes-msg"><button class="e-ic" data-a="copiar" data-e-dica="Copiar" aria-label="Copiar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button><button class="e-ic" data-a="refazer" data-e-dica="Responder de novo" aria-label="Responder de novo"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button><button class="e-ic" data-a="gostei" data-e-dica="Boa resposta" aria-label="Boa resposta" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 3 2l-1 4h6a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7"/></svg></button></div>`);
+    f.querySelector('.acoes-msg').addEventListener('click', async e => { const b = e.target.closest('[data-a]'); if (!b) return;
+      if (b.dataset.a === 'copiar') { await EclipseUI.copia(f.innerText.replace(/\n{2,}/g, '\n')); EclipseUI.aviso('Resposta copiada'); }
+      if (b.dataset.a === 'gostei') { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); }
+      if (b.dataset.a === 'refazer') EclipseUI.aviso('Aqui a Ayla responderia de novo'); });
     return d;
   }
 
@@ -166,7 +228,7 @@
         const ultima = c.msgs.length ? c.msgs[c.msgs.length - 1][1] : 'Ainda sem mensagens';
         const b = criar('<button class="e-conversa-item"><span class="e-tx"><b></b><span></span></span><small></small></button>');
         b.querySelector('b').textContent = c.titulo;
-        b.querySelector('.e-tx span').textContent = c.pensando ? 'Pensando…' : ultima;
+        b.querySelector('.e-tx span').textContent = c.pensando ? 'Pensando…' : ultima.replace(/\*\*/g, '').replace(/\n- /g, ' · ');
         b.querySelector('small').textContent = c.quando;
         b.classList.toggle('e-on', c === atual);
         b.classList.toggle('e-viva', !!c.pensando);
@@ -193,7 +255,7 @@
     }
     coluna.classList.remove('vazio-lugar');
     const conversa = criar('<div class="e-conversa" aria-live="polite"></div>');
-    atual.msgs.forEach(([quem, texto]) => conversa.appendChild(balao(quem, texto)));
+    atual.msgs.forEach(([quem, texto, extra]) => conversa.appendChild(balao(quem, texto, extra)));
     coluna.appendChild(conversa);
     rolagem.scrollTop = rolagem.scrollHeight;
   }
@@ -242,6 +304,14 @@
   if (temaSalvo) EclipseUI.tema(null, temaSalvo);
   document.querySelector('[data-e-tema]').addEventListener('click', () =>
     setTimeout(() => localStorage.setItem('tema', document.documentElement.dataset.eui), 0));
+
+  // a busca filtra a lista; os botões da caixa ligam e desligam; o jeito da Ayla alterna
+  document.getElementById('busca').addEventListener('input', e => { const t = e.target.value.trim().toLowerCase(); lista.querySelectorAll('.e-conversa-item').forEach(b => b.hidden = t && !b.textContent.toLowerCase().includes(t)); lista.querySelectorAll('.grupo').forEach(g => g.hidden = ![...g.querySelectorAll('.e-conversa-item')].some(b => !b.hidden)); });
+  document.querySelectorAll('.chip-ferr').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')));
+  document.getElementById('modelo-ia').addEventListener('click', () => { const m = document.getElementById('modo-ia'); m.textContent = m.textContent === 'pensa com calma' ? 'rápida' : 'pensa com calma'; });
+  document.getElementById('compartilhar').addEventListener('click', async () => { await EclipseUI.copia(location.href); EclipseUI.aviso('Link da conversa copiado'); });
+  addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); document.getElementById('nova').click(); } });
+  document.querySelector('.voz').addEventListener('click', () => EclipseUI.aviso('Aqui a Ayla ouviria você'));
 
   abrir(atual);
 </script>
