@@ -111,3 +111,39 @@ export const Cronograma = forwardRef<HTMLDivElement, CronogramaProps>(function C
   return createElement('div', { ref: juntaRefs(el, ref), className: ['e-cronograma', className].filter(Boolean).join(' '), 'data-de': de, 'data-ate': ate, style: altura ? ({ ...style, ['--e-altura' as string]: altura + 'px' }) : style, ...r } as Record<string, unknown>,
     eventos.map((ev, i) => createElement('div', { key: i, className: 'e-evento', 'data-ini': ev.ini, 'data-fim': ev.fim, style: ev.cor ? ({ ['--c' as string]: ev.cor }) : undefined }, createElement('b', null, ev.titulo), ev.detalhe != null ? createElement('small', null, ev.detalhe) : null)));
 });
+
+const AvaliacaoEl = eui('eui-avaliacao', 'Avaliacao');
+export interface AvaliacaoProps extends Base { valor?: number; de?: number; onEscolheu?: (nota: number) => void }
+/** Nota com as luas da Ayla (<eui-avaliacao>). */
+export const Avaliacao = forwardRef<HTMLElement, AvaliacaoProps>(function Avaliacao({ valor, de, onEscolheu, ...r }, ref) {
+  const el = useRef<HTMLElement>(null); const cb = useRef(onEscolheu); cb.current = onEscolheu;
+  useEffect(() => { const e = el.current; if (!e) return; const f = (ev: Event) => cb.current?.((ev as CustomEvent<number>).detail); e.addEventListener('escolheu', f); return () => e.removeEventListener('escolheu', f); }, []);
+  return createElement(AvaliacaoEl, { ref: juntaRefs(el, ref), attrs: { valor: S(valor), de: S(de) }, ...r });
+});
+
+const ContadorEl = eui('eui-contador', 'Contador');
+export interface ContadorProps extends Base { valor: number; prefixo?: string; sufixo?: string; casas?: number; duracao?: number }
+/** Um número que rola até o valor (<eui-contador>). */
+export const Contador = forwardRef<HTMLElement, ContadorProps>(function Contador({ valor, prefixo, sufixo, casas, duracao, ...r }, ref) {
+  return createElement(ContadorEl, { ref, attrs: { valor: String(valor), prefixo, sufixo, casas: S(casas), duracao: S(duracao) }, ...r });
+});
+
+const TendenciaEl = eui('eui-tendencia', 'Tendencia');
+export interface TendenciaProps extends Base { valores: readonly number[] }
+/** A linha pequena dentro de texto ou tabela (<eui-tendencia>). */
+export const Tendencia = forwardRef<HTMLElement, TendenciaProps>(function Tendencia({ valores, ...r }, ref) {
+  return createElement(TendenciaEl, { ref, attrs: { valores: lista(valores) }, ...r });
+});
+
+const CarregaEl = eui('eui-carrega', 'Carrega');
+export interface CarregaProps extends Base { texto?: string; tamanho?: number }
+/** Carregando com a Ayla passando pelas fases (<eui-carrega>). */
+export const Carrega = forwardRef<HTMLElement, CarregaProps>(function Carrega({ texto, tamanho, ...r }, ref) {
+  return createElement(CarregaEl, { ref, attrs: { texto, tamanho: S(tamanho) }, ...r });
+});
+
+/** As estrelas da Ayla caem de um elemento (para quando algo dá certo). */
+export function estrelas(de?: Element | null, n?: number): void {
+  const w = window as unknown as { EclipseUI?: { estrelas?: (d?: Element | null, n?: number) => void } };
+  w.EclipseUI?.estrelas?.(de, n);
+}

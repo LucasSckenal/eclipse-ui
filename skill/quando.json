@@ -119,5 +119,20 @@
   "medidor": "Um número só contra um limite (cota, disco, meta). A partir de `alerta` (0,9) fica vermelho. Para um andamento que termina, use o Anel.",
   "barras-empilhadas": "Quando cada barra se divide em partes (horas por matéria, vendas por canal). Mais de 4 partes fica difícil de ler.",
   "funil": "Quantos passam de uma etapa para a próxima (visitas, cadastro, compra). Mostra a porcentagem de cada passagem.",
-  "icones-vivos": "`vivo`: o ícone se mexe ao passar o mouse nele ou no botão em volta (o sino balança, o coração bate, a lixeira abre, o certo se desenha). `cheio`: a versão preenchida, para o estado marcado."
+  "icones-vivos": "`vivo`: o ícone se mexe ao passar o mouse nele ou no botão em volta (o sino balança, o coração bate, a lixeira abre, o certo se desenha). `cheio`: a versão preenchida, para o estado marcado.",
+  "codigo-de-verificacao": "O código que chega por e-mail ou SMS. Pula sozinho para a próxima casa, aceita colar o código inteiro e avisa `completou`. `.erro()` treme quando não confere.",
+  "forca-da-senha": "Ao criar senha: a barra enche e diz o que falta (tamanho, número, maiúscula, símbolo). Ao entrar, não mostre.",
+  "etiquetas": "Várias palavras soltas num campo (etiquetas, e-mails de convidados). Enter ou vírgula adiciona, o ✕ e o Apagar tiram. Avisa `mudou`.",
+  "avaliacao": "Dar nota de 1 a 5 com as luas da Ayla no lugar das estrelas. Setas também escolhem. Avisa `escolheu`.",
+  "atividade-da-equipe": "O que as pessoas fizeram num projeto, do mais novo para o mais antigo. `e-novo` marca o que você ainda não viu. Para os passos de um agente, use o Trilho do agente.",
+  "boas-vindas": "A primeira vez num app: 2 a 4 cartões com Pular, as bolinhas e Próximo (arrastar também passa). Avisa `terminou`.",
+  "menu-do-botao-direito": "As ações de um item onde a pessoa clicou (arquivo, nota, linha). É o mesmo Menu; `data-e-menu-direito` diz qual abrir.",
+  "divisor": "Dois painéis lado a lado que a pessoa ajusta (editor e prévia, lista e detalhe). Setas também movem; dois cliques voltam ao meio. `e-vertical` empilha.",
+  "puxar-para-atualizar": "Listas no celular que buscam coisa nova. Enquanto carrega, a Ayla gira no topo.",
+  "contador": "Um número grande que importa, chegando ao valor quando aparece na tela. Mudar `valor` faz ele rolar de novo.",
+  "antes-e-depois": "Comparar duas versões da mesma imagem (foto editada, tema claro e escuro). A alavanca também anda pelo teclado.",
+  "tendencia": "A direção de um número sem ocupar espaço, dentro de uma linha de texto ou de tabela. Verde quando sobe, vermelho quando desce.",
+  "lanterna": "Um brilho que segue o mouse dentro de uma área (cartões, a capa de uma página). `e-escura` deixa o resto no escuro, como uma lanterna.",
+  "estrelas": "Comemorar algo que a pessoa terminou (a última tarefa, a meta do dia). Use pouco: só no que vale a festa.",
+  "carregando-com-a-ayla": "Esperar algo que demora mais de um segundo. A Ayla passa pelas fases. Para um botão, use o estado do Botão; para uma lista, o Esqueleto."
 }

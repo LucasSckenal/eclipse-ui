@@ -1,4 +1,4 @@
-# As 121 peças da Eclipse UI
+# As 136 peças da Eclipse UI
 
 Gerado por `node skill/gerar.mjs` a partir da vitrine. Não edite à mão: mude `index.html` ou `skill/quando.json` e gere de novo.
 
@@ -6,7 +6,7 @@ Cada peça: quando usar, o que precisa de JS e o código mínimo.
 
 ## O básico
 
-Botão · Interruptor · A lua · Seletor · Andamento · Ícone e dica · Lista · Campo que sobe e chip · Ilha e passos · Aviso · ASCII · Vazio · Diálogo · Menu · Selo · Deslizante e marcar · Esqueleto · Órbita · Gota · Tocando e onda · Dígitos e anel · Solte aqui · Abas · Acordeão · Avatar, teclas, número e escolha · Revelar ao rolar · Sem build
+Botão · Interruptor · A lua · Seletor · Andamento · Ícone e dica · Lista · Campo que sobe e chip · Ilha e passos · Aviso · ASCII · Vazio · Diálogo · Menu · Selo · Deslizante e marcar · Esqueleto · Órbita · Gota · Tocando e onda · Dígitos e anel · Solte aqui · Abas · Acordeão · Avatar, teclas, número e escolha · Revelar ao rolar · Sem build · Código de verificação · Força da senha · Etiquetas · Avaliação
 
 ### Botão
 
@@ -262,6 +262,50 @@ Na vitrine: role.
 Não é uma peça: lembra que a lib são dois arquivos, sem build e sem framework.
 
 _Sem código: é a própria lib (veja o SKILL.md)._
+
+### Código de verificação
+
+O código que chega por e-mail ou SMS. Pula sozinho para a próxima casa, aceita colar o código inteiro e avisa `completou`. `.erro()` treme quando não confere.
+
+Na vitrine: digite ou cole. Precisa do `eclipse-ui.js`.
+
+```html
+<div class="e-verifica" data-casas="6"></div>
+<!-- avisa "completou" com o código; EclipseUI.verifica(el).erro() treme -->
+```
+
+### Força da senha
+
+Ao criar senha: a barra enche e diz o que falta (tamanho, número, maiúscula, símbolo). Ao entrar, não mostre.
+
+Na vitrine: digite.
+
+```html
+<input type="password" data-e-forca="#forca">
+<div class="e-forca" id="forca"></div>
+```
+
+### Etiquetas
+
+Várias palavras soltas num campo (etiquetas, e-mails de convidados). Enter ou vírgula adiciona, o ✕ e o Apagar tiram. Avisa `mudou`.
+
+Na vitrine: Enter vira etiqueta.
+
+```html
+<div class="e-etiquetas" data-e-etiquetas="design,ayla">
+  <input placeholder="Adicionar etiqueta">
+</div>
+```
+
+### Avaliação
+
+Dar nota de 1 a 5 com as luas da Ayla no lugar das estrelas. Setas também escolhem. Avisa `escolheu`.
+
+Na vitrine: com as luas. Precisa do `eclipse-ui.js`.
+
+```html
+<eui-avaliacao valor="3"></eui-avaliacao>
+```
 
 ## Ferramentas
 
@@ -531,7 +575,7 @@ Na vitrine: para começar.
 
 ## Área de trabalho
 
-Dock · Aura da Ayla · Centro de Controle · Portal · Camadas em 3D · Galáxia do Cérebro · Alt+Tab · Bolha do timer · Kanban · Gaveta · Seletor 2D · Integração · Sino e avisos · Segurar para apagar
+Dock · Aura da Ayla · Centro de Controle · Portal · Camadas em 3D · Galáxia do Cérebro · Alt+Tab · Bolha do timer · Kanban · Gaveta · Seletor 2D · Integração · Sino e avisos · Segurar para apagar · Lanterna · Estrelas · Carregando com a Ayla
 
 ### Dock
 
@@ -682,6 +726,35 @@ Apagar sem diálogo: segurar o botão confirma. Evento `segurou`.
 ```html
 <button class="e-segurar">Segure para apagar</button>
 el.addEventListener("segurou", …)
+```
+
+### Lanterna
+
+Um brilho que segue o mouse dentro de uma área (cartões, a capa de uma página). `e-escura` deixa o resto no escuro, como uma lanterna.
+
+Na vitrine: passe o mouse.
+
+```html
+<div class="e-lanterna">…</div>
+<!-- e-escura: o resto fica escuro, só onde o mouse está acende -->
+```
+
+### Estrelas
+
+Comemorar algo que a pessoa terminou (a última tarefa, a meta do dia). Use pouco: só no que vale a festa.
+
+Na vitrine: quando dá certo. Precisa do `eclipse-ui.js`.
+
+```html
+EclipseUI.estrelas(botao);
+```
+
+### Carregando com a Ayla
+
+Esperar algo que demora mais de um segundo. A Ayla passa pelas fases. Para um botão, use o estado do Botão; para uma lista, o Esqueleto. Precisa do `eclipse-ui.js`.
+
+```html
+<eui-carrega texto="Carregando"></eui-carrega>
 ```
 
 ## Agentes
@@ -893,7 +966,7 @@ Proposta de mudança com diff para aceitar; escolher cor; algo travado atrás de
 
 ## Apps
 
-Abas, buscar e rodapé (Bloco) · A Ayla no trecho · Calculadora · Miniatura, alfinete e nota (Prancheta) · Pílula da janela, abas e endereço (Vela) · Nova aba · Carrossel (Farol) · Cartão de mídia · Nota da Ayla, horas e faixa · Mês (Calendário) · Disco (Limpeza) · Código e árvore (Âncora) · Trilho de app · Busca com atalho · Quadro · Tabela · Data · Envio de arquivos · Caminho · Paleta de comandos
+Abas, buscar e rodapé (Bloco) · A Ayla no trecho · Calculadora · Miniatura, alfinete e nota (Prancheta) · Pílula da janela, abas e endereço (Vela) · Nova aba · Carrossel (Farol) · Cartão de mídia · Nota da Ayla, horas e faixa · Mês (Calendário) · Disco (Limpeza) · Código e árvore (Âncora) · Trilho de app · Busca com atalho · Quadro · Tabela · Data · Envio de arquivos · Caminho · Paleta de comandos · Atividade da equipe · Boas-vindas · Menu do botão direito · Divisor · Puxar para atualizar
 
 ### Abas, buscar e rodapé (Bloco)
 
@@ -1103,9 +1176,67 @@ EclipseUI.comandos([{ nome: &#x27;Nova tarefa&#x27;, grupo: &#x27;Criar&#x27;, a
 <label class="e-procurar" data-e-comandos><input placeholder="Procurar"><kbd>Ctrl K</kbd></label>
 ```
 
+### Atividade da equipe
+
+O que as pessoas fizeram num projeto, do mais novo para o mais antigo. `e-novo` marca o que você ainda não viu. Para os passos de um agente, use o Trilho do agente.
+
+Na vitrine: quem fez o quê.
+
+```html
+<ol class="e-acontecimentos">
+  <li class="e-novo"><span class="e-avatar">MS</span><p><b>Marina</b> moveu <em>Carrinho</em></p><time>agora</time></li>
+</ol>
+```
+
+### Boas-vindas
+
+A primeira vez num app: 2 a 4 cartões com Pular, as bolinhas e Próximo (arrastar também passa). Avisa `terminou`.
+
+Na vitrine: em passos.
+
+```html
+<div class="e-boas-vindas">
+  <section><h3>Oi</h3><p>…</p></section>
+  <section><h3>Passo 2</h3><p>…</p></section>
+</div>
+```
+
+### Menu do botão direito
+
+As ações de um item onde a pessoa clicou (arquivo, nota, linha). É o mesmo Menu; `data-e-menu-direito` diz qual abrir.
+
+Na vitrine: clique com o direito.
+
+```html
+<div data-e-menu-direito="acoes">…</div>
+<div class="e-menu" id="acoes" popover><button>Copiar</button></div>
+```
+
+### Divisor
+
+Dois painéis lado a lado que a pessoa ajusta (editor e prévia, lista e detalhe). Setas também movem; dois cliques voltam ao meio. `e-vertical` empilha.
+
+Na vitrine: arraste o meio.
+
+```html
+<div class="e-divisor">
+  <div>…</div><div>…</div>
+</div>
+```
+
+### Puxar para atualizar
+
+Listas no celular que buscam coisa nova. Enquanto carrega, a Ayla gira no topo.
+
+Na vitrine: arraste para baixo. Precisa do `eclipse-ui.js`.
+
+```html
+EclipseUI.puxa(lista, async () => { await recarregar(); });
+```
+
 ## Dados e ícones
 
-Barras · Rosca · Área · Ícones · Cronograma do dia · Mapa de calor · Medidor · Barras empilhadas · Funil · Ícones vivos
+Barras · Rosca · Área · Ícones · Cronograma do dia · Mapa de calor · Medidor · Barras empilhadas · Funil · Ícones vivos · Contador · Antes e depois · Tendência
 
 ### Barras
 
@@ -1208,6 +1339,38 @@ Na vitrine: e cheios. Precisa do `eclipse-ui.js`.
 ```html
 <button class="e-ic"><eui-icone nome="sino" vivo></eui-icone></button>
 <eui-icone nome="coracao" cheio></eui-icone>
+```
+
+### Contador
+
+Um número grande que importa, chegando ao valor quando aparece na tela. Mudar `valor` faz ele rolar de novo.
+
+Na vitrine: o número que rola. Precisa do `eclipse-ui.js`.
+
+```html
+<eui-contador valor="12480" prefixo="R$ "></eui-contador>
+```
+
+### Antes e depois
+
+Comparar duas versões da mesma imagem (foto editada, tema claro e escuro). A alavanca também anda pelo teclado.
+
+Na vitrine: arraste a alavanca.
+
+```html
+<div class="e-antes-depois">
+  <img src="antes.jpg" alt="Antes"><img src="depois.jpg" alt="Depois">
+</div>
+```
+
+### Tendência
+
+A direção de um número sem ocupar espaço, dentro de uma linha de texto ou de tabela. Verde quando sobe, vermelho quando desce.
+
+Na vitrine: a linha pequena. Precisa do `eclipse-ui.js`.
+
+```html
+<eui-tendencia valores="3,5,4,8"></eui-tendencia>
 ```
 
 ## Vidro líquido

@@ -234,6 +234,8 @@
     // acabou tudo: a lista dá lugar ao vazio com a lua dormindo
     const acabou = todas.length > 0 && restam === 0;
     setTimeout(() => { lista.hidden = acabou; vazio.hidden = !acabou; }, acabou ? 500 : 0);
+    // a última tarefa feita: as estrelas da Ayla caem do anel
+    if (acabou && !window.jaAcabou && document.readyState === 'complete') EclipseUI.estrelas(anel); window.jaAcabou = acabou;
   }
 
   lista.addEventListener('change', e => {

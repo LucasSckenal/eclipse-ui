@@ -118,3 +118,17 @@ import { Icone, Barras, Rosca, Area, Calor, Medidor, Funil, Data, Cronograma } f
 <Data valor="2026-12-20" onEscolheu={d => console.log(d)} />
 <Cronograma eventos={[{ ini: '9:00', fim: '10:30', titulo: 'Foco', cor: '#3DDC97' }]} />
 ```
+
+## Formulários e a cara da Eclipse (0.14)
+
+```tsx
+import { Avaliacao, Contador, Tendencia, Carrega, estrelas } from 'eclipse-ui-react';
+
+<Avaliacao valor={3} onEscolheu={n => salvar(n)} />
+<Contador valor={12480} prefixo="R$ " />
+<Tendencia valores={[3, 5, 4, 8]} />
+<Carrega texto="Buscando suas notas" />
+<button onClick={e => estrelas(e.currentTarget)}>Terminei</button>
+```
+
+O código de verificação, a força da senha, as etiquetas, as boas-vindas, o divisor e o antes e depois são classes da lib (`e-verifica`, `e-forca`, `e-etiquetas`, `e-boas-vindas`, `e-divisor`, `e-antes-depois`) e se ligam sozinhos.

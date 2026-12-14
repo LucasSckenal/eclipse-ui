@@ -62,6 +62,7 @@
   .caixa > .e-fraco { margin-bottom: 24px; }
   .rodape a { color: var(--eui-tinta-2); }
   .ou { width: 100%; }
+  #forca { margin: -2px 4px 4px; }
 </style>
 </head>
 <body>
@@ -102,6 +103,7 @@
       <label class="e-flutua" id="campo-senha">
         <input type="password" name="senha" placeholder=" " autocomplete="current-password" aria-describedby="msg-senha"><span>Senha</span><small id="msg-senha"></small>
       </label>
+      <div class="e-forca" id="forca" hidden></div>
       <button type="button" class="esqueci" id="esqueci">Esqueci a senha</button>
       <button class="e-bt e-destaque" data-e-estados id="enviar">Entrar</button>
     </form>
@@ -115,6 +117,8 @@
   const $ = s => document.querySelector(s);
   const lua = $('#lua'), form = $('#form'), botao = EclipseUI.botao($('#enviar'));
   const email = $('#campo-email'), senha = $('#campo-senha');
+  // ao criar conta, a barra mostra a força da senha
+  EclipseUI.forca(senha.querySelector('input'), $('#forca'));
   let criando = false;
 
   // Os textos de cada modo
@@ -140,6 +144,7 @@
     $('#enviar .e-bt-tx').textContent = t.botao;
     $('#campo-nome').hidden = !criando;
     $('#esqueci').hidden = criando;
+    $('#forca').hidden = !criando;
     senha.querySelector('input').autocomplete = criando ? 'new-password' : 'current-password';
     [email, senha].forEach(c => marca(c));
     EclipseUI.coreografia(form, { de: 'baixo', passo: 40 });
