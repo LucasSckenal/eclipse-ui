@@ -289,7 +289,7 @@
     tendencia: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
     estrela: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
     coracao: '<path d="M12 20s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7.5 3c0 5.4-7.5 10-7.5 10z"/>',
-    lixo: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+    lixo: '<path class="e-tampa" d="M4 7h16M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/>',
     editar: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
     relogio: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
     raio: '<path d="M13 2.5L5 14h6l-1 7.5L18 10h-6z"/>',
@@ -384,12 +384,13 @@
     digital: '<path d="M6.5 7a7.5 7.5 0 0 1 11.6 1.8M4.5 13a7.5 7.5 0 0 1 .4-3.4M19.5 11.5v1.5a12 12 0 0 1-1.5 6M8 19.5a12 12 0 0 0 1.5-6.5V12a2.5 2.5 0 0 1 5 0v1.5a15 15 0 0 1-1 5.5M12 12v2.5a17 17 0 0 1-1.5 6.5"/>',
   };
   class EuiIcone extends HTMLElement {
-    static get observedAttributes() { return ['nome', 'tamanho']; }
+    static get observedAttributes() { return ['nome', 'tamanho', 'vivo']; }
     connectedCallback() { this.setAttribute('aria-hidden', 'true'); this.desenha(); }
     attributeChangedCallback() { if (this.isConnected) this.desenha(); }
     desenha() {
       const t = parseFloat(this.getAttribute('tamanho')) || 18;
       this.innerHTML = `<svg width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONES[this.getAttribute('nome')] || ''}</svg>`;
+      if (this.hasAttribute('vivo')) this.querySelectorAll('path,circle,rect').forEach(p => p.setAttribute('pathLength', '1'));
     }
   }
   if (!customElements.get('eui-icone')) customElements.define('eui-icone', EuiIcone);
@@ -401,15 +402,21 @@
   const fmt = (el, v) => (el.getAttribute('prefixo') || '') + v.toLocaleString('pt-BR') + (el.getAttribute('sufixo') || '');
 
   // <eui-barras valores="4,7,3,9,6" rotulos="S,T,Q,Q,S" destaque="3" sufixo="h"></eui-barras>
+  // empilhadas: valores="2|1|0.5,3|1|1" cores="#5B8CFF,#3DDC97,#F5B544" series="Cálculo,Física,Inglês"
   class EuiBarras extends HTMLElement {
-    static get observedAttributes() { return ['valores', 'rotulos', 'destaque']; }
+    static get observedAttributes() { return ['valores', 'rotulos', 'destaque', 'cores', 'series']; }
     connectedCallback() { this.setAttribute('role', 'img'); this.desenha(); }
     attributeChangedCallback() { if (this.isConnected) this.desenha(); }
     desenha() {
-      const v = numeros(this, 'valores'), r = lista(this, 'rotulos'), max = Math.max(...v, 1), d = this.getAttribute('destaque');
-      const k = d === null ? v.indexOf(Math.max(...v)) : +d;
-      this.innerHTML = v.map((n, i) => `<div class="e-barra${i === k ? ' e-on' : ''}" style="--v:${(n / max).toFixed(3)};--i:${i}" tabindex="0"><span class="e-valor">${fmt(this, n)}</span><i></i><small>${r[i] ?? ''}</small></div>`).join('');
-      this.setAttribute('aria-label', v.map((n, i) => `${r[i] ?? i + 1}: ${fmt(this, n)}`).join(', '));
+      const grupos = lista(this, 'valores').map(g => g.split('|').map(Number).filter(n => !isNaN(n))), r = lista(this, 'rotulos');
+      const pilha = grupos.some(g => g.length > 1), tot = grupos.map(g => g.reduce((a, b) => a + b, 0)), max = Math.max(...tot, 1), d = this.getAttribute('destaque');
+      const k = pilha ? -1 : d === null ? tot.indexOf(Math.max(...tot)) : +d;
+      const cores = lista(this, 'cores'), series = lista(this, 'series'), paleta = ['var(--e-cor)', '#5B8CFF', '#F5B544', '#E0607E', '#A98BFF'];
+      const cor = j => cores[j] || paleta[j % 5];
+      this.classList.toggle('e-pilha', pilha);
+      this.innerHTML = grupos.map((g, i) => `<div class="e-coluna${i === k ? ' e-on' : ''}" style="--v:${(tot[i] / max).toFixed(3)};--i:${i}" tabindex="0"><span class="e-valor">${pilha ? g.map((n, j) => `${series[j] ? series[j] + ' ' : ''}${fmt(this, n)}`).join(' · ') : fmt(this, tot[i])}</span><i>${pilha ? g.map((n, j) => `<u style="flex:${n};background:${cor(j)}"></u>`).join('') : ''}</i><small>${r[i] ?? ''}</small></div>`).join('')
+        + (pilha && series.length ? `<div class="e-barras-leg">${series.map((x, j) => `<span style="--c:${cor(j)}">${x}</span>`).join('')}</div>` : '');
+      this.setAttribute('aria-label', grupos.map((g, i) => `${r[i] ?? i + 1}: ${fmt(this, tot[i])}`).join(', '));
     }
   }
   if (!customElements.get('eui-barras')) customElements.define('eui-barras', EuiBarras);
@@ -426,9 +433,9 @@
       let ac = 0;
       const fatias = v.map((n, i) => { const f = n / total * 100, s = `<circle class="e-fatia" cx="50" cy="50" r="40" pathLength="100" style="--ini:${ac};--tam:${Math.max(0, f - .8)};--c:${c[i] || paleta[i % 5]};--i:${i}"><title>${r[i] ?? ''} ${fmt(this, n)}</title></circle>`; ac += f; return s; }).join('');
       const leg = this.hasAttribute('legenda') ? `<ul class="e-rosca-leg">${v.map((n, i) => `<li style="--c:${c[i] || paleta[i % 5]}"><span>${r[i] ?? ''}</span><b>${fmt(this, n)}</b></li>`).join('')}</ul>` : '';
-      this.innerHTML = `<div class="e-rosca-disco"><svg viewBox="0 0 100 100"><circle class="e-trilha" cx="50" cy="50" r="40"/>${fatias}</svg><span class="e-rosca-meio">${this.getAttribute('texto') ?? ''}</span></div>${leg}`;
+      this.innerHTML = `<div class="e-rosca-disco"><svg viewBox="0 0 100 100"><circle class="e-rosca-fundo" cx="50" cy="50" r="40"/>${fatias}</svg><span class="e-rosca-meio">${this.getAttribute('texto') ?? ''}</span></div>${leg}`;
       this.setAttribute('aria-label', v.map((n, i) => `${r[i] ?? i + 1}: ${fmt(this, n)}`).join(', '));
-      requestAnimationFrame(() => requestAnimationFrame(() => this.classList.add('e-pronto')));
+      requestAnimationFrame(() => requestAnimationFrame(() => this.classList.add('e-entrou')));
     }
   }
   if (!customElements.get('eui-rosca')) customElements.define('eui-rosca', EuiRosca);
@@ -449,7 +456,7 @@
       plano.addEventListener('pointermove', e => { const b = plano.getBoundingClientRect(); mostra(Math.round((e.clientX - b.left) / b.width * (v.length - 1))); });
       plano.addEventListener('pointerleave', () => [guia, ponto, dica].forEach(e => e.hidden = true));
       this.setAttribute('aria-label', v.map((n, i) => `${r[i] ?? i + 1}: ${fmt(this, n)}`).join(', '));
-      requestAnimationFrame(() => requestAnimationFrame(() => this.classList.add('e-pronto')));
+      requestAnimationFrame(() => requestAnimationFrame(() => this.classList.add('e-entrou')));
     }
   }
   if (!customElements.get('eui-area')) customElements.define('eui-area', EuiArea);
@@ -469,6 +476,150 @@
     anda(); setInterval(anda, 60000);
     return el;
   };
+
+  // ---- tabela que ordena, filtra e pagina: <div class="e-tabela" data-por-pagina="5"><table>… <th data-ordem="numero">…</th></table></div>
+  // um <input data-e-filtra="#id-da-tabela"> filtra as linhas ----
+  EclipseUI.tabela = el => {
+    if (el.dataset.eTabela) return el; el.dataset.eTabela = '1';
+    const tb = el.querySelector('tbody'); if (!tb) return el;
+    const linhas = [...tb.rows], por = +el.dataset.porPagina || 0; let pag = 0, filtro = '';
+    const pe = document.createElement('div'); pe.className = 'e-tabela-pe';
+    pe.innerHTML = '<span></span><div><button class="e-ic" data-p="-1" aria-label="Página anterior"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><button class="e-ic" data-p="1" aria-label="Próxima página"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>';
+    if (por) el.append(pe);
+    const mostra = () => {
+      const vis = linhas.filter(l => !filtro || l.textContent.toLowerCase().includes(filtro));
+      linhas.forEach(l => l.hidden = true);
+      const max = por ? Math.max(0, Math.ceil(vis.length / por) - 1) : 0; pag = Math.min(pag, max);
+      (por ? vis.slice(pag * por, pag * por + por) : vis).forEach(l => { l.hidden = false; tb.append(l); });
+      if (por) { pe.querySelector('span').textContent = vis.length ? `${pag * por + 1}–${Math.min(vis.length, pag * por + por)} de ${vis.length}` : 'Nada encontrado'; pe.querySelector('[data-p="-1"]').disabled = pag === 0; pe.querySelector('[data-p="1"]').disabled = pag >= max; }
+    };
+    pe.addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) { pag += +b.dataset.p; mostra(); } });
+    el.querySelectorAll('th[data-ordem]').forEach((th, _, ths) => {
+      th.tabIndex = 0; th.setAttribute('aria-sort', 'none');
+      const col = th.cellIndex, num = th.dataset.ordem === 'numero';
+      const ordena = () => {
+        const sobe = th.getAttribute('aria-sort') !== 'ascending';
+        ths.forEach(x => x.setAttribute('aria-sort', 'none')); th.setAttribute('aria-sort', sobe ? 'ascending' : 'descending');
+        const val = l => { const t = (l.cells[col]?.dataset.valor ?? l.cells[col]?.textContent ?? '').trim(); return num ? parseFloat(t.replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.')) || 0 : t.toLowerCase(); };
+        linhas.sort((a, b) => (val(a) > val(b) ? 1 : val(a) < val(b) ? -1 : 0) * (sobe ? 1 : -1)); pag = 0; mostra();
+      };
+      th.addEventListener('click', ordena); th.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ordena(); } });
+    });
+    if (el.id) document.querySelectorAll(`[data-e-filtra="#${el.id}"]`).forEach(i => i.addEventListener('input', () => { filtro = i.value.trim().toLowerCase(); pag = 0; mostra(); }));
+    mostra(); return el;
+  };
+
+  // ---- data: <eui-data valor="2026-12-20"></eui-data> o campo que abre o mês; avisa "escolheu" com a data ----
+  const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  const isoD = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  class EuiData extends HTMLElement {
+    connectedCallback() {
+      if (this.querySelector('.e-data-campo')) return;
+      const v = this.getAttribute('valor'); this.sel = v ? new Date(v + 'T12:00') : null; this.vendo = new Date(this.sel || Date.now()); this.vendo.setDate(1);
+      this.innerHTML = `<button type="button" class="e-data-campo" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span></span></button><div class="e-data-painel" role="dialog" aria-label="Escolher a data" hidden><header><button type="button" class="e-ic" data-m="-1" aria-label="Mês anterior"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><b></b><button type="button" class="e-ic" data-m="1" aria-label="Próximo mês"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></header><div class="e-mes"></div><footer><button type="button" class="e-bt e-sec e-pq" data-hoje>Hoje</button></footer></div>`;
+      const campo = this.querySelector('.e-data-campo'), painel = this.querySelector('.e-data-painel');
+      const abre = on => { painel.hidden = !on; campo.setAttribute('aria-expanded', on); if (on) { this.desenha(); painel.querySelector('.e-mes .e-on, .e-mes .e-hoje, .e-mes button')?.focus(); } };
+      campo.addEventListener('click', () => abre(painel.hidden));
+      painel.addEventListener('click', e => {
+        const m = e.target.closest('[data-m]'); if (m) { this.vendo.setMonth(this.vendo.getMonth() + +m.dataset.m); this.desenha(); return; }
+        const d = e.target.closest('[data-dia]') || (e.target.closest('[data-hoje]') && { dataset: { dia: isoD(new Date()) } });
+        if (d) { this.sel = new Date(d.dataset.dia + 'T12:00'); this.setAttribute('valor', d.dataset.dia); this.escreve(); abre(false); campo.focus(); this.dispatchEvent(new CustomEvent('escolheu', { bubbles: true, detail: d.dataset.dia })); }
+      });
+      painel.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { abre(false); campo.focus(); return; }
+        const passo = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key]; if (!passo) return;
+        const at = document.activeElement?.dataset?.dia; if (!at) return; e.preventDefault();
+        const n = new Date(at + 'T12:00'); n.setDate(n.getDate() + passo);
+        if (n.getMonth() !== this.vendo.getMonth()) { this.vendo = new Date(n); this.vendo.setDate(1); this.desenha(); }
+        painel.querySelector(`[data-dia="${isoD(n)}"]`)?.focus();
+      });
+      document.addEventListener('pointerdown', e => { if (!painel.hidden && !this.contains(e.target)) abre(false); });
+      this.escreve();
+    }
+    escreve() { this.querySelector('.e-data-campo span').textContent = this.sel ? `${this.sel.getDate()} de ${MESES[this.sel.getMonth()]} de ${this.sel.getFullYear()}` : (this.getAttribute('vazio') || 'Escolher a data'); }
+    desenha() {
+      const v = this.vendo, g = this.querySelector('.e-mes'), hoje = isoD(new Date()), sel = this.sel && isoD(this.sel);
+      this.querySelector('.e-data-painel header b').textContent = `${MESES[v.getMonth()]} ${v.getFullYear()}`;
+      const ini = new Date(v); ini.setDate(1 - v.getDay());
+      let h = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(x => `<b>${x}</b>`).join('');
+      for (let i = 0; i < 42; i++) { const d = new Date(ini); d.setDate(ini.getDate() + i); const k = isoD(d), fora = d.getMonth() !== v.getMonth(); h += `<button type="button" data-dia="${k}" class="${k === sel ? 'e-on ' : ''}${k === hoje ? 'e-hoje ' : ''}${fora ? 'e-fora' : ''}" tabindex="${k === sel || (!sel && k === hoje) ? 0 : -1}">${d.getDate()}</button>`; }
+      g.innerHTML = h;
+    }
+  }
+  if (!customElements.get('eui-data')) customElements.define('eui-data', EuiData);
+
+  // ---- envio de arquivos: const e = EclipseUI.envio(lista); const a = e.adiciona('foto.png', 2.4e6); a.anda(0.4); a.pronto() | a.falha('Sem rede') ----
+  EclipseUI.envio = el => {
+    const tam = b => b >= 1e6 ? (b / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' MB' : Math.round(b / 1e3) + ' KB';
+    const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const adiciona = (nome, bytes = 0) => {
+      const it = document.createElement('div'); it.className = 'e-envio-item';
+      it.innerHTML = `<i class="e-envio-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/></svg></i><div class="e-envio-tx"><b>${esc(nome)}</b><small>${tam(bytes)} · <span>enviando</span></small><div class="e-envio-barra"><i></i></div></div><button class="e-ic" aria-label="Cancelar o envio de ${esc(nome)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
+      el.append(it);
+      const st = it.querySelector('small span'), bar = it.querySelector('.e-envio-barra i'); let fim = false;
+      const ctl = {
+        anda: p => { if (fim) return ctl; p = Math.max(0, Math.min(1, p)); bar.style.width = (p * 100) + '%'; st.textContent = Math.round(p * 100) + '%'; return ctl; },
+        pronto: () => { fim = true; bar.style.width = '100%'; it.classList.add('e-certo'); st.textContent = 'enviado'; it.querySelector('button').setAttribute('aria-label', 'Tirar ' + nome); return ctl; },
+        falha: (m = 'falhou') => { fim = true; it.classList.add('e-erro'); st.textContent = m; return ctl; },
+        el: it, cancelado: false,
+      };
+      it.querySelector('button').addEventListener('click', () => { ctl.cancelado = true; fim = true; it.classList.add('e-sai'); setTimeout(() => it.remove(), 300); el.dispatchEvent(new CustomEvent('cancelou', { detail: nome })); });
+      return ctl;
+    };
+    return { adiciona };
+  };
+
+  // ---- mapa de calor: <eui-calor valores="0,2,5,…" fim="2026-12-13"></eui-calor> um quadradinho por dia, uma coluna por semana ----
+  class EuiCalor extends HTMLElement {
+    static get observedAttributes() { return ['valores', 'fim']; }
+    connectedCallback() { this.setAttribute('role', 'img'); this.desenha(); }
+    attributeChangedCallback() { if (this.isConnected) this.desenha(); }
+    desenha() {
+      let v = numeros(this, 'valores'); if (!v.length) return;
+      const fim = this.getAttribute('fim') ? new Date(this.getAttribute('fim') + 'T12:00') : new Date();
+      const ini = new Date(fim); ini.setDate(fim.getDate() - (v.length - 1)); ini.setDate(ini.getDate() - ini.getDay());
+      const pad = Math.round((new Date(fim).setHours(12) - ini.setHours(12)) / 864e5) + 1 - v.length; v = Array(Math.max(0, pad)).fill(null).concat(v);
+      const max = Math.max(...v.filter(x => x != null), 1), nivel = n => n == null ? -1 : n === 0 ? 0 : Math.min(4, Math.ceil(n / max * 4));
+      const semanas = Math.ceil(v.length / 7); let meses = '', cel = '', ult = -1;
+      for (let s = 0; s < semanas; s++) { const d = new Date(ini); d.setDate(ini.getDate() + s * 7); if (d.getMonth() !== ult) { meses += `<span style="grid-column:${s + 1}">${MESES[d.getMonth()].slice(0, 3)}</span>`; ult = d.getMonth(); } }
+      v.forEach((n, i) => { const d = new Date(ini); d.setDate(ini.getDate() + i); cel += n == null ? '<i class="e-vazio-dia"></i>' : `<i data-n="${nivel(n)}" title="${d.getDate()} de ${MESES[d.getMonth()]}: ${fmt(this, n)}"></i>`; });
+      this.innerHTML = `<div class="e-calor-meses" style="grid-template-columns:repeat(${semanas},1fr)">${meses}</div><div class="e-calor-grade" style="grid-template-columns:repeat(${semanas},1fr)">${cel}</div><div class="e-calor-leg"><small>menos</small><i data-n="0"></i><i data-n="1"></i><i data-n="2"></i><i data-n="3"></i><i data-n="4"></i><small>mais</small></div>`;
+      this.setAttribute('aria-label', `${v.filter(x => x).length} dias com atividade`);
+    }
+  }
+  if (!customElements.get('eui-calor')) customElements.define('eui-calor', EuiCalor);
+
+  // ---- medidor: <eui-medidor valor="0.72" texto="72%" rotulo="da cota"></eui-medidor> meia-lua que enche ----
+  class EuiMedidor extends HTMLElement {
+    static get observedAttributes() { return ['valor', 'texto', 'rotulo']; }
+    connectedCallback() { this.setAttribute('role', 'meter'); this.desenha(); }
+    attributeChangedCallback() { if (this.isConnected) this.desenha(); }
+    desenha() {
+      const v = Math.max(0, Math.min(1, parseFloat(this.getAttribute('valor')) || 0));
+      if (!this.querySelector('svg')) this.innerHTML = `<svg viewBox="0 0 100 56"><path class="e-medidor-fundo" d="M8 50a42 42 0 0 1 84 0" pathLength="100"/><path class="e-medidor-cheio" d="M8 50a42 42 0 0 1 84 0" pathLength="100"/></svg><b></b><small></small>`;
+      this.style.setProperty('--v', v); this.querySelector('b').textContent = this.getAttribute('texto') ?? Math.round(v * 100) + '%'; this.querySelector('small').textContent = this.getAttribute('rotulo') ?? '';
+      this.classList.toggle('e-alto', v >= (parseFloat(this.getAttribute('alerta')) || 0.9));
+      this.setAttribute('aria-valuenow', Math.round(v * 100)); this.setAttribute('aria-valuemin', 0); this.setAttribute('aria-valuemax', 100);
+      requestAnimationFrame(() => requestAnimationFrame(() => this.classList.add('e-entrou')));
+    }
+  }
+  if (!customElements.get('eui-medidor')) customElements.define('eui-medidor', EuiMedidor);
+
+  // ---- funil: <eui-funil valores="1200,480,96" rotulos="Visitas,Cadastros,Compras"></eui-funil> ----
+  class EuiFunil extends HTMLElement {
+    static get observedAttributes() { return ['valores', 'rotulos']; }
+    connectedCallback() { this.setAttribute('role', 'img'); this.desenha(); }
+    attributeChangedCallback() { if (this.isConnected) this.desenha(); }
+    desenha() {
+      const v = numeros(this, 'valores'), r = lista(this, 'rotulos'), max = Math.max(...v, 1);
+      this.innerHTML = v.map((n, i) => `<div class="e-funil-etapa" style="--v:${(n / max).toFixed(3)};--i:${i}"><span>${r[i] ?? ''}</span><i><b>${fmt(this, n)}</b></i>${i ? `<em>${Math.round(n / v[i - 1] * 100)}% da etapa antes</em>` : '<em></em>'}</div>`).join('');
+      this.setAttribute('aria-label', v.map((n, i) => `${r[i] ?? i + 1}: ${fmt(this, n)}`).join(', '));
+    }
+  }
+  if (!customElements.get('eui-funil')) customElements.define('eui-funil', EuiFunil);
+
+  // ---- a busca que abre a paleta: <label class="e-procurar" data-e-comandos> (precisa de EclipseUI.comandos) ----
+  document.addEventListener('focusin', e => { const p = e.target.closest && e.target.closest('.e-procurar[data-e-comandos]'); if (!p) return; e.target.blur(); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true })); });
 
   // ---- chip que liga e desliga: <button class="e-chip-liga" aria-pressed="false">Pesquisar</button> ----
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.e-chip-liga'); if (!b) return; b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); b.dispatchEvent(new CustomEvent('mudou', { bubbles: true, detail: b.getAttribute('aria-pressed') === 'true' })); });
@@ -499,7 +650,7 @@
       const v = (this.getAttribute('valores') || '0').split(',').map(x => Math.max(0, Math.min(1, parseFloat(x) || 0)));
       if (!this.querySelector('svg') || this.querySelectorAll('.e-volta').length !== v.length) {
         const R = v.map((_, i) => 26 + i * (22 / Math.max(1, v.length - 1 || 1)));
-        this.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true">' + v.map((_, i) => `<circle class="e-trilha" cx="50" cy="50" r="${R[i]}"/><circle class="e-volta" cx="50" cy="50" r="${R[i]}" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(${-90 + i * 120} 50 50)"/>`).join('') + '</svg><eui-lua></eui-lua>';
+        this.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true">' + v.map((_, i) => `<circle class="e-rosca-fundo" cx="50" cy="50" r="${R[i]}"/><circle class="e-volta" cx="50" cy="50" r="${R[i]}" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(${-90 + i * 120} 50 50)"/>`).join('') + '</svg><eui-lua></eui-lua>';
       }
       const lua = this.querySelector('eui-lua'), t = this.getBoundingClientRect().width || 200;
       lua.setAttribute('tamanho', Math.round(t * 0.3));
@@ -1423,6 +1574,7 @@
   const comecar = () => {
     document.querySelectorAll('.e-metrica').forEach(EclipseUI.metrica);
     document.querySelectorAll('.e-cronograma').forEach(EclipseUI.cronograma);
+    document.querySelectorAll('.e-tabela').forEach(EclipseUI.tabela);
     document.querySelectorAll('.e-seletor').forEach(EclipseUI.seletor);
     document.querySelectorAll('.e-menu[popover][id]').forEach(EclipseUI.menu);
     document.querySelectorAll('.e-deslizante').forEach(EclipseUI.deslizante);

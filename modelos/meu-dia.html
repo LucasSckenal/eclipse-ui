@@ -75,7 +75,7 @@
   .pagina { margin: 0; max-width: 1180px; padding-top: 28px; }
   .barra { gap: 12px; }
   .barra .e-rotulo { margin-right: auto; }
-  .barra .e-busca { width: min(340px, 40vw); }
+  .barra .e-procurar { width: min(340px, 40vw); }
   @media (max-width: 760px) { .busca { display: none; } }
   .foco-semana { display: flex; justify-content: space-between; align-items: baseline; width: 100%; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--eui-fio); }
   .foco-semana b { font: 600 15px var(--eui-fonte-titulo); }
@@ -86,16 +86,16 @@
 <div class="casca">
 <nav class="trilho e-trilho-app" aria-label="App">
   <a class="e-logo" href="#" aria-label="Ilha"><eui-lua class="e-ayla" sombra="0.48" tamanho="30"></eui-lua></a>
-  <a href="#" class="e-on" aria-current="page" data-e-dica="Início" aria-label="Início"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg></a><a href="#" data-e-dica="Notas" aria-label="Notas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg></a><a href="#" data-e-dica="Tarefas" aria-label="Tarefas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></a><a href="#" data-e-dica="Agenda" aria-label="Agenda"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></a><a href="#" data-e-dica="Projetos" aria-label="Projetos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="10" rx="2"/></svg></a><a href="#" data-e-dica="Conversas" aria-label="Conversas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18l-1 3 4-1.5A8.5 8.5 0 1 0 5 18z"/></svg></a>
+  <a href="#" class="e-on" aria-current="page" data-e-dica="Início" aria-label="Início"><eui-icone nome="casa" vivo></eui-icone></a><a href="#" data-e-dica="Notas" aria-label="Notas"><eui-icone nome="notas" vivo></eui-icone></a><a href="#" data-e-dica="Tarefas" aria-label="Tarefas"><eui-icone nome="tarefas" vivo></eui-icone></a><a href="#" data-e-dica="Agenda" aria-label="Agenda"><eui-icone nome="agenda" vivo></eui-icone></a><a href="#" data-e-dica="Projetos" aria-label="Projetos"><eui-icone nome="projetos" vivo></eui-icone></a><a href="#" data-e-dica="Conversas" aria-label="Conversas"><eui-icone nome="conversa" vivo></eui-icone></a>
   <span class="e-meio"></span>
-  <a href="#" data-e-dica="Ajustes" aria-label="Ajustes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></a>
+  <a href="#" data-e-dica="Ajustes" aria-label="Ajustes"><eui-icone nome="ajustes" vivo></eui-icone></a>
   <span class="e-avatar">MS</span>
 </nav>
 <main class="pagina">
 
   <div class="barra">
     <span class="e-rotulo">Meu dia</span>
-    <label class="e-busca"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input placeholder="Procurar em tudo" aria-label="Procurar"><kbd>Ctrl K</kbd></label>
+    <label class="e-procurar" data-e-comandos><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input placeholder="Procurar em tudo" aria-label="Procurar"><kbd>Ctrl K</kbd></label>
     <button class="e-bt e-destaque e-pq" id="novo-bt"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nova</button>
     <button class="e-ic" data-e-tema data-e-dica="Claro ou escuro">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
@@ -269,6 +269,13 @@
     focoDiz.textContent = 'Foco feito. Levante, beba água.';
     EclipseUI.aviso('Foco feito. Hora de uma pausa.');
   });
+  // Ctrl K (ou clicar na busca) abre a paleta com o que dá para fazer daqui
+  EclipseUI.comandos([
+    { nome: 'Nova tarefa', grupo: 'Criar', palavras: 'anotar adicionar', acao: () => document.getElementById('nova-texto').focus() },
+    { nome: 'Começar o foco', grupo: 'Foco', palavras: 'timer pomodoro', acao: () => document.getElementById('bolha').click() },
+    { nome: 'Ver a agenda de hoje', grupo: 'Ir para', palavras: 'compromissos reunião', acao: () => document.getElementById('t-agenda').scrollIntoView({ behavior: 'smooth', block: 'center' }) },
+    { nome: 'Trocar o tema', grupo: 'Tela', palavras: 'claro escuro', acao: () => document.querySelector('[data-e-tema]').click() },
+  ], { dica: 'O que você quer fazer?' });
   document.getElementById('novo-bt').addEventListener('click', () => document.getElementById('nova-texto').focus());
 </script>
 </body>

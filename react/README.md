@@ -102,3 +102,19 @@ cd exemplo && npm install && npm run build && npx serve dist
 ```sh
 npm install && npm run build   # dist/ com ESM e .d.ts
 ```
+
+## Gráficos, ícones e tempo (0.13)
+
+```tsx
+import { Icone, Barras, Rosca, Area, Calor, Medidor, Funil, Data, Cronograma } from 'eclipse-ui-react';
+
+<Icone nome="sino" vivo />
+<Barras valores={[2.5, 3, 1.5, 4]} rotulos={['seg', 'ter', 'qua', 'qui']} sufixo="h" />
+<Barras valores={[[2, 1], [3, 1]]} series={['Cálculo', 'Física']} />   {/* empilhadas */}
+<Rosca valores={[41, 22, 13]} total={100} texto="76%" legenda />
+<Area valores={[12, 18, 15, 24]} rotulos={['seg', 'ter', 'qua', 'qui']} />
+<Medidor valor={0.72} rotulo="da cota" />
+<Funil valores={[1200, 480, 96]} rotulos={['Visitas', 'Cadastros', 'Compras']} />
+<Data valor="2026-12-20" onEscolheu={d => console.log(d)} />
+<Cronograma eventos={[{ ini: '9:00', fim: '10:30', titulo: 'Foco', cor: '#3DDC97' }]} />
+```

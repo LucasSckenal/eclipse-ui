@@ -55,3 +55,7 @@ export type { AtividadeProps, AtividadePasso, AtividadeControle } from './Ativid
 // agente
 export { Pergunta, Permissoes, Historico } from './Agente.js';
 export type { PerguntaProps, PermissoesProps, Permissao, HistoricoProps, HistoricoItem } from './Agente.js';
+
+// gráficos, ícones e tempo
+export { Icone, Barras, Rosca, Area, Calor, Medidor, Funil, Data, Cronograma } from './Graficos.js';
+export type { IconeProps, BarrasProps, RoscaProps, AreaProps, CalorProps, MedidorProps, FunilProps, DataProps, CronogramaProps, Evento } from './Graficos.js';

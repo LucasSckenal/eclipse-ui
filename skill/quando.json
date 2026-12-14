@@ -109,5 +109,15 @@
   "quadro": "Poucos dados em linhas e colunas, dentro de uma resposta ou de um cartão. Muitas linhas pedem a Lista.",
   "pensou-por": "Mostrar, sem atrapalhar, o que a IA fez antes de responder. Fica fechado; abre no clique.",
   "chip-que-liga": "Ligar uma ferramenta só para a próxima mensagem. Avisa com o evento `mudou`. Para um ajuste que fica, use o Interruptor.",
-  "sugestoes": "A tela vazia de uma conversa: 2 a 4 pedidos prontos, com o verbo em destaque."
+  "sugestoes": "A tela vazia de uma conversa: 2 a 4 pedidos prontos, com o verbo em destaque.",
+  "tabela": "Listas com muitas linhas que a pessoa quer ordenar ou achar: clique no título da coluna ordena, o campo com `data-e-filtra` filtra e `data-por-pagina` divide em páginas. Para poucas linhas, use o Quadro.",
+  "data": "Escolher um dia (prazo, viagem, entrega). Abre o mês, anda com as setas e avisa com o evento `escolheu`. Para ver o mês inteiro sempre aberto, use o Mês.",
+  "envio-de-arquivos": "Mostrar cada arquivo subindo, com a barra, o tamanho e cancelar. `anda(0..1)`, `pronto()` ou `falha(\"motivo\")`. Para soltar arquivos, junte com o Solte aqui.",
+  "caminho": "Páginas dentro de páginas, com três níveis ou mais. O último é onde você está e não é link.",
+  "paleta-de-comandos": "Achar e fazer qualquer coisa sem tirar a mão do teclado. `EclipseUI.comandos(itens)` liga o Ctrl K; a busca com `data-e-comandos` abre a mesma paleta no clique.",
+  "mapa-de-calor": "Mostrar constância: quanto foi feito em cada dia de meses ou do ano. Passe o mouse para ver o dia. Para poucos dias, use Barras.",
+  "medidor": "Um número só contra um limite (cota, disco, meta). A partir de `alerta` (0,9) fica vermelho. Para um andamento que termina, use o Anel.",
+  "barras-empilhadas": "Quando cada barra se divide em partes (horas por matéria, vendas por canal). Mais de 4 partes fica difícil de ler.",
+  "funil": "Quantos passam de uma etapa para a próxima (visitas, cadastro, compra). Mostra a porcentagem de cada passagem.",
+  "icones-vivos": "`vivo`: o ícone se mexe ao passar o mouse nele ou no botão em volta (o sino balança, o coração bate, a lixeira abre, o certo se desenha). `cheio`: a versão preenchida, para o estado marcado."
 }

@@ -75,7 +75,7 @@
   .trilho { position: sticky; top: 0; height: 100dvh; }
   .pagina { margin: 0; max-width: 1080px; }
   .uso { display: grid; gap: 12px; padding: 16px 0 20px; border-top: 1px solid var(--eui-fio); }
-  .nav .e-busca { margin-bottom: 10px; }
+  .nav .e-procurar { margin-bottom: 10px; }
   .uso-tx { display: flex; justify-content: space-between; } .uso-tx small { color: var(--eui-tinta-3); }
   .disp { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: var(--eui-toque); color: var(--eui-tinta-2); }
   .aqui, .ligado { color: var(--eui-destaque); font-size: 12.5px; font-weight: 500; }
@@ -89,13 +89,13 @@
 <div class="casca">
 <nav class="trilho e-trilho-app" aria-label="App">
   <a class="e-logo" href="#" aria-label="Ilha"><eui-lua class="e-ayla" sombra="0.48" tamanho="30"></eui-lua></a>
-  <a href="#" data-e-dica="Início" aria-label="Início"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg></a>
-  <a href="#" data-e-dica="Notas" aria-label="Notas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg></a>
-  <a href="#" data-e-dica="Tarefas" aria-label="Tarefas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></a>
-  <a href="#" data-e-dica="Agenda" aria-label="Agenda"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></a>
-  <a href="#" data-e-dica="Conversas" aria-label="Conversas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18l-1 3 4-1.5A8.5 8.5 0 1 0 5 18z"/></svg></a>
+  <a href="#" data-e-dica="Início" aria-label="Início"><eui-icone nome="casa" vivo></eui-icone></a>
+  <a href="#" data-e-dica="Notas" aria-label="Notas"><eui-icone nome="notas" vivo></eui-icone></a>
+  <a href="#" data-e-dica="Tarefas" aria-label="Tarefas"><eui-icone nome="tarefas" vivo></eui-icone></a>
+  <a href="#" data-e-dica="Agenda" aria-label="Agenda"><eui-icone nome="agenda" vivo></eui-icone></a>
+  <a href="#" data-e-dica="Conversas" aria-label="Conversas"><eui-icone nome="conversa" vivo></eui-icone></a>
   <span class="e-meio"></span>
-  <a href="#" class="e-on" aria-current="page" data-e-dica="Ajustes" aria-label="Ajustes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></a>
+  <a href="#" class="e-on" aria-current="page" data-e-dica="Ajustes" aria-label="Ajustes"><eui-icone nome="ajustes" vivo></eui-icone></a>
   <span class="e-avatar">MS</span>
 </nav>
 <main class="pagina">
@@ -113,7 +113,7 @@
   <div class="corpo">
     <!-- navegação: lateral no computador -->
     <nav class="nav" aria-label="Seções dos ajustes">
-      <label class="e-busca"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="busca" placeholder="Procurar" aria-label="Procurar nos ajustes"></label>
+      <label class="e-procurar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="busca" placeholder="Procurar" aria-label="Procurar nos ajustes"></label>
       <button class="e-linha" data-vai="conta" aria-current="page">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg>Conta
       </button>

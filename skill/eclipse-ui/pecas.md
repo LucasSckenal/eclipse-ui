@@ -1,4 +1,4 @@
-# As 111 peças da Eclipse UI
+# As 121 peças da Eclipse UI
 
 Gerado por `node skill/gerar.mjs` a partir da vitrine. Não edite à mão: mude `index.html` ou `skill/quando.json` e gere de novo.
 
@@ -893,7 +893,7 @@ Proposta de mudança com diff para aceitar; escolher cor; algo travado atrás de
 
 ## Apps
 
-Abas, buscar e rodapé (Bloco) · A Ayla no trecho · Calculadora · Miniatura, alfinete e nota (Prancheta) · Pílula da janela, abas e endereço (Vela) · Nova aba · Carrossel (Farol) · Cartão de mídia · Nota da Ayla, horas e faixa · Mês (Calendário) · Disco (Limpeza) · Código e árvore (Âncora) · Trilho de app · Busca com atalho · Quadro
+Abas, buscar e rodapé (Bloco) · A Ayla no trecho · Calculadora · Miniatura, alfinete e nota (Prancheta) · Pílula da janela, abas e endereço (Vela) · Nova aba · Carrossel (Farol) · Cartão de mídia · Nota da Ayla, horas e faixa · Mês (Calendário) · Disco (Limpeza) · Código e árvore (Âncora) · Trilho de app · Busca com atalho · Quadro · Tabela · Data · Envio de arquivos · Caminho · Paleta de comandos
 
 ### Abas, buscar e rodapé (Bloco)
 
@@ -1026,7 +1026,7 @@ Na vitrine: o menu do lado. Precisa do `eclipse-ui.js`.
 O campo de procurar do topo de um app, com o atalho à mostra. Para filtrar uma lista pequena, use o Campo que sobe. Precisa do `eclipse-ui.js`.
 
 ```html
-<label class="e-busca"><eui-icone nome="busca" tamanho="15"></eui-icone>
+<label class="e-procurar"><eui-icone nome="busca" tamanho="15"></eui-icone>
   <input placeholder="Procurar"><kbd>Ctrl K</kbd></label>
 ```
 
@@ -1043,9 +1043,69 @@ Na vitrine: a tabela leve.
 </table></div>
 ```
 
+### Tabela
+
+Listas com muitas linhas que a pessoa quer ordenar ou achar: clique no título da coluna ordena, o campo com `data-e-filtra` filtra e `data-por-pagina` divide em páginas. Para poucas linhas, use o Quadro.
+
+Na vitrine: ordena, filtra e pagina.
+
+```html
+<div class="e-tabela" id="pedidos" data-por-pagina="10"><table>
+  <thead><tr><th data-ordem>Cliente</th><th data-ordem="numero">Valor</th></tr></thead>
+  <tbody>…</tbody>
+</table></div>
+<input data-e-filtra="#pedidos" placeholder="Filtrar">
+```
+
+### Data
+
+Escolher um dia (prazo, viagem, entrega). Abre o mês, anda com as setas e avisa com o evento `escolheu`. Para ver o mês inteiro sempre aberto, use o Mês.
+
+Na vitrine: o campo que abre o mês. Precisa do `eclipse-ui.js`.
+
+```html
+<eui-data valor="2026-12-20"></eui-data>
+```
+
+### Envio de arquivos
+
+Mostrar cada arquivo subindo, com a barra, o tamanho e cancelar. `anda(0..1)`, `pronto()` ou `falha("motivo")`. Para soltar arquivos, junte com o Solte aqui.
+
+Na vitrine: com andamento. Precisa do `eclipse-ui.js`.
+
+```html
+<div class="e-envio" id="envios"></div>
+<script>const a = EclipseUI.envio(envios).adiciona(&#x27;foto.png&#x27;, 2.4e6);
+a.anda(0.5); a.pronto();</script>
+```
+
+### Caminho
+
+Páginas dentro de páginas, com três níveis ou mais. O último é onde você está e não é link.
+
+Na vitrine: onde você está.
+
+```html
+<nav class="e-caminho" aria-label="Caminho">
+  <a href="/">Início</a><a href="/projetos">Projetos</a>
+  <span aria-current="page">Loja</span>
+</nav>
+```
+
+### Paleta de comandos
+
+Achar e fazer qualquer coisa sem tirar a mão do teclado. `EclipseUI.comandos(itens)` liga o Ctrl K; a busca com `data-e-comandos` abre a mesma paleta no clique.
+
+Na vitrine: Ctrl K. Precisa do `eclipse-ui.js`.
+
+```html
+EclipseUI.comandos([{ nome: &#x27;Nova tarefa&#x27;, grupo: &#x27;Criar&#x27;, acao: () => {} }]);
+<label class="e-procurar" data-e-comandos><input placeholder="Procurar"><kbd>Ctrl K</kbd></label>
+```
+
 ## Dados e ícones
 
-Barras · Rosca · Área · Ícones · Cronograma do dia
+Barras · Rosca · Área · Ícones · Cronograma do dia · Mapa de calor · Medidor · Barras empilhadas · Funil · Ícones vivos
 
 ### Barras
 
@@ -1097,6 +1157,57 @@ Na vitrine: com a linha do agora.
 <div class="e-cronograma" data-de="8" data-ate="18">
   <div class="e-evento" data-ini="9:00" data-fim="10:30" style="--c:#3DDC97"><b>Foco</b><small>9:00–10:30</small></div>
 </div>
+```
+
+### Mapa de calor
+
+Mostrar constância: quanto foi feito em cada dia de meses ou do ano. Passe o mouse para ver o dia. Para poucos dias, use Barras.
+
+Na vitrine: o ano em dias. Precisa do `eclipse-ui.js`.
+
+```html
+<eui-calor valores="0,2,5,1,0,3" sufixo=" tarefas"></eui-calor>
+```
+
+### Medidor
+
+Um número só contra um limite (cota, disco, meta). A partir de `alerta` (0,9) fica vermelho. Para um andamento que termina, use o Anel.
+
+Na vitrine: contra a meta. Precisa do `eclipse-ui.js`.
+
+```html
+<eui-medidor valor="0.72" rotulo="da cota"></eui-medidor>
+```
+
+### Barras empilhadas
+
+Quando cada barra se divide em partes (horas por matéria, vendas por canal). Mais de 4 partes fica difícil de ler.
+
+Na vitrine: as partes de cada dia. Precisa do `eclipse-ui.js`.
+
+```html
+<eui-barras valores="2|1,3|1" rotulos="seg,ter" series="Cálculo,Física"></eui-barras>
+```
+
+### Funil
+
+Quantos passam de uma etapa para a próxima (visitas, cadastro, compra). Mostra a porcentagem de cada passagem.
+
+Na vitrine: de uma etapa para a outra. Precisa do `eclipse-ui.js`.
+
+```html
+<eui-funil valores="1200,480,96" rotulos="Visitas,Cadastros,Compras"></eui-funil>
+```
+
+### Ícones vivos
+
+`vivo`: o ícone se mexe ao passar o mouse nele ou no botão em volta (o sino balança, o coração bate, a lixeira abre, o certo se desenha). `cheio`: a versão preenchida, para o estado marcado.
+
+Na vitrine: e cheios. Precisa do `eclipse-ui.js`.
+
+```html
+<button class="e-ic"><eui-icone nome="sino" vivo></eui-icone></button>
+<eui-icone nome="coracao" cheio></eui-icone>
 ```
 
 ## Vidro líquido
