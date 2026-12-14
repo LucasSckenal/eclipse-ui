@@ -67,6 +67,23 @@ document.getElementById('vitrine').addEventListener('load', () => setTimeout(() 
   const tapados = visiveis.filter(b => { const r = b.getBoundingClientRect(); const e = d.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !(e && (e === b || b.contains(e))); });
   item('Os botões recebem o clique', !tapados.length, tapados.length ? tapados.length + ' tapados por algo invisível' : visiveis.length + ' conferidos');
 
+  grupo('Acessibilidade');
+  // fora das peças (as demonstrações têm textos de propósito); o que se lê na página precisa de nome e contraste
+  const fora = e => !e.closest('.palco,.vit-mini-vista,[inert],[aria-hidden="true"],iframe');
+  const imgs = [...d.querySelectorAll('img')].filter(fora).filter(i => !i.hasAttribute('alt'));
+  item('Toda imagem tem alt', !imgs.length, imgs.length ? imgs.length + ' sem alt' : '');
+  const links = [...d.querySelectorAll('a[href]')].filter(fora).filter(a => !(a.textContent.trim() || a.getAttribute('aria-label') || a.title));
+  item('Todo link tem nome', !links.length, links.length ? links.length + ' sem nome' : '');
+  const campos = [...d.querySelectorAll('input:not([type=hidden]):not([type=range]),textarea,select')].filter(fora).filter(i => !(i.labels && i.labels.length) && !i.getAttribute('aria-label') && !i.getAttribute('aria-labelledby') && !i.placeholder);
+  item('Todo campo tem rótulo', !campos.length ? true : 'aviso', campos.length ? campos.length + ' sem rótulo' : '');
+  const lum = c => { const m = c.match(/[\d.]+/g); if (!m) return null; const [r, g, b] = m.slice(0, 3).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+  const fundo = e => { for (let x = e; x; x = x.parentElement) { const bg = w.getComputedStyle(x).backgroundColor; const m = bg.match(/[\d.]+/g); if (m && (m.length < 4 || +m[3] > .9)) return bg; } return null; };
+  const textos = [...d.querySelectorAll('p,small,span,b,a,button,h2,h3,li,label')].filter(fora).filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && e.getClientRects().length);
+  const baixos = textos.filter(e => { const cs = w.getComputedStyle(e); if (+cs.opacity < .99) return false; const bg = fundo(e); if (!bg) return false; const a = lum(cs.color), b = lum(bg); if (a == null || b == null) return false; const k = (Math.max(a, b) + .05) / (Math.min(a, b) + .05); return k < (parseFloat(cs.fontSize) >= 18 ? 3 : 4.5); });
+  item('Contraste do texto (AA)', !baixos.length ? true : 'aviso', baixos.length ? baixos.length + ' abaixo: ' + baixos.slice(0, 2).map(e => '"' + e.textContent.trim().slice(0, 18) + '"').join(', ') : textos.length + ' textos conferidos');
+  const pequenos = textos.filter(e => parseFloat(w.getComputedStyle(e).fontSize) < 11);
+  item('Nenhum texto abaixo de 11px', !pequenos.length ? true : 'aviso', pequenos.length ? pequenos.length + ': ' + pequenos.slice(0, 2).map(e => '"' + e.textContent.trim().slice(0, 14) + '"').join(', ') : '');
+
   grupo('A lib');
   ['eui-lua', 'eui-ascii', 'eui-anel', 'eui-digitos', 'eui-orbita', 'eui-onda', 'eui-gota', 'eui-tempo', 'eui-fluxo', 'eui-galaxia'].forEach(n => item(`<${n}> definido`, !!w.customElements.get(n)));
   ['botao', 'seletor', 'ilha', 'atividade', 'permissoes', 'hora', 'pergunta', 'toast', 'dock', 'portal', 'tema', 'colore', 'comandos', 'indice', 'som'].forEach(f => item(`EclipseUI.${f}`, !!w.EclipseUI[f]));
