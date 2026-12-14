@@ -1523,7 +1523,7 @@
       b.innerHTML = `<span>${it.icone || ''}</span><span></span>${it.dica ? '<small></small>' : ''}`;
       b.children[1].textContent = it.nome; if (it.dica) b.querySelector('small').textContent = it.dica;
       b._chave = tira(it.nome + ' ' + (it.palavras || '') + ' ' + (it.grupo || ''));
-      b.onclick = () => { fecha(); it.acao && it.acao(it); };
+      b.onclick = () => fecha(() => it.acao && it.acao(it));
       res.appendChild(b);
     });
     const bts = [...res.querySelectorAll('button')];
@@ -1548,7 +1548,8 @@
     });
     let antes = null;
     const abre = () => { if (d.open) return; antes = document.activeElement; inp.value = ''; filtra(); d.showModal(); requestAnimationFrame(() => d.classList.add('e-ve')); inp.focus(); };
-    const fecha = () => { d.classList.remove('e-ve'); setTimeout(() => { if (d.open) d.close(); if (antes && antes.isConnected && antes !== document.body) antes.focus({ preventScroll: true }); }, 220); };
+    // fecha a paleta; a ação roda depois de fechar, para o foco ficar onde a ação o puser (e não voltar para trás de um modal)
+    const fecha = depois => { d.classList.remove('e-ve'); setTimeout(() => { if (d.open) d.close(); if (depois) depois(); else if (antes && antes.isConnected && antes !== document.body) antes.focus({ preventScroll: true }); }, 220); };
     d.addEventListener('cancel', e => { e.preventDefault(); fecha(); });
     d.addEventListener('pointerdown', e => { if (e.target === d) fecha(); });
     document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === tecla) { e.preventDefault(); d.open ? fecha() : abre(); } });

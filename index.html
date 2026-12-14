@@ -61,7 +61,7 @@ a{color:inherit}
 .instala{display:inline-flex;align-items:center;gap:12px;height:38px;padding:0 6px 0 16px;border-radius:999px;background:var(--eui-elevado);font:12.5px var(--eui-mono);color:var(--eui-tinta-2)}
 .instala .e-ic{width:28px;height:28px}
 .desce{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);color:var(--eui-tinta-3);font:600 11px var(--eui-mono);letter-spacing:.12em;text-transform:uppercase;animation:desce 2.4s var(--eui-curva) infinite}
-@keyframes desce{50%{transform:translate(-50%,6px);opacity:.5}}
+@keyframes desce{50%{transform:translate(-50%,6px);opacity:.8}}
 
 /* as peças: uma grade de cartões vivos */
 .pecas{max-width:1120px;margin:0 auto;padding:40px 24px 120px}
@@ -923,6 +923,12 @@ footer a:hover{color:var(--eui-tinta)}
 @media (max-width:560px){.cat-ferr{flex-wrap:wrap}.cat-ferr .cat-busca{flex:1 1 100%!important}}
 .app-prox-maco .app-carta:not(.e-frente) .app-carta-cab i{width:8px;height:8px;border-radius:50%;box-shadow:0 0 8px var(--vit-c);background:var(--vit-c);opacity:.7}
 .atalho:focus-visible{outline:2px solid var(--eui-destaque);outline-offset:2px}
+
+/* ritual 4: o Copiar não cobre o texto dos pedidos; alvos de toque de 40px; o código do app esmaece no fim */
+.passos3 .e-codigo.e-prosa{padding-right:46px}
+@media (pointer:coarse){.vitrine .e-chip,.vitrine .e-bt.e-pq,.cat-ferr .e-bt,.cat-ver-todas,.instala .e-ic{min-height:40px}.instala .e-ic{min-width:40px}}
+#app-chips-caixa pre{-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent);padding-bottom:20px}
+#app-nome:focus{outline:0}
 </style>
 </head>
 <body>
@@ -1497,7 +1503,7 @@ footer a:hover{color:var(--eui-tinta)}
     </article>
     <article class="peca e-luz e-cartao mais">
       <div class="palco" style=""><div style="display:grid;gap:10px;width:100%;max-width:520px"><label class="e-procurar"><eui-icone nome="filtro" tamanho="15"></eui-icone><input data-e-filtra="#tabela-demo" placeholder="Filtrar pedidos" aria-label="Filtrar pedidos"></label><div class="e-tabela" id="tabela-demo" data-por-pagina="4"><table><thead><tr><th data-ordem>Cliente</th><th data-ordem>Status</th><th data-ordem="numero" class="e-num">Valor</th></tr></thead><tbody><tr><td>Marina Souza</td><td><span class="e-selo e-destaque">Pago</span></td><td class="e-num" data-valor="120">R$ 120</td></tr><tr><td>Rafa Lima</td><td><span class="e-selo">Enviado</span></td><td class="e-num" data-valor="89">R$ 89</td></tr><tr><td>Clara Nunes</td><td><span class="e-selo e-destaque">Pago</span></td><td class="e-num" data-valor="340">R$ 340</td></tr><tr><td>Davi Rocha</td><td><span class="e-selo">Aberto</span></td><td class="e-num" data-valor="45">R$ 45</td></tr><tr><td>Iara Lins</td><td><span class="e-selo e-destaque">Pago</span></td><td class="e-num" data-valor="210">R$ 210</td></tr><tr><td>Lucas Prado</td><td><span class="e-selo">Enviado</span></td><td class="e-num" data-valor="75">R$ 75</td></tr><tr><td>Bia Souto</td><td><span class="e-selo">Aberto</span></td><td class="e-num" data-valor="158">R$ 158</td></tr></tbody></table></div></div></div>
-      <div class="pe"><span class="e-rotulo">Tabela · ordena, filtra e pagina</span><button class="e-ic" data-copia="&lt;div class=&quot;e-tabela&quot; id=&quot;pedidos&quot; data-por-pagina=&quot;10&quot;&gt;&lt;table&gt;&#10;  &lt;thead&gt;&lt;tr&gt;&lt;th data-ordem&gt;Cliente&lt;/th&gt;&lt;th data-ordem=&quot;numero&quot;&gt;Valor&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&#10;  &lt;tbody&gt;…&lt;/tbody&gt;&#10;&lt;/table&gt;&lt;/div&gt;&#10;&lt;input data-e-filtra=&quot;#pedidos&quot; placeholder=&quot;Filtrar&quot;&gt;" data-e-dica="Copiar o código" aria-label="Copiar o código: Tabela"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
+      <div class="pe"><span class="e-rotulo">Tabela · ordena, filtra e pagina</span><button class="e-ic" data-copia="&lt;div class=&quot;e-tabela&quot; id=&quot;pedidos&quot; data-por-pagina=&quot;4&quot;&gt;&lt;table&gt;&#10;  &lt;thead&gt;&lt;tr&gt;&lt;th data-ordem&gt;Cliente&lt;/th&gt;&lt;th data-ordem=&quot;numero&quot;&gt;Valor&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&#10;  &lt;tbody&gt;…&lt;/tbody&gt;&#10;&lt;/table&gt;&lt;/div&gt;&#10;&lt;input data-e-filtra=&quot;#pedidos&quot; placeholder=&quot;Filtrar&quot;&gt;" data-e-dica="Copiar o código" aria-label="Copiar o código: Tabela"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
     </article>
     <article class="peca e-luz e-cartao ">
       <div class="palco" style="align-items:flex-start;padding-top:28px;min-height:360px"><eui-data valor="2026-12-20"></eui-data></div>
@@ -2176,7 +2182,7 @@ const vit = (() => {
     el.querySelector('#app-cod').innerHTML = EclipseUI.colore(appCodigo());
     const u = 'video/pecas/' + q.dataset.slug + '.mp4', v = el.querySelector('#app-video'); v.pause(); v.dataset.src = u; v.src = u + '#t=0.4'; el.querySelector('#app-baixa').href = u; el.querySelector('#app-baixa').download = 'eclipse-ui-' + q.dataset.slug + '.mp4';
     // o trilho, o botão que desliza até a seção e os chips da seção
-    el.querySelectorAll('#app-secoes .app-sec-it').forEach((it, k) => { const on = k === si; it.classList.toggle('e-on', on); if (on && !it.classList.contains('e-on-antes')) it.classList.remove('e-fechada'); it.classList.toggle('e-on-antes', on); const b = it.querySelector('.app-sec-bt'); b.classList.toggle('e-on', on); b.setAttribute('aria-current', on ? 'true' : 'false'); it.querySelectorAll('.app-folha').forEach(f => { f.classList.toggle('e-on', f.dataset.slug === q.dataset.slug); f.classList.toggle('e-vista', appVistas.has(f.dataset.slug)); if (f.dataset.slug === q.dataset.slug) f.setAttribute('aria-current', 'true'); else f.removeAttribute('aria-current'); }); });
+    el.querySelectorAll('#app-secoes .app-sec-it').forEach((it, k) => { const on = k === si; it.classList.toggle('e-on', on); if (on && !it.classList.contains('e-on-antes')) it.classList.remove('e-fechada'); it.classList.toggle('e-on-antes', on); const b = it.querySelector('.app-sec-bt'); b.classList.toggle('e-on', on); b.setAttribute('aria-current', on ? 'true' : 'false'); it.querySelectorAll('.app-folha').forEach(f => { f.classList.toggle('e-on', f.dataset.slug === q.dataset.slug); f.tabIndex = f.dataset.slug === q.dataset.slug ? 0 : -1; f.classList.toggle('e-vista', appVistas.has(f.dataset.slug)); if (f.dataset.slug === q.dataset.slug) f.setAttribute('aria-current', 'true'); else f.removeAttribute('aria-current'); }); });
     { const f = el.querySelector('#app-secoes .app-sec-it.e-on .app-folha.e-on'), ss2 = el.querySelector('#app-secoes .app-sec-it.e-on .app-arvore'); if (f && ss2 && ss2.scrollHeight > ss2.clientHeight) requestAnimationFrame(() => { const a = f.getBoundingClientRect(), c = ss2.getBoundingClientRect(); if (a.top < c.top + 40 || a.bottom > c.bottom - 40) ss2.scrollTop += a.top - c.top - c.height / 2; }); }
     const bs = null; if (bs) { const t = el.querySelector('.app-trilho').getBoundingClientRect(), r = bs.getBoundingClientRect(); el.querySelector('#app-botao').style.setProperty('--y', (r.top - t.top + r.height / 2) + 'px'); }
     const lista = el.querySelector('#app-chips');
@@ -2234,9 +2240,10 @@ const vit = (() => {
       const it = document.createElement('div'); it.className = 'app-sec-it'; it.style.setProperty('--vit-c', s.cor);
       const b = document.createElement('button'); b.className = 'app-sec-bt'; b.innerHTML = svg(s.ic || '', 18) + `<span class="app-sec-tx">${s.nome}</span><small class="app-sec-n">${s.pecas.length}</small>`; b.setAttribute('aria-label', s.nome);
       b.addEventListener('click', () => { if (appQ && +appQ.dataset.secao === si && barraAberta()) { it.classList.toggle('e-fechada'); return; } appMostra(s.pecas[0]); });
-      const arv = document.createElement('div'); arv.className = 'app-arvore'; arv.setAttribute('role', 'list');
-      s.pecas.forEach(pc => { const f = document.createElement('button'); f.className = 'app-folha'; f.setAttribute('role', 'listitem'); f.dataset.slug = pc.dataset.slug; f.innerHTML = `<span>${pc.dataset.nome}</span>`; f.addEventListener('click', () => appMostra(pc)); arv.appendChild(f); });
+      const arv = document.createElement('div'); arv.className = 'app-arvore'; arv.setAttribute('role', 'group'); arv.setAttribute('aria-label', s.nome);
+      s.pecas.forEach(pc => { const f = document.createElement('button'); f.className = 'app-folha'; f.tabIndex = -1; f.dataset.slug = pc.dataset.slug; f.innerHTML = `<span>${pc.dataset.nome}</span>`; f.addEventListener('click', () => appMostra(pc)); arv.appendChild(f); });
       b.addEventListener('pointerenter', () => voa(si, b)); b.addEventListener('focus', () => voa(si, b));
+      arv.addEventListener('keydown', e => { const fs = [...arv.querySelectorAll('.app-folha')], i = fs.indexOf(document.activeElement), d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d || i < 0) return; e.preventDefault(); fs[Math.max(0, Math.min(fs.length - 1, i + d))].focus(); });
       it.append(b, arv); ss.appendChild(it);
     });
     const mod = document.createElement('a'); mod.className = 'app-sec-bt app-mod'; mod.href = '#modelos'; mod.setAttribute('aria-label', 'Modelos prontos');
@@ -2289,7 +2296,7 @@ const vit = (() => {
     addEventListener('keydown', e => { if (!noApp() || e.defaultPrevented || !pg.hidden || e.target.closest?.('input,textarea,select,[contenteditable],.app-vivo,pre')) return; if (e.key === 'ArrowRight') { e.preventDefault(); el.querySelector('#app-prox').click(); } else if (e.key === 'ArrowLeft') { e.preventDefault(); el.querySelector('#app-ant').click(); } });
     addEventListener('resize', () => { if (noApp() && appQ) { const si = +appQ.dataset.secao, bs = el.querySelectorAll('#app-secoes button')[si], t = el.querySelector('.app-trilho').getBoundingClientRect(); if (bs) { const r = bs.getBoundingClientRect(); el.querySelector('#app-botao').style.setProperty('--y', (r.top - t.top + r.height / 2) + 'px'); } } });
   }
-  function vaiApp(q, rolar = true) { el.classList.add('modo-app'); appMonta(); requestAnimationFrame(() => { appMostra(q || appQ || pecas()[0], false, !rolar); if (rolar) app.scrollIntoView({ block: 'start' }); }); }
+  function vaiApp(q, rolar = true) { el.classList.add('modo-app'); appMonta(); requestAnimationFrame(() => { appMostra(q || appQ || pecas()[0], false, !rolar); if (rolar) { app.scrollIntoView({ block: 'start' }); const h = el.querySelector('#app-nome'); h.tabIndex = -1; h.focus({ preventScroll: true }); } }); }
   function vaiCatalogo() { appDevolve(); appQ = null; el.classList.remove('modo-app'); history.replaceState(null, '', '#catalogo'); el.querySelector('#catalogo').scrollIntoView({ block: 'start' }); }
   el.querySelector('#cat-app').addEventListener('click', () => vaiApp());
   el.querySelector('.cat-ir-app').addEventListener('click', e => { e.preventDefault(); vaiApp(); });
@@ -2302,7 +2309,7 @@ const vit = (() => {
   const comeca = () => { mede(); montaCatalogo(); { const ma = location.hash.match(/^#app\/(.+)$/); if (noApp() || ma) { pronto = true; const qp2 = daPagina(), i2 = doLink(); const alvo = ma ? quadros.find(x => x.dataset.slug === ma[1] && x.classList.contains('peca')) : qp2 || (i2 >= 0 ? quadros[i2] : null); vaiApp(alvo, !!alvo); return; } } const qp = daPagina(); if (noCatalogo()) { pronto = true; const i = doLink(); if (qp) abrePagina(qp); else if (i >= 0) abrePagina(quadros[i]); return; } if (qp) { pronto = true; ir(quadros.indexOf(qp), false); setTimeout(() => abrePagina(qp), 300); return; } const i = doLink(); if (i >= 0) { ir(i, false); requestAnimationFrame(() => { anda(); pronto = true; }); } else pronto = true; };
   requestAnimationFrame(comeca); addEventListener('load', mede);
   addEventListener('hashchange', () => { const ma = location.hash.match(/^#app\/(.+)$/); if (ma) { const q = quadros.find(x => x.dataset.slug === ma[1] && x.classList.contains('peca')); if (q && q !== appQ) vaiApp(q, false); return; } const i = doLink(); if (i >= 0 && noApp()) { vaiApp(quadros[i]); return; } if (i >= 0 && noCatalogo()) { abrePagina(quadros[i]); return; } if (i >= 0) { const longe = !naVitrine() || Math.abs(i - atual) > 12; ir(i, !longe); } });
-  return { ir: q => ir(quadros.indexOf(q)), quadros: quadros.filter(q => q.classList.contains('peca')), todos: quadros, el, abreGeral, secoes, svg };
+  return { app: q => vaiApp(q), noApp: () => el.classList.contains('modo-app'), ir: q => ir(quadros.indexOf(q)), quadros: quadros.filter(q => q.classList.contains('peca')), todos: quadros, el, abreGeral, secoes, svg };
 })();
 
 // ======== o céu vivo atrás da página ========
@@ -2740,6 +2747,7 @@ EclipseUI.revela();
       const [nome, resto] = r.textContent.split(' · ');
       const sec = vit.secoes[+pc.dataset.secao] || {};
       itens.push({ nome: nome.trim(), grupo, palavras: (resto || '') + ' ' + (pc.querySelector('[data-copia]') || {}).dataset?.copia, icone: `<span style="display:contents;color:${sec.cor || 'inherit'}">${vit.svg(sec.ic || '', 14)}</span>`, dica: String(pc.dataset.n).padStart(2, '0'), acao: () => {
+        if (vit.noApp()) { vit.app(pc); return; } // com o app na tela, a busca leva para ele (um jeito só de ver a peça)
         vit.ir(pc);
         setTimeout(() => { pc.classList.remove('achada'); void pc.offsetWidth; pc.classList.add('achada'); }, 500);
       } });

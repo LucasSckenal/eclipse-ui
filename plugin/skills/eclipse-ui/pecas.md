@@ -1123,7 +1123,7 @@ Listas com muitas linhas que a pessoa quer ordenar ou achar: clique no título d
 Na vitrine: ordena, filtra e pagina.
 
 ```html
-<div class="e-tabela" id="pedidos" data-por-pagina="10"><table>
+<div class="e-tabela" id="pedidos" data-por-pagina="4"><table>
   <thead><tr><th data-ordem>Cliente</th><th data-ordem="numero">Valor</th></tr></thead>
   <tbody>…</tbody>
 </table></div>
