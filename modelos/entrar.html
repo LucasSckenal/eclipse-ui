@@ -39,6 +39,30 @@
     .caixa eui-lua { margin-bottom: 28px; }
     .caixa h1 { font-size: 24px; }
   }
+  /* o céu à esquerda (a noite da lib, com a Ayla no eclipse), o formulário à direita */
+  .entrar { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 16px; padding: 16px; place-items: stretch; }
+  .ceu { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: calc(100dvh - 32px); padding: 34px 38px; border-radius: 30px; color: #F5F5F7; }
+  .ceu .e-noite-eclipse { width: clamp(120px, 15vw, 210px); }
+  .marca { margin: 0; font: 600 15px var(--eui-fonte-titulo); letter-spacing: .02em; opacity: .9; }
+  .ceu-frase { margin: 0; font: 600 clamp(30px, 3.6vw, 46px)/1.08 var(--eui-fonte-titulo); letter-spacing: -.03em; }
+  .ceu-sub { max-width: 34ch; margin: 14px 0 0; color: rgba(245,245,247,.7); font-size: 15px; }
+  [data-eui="claro"] .ceu { color: #1D1D1F; } [data-eui="claro"] .ceu-sub { color: rgba(29,29,31,.66); }
+  .caixa { align-self: center; justify-self: center; padding: 40px 0; }
+  .caixa eui-lua { margin-bottom: 26px; }
+  @media (max-width: 860px) {
+    .entrar { grid-template-columns: 1fr; padding: 10px; }
+    .ceu { min-height: 230px; padding: 24px; }
+    .ceu .e-noite-eclipse { width: 110px; }
+    .ceu-frase { font-size: 28px; }
+    .ceu-sub { display: none; }
+  }
+  .outros { width: 100%; display: grid; gap: 8px; }
+  .outros .e-bt { width: 100%; height: 44px; justify-content: center; gap: 10px; }
+  .ou { width: 100%; display: flex; align-items: center; gap: 12px; margin: 18px 0 8px; color: var(--eui-tinta-3); font-size: 12.5px; }
+  .ou::before, .ou::after { content: ""; flex: 1; height: 1px; background: var(--eui-fio); }
+  .caixa .e-seletor { margin-bottom: 22px; }
+  .caixa > .e-fraco { margin-bottom: 24px; }
+  .rodape a { color: var(--eui-tinta-2); }
 </style>
 </head>
 <body>
@@ -47,14 +71,27 @@
 </button>
 
 <main class="entrar">
+  <aside class="ceu e-noite" style="--e-lua-x:62%;--e-lua-y:38%" aria-hidden="true">
+    <p class="marca"><b>Ilha</b></p>
+    <div class="ceu-pe">
+      <p class="ceu-frase">A Ayla guardou<br>o seu lugar.</p>
+      <p class="ceu-sub">Suas notas, tarefas e conversas continuam de onde você parou.</p>
+    </div>
+  </aside>
   <div class="caixa">
-    <eui-lua id="lua" tamanho="132" olha></eui-lua>
+    <eui-lua class="e-ayla" sombra="0.48" id="lua" tamanho="76" olha></eui-lua>
     <h1 id="titulo">Que bom te ver</h1>
     <p class="e-fraco" id="frase">Entre para continuar de onde parou.</p>
 
     <div class="e-seletor" id="modo" aria-label="Entrar ou criar conta">
       <button class="e-on" aria-pressed="true">Entrar</button><button aria-pressed="false">Criar conta</button>
     </div>
+
+    <div class="outros">
+      <button type="button" class="e-bt e-sec" data-com="Google"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 12.2c0 4.6-3.2 7.8-8 7.8a8 8 0 1 1 5.4-13.9"/><path d="M12 12h8"/></svg>Continuar com Google</button>
+      <button type="button" class="e-bt e-sec" data-com="link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>Receber um link por e-mail</button>
+    </div>
+    <p class="ou"><span>ou com senha</span></p>
 
     <form id="form" novalidate>
       <label class="e-flutua" id="campo-nome" hidden>
@@ -70,7 +107,7 @@
       <button class="e-bt e-destaque" data-e-estados id="enviar">Entrar</button>
     </form>
 
-    <p class="rodape">Modelo de demonstração: nada é enviado.</p>
+    <p class="rodape">Ao continuar, você aceita os <a href="#">Termos</a> e a <a href="#">Privacidade</a>.<br>Modelo de demonstração: nada é enviado.</p>
   </div>
 </main>
 
@@ -137,6 +174,7 @@
     }, 1300);
   });
 
+  document.querySelectorAll('[data-com]').forEach(b => b.addEventListener('click', () => EclipseUI.aviso(b.dataset.com === 'link' ? 'Escreva o e-mail e mandaríamos um link' : 'Aqui abriria a conta do Google')));
   $('#esqueci').addEventListener('click', () => {
     const v = email.querySelector('input').value.trim();
     EclipseUI.aviso(emailOk(v) ? `Mandaríamos um link para ${v}` : 'Escreva o e-mail e peça de novo');

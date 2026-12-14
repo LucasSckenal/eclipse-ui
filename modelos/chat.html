@@ -65,7 +65,7 @@
   <!-- conversas: no celular vira gaveta (o botão da barra abre) -->
   <aside class="e-gaveta lista" id="conversas" aria-label="Conversas">
     <div class="lista-cab">
-      <eui-lua tamanho="26"></eui-lua>
+      <eui-lua class="e-ayla" sombra="0.48" tamanho="26"></eui-lua>
       <b>Ayla</b>
       <button class="e-ic so-celular" data-e-gaveta="conversas" data-e-dica="Fechar" style="margin-left:auto">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -151,7 +151,7 @@
   // Uma mensagem: a sua no balão, a da Ayla com a lua ao lado
   function balao(quem, texto) {
     if (quem === 'eu') { const p = criar('<p class="e-eu"></p>'); p.textContent = texto; return p; }
-    const d = criar('<div class="e-ela e-com-lua"><eui-lua></eui-lua><span></span></div>');
+    const d = criar('<div class="e-ela e-com-lua"><eui-lua class="e-ayla" sombra="0.48"></eui-lua><span></span></div>');
     d.querySelector('span').textContent = texto;
     return d;
   }
@@ -184,7 +184,7 @@
     coluna.innerHTML = '';
     if (!atual.msgs.length) {
       coluna.classList.add('vazio-lugar');
-      const vazio = criar(`<div class="e-vazio"><eui-lua humor="dorme"></eui-lua><b>Sobre o que vamos falar?</b>
+      const vazio = criar(`<div class="e-vazio"><eui-lua class="e-ayla" sombra="0.48" humor="dorme"></eui-lua><b>Sobre o que vamos falar?</b>
         <p>Pergunte qualquer coisa. Ela lembra do que vocês já conversaram.</p>
         <div><button>Organizar minha semana</button><button>Resumir um texto</button><button>Ideia de jantar</button></div></div>`);
       vazio.querySelectorAll('div > button').forEach(b => b.addEventListener('click', () => enviar(b.textContent)));
@@ -210,7 +210,7 @@
     c.pensando = true; c.quando = 'agora';
     desenharLista(); desenharConversa();
 
-    const pensando = criar('<div class="e-ela e-com-lua"><eui-lua humor="pensa"></eui-lua><span class="e-brilho">Pensando…</span></div>');
+    const pensando = criar('<div class="e-ela e-com-lua"><eui-lua class="e-ayla" sombra="0.48" humor="pensa"></eui-lua><span class="e-brilho">Pensando…</span></div>');
     coluna.querySelector('.e-conversa').appendChild(pensando);
     rolagem.scrollTop = rolagem.scrollHeight;
 
