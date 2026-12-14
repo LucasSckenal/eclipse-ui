@@ -1183,7 +1183,25 @@
   };
 
   window.EclipseUI = EclipseUI;
+  // métrica: a linha ganha a área colorida embaixo e o ponto vivo no fim (o último valor)
+  EclipseUI.metrica = el => {
+    const svg = el.querySelector(':scope > svg'), linha = svg && svg.querySelector('path');
+    if (!linha || el.dataset.eMetrica) return el; el.dataset.eMetrica = '1';
+    const pts = (linha.getAttribute('d').match(/-?[\d.]+,-?[\d.]+/g) || []).map(p => p.split(',').map(Number));
+    if (pts.length < 2) return el;
+    const [vw, vh] = (svg.getAttribute('viewBox') || '0 0 100 30').split(/\s+/).slice(2).map(Number), id = 'e-m' + Math.random().toString(36).slice(2, 8), NS = 'http://www.w3.org/2000/svg';
+    const defs = document.createElementNS(NS, 'defs'); defs.innerHTML = `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--e-cor,currentColor)" stop-opacity=".34"/><stop offset="1" style="stop-color:var(--e-cor,currentColor)" stop-opacity="0"/></linearGradient>`;
+    const area = document.createElementNS(NS, 'path'); area.setAttribute('class', 'e-metrica-area'); area.style.fill = `url(#${id})`;
+    area.setAttribute('d', linha.getAttribute('d') + ` L${pts[pts.length - 1][0]},${vh} L${pts[0][0]},${vh} Z`);
+    svg.prepend(defs); linha.before(area);
+    const g = document.createElement('i'); g.className = 'e-metrica-grafico'; svg.replaceWith(g); g.append(svg);
+    const [x, y] = pts[pts.length - 1], pt = document.createElement('i'); pt.className = 'e-metrica-ponto';
+    pt.style.left = (x / vw * 100) + '%'; pt.style.top = (y / vh * 100) + '%'; g.append(pt);
+    return el;
+  };
+
   const comecar = () => {
+    document.querySelectorAll('.e-metrica').forEach(EclipseUI.metrica);
     document.querySelectorAll('.e-seletor').forEach(EclipseUI.seletor);
     document.querySelectorAll('.e-menu[popover][id]').forEach(EclipseUI.menu);
     document.querySelectorAll('.e-deslizante').forEach(EclipseUI.deslizante);

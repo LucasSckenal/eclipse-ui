@@ -1687,3 +1687,20 @@ eui-lua.e-ayla .e-lua-estrela{right:auto;left:86%;top:-3%;width:20%;height:21%}
 .e-ne-lua>i{top:auto;width:10.5%;height:24%;border-radius:99px;background:#F4F6FB;box-shadow:0 0 10px rgba(220,230,255,.45);transform:rotate(8deg)}
 .e-ne-lua>i:first-child{left:32%;top:38%}.e-ne-lua>i:last-child{left:56%;top:34.5%}
 [data-eui="claro"] .e-ne-lua>i{background:#1D1D1F;box-shadow:none}
+
+/* ---- métrica mais viva: --e-cor muda a cor; <em class="e-sobe|e-desce"> é a variação no canto;
+   a lib desenha a área embaixo da linha e o ponto que respira no último valor ---- */
+.e-metrica{--e-cor:var(--eui-destaque);position:relative;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 10px;padding:18px 20px 16px;overflow:hidden;color:var(--e-cor);background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--e-cor) 10%,transparent),transparent 60%),var(--eui-janela);transition:box-shadow .3s,transform .4s var(--eui-mola)}
+.e-metrica:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--e-cor) 35%,var(--eui-fio)),0 18px 40px -24px color-mix(in srgb,var(--e-cor) 60%,transparent)}
+.e-metrica>span{grid-column:1}
+.e-metrica>em{grid-column:2;grid-row:1;justify-self:end;padding:2px 8px;border-radius:999px;font:600 11.5px var(--eui-fonte);font-style:normal;background:var(--eui-toque);color:var(--eui-tinta-2)}
+.e-metrica>em.e-sobe{background:color-mix(in srgb,#3DDC97 16%,transparent);color:#3DDC97}
+.e-metrica>em.e-desce{background:color-mix(in srgb,#FF7A72 16%,transparent);color:#FF7A72}
+.e-metrica>b{grid-column:1/-1;font-size:40px;margin-top:4px}
+.e-metrica>svg,.e-metrica-grafico{grid-column:1/-1}
+.e-metrica-grafico{position:relative;display:block;height:46px;margin:10px -20px -16px}
+.e-metrica-grafico>svg{display:block;width:100%;height:100%;overflow:visible}
+.e-metrica svg path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.e-metrica svg path.e-metrica-area{stroke:none}
+.e-metrica-ponto{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 25%,transparent),0 0 14px currentColor;animation:e-metrica-respira 2.4s ease-in-out infinite}
+@keyframes e-metrica-respira{50%{box-shadow:0 0 0 7px color-mix(in srgb,currentColor 0%,transparent),0 0 18px currentColor}}
