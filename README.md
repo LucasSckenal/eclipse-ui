@@ -214,12 +214,12 @@ Para ver como vai ficar antes: `node site.mjs` e sirva a pasta `_site` (um servi
 O pacote já está pronto (`package.json` com `exports`, `style` e `types`), mas ainda não foi publicado. Quando for:
 
 ```bash
-npm install eclipse-ui
+npm install @lucassckenal/eclipse-ui
 ```
 
 ```js
 import 'eclipse-ui';            // liga as peças sozinho
-import 'eclipse-ui/eclipse-ui.css';
+import '@lucassckenal/eclipse-ui/eclipse-ui.css';
 ```
 
 Os tipos (`eclipse-ui.d.ts`) cobrem o `EclipseUI` global, os elementos `eui-*` e os eventos (`moveu`, `escolheu`, `segurou`…). Em TypeScript: `import type { EclipseUI } from 'eclipse-ui'`.
@@ -270,7 +270,6 @@ Para instalar no Claude Code, escolha um jeito:
 # pelo terminal, direto do GitHub (não precisa de conta no npm)
 npx github:LucasSckenal/eclipse-ui skill            # em ~/.claude/skills (todos os projetos)
 npx github:LucasSckenal/eclipse-ui skill --projeto  # só neste projeto
-pnpm dlx github:LucasSckenal/eclipse-ui skill
 ```
 
 Ou baixe `eclipse-ui-skill.zip` (no site, em Começar › Com o Claude) e descompacte em `~/.claude/skills/`, ou copie `skill/eclipse-ui` para lá; depois disso o `gerar.mjs` atualiza a cópia instalada sozinho.

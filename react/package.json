@@ -1,11 +1,17 @@
 {
-  "name": "eclipse-ui-react",
+  "name": "@lucassckenal/eclipse-ui-react",
   "version": "0.14.0",
   "description": "Os componentes da Eclipse UI para React, por cima da lib de CSS e JS puro.",
   "type": "module",
   "license": "MIT",
   "author": "Lucas Sckenal",
-  "keywords": ["react", "ui", "componentes", "eclipse-ui", "pt-br"],
+  "keywords": [
+    "react",
+    "ui",
+    "componentes",
+    "eclipse-ui",
+    "pt-br"
+  ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -16,7 +22,9 @@
     },
     "./package.json": "./package.json"
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "sideEffects": false,
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -27,11 +35,20 @@
     "react-dom": ">=18"
   },
   "dependencies": {
-    "eclipse-ui": "file:.."
+    "@lucassckenal/eclipse-ui": "^0.14.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "typescript": "^5.6.0"
-  }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LucasSckenal/eclipse-ui.git",
+    "directory": "react"
+  },
+  "homepage": "https://lucassckenal.github.io/eclipse-ui/"
 }

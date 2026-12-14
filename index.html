@@ -1932,8 +1932,8 @@ const vit = (() => {
   const nomeC = n => (n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9 ]/g, ' ').split(' ').filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join('') || 'Peca');
   const jeitos = {
     html: c => c,
-    react: (c, n) => { const { html, js } = separa(c); return `import 'eclipse-ui/eclipse-ui.css';\n` + (js ? `import { useEffect } from 'react';\n` : '') + `\nexport function ${nomeC(n)}() {\n` + (js ? `  useEffect(() => {\n${js.split('\n').map(x => '    ' + x).join('\n')}\n  }, []);\n` : '') + `  return (\n    <>\n${jsx(html).split('\n').map(x => '      ' + x).join('\n')}\n    </>\n  );\n}`; },
-    vue: c => { const { html, js } = separa(c); return `<template>\n${html.split('\n').map(x => '  ' + x).join('\n')}\n</template>\n\n<script setup>\nimport 'eclipse-ui/eclipse-ui.css';` + (js ? `\nimport { onMounted } from 'vue';\nonMounted(() => {\n${js.split('\n').map(x => '  ' + x).join('\n')}\n});` : '') + `\n<\/script>`; }
+    react: (c, n) => { const { html, js } = separa(c); return `import '@lucassckenal/eclipse-ui/eclipse-ui.css';\n` + (js ? `import { useEffect } from 'react';\n` : '') + `\nexport function ${nomeC(n)}() {\n` + (js ? `  useEffect(() => {\n${js.split('\n').map(x => '    ' + x).join('\n')}\n  }, []);\n` : '') + `  return (\n    <>\n${jsx(html).split('\n').map(x => '      ' + x).join('\n')}\n    </>\n  );\n}`; },
+    vue: c => { const { html, js } = separa(c); return `<template>\n${html.split('\n').map(x => '  ' + x).join('\n')}\n</template>\n\n<script setup>\nimport '@lucassckenal/eclipse-ui/eclipse-ui.css';` + (js ? `\nimport { onMounted } from 'vue';\nonMounted(() => {\n${js.split('\n').map(x => '  ' + x).join('\n')}\n});` : '') + `\n<\/script>`; }
   };
   // ---- virar o cartão: atrás ficam o código, o link e o copiar ----
   function vira(q) {
@@ -2972,7 +2972,7 @@ const tour = (() => {
 const comecarCod = {
   html: ['', '<link rel="stylesheet" href="eclipse-ui.css">\n<script src="eclipse-ui.js"><\/script>', '<button class="e-bt e-destaque" data-e-estados>\n  Salvar\n</button>\n<eui-lua class="e-ayla" olha></eui-lua>'],
   claude: ['# no Claude Code\n/plugin install eclipse-ui --marketplace LucasSckenal/eclipse-ui\n# ou no terminal\nnpx github:LucasSckenal/eclipse-ui skill', 'Monta uma tela de login com a Eclipse UI: entrar com Google, e-mail e senha, e a Ayla olhando o campo.', 'Agora deixa no tema claro e põe a força da senha ao criar conta.'],
-  react: ['git clone https://github.com/LucasSckenal/eclipse-ui\nnpm install ./eclipse-ui/react ./eclipse-ui', "import 'eclipse-ui/eclipse-ui.css';\nimport { EclipseProvider } from 'eclipse-ui-react';\n<EclipseProvider tema=\"escuro\">\n  <App />\n</EclipseProvider>", "import { Botao, Lua } from 'eclipse-ui-react';\n<Botao destaque estados>Salvar</Botao>\n<Lua className=\"e-ayla\" olha />"]
+  react: ['git clone https://github.com/LucasSckenal/eclipse-ui\nnpm install ./eclipse-ui/react ./eclipse-ui', "import '@lucassckenal/eclipse-ui/eclipse-ui.css';\nimport { EclipseProvider } from '@lucassckenal/eclipse-ui-react';\n<EclipseProvider tema=\"escuro\">\n  <App />\n</EclipseProvider>", "import { Botao, Lua } from '@lucassckenal/eclipse-ui-react';\n<Botao destaque estados>Salvar</Botao>\n<Lua className=\"e-ayla\" olha />"]
 };
 const comecarJeito = j => {
   const c = comecarCod[j];

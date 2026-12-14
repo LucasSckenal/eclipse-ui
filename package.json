@@ -1,5 +1,5 @@
 {
-  "name": "eclipse-ui",
+  "name": "@lucassckenal/eclipse-ui",
   "version": "0.14.0",
   "description": "Componentes calmos para interfaces escuras e claras: CSS puro, um pouco de JS que se liga sozinho e a lua da Ayla. Sem build.",
   "keywords": [
@@ -47,5 +47,13 @@
   "sideEffects": true,
   "bin": {
     "eclipse-ui": "bin/eclipse-ui.mjs"
-  }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LucasSckenal/eclipse-ui.git"
+  },
+  "homepage": "https://lucassckenal.github.io/eclipse-ui/"
 }

@@ -1,5 +1,5 @@
 'use client';
-import type { EclipseUIAvisoOpcoes } from 'eclipse-ui';
+import type { EclipseUIAvisoOpcoes } from '@lucassckenal/eclipse-ui';
 import { carregarEclipse } from './nucleo.js';
 
 export type AvisoOpcoes = EclipseUIAvisoOpcoes;

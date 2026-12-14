@@ -1,7 +1,7 @@
 'use client';
 import { forwardRef, useImperativeHandle, useRef, useState } from 'react';
 import type { HTMLAttributes } from 'react';
-import type { EclipseUIAtividade } from 'eclipse-ui';
+import type { EclipseUIAtividade } from '@lucassckenal/eclipse-ui';
 import { carregarEclipse, cx, escapa, useLiga } from './nucleo.js';
 
 export interface AtividadePasso {

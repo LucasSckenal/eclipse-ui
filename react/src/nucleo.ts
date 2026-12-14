@@ -9,7 +9,7 @@
  */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { MutableRefObject, Ref, RefObject } from 'react';
-import type { EclipseUI } from 'eclipse-ui';
+import type { EclipseUI } from '@lucassckenal/eclipse-ui';
 
 export type ApiEclipse = EclipseUI;
 
@@ -38,7 +38,7 @@ export function carregarEclipse(): Promise<ApiEclipse> {
       api = window.EclipseUI;
       return Promise.resolve(api);
     }
-    promessa = import('eclipse-ui').then(() => {
+    promessa = import('@lucassckenal/eclipse-ui').then(() => {
       api = window.EclipseUI;
       // quem estava na página quando a lib chegou foi ligado pelo comecar()
       esperando.forEach((seletor, el) => {
