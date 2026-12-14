@@ -763,9 +763,17 @@ html[data-eui="claro"]{background:#EEF1F7}
 
 /* o recorte de baixo é um corte no palco, não um cartão por cima: as duas quinas do palco que encostam no vão ficam arredondadas */
 .app-chips::before,.app-chips::after{content:"";position:absolute;width:var(--app-r);height:var(--app-r);pointer-events:none;background:radial-gradient(circle at 0 0,transparent calc(var(--app-r) - .5px),var(--app-fundo) var(--app-r))}
-.app-chips::before{right:0;top:calc(-1 * var(--app-gap) - var(--app-r))}
-.app-chips::after{left:calc(-1 * var(--app-gap) - var(--app-r));bottom:0}
+.app-chips::before{right:calc(-1 * var(--app-gap));top:calc(-1 * var(--app-gap) - var(--app-r));width:calc(var(--app-r) + var(--app-gap));height:calc(var(--app-r) + var(--app-gap))}
+.app-chips::after{left:calc(-1 * var(--app-gap) - var(--app-r));bottom:calc(-1 * var(--app-gap));width:calc(var(--app-r) + var(--app-gap));height:calc(var(--app-r) + var(--app-gap))}
 
+.app-trilho{z-index:4}
+.app-eu[data-e-dica]::after{left:calc(100% + 10px);top:50%;transform:translate(0,-50%) scale(.9);transform-origin:0 50%}
+.app-eu[data-e-dica]:hover::after,.app-eu[data-e-dica]:focus-visible::after{transform:translate(0,-50%) scale(1)}
+.app-ayla[data-e-dica]::after{left:calc(100% + 10px);top:50%;transform:translate(0,-50%) scale(.9);transform-origin:0 50%}
+.app-ayla[data-e-dica]:hover::after,.app-ayla[data-e-dica]:focus-visible::after{transform:translate(0,-50%) scale(1)}
+/* a linha fina da janela fica por cima de tudo (o anel do recorte e as quinas cobriam ela embaixo) */
+.app-moldura::after{content:"";position:absolute;inset:0;z-index:6;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
+[data-eui="claro"] .app-moldura::after{box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
 </style>
 </head>
 <body>
@@ -1833,7 +1841,7 @@ const vit = (() => {
     el.querySelector('#cat-fita').addEventListener('click', () => vaiFita(0));
     ajustaCat(); addEventListener('resize', ajustaCat);
   }
-  const ajustaCat = () => { const cg = el.querySelector('#cat-grade'), v = cg.querySelector('.cat-mini:not([hidden]) .vit-mini-vista'); if (!v) return; cg.style.setProperty('--k', Math.min(.62, (v.clientWidth - 12) / 420).toFixed(3)); };
+  const ajustaCat = () => { const cg = el.querySelector('#cat-grade'), v = cg.querySelector('.cat-mini:not([hidden]) .vit-mini-vista'); if (!v || !v.clientWidth) return; cg.style.setProperty('--k', Math.min(.62, (v.clientWidth - 12) / 420).toFixed(3)); };
   // da fita para o catálogo e de volta
   function vaiFita(i) { el.classList.remove('modo-catalogo'); requestAnimationFrame(() => { mede(); atual = -1; ir(i, false); anda(); el.querySelector('.vit-fixa').scrollIntoView({ block: 'start' }); }); }
   // ---- o app: trilho de seções, a peça viva no palco, os chips da seção, o maço de cartões e o leque dos modelos ----
@@ -1915,7 +1923,7 @@ const vit = (() => {
     q.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, Math.min(achados.length - 1, sel + (e.key === 'ArrowDown' ? 1 : -1))); desenha(); } else if (e.key === 'Enter' && achados[sel]) { e.preventDefault(); appMostra(achados[sel]); q.value = ''; desenha(); q.blur(); } else if (e.key === 'Escape') { q.value = ''; desenha(); } });
     res.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { appMostra(achados[+b.dataset.i]); q.value = ''; desenha(); } });
     el.querySelector('#app-ayla').addEventListener('click', () => q.focus());
-    el.querySelector('#app-cat').addEventListener('click', () => vaiCatalogo());
+    el.querySelector('#app-cat').addEventListener('click', () => { vaiCatalogo(); requestAnimationFrame(() => requestAnimationFrame(ajustaCat)); });
     // as setas trocam de peça (se a peça e o campo não usaram a tecla)
     addEventListener('keydown', e => { if (!noApp() || e.defaultPrevented || !pg.hidden || e.target.closest?.('input,textarea,select,[contenteditable],.app-vivo,pre')) return; if (e.key === 'ArrowRight') { e.preventDefault(); el.querySelector('#app-prox').click(); } else if (e.key === 'ArrowLeft') { e.preventDefault(); el.querySelector('#app-ant').click(); } });
     addEventListener('resize', () => { if (noApp() && appQ) { const si = +appQ.dataset.secao, bs = el.querySelectorAll('#app-secoes button')[si], t = el.querySelector('.app-trilho').getBoundingClientRect(); if (bs) { const r = bs.getBoundingClientRect(); el.querySelector('#app-botao').style.setProperty('--y', (r.top - t.top + r.height / 2) + 'px'); } } });
