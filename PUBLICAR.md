@@ -23,4 +23,4 @@ npm run build
 npm publish
 ```
 
-Depois de publicar, o Começar › React pode trocar o `git clone` por `npm install @lucas.sckenal/eclipse-ui-react @lucas.sckenal/eclipse-ui`.
+A conta publica com um token granular (com "Bypass two-factor authentication"), guardado no `npm config` desta máquina. Para publicar uma versão nova, suba o `version` nos dois `package.json` antes.

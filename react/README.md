@@ -2,13 +2,12 @@
 
 Os componentes da [Eclipse UI](../README.md) para React. Ficam por cima da lib: cada componente desenha o mesmo HTML e as mesmas classes `e-*` da peça e liga o comportamento com a função do `EclipseUI`. A lib só carrega no navegador, num `import('eclipse-ui')` dentro do efeito. Pede React 18 ou mais novo (testado no 19).
 
-## Instalar (quando for publicado)
+## Instalar
 
 ```sh
 npm install @lucas.sckenal/eclipse-ui-react @lucas.sckenal/eclipse-ui
 ```
 
-Por enquanto, use local: `"@lucas.sckenal/eclipse-ui-react": "file:caminho/eclipse-ui/react"` e `"@lucas.sckenal/eclipse-ui": "file:caminho/eclipse-ui"`.
 
 O CSS é da lib. Importe uma vez no app:
 
