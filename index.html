@@ -761,6 +761,11 @@ html[data-eui="claro"]{background:#EEF1F7}
 .app-secoes button{position:relative}
 .app-secoes button.e-on{background:color-mix(in srgb,var(--vit-c) 15%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--vit-c) 30%,transparent),0 0 22px -6px color-mix(in srgb,var(--vit-c) 70%,transparent)}
 
+/* o recorte de baixo é um corte no palco, não um cartão por cima: as duas quinas do palco que encostam no vão ficam arredondadas */
+.app-chips::before,.app-chips::after{content:"";position:absolute;width:var(--app-r);height:var(--app-r);pointer-events:none;background:radial-gradient(circle at 0 0,transparent calc(var(--app-r) - .5px),var(--app-fundo) var(--app-r))}
+.app-chips::before{right:0;top:calc(-1 * var(--app-gap) - var(--app-r))}
+.app-chips::after{left:calc(-1 * var(--app-gap) - var(--app-r));bottom:0}
+
 </style>
 </head>
 <body>
