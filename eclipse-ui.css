@@ -1682,3 +1682,8 @@ eui-lua.e-ayla .e-lua-olho.e-d{left:55.75%;top:43%}
 eui-lua.e-ayla[humor="dorme"] .e-lua-olho,eui-lua.e-ayla.e-dorme .e-lua-olho{height:5%;top:54%;border:0;background:#fff}
 eui-lua.e-ayla[humor="feliz"] .e-lua-olho{height:9%;background:none;border:max(1.5px,calc(var(--t,40px) * .03)) solid #fff;border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0}
 eui-lua.e-ayla .e-lua-estrela{right:auto;left:86%;top:-3%;width:20%;height:21%}
+
+/* o eclipse da noite com os olhos da Ayla da Ilha: duas pílulas em pé, inclinadas, brancas no lado escuro */
+.e-ne-lua>i{top:auto;width:10.5%;height:24%;border-radius:99px;background:#F4F6FB;box-shadow:0 0 10px rgba(220,230,255,.45);transform:rotate(8deg)}
+.e-ne-lua>i:first-child{left:32%;top:38%}.e-ne-lua>i:last-child{left:56%;top:34.5%}
+[data-eui="claro"] .e-ne-lua>i{background:#1D1D1F;box-shadow:none}

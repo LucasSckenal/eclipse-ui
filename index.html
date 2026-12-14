@@ -531,8 +531,9 @@ body{overflow-x:clip}
 .pg-video-v[hidden],.pg-palco[hidden]{display:none}
 [data-eui="claro"] .pg-cab .e-rotulo,[data-eui="claro"] .cat-sec em{color:color-mix(in oklab,var(--vit-cor,var(--vit-c,var(--eui-destaque))) 45%,#000)}
 [data-eui="claro"] .cat-sec em{color:color-mix(in oklab,var(--vit-c) 45%,#000)}
-/* Começar: o código não quebra no meio da palavra */
-.passos3 .e-codigo>span{white-space:pre;overflow-wrap:normal}
+/* Começar: o código quebra a linha inteira em vez de rolar de lado (a barra de rolagem cortava o código) */
+.passos3 .e-codigo{overflow:hidden}
+.passos3 .e-codigo>span{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
 .cat-nada .e-link{margin-left:6px}
 .cat-secoes{transition:top .45s var(--eui-curva)}
 @media (max-width:1000px){.canto:not(.some)~.vitrine .cat-secoes{top:62px}}
@@ -1455,10 +1456,10 @@ html[data-eui="claro"]{background:#EEF1F7}
   <ol class="passos3" data-e-revela="filhos">
     <li class="e-cartao"><span class="num3">1</span><h3>Baixe</h3><p class="e-fraco">Dois arquivos, nada mais.</p><div class="linha3"><a class="e-bt e-sec e-pq" href="eclipse-ui.css" download>eclipse-ui.css</a><a class="e-bt e-sec e-pq" href="eclipse-ui.js" download>eclipse-ui.js</a></div></li>
     <li class="e-cartao"><span class="num3">2</span><h3>Ligue</h3><p class="e-fraco">No &lt;head&gt; da sua página.</p><pre class="e-codigo" id="passo2"></pre></li>
-    <li class="e-cartao"><span class="num3">3</span><h3>Use</h3><p class="e-fraco">A primeira peça já funciona.</p><pre class="e-codigo" id="passo3"></pre><div class="linha3 ao-vivo"><button class="e-bt e-destaque" id="bt-primeira" data-e-estados>Salvar</button><eui-lua tamanho="34" sombra="0.6"></eui-lua></div></li>
+    <li class="e-cartao"><span class="num3">3</span><h3>Use</h3><p class="e-fraco">A primeira peça já funciona.</p><pre class="e-codigo" id="passo3"></pre><div class="linha3 ao-vivo"><button class="e-bt e-destaque" id="bt-primeira" data-e-estados>Salvar</button><eui-lua class="e-ayla" tamanho="38" sombra="0.48" olha></eui-lua></div></li>
   </ol>
 </section></div>
-<footer><eui-lua sombra="1"></eui-lua>MIT · Lucas Sckenal</footer>
+<footer><eui-lua class="e-ayla" tamanho="26" sombra="0.48"></eui-lua>MIT · Lucas Sckenal</footer>
 <div class="copiado e-bt e-pq" id="copiado" aria-live="polite">Copiado</div>
 
 <aside class="e-gaveta largo" id="codigo" aria-label="Código da peça">
@@ -1553,9 +1554,9 @@ const vit = (() => {
   </section>
   <div class="vit-fixa">
     <div class="vit-fundo"><div class="vit-ceu e-noite" aria-hidden="true"></div></div>
-    <div class="vit-ilha"><div class="e-ilha" id="vit-ilha"><div class="e-curta"><eui-lua id="vit-lua" tamanho="24" sombra="0"></eui-lua><span id="vit-diz"></span></div><div class="e-aberta-dentro" style="width:290px"><p id="vit-fala" data-dica="${toque ? 'Deslize para o lado. O <> mostra o código.' : 'Role ou use ← →. C vira o cartão. Esc mostra todas.'}" style="margin:0;color:#D1D1D6;font-size:14px;line-height:1.6">${toque ? 'Deslize para o lado. O &lt;&gt; mostra o código.' : 'Role ou use ← →. C vira o cartão. Esc mostra todas.'}</p></div></div></div>
+    <div class="vit-ilha"><div class="e-ilha" id="vit-ilha"><div class="e-curta"><eui-lua id="vit-lua" class="e-ayla" tamanho="24" sombra="0.48"></eui-lua><span id="vit-diz"></span></div><div class="e-aberta-dentro" style="width:290px"><p id="vit-fala" data-dica="${toque ? 'Deslize para o lado. O <> mostra o código.' : 'Role ou use ← →. C vira o cartão. Esc mostra todas.'}" style="margin:0;color:#D1D1D6;font-size:14px;line-height:1.6">${toque ? 'Deslize para o lado. O &lt;&gt; mostra o código.' : 'Role ou use ← →. C vira o cartão. Esc mostra todas.'}</p></div></div></div>
     <div class="vit-num"><small id="vit-pos"></small><b id="vit-n"></b></div>
-    <div class="vit-acoes"><button class="e-bt e-sec e-pq" id="vit-tour" aria-label="Me mostra"><eui-lua tamanho="16" sombra="0.5"></eui-lua><span class="vit-rot">Me mostra</span></button><button class="e-bt e-sec e-pq" id="vit-monta-bt" aria-label="Montar">${svg('<rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 21h8M10 9h4M12 7v4"/>', 15)}<span class="vit-rot">Montar</span></button><p class="vit-dica">${toque ? 'Deslize para o lado.' : 'Setas andam. C mostra o código. P abre a página.'}</p>${toque ? '' : `<button class="e-bt e-sec e-pq" id="vit-modo" aria-pressed="${querIlha}" data-e-dica="Trocar o jeito de ver">${svg('<rect x="3" y="6" width="5" height="12" rx="1.5"/><rect x="9.5" y="4" width="5" height="16" rx="1.5"/><rect x="16" y="6" width="5" height="12" rx="1.5"/>', 15)}<span class="vit-rot">${querIlha ? 'Fita' : 'Ilha'}</span></button>`}<button class="e-bt e-sec e-pq" id="vit-cat">Catálogo</button><button class="e-ic" id="vit-todas" data-e-dica="Ver todas (Esc)" aria-label="Ver todas as peças">${svg('<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>', 16)}</button></div>
+    <div class="vit-acoes"><button class="e-bt e-sec e-pq" id="vit-tour" aria-label="Me mostra"><eui-lua class="e-ayla" tamanho="18" sombra="0.48"></eui-lua><span class="vit-rot">Me mostra</span></button><button class="e-bt e-sec e-pq" id="vit-monta-bt" aria-label="Montar">${svg('<rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 21h8M10 9h4M12 7v4"/>', 15)}<span class="vit-rot">Montar</span></button><p class="vit-dica">${toque ? 'Deslize para o lado.' : 'Setas andam. C mostra o código. P abre a página.'}</p>${toque ? '' : `<button class="e-bt e-sec e-pq" id="vit-modo" aria-pressed="${querIlha}" data-e-dica="Trocar o jeito de ver">${svg('<rect x="3" y="6" width="5" height="12" rx="1.5"/><rect x="9.5" y="4" width="5" height="16" rx="1.5"/><rect x="16" y="6" width="5" height="12" rx="1.5"/>', 15)}<span class="vit-rot">${querIlha ? 'Fita' : 'Ilha'}</span></button>`}<button class="e-bt e-sec e-pq" id="vit-cat">Catálogo</button><button class="e-ic" id="vit-todas" data-e-dica="Ver todas (Esc)" aria-label="Ver todas as peças">${svg('<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>', 16)}</button></div>
     <div class="vit-janela" id="vit-janela"><div class="vit-fita" id="vit-fita" role="region" aria-roledescription="fita" aria-label="As peças, uma por vez"></div></div>
     <div class="vit-tempo"><div class="e-andamento" id="vit-barra"><i></i></div><div class="vit-marcas" id="vit-marcas"></div></div>
     <div class="vit-dock"><div class="e-dock" id="vit-dock"></div></div>
@@ -1571,7 +1572,7 @@ const vit = (() => {
   secoes.forEach((s, si) => {
     // a capa da seção: a lua numa fase, o nome e uma frase
     const capa = document.createElement('article'); capa.className = 'vit-capa'; capa.dataset.secao = si; capa.dataset.grupo = s.nome; capa.dataset.nome = s.nome; capa.style.setProperty('--vit-c', s.cor);
-    capa.innerHTML = `<eui-lua tamanho="96" sombra="${(si / (secoes.length - 1)).toFixed(2)}"></eui-lua><span class="mono-capa">${String(si + 1).padStart(2, '0')} · ${s.pecas.length} peças</span><h2>${s.nome}</h2><p>${s.frase || ''}</p>${s.link ? `<a class="e-bt e-sec e-pq vit-capa-link" href="${s.link[0]}">${s.link[1]}</a>` : ''}`;
+    capa.innerHTML = `<eui-lua class="e-ayla" tamanho="96" sombra="0.48" olha></eui-lua><span class="mono-capa">${String(si + 1).padStart(2, '0')} · ${s.pecas.length} peças</span><h2>${s.nome}</h2><p>${s.frase || ''}</p>${s.link ? `<a class="e-bt e-sec e-pq vit-capa-link" href="${s.link[0]}">${s.link[1]}</a>` : ''}`;
     s.inicio = quadros.length; fita.appendChild(capa); quadros.push(capa);
     s.pecas.forEach(pc => {
       const r = pc.querySelector('.pe .e-rotulo'), nome = r ? r.textContent.split(' · ')[0].trim() : 'Peça';
@@ -1587,7 +1588,7 @@ const vit = (() => {
   // o fecho: depois da última peça, a Ayla feliz leva para o começo de verdade
   const fim = document.createElement('article'); fim.className = 'vit-capa vit-fim'; fim.dataset.secao = secoes.length - 1; fim.dataset.grupo = 'Fim'; fim.dataset.nome = 'Fim';
   fim.style.setProperty('--vit-c', 'var(--eui-destaque)');
-  fim.innerHTML = `<eui-lua tamanho="96" sombra="1" humor="feliz"></eui-lua><span class="mono-capa">${total} de ${total}</span><h2>Agora é com você.</h2><p>Dois arquivos e qualquer tela.</p><div class="vit-fim-acoes"><a class="e-bt e-destaque e-pq" href="#comecar">Começar</a><button class="e-bt e-sec e-pq" data-fim="monta">Montar uma tela</button></div>`;
+  fim.innerHTML = `<eui-lua class="e-ayla" tamanho="96" sombra="0.48" humor="feliz" olha></eui-lua><span class="mono-capa">${total} de ${total}</span><h2>Agora é com você.</h2><p>Dois arquivos e qualquer tela.</p><div class="vit-fim-acoes"><a class="e-bt e-destaque e-pq" href="#comecar">Começar</a><button class="e-bt e-sec e-pq" data-fim="monta">Montar uma tela</button></div>`;
   fim.querySelector('[data-fim="monta"]').addEventListener('click', () => document.getElementById('vit-monta-bt').click());
   fita.appendChild(fim); quadros.push(fim);
   mains.forEach(m => m.remove());
@@ -2704,7 +2705,7 @@ const tour = (() => {
 
 // começar e o que mudou
 $('#passo2').innerHTML = EclipseUI.colore('<link rel="stylesheet" href="eclipse-ui.css">\n<script src="eclipse-ui.js"><\/script>');
-$('#passo3').innerHTML = EclipseUI.colore('<button class="e-bt e-destaque" data-e-estados>\n  Salvar\n</button>\n<eui-lua sombra="0.6"></eui-lua>');
+$('#passo3').innerHTML = EclipseUI.colore('<button class="e-bt e-destaque" data-e-estados>\n  Salvar\n</button>\n<eui-lua class="e-ayla" olha></eui-lua>');
 (() => { const b = EclipseUI.botao($('#bt-primeira')); $('#bt-primeira').onclick = () => { b.carregar(); setTimeout(() => b.pronto(), 900); }; })();
 document.querySelectorAll('[data-faz]').forEach(b => b.addEventListener('click', () => ({ tour: () => tour.comeca(), monta: () => $('#vit-monta-bt').click(), som: () => $('#som').click(), todas: () => { vit.ir(vit.quadros[0]); setTimeout(vit.abreGeral, 900); }, estudio: () => $('#estudio').classList.add('e-aberta'), busca: () => $('#abre-busca').click() })[b.dataset.faz]()));
 
