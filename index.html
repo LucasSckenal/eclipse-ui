@@ -680,6 +680,23 @@ html[data-eui="claro"]{background:#EEF1F7}
 [data-eui="claro"] .app{--app-fundo:#E6E9F1;--app-painel:#FFFFFF;--app-painel-2:#F6F7FA}
 @media (prefers-reduced-motion:reduce){#fundo-neb{transform:none}}
 
+/* o código no recorte de baixo do palco; os chips no canto de baixo à direita; os modelos viram um cartão do maço */
+.app-chips.app-codigo{display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;padding:14px 16px}
+.app-chips.app-codigo header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.app-chips.app-codigo pre{margin:0;min-height:0;overflow:auto;font-size:12px;background:transparent}
+.app-chips.app-codigo pre>span{white-space:pre-wrap;overflow-wrap:anywhere}
+.app-secao{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;height:230px;min-height:0;padding:16px 18px;border-radius:var(--app-r);background:var(--app-painel)}
+.app-secao header{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.app-secao header b{display:flex;align-items:center;gap:8px;font:600 15px var(--eui-fonte-titulo)}
+.app-secao header b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--vit-c);box-shadow:0 0 10px var(--vit-c)}
+.app-secao header small{font:500 11.5px var(--eui-mono);color:var(--eui-tinta-3)}
+.app-modelos-corpo{position:relative;min-height:170px;overflow:hidden!important}
+/* nada passa da borda arredondada da janela (o anel do recorte encostava nela); clip não quebra a barra presa do celular */
+.app-moldura{overflow:clip}
+.app-modelos-corpo .app-modelos-ir{position:absolute;right:16px;top:0;z-index:2}
+.app-modelos-corpo .app-leque{bottom:26px}
+@media (max-width:900px){.app-secao{height:auto;max-height:300px}.app-chips.app-codigo{max-height:300px}}
+
 </style>
 </head>
 <body>
@@ -1360,16 +1377,16 @@ const vit = (() => {
           <div class="app-vivo" id="app-vivo"></div>
           <div class="app-busca-caixa"><label class="app-busca"><span class="app-busca-ic"><eui-lua class="e-ayla" tamanho="22" sombra="0.48"></eui-lua></span><input type="search" id="app-q" placeholder="Pergunte à Ayla ou procure uma peça" aria-label="Procurar uma peça" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="app-res"></label><div class="app-res" id="app-res" role="listbox" hidden></div></div>
         </div>
-        <div class="app-chips" id="app-chips-caixa"><header><b id="app-sec-nome"></b><small id="app-sec-conta"></small></header><div class="app-chips-lista" id="app-chips"></div><div class="app-visto"><i id="app-visto"></i></div></div>
+        <section class="app-chips app-codigo" id="app-chips-caixa" aria-label="Código da peça"><header><div class="app-jeitos" id="app-jeitos"><button class="e-chip e-on" data-j="html">HTML</button><button class="e-chip" data-j="react">React</button><button class="e-chip" data-j="vue">Vue</button></div><button class="e-bt e-destaque e-pq" id="app-copia2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg>Copiar</button></header><pre class="e-codigo" id="app-cod"></pre></section>
       </div>
       <aside class="app-lado">
         <button class="app-copia" id="app-copia">Copiar o código</button>
         <div class="app-maco" id="app-maco">
           <article class="app-carta" data-c="quando"><button class="app-carta-cab"><i></i>Quando usar</button><div class="app-carta-corpo"><p id="app-quando"></p><p class="e-fraco" id="app-dica"></p></div></article>
-          <article class="app-carta" data-c="codigo"><button class="app-carta-cab"><i></i>Código</button><div class="app-carta-corpo"><div class="app-jeitos" id="app-jeitos"><button class="e-chip e-on" data-j="html">HTML</button><button class="e-chip" data-j="react">React</button><button class="e-chip" data-j="vue">Vue</button></div><pre class="e-codigo" id="app-cod"></pre></div></article>
+          <article class="app-carta" data-c="modelos"><button class="app-carta-cab"><i></i>Modelos</button><div class="app-carta-corpo app-modelos-corpo"><a class="app-modelos-ir" href="#modelos" aria-label="Ver os modelos" data-e-dica="Ver os modelos"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><div class="app-leque" id="app-leque"></div></div></article>
           <article class="app-carta" data-c="video"><button class="app-carta-cab"><i></i>Vídeo</button><div class="app-carta-corpo"><video id="app-video" muted loop playsinline preload="none" aria-label="Vídeo curto da peça"></video><a class="e-link" id="app-baixa" download>Baixar o vídeo</a></div></article>
         </div>
-        <div class="app-modelos" id="app-modelos"><header><b>Modelos</b><a class="app-modelos-ir" href="#modelos" aria-label="Ver os modelos" data-e-dica="Ver os modelos"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></header><div class="app-leque" id="app-leque"></div></div>
+        <section class="app-secao" aria-label="Peças da seção"><header><b id="app-sec-nome"></b><small id="app-sec-conta"></small></header><div class="app-chips-lista" id="app-chips"></div><div class="app-visto"><i id="app-visto"></i></div></section>
       </aside>
     </div>
   </section>
@@ -1800,7 +1817,8 @@ const vit = (() => {
     maco.querySelectorAll('.app-carta').forEach(c => c.querySelector('.app-carta-cab').addEventListener('click', () => frente(c)));
     frente(maco.querySelector('[data-c="quando"]'));
     el.querySelector('#app-jeitos').addEventListener('click', e => { const b = e.target.closest('[data-j]'); if (!b) return; appJeito = b.dataset.j; el.querySelectorAll('#app-jeitos [data-j]').forEach(x => x.classList.toggle('e-on', x === b)); el.querySelector('#app-cod').innerHTML = EclipseUI.colore(appCodigo()); });
-    el.querySelector('#app-copia').addEventListener('click', async () => { if (await EclipseUI.copia(appCodigo())) EclipseUI.toast(`Código copiado · <b>${appQ.dataset.nome}</b>`); else EclipseUI.toast('Não deu para copiar. Abra o cartão Código.'); });
+    const appCopia = async () => { if (await EclipseUI.copia(appCodigo())) EclipseUI.toast(`Código copiado · <b>${appQ.dataset.nome}</b>`); else { getSelection().selectAllChildren(el.querySelector('#app-cod')); EclipseUI.toast('Não deu para copiar. O código ficou selecionado.'); } };
+    el.querySelector('#app-copia').addEventListener('click', appCopia); el.querySelector('#app-copia2').addEventListener('click', appCopia);
     el.querySelector('#app-ant').addEventListener('click', () => { const l = pecas(); appMostra(l[l.indexOf(appQ) - 1]); });
     el.querySelector('#app-prox').addEventListener('click', () => { const l = pecas(); appMostra(l[l.indexOf(appQ) + 1]); });
     // o leque dos modelos
