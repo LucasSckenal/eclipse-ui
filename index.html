@@ -735,6 +735,8 @@ html[data-eui="claro"]{background:#EEF1F7}
 .app-lado{grid-template-rows:auto minmax(0,1fr) 230px!important}
 .app-prox-lista{grid-auto-rows:minmax(0,1fr)}
 .app-video-canto{height:230px}
+/* o vídeo gravado tem uma margem escura dos lados: aumenta um pouco para ela ficar fora da caixa */
+.app-video-caixa video{transform:scale(1.12);opacity:.9}
 .app-video-canto .app-video-pe{left:16px;right:16px;bottom:14px}
 @media (max-width:900px){.app-lado{grid-template-rows:auto auto 220px!important}}
 
