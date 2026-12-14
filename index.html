@@ -580,8 +580,6 @@ body{overflow-x:clip}
 .app-cab h2{margin:6px 0 0;font:600 clamp(26px,2.6vw,38px)/1.04 var(--eui-fonte-titulo);letter-spacing:-.03em}
 .app-setas{display:flex;gap:6px}
 .app-vivo{display:grid;place-items:center;min-height:0;overflow:auto;padding:12px 28px calc(var(--app-chips-h,210px) + 20px) 28px;scrollbar-width:none}
-.app-vivo>.palco{width:100%;max-width:720px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;transform:scale(1.12);transform-origin:50% 50%}
-@media (max-width:1300px){.app-vivo>.palco{transform:none}}
 .app-chips{position:absolute;right:0;bottom:0;z-index:2;width:min(52%,560px);height:var(--app-chips-h,210px);display:grid;grid-template-rows:auto 1fr auto;gap:10px;padding:16px 18px;border-radius:var(--app-r);background:var(--app-painel);box-shadow:0 0 0 var(--app-gap) var(--app-fundo)}
 .app-chips header{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .app-chips header b{display:flex;align-items:center;gap:8px;font:600 15px var(--eui-fonte-titulo)}
@@ -614,25 +612,7 @@ body{overflow-x:clip}
 .app-res[hidden]{display:none}
 /* a coluna da direita */
 .app-lado{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:var(--app-gap);min-height:0}
-.app-copia{height:52px;border:0;border-radius:999px;background:var(--app-painel);color:var(--eui-tinta);font:600 14px var(--eui-fonte);cursor:pointer;transition:background .25s,transform .3s var(--eui-mola)}
-.app-copia:hover{background:var(--app-painel-2)}.app-copia:active{transform:scale(.97)}
-/* o maço: os cartões de fundo mostram só a cabeça; o da frente abre */
-.app-maco{position:relative;min-height:0}
-.app-carta{position:absolute;left:0;right:0;top:calc(var(--i,0) * 58px);bottom:0;z-index:var(--i,0);display:grid;grid-template-rows:auto 1fr;border-radius:var(--app-r);background:var(--app-painel);box-shadow:0 -10px 30px -18px rgba(0,0,0,.7);transition:top .55s var(--eui-mola),background .3s;overflow:hidden}
-.app-carta:not(.e-frente){background:color-mix(in srgb,var(--app-painel) 82%,var(--app-fundo))}
-.app-carta.e-frente{background:var(--app-painel-2)}
-.app-carta-cab{display:flex;align-items:center;gap:12px;height:58px;padding:0 18px;border:0;background:none;color:var(--eui-tinta-2);font:600 14px var(--eui-fonte);text-align:left;cursor:pointer}
-.app-carta.e-frente .app-carta-cab{color:var(--eui-tinta)}
-.app-carta-cab i{width:12px;height:22px;border-radius:999px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--eui-tinta) 30%,transparent);transition:background .3s}
-.app-carta.e-frente .app-carta-cab i{background:var(--vit-c);box-shadow:none}
-.app-carta-corpo{min-height:0;overflow:auto;padding:0 18px 18px;display:grid;align-content:start;gap:10px;opacity:0;transition:opacity .3s}
-.app-carta.e-frente .app-carta-corpo{opacity:1}
-.app-carta-corpo p{margin:0;font-size:14px;line-height:1.55}
-.app-carta-corpo code{font:12.5px var(--eui-mono);padding:1px 5px;border-radius:5px;background:var(--eui-elevado)}
-.app-carta-corpo pre{margin:0;max-height:none;font-size:12px}
-.app-carta-corpo pre>span{white-space:pre-wrap;overflow-wrap:anywhere}
 .app-jeitos{display:flex;gap:6px}
-.app-carta-corpo video{width:100%;border-radius:16px;background:#141416}
 /* o leque dos modelos */
 .app-modelos{position:relative;height:190px;border-radius:var(--app-r);background:var(--app-painel);overflow:hidden;padding:16px 18px}
 .app-modelos header{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
@@ -662,22 +642,71 @@ body{overflow-x:clip}
   .app-busca-caixa{width:calc(100% - 36px);max-width:none}
   .app-chips{position:relative;width:auto;height:auto;max-height:220px;box-shadow:none}
   .app-lado{grid-template-rows:auto auto auto}
-  .app-maco{height:420px}
 }
 
 /* ---- o céu vivo: uma nebulosa lenta (azul-fundo, ciano e o quente da Ayla) atrás da página inteira, estrelas em
    camadas e, de vez em quando, uma estrela cadente. No claro, um amanhecer suave ---- */
 html{background:#03050D}
-[data-eui="claro"]{background:#EEF1F7}
+html[data-eui="claro"]{background:#EEF1F7}
 #fundo-neb,#fundo-est{position:fixed;inset:0;z-index:-1;width:100vw;height:100vh;pointer-events:none}
 #fundo-neb{filter:blur(28px) saturate(1.2);transform:scale(1.12)}
 .abre{background:radial-gradient(60% 50% at 50% 36%,rgba(30,44,90,.35),transparent 70%)!important}
 .abre::after{background:linear-gradient(transparent,rgba(3,5,13,.35))}
 /* a janela do app quase opaca, com o céu borrado atrás dela */
-.app{--app-fundo:rgba(9,11,20,.86);--app-painel:rgba(24,25,31,.92);--app-painel-2:rgba(34,35,42,.95)}
+.app{--app-fundo:#0A0C15;--app-painel:#18191F;--app-painel-2:#22232A}
+/* o vão da janela é opaco: o recorte dos painéis (o anel da cor do vão) some nele, sem virar moldura */
 .app-moldura{-webkit-backdrop-filter:blur(26px) saturate(1.3);backdrop-filter:blur(26px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 60px 160px -50px rgba(0,0,0,.9),0 0 120px -40px color-mix(in srgb,var(--vit-c) 40%,transparent)}
-[data-eui="claro"] .app{--app-fundo:rgba(232,235,243,.86);--app-painel:rgba(255,255,255,.94);--app-painel-2:#FFFFFF}
+[data-eui="claro"] .app{--app-fundo:#E6E9F1;--app-painel:#FFFFFF;--app-painel-2:#F6F7FA}
 @media (prefers-reduced-motion:reduce){#fundo-neb{transform:none}}
+
+/* ---- o app reorganizado: a peça grande, o porquê no cabeçalho, o código sempre à mostra ---- */
+.app-cab{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:start;gap:14px;padding:22px 24px 0 42px}
+.app-titulo{min-width:0}
+.app-titulo p{margin:8px 0 0;max-width:60ch;color:var(--eui-tinta-2);font-size:14px;line-height:1.5}
+.app-titulo p code{font:12.5px var(--eui-mono);padding:1px 5px;border-radius:5px;background:var(--eui-elevado)}
+.app-titulo .app-dica{margin-top:4px;color:var(--eui-tinta-3);font-size:12.5px}
+.app-bancada{display:flex;align-items:center;gap:6px}
+.app-vivo{position:relative;display:grid;place-items:center;overflow:hidden;padding:14px 24px calc(var(--app-chips-h,210px) + 18px)}
+.app-tela{display:grid;place-items:center;width:100%;height:100%;transition:max-width .5s var(--eui-curva)}
+.app-tela.e-moldura{overflow:hidden;border-radius:22px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--eui-tinta) 14%,transparent);background:color-mix(in srgb,var(--eui-fundo) 60%,transparent)}
+.app-vivo[data-eui]{color:var(--eui-tinta)}
+.app-vivo[data-eui] .app-tela{background:var(--eui-fundo);border-radius:22px}
+.app-tela>.palco{width:auto;max-width:none;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;transform-origin:50% 50%;transition:transform .45s var(--eui-curva)}
+.app-vivo>.palco{transform:none}
+/* a direita: código em cima (o que mais se usa), o vídeo pequeno e o leque dos modelos */
+.app-lado{grid-template-rows:auto minmax(120px,1fr) auto}
+.app-codigo{max-height:min(46vh,420px)}
+.app-codigo{display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;min-height:0;padding:14px;border-radius:var(--app-r);background:var(--app-painel)}
+.app-codigo header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.app-codigo pre{margin:0;min-height:0;overflow:auto;font-size:12px}
+.app-codigo pre>span{white-space:pre-wrap;overflow-wrap:anywhere}
+.app-video-caixa{position:relative;min-height:120px;border-radius:var(--app-r);overflow:hidden;background:var(--app-painel)}
+.app-video-caixa video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:.7;transition:opacity .35s}
+.app-video-caixa:hover video{opacity:1}
+.app-video-pe{position:absolute;left:12px;right:12px;bottom:10px;display:flex;justify-content:space-between;align-items:center;padding:6px 12px;border-radius:999px;background:rgba(10,10,14,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#F5F5F7;font-size:12.5px}
+.app-video-pe .e-link{color:#F5F5F7}
+.app-modelos{height:180px}
+/* a busca usa a faixa toda até os chips */
+.app-busca-caixa{width:calc(100% - min(52%,560px) - 42px)!important;max-width:none!important}
+/* o aro de progresso em volta de cada seção do trilho */
+.app-secoes button{position:relative}
+.app-secoes button::after{content:"";position:absolute;inset:3px;border-radius:13px;padding:1.5px;background:conic-gradient(var(--vit-c) var(--p,0%),transparent 0);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:.55;pointer-events:none;transition:opacity .3s}
+.app-secoes button.e-on::after{opacity:1}
+@media (max-width:900px){.app-cab{grid-template-columns:minmax(0,1fr) auto}.app-bancada{grid-column:1/-1;order:3}.app-busca-caixa{width:calc(100% - 36px)!important}.app-lado{grid-template-rows:auto auto auto}.app-codigo{max-height:420px}}
+
+/* o código no recorte de baixo do palco; os chips da seção na coluna da direita */
+.app-chips.app-codigo{display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;max-height:none;padding:14px 16px}
+.app-chips.app-codigo pre{margin:0;min-height:0;overflow:auto;font-size:12px;background:transparent}
+.app-secao{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;min-height:0;padding:16px 18px;border-radius:var(--app-r);background:var(--app-painel)}
+.app-secao header{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.app-secao header b{display:flex;align-items:center;gap:8px;font:600 15px var(--eui-fonte-titulo)}
+.app-secao header b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--vit-c);box-shadow:0 0 10px var(--vit-c)}
+.app-secao header small{font:500 11.5px var(--eui-mono);color:var(--eui-tinta-3)}
+.app-lado{grid-template-rows:minmax(0,1fr) 150px auto!important}
+.app-codigo{max-height:none}
+:root{--app-chips-h:230px}
+.app-chips{height:var(--app-chips-h)}
+@media (max-width:900px){.app-lado{grid-template-rows:auto auto auto!important}.app-secao{max-height:300px}.app-chips.app-codigo{max-height:300px}}
 
 </style>
 </head>
@@ -1355,19 +1384,15 @@ const vit = (() => {
       </nav>
       <div class="app-palco-area">
         <div class="app-palco" id="app-palco-caixa">
-          <header class="app-cab"><div><span class="e-rotulo" id="app-onde"></span><h2 id="app-nome"></h2></div><div class="app-setas"><button class="e-ic" id="app-ant" data-e-dica="Anterior (←)" aria-label="Peça anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="e-ic" id="app-prox" data-e-dica="Próxima (→)" aria-label="Próxima peça"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></header>
-          <div class="app-vivo" id="app-vivo"></div>
+          <header class="app-cab"><div class="app-titulo"><span class="e-rotulo" id="app-onde"></span><h2 id="app-nome"></h2><p id="app-quando"></p><p class="app-dica" id="app-dica"></p></div><div class="app-bancada"><div class="e-seletor e-pq" id="app-tam" aria-label="Tamanho da tela da peça"><button class="e-on" data-w="">Livre</button><button data-w="768">Tablet</button><button data-w="390">Celular</button></div><button class="e-ic" id="app-tema" data-e-dica="Tema só da peça" aria-label="Trocar o tema só da peça"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button></div><div class="app-setas"><button class="e-ic" id="app-ant" data-e-dica="Anterior (←)" aria-label="Peça anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="e-ic" id="app-prox" data-e-dica="Próxima (→)" aria-label="Próxima peça"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></header>
+          <div class="app-vivo" id="app-vivo"><div class="app-tela" id="app-tela"></div></div>
           <div class="app-busca-caixa"><label class="app-busca"><span class="app-busca-ic"><eui-lua class="e-ayla" tamanho="22" sombra="0.48"></eui-lua></span><input type="search" id="app-q" placeholder="Pergunte à Ayla ou procure uma peça" aria-label="Procurar uma peça" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="app-res"></label><div class="app-res" id="app-res" role="listbox" hidden></div></div>
         </div>
-        <div class="app-chips" id="app-chips-caixa"><header><b id="app-sec-nome"></b><small id="app-sec-conta"></small></header><div class="app-chips-lista" id="app-chips"></div><div class="app-visto"><i id="app-visto"></i></div></div>
+        <section class="app-chips app-codigo" id="app-chips-caixa" aria-label="Código da peça"><header><div class="app-jeitos" id="app-jeitos" role="tablist"><button class="e-chip e-on" data-j="html">HTML</button><button class="e-chip" data-j="react">React</button><button class="e-chip" data-j="vue">Vue</button></div><button class="e-bt e-destaque e-pq" id="app-copia"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg>Copiar</button></header><pre class="e-codigo" id="app-cod"></pre></section>
       </div>
       <aside class="app-lado">
-        <button class="app-copia" id="app-copia">Copiar o código</button>
-        <div class="app-maco" id="app-maco">
-          <article class="app-carta" data-c="quando"><button class="app-carta-cab"><i></i>Quando usar</button><div class="app-carta-corpo"><p id="app-quando"></p><p class="e-fraco" id="app-dica"></p></div></article>
-          <article class="app-carta" data-c="codigo"><button class="app-carta-cab"><i></i>Código</button><div class="app-carta-corpo"><div class="app-jeitos" id="app-jeitos"><button class="e-chip e-on" data-j="html">HTML</button><button class="e-chip" data-j="react">React</button><button class="e-chip" data-j="vue">Vue</button></div><pre class="e-codigo" id="app-cod"></pre></div></article>
-          <article class="app-carta" data-c="video"><button class="app-carta-cab"><i></i>Vídeo</button><div class="app-carta-corpo"><video id="app-video" muted loop playsinline preload="none" aria-label="Vídeo curto da peça"></video><a class="e-link" id="app-baixa" download>Baixar o vídeo</a></div></article>
-        </div>
+        <section class="app-secao" aria-label="Peças da seção"><header><b id="app-sec-nome"></b><small id="app-sec-conta"></small></header><div class="app-chips-lista" id="app-chips"></div><div class="app-visto"><i id="app-visto"></i></div></section>
+        <section class="app-video-caixa" aria-label="Vídeo da peça"><video id="app-video" muted loop playsinline preload="none" aria-label="Vídeo curto da peça"></video><div class="app-video-pe"><b>Vídeo</b><a class="e-link" id="app-baixa" download>Baixar</a></div></section>
         <div class="app-modelos" id="app-modelos"><header><b>Modelos</b><a class="app-modelos-ir" href="#modelos" aria-label="Ver os modelos" data-e-dica="Ver os modelos"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></header><div class="app-leque" id="app-leque"></div></div>
       </aside>
     </div>
@@ -1756,13 +1781,14 @@ const vit = (() => {
   // ---- o app: trilho de seções, a peça viva no palco, os chips da seção, o maço de cartões e o leque dos modelos ----
   const app = el.querySelector('#app'); let appQ = null, appJeito = 'html', appMontado = false; const appVistas = new Set();
   const noApp = () => el.classList.contains('modo-app');
-  const appDevolve = () => { if (!appQ) return; const pc = el.querySelector('#app-vivo').firstElementChild; if (pc) appQ.prepend(pc); };
+  const appDevolve = () => { if (!appQ) return; const pc = el.querySelector('#app-tela').firstElementChild; if (pc) { pc.style.transform = ''; appQ.prepend(pc); } };
   const appCodigo = () => { if (!appQ) return ''; const c = (appQ.querySelector('[data-copia]') || {}).dataset?.copia || ''; return jeitos[appJeito](c, appQ.dataset.nome); };
   async function appMostra(q, foco, semLink) {
     if (!q || !q.classList.contains('peca')) return;
     if (!quando) { try { quando = await (await fetch('skill/quando.json')).json(); } catch { quando = {}; } }
     appDevolve(); desvira(q); appQ = q; appVistas.add(q.dataset.slug);
-    const palco = q.querySelector(':scope > .palco'); const vivo = el.querySelector('#app-vivo'); if (palco) { vivo.appendChild(palco); [...vivo.children].forEach(c => c.inert = false); }
+    const palco = q.querySelector(':scope > .palco'); const vivo = el.querySelector('#app-vivo'), tela = el.querySelector('#app-tela'); if (palco) { tela.appendChild(palco); palco.inert = false; }
+    requestAnimationFrame(appEncaixa);
     const si = +q.dataset.secao, s = secoes[si];
     app.style.setProperty('--vit-c', s.cor);
     el.querySelector('#app-onde').textContent = `${q.dataset.grupo} · ${q.dataset.n} de ${total}`;
@@ -1771,8 +1797,7 @@ const vit = (() => {
     el.querySelector('#app-quando').innerHTML = (quando[q.dataset.slug] || 'Uma peça da lib.').replace(/</g, '&lt;').replace(/`([^`]+)`/g, '<code>$1</code>');
     el.querySelector('#app-dica').textContent = dica ? 'Experimente: ' + dica + '.' : '';
     el.querySelector('#app-cod').innerHTML = EclipseUI.colore(appCodigo());
-    const u = 'video/pecas/' + q.dataset.slug + '.mp4', v = el.querySelector('#app-video'); v.pause(); v.dataset.src = u; v.removeAttribute('src'); el.querySelector('#app-baixa').href = u; el.querySelector('#app-baixa').download = 'eclipse-ui-' + q.dataset.slug + '.mp4';
-    if (el.querySelector('.app-carta.e-frente')?.dataset.c === 'video') appVideo();
+    const u = 'video/pecas/' + q.dataset.slug + '.mp4', v = el.querySelector('#app-video'); v.pause(); v.dataset.src = u; v.preload = 'metadata'; v.src = u + '#t=0.4'; el.querySelector('#app-baixa').href = u; el.querySelector('#app-baixa').download = 'eclipse-ui-' + q.dataset.slug + '.mp4';
     // o trilho, o botão que desliza até a seção e os chips da seção
     el.querySelectorAll('#app-secoes button').forEach((b, k) => { b.classList.toggle('e-on', k === si); b.setAttribute('aria-current', k === si ? 'true' : 'false'); });
     const bs = el.querySelectorAll('#app-secoes button')[si]; if (bs) { const t = el.querySelector('.app-trilho').getBoundingClientRect(), r = bs.getBoundingClientRect(); el.querySelector('#app-botao').style.setProperty('--y', (r.top - t.top + r.height / 2) + 'px'); }
@@ -1784,22 +1809,38 @@ const vit = (() => {
     const vistos = s.pecas.filter(pc => appVistas.has(pc.dataset.slug)).length;
     el.querySelector('#app-sec-conta').textContent = `${vistos} de ${s.pecas.length} vistas`; el.querySelector('#app-visto').style.width = (vistos / s.pecas.length * 100) + '%';
     const l = pecas(), k = l.indexOf(q); el.querySelector('#app-ant').disabled = k <= 0; el.querySelector('#app-prox').disabled = k >= l.length - 1;
-    if (!calmo) EclipseUI.coreografia([el.querySelector('.app-cab'), vivo], { passo: 50 });
+    if (!calmo) EclipseUI.coreografia([el.querySelector('.app-titulo'), vivo], { passo: 50 });
+    appAros();
     if (!semLink) history.replaceState(null, '', '#app/' + q.dataset.slug);
     if (foco) el.querySelector('#app-nome').focus?.();
   }
-  function appVideo() { const v = el.querySelector('#app-video'); if (v.dataset.src && v.getAttribute('src') !== v.dataset.src) v.src = v.dataset.src; if (calmo) v.controls = true; else v.play().catch(() => {}); }
+  // a peça cresce até ocupar o palco (sem passar de 1,6x nem ficar menor que 0,7x)
+  function appEncaixa() {
+    const vivo = el.querySelector('#app-vivo'), tela = el.querySelector('#app-tela'), pc = tela.firstElementChild; if (!pc) return;
+    pc.style.transform = 'none';
+    const cs = getComputedStyle(vivo), preso = tela.classList.contains('e-moldura');
+    const aw = preso ? tela.clientWidth : vivo.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), ah = preso ? tela.clientHeight : vivo.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const nw = Math.max(pc.scrollWidth, pc.offsetWidth), nh = Math.max(pc.scrollHeight, pc.offsetHeight);
+    const k = Math.max(preso ? .4 : .7, Math.min(1.6, (aw - 24) / nw, (ah - 24) / nh));
+    pc.style.transform = `scale(${k.toFixed(3)})`;
+  }
+  // o aro de cada seção no trilho enche com as peças já vistas
+  function appAros() { el.querySelectorAll('#app-secoes button').forEach((b, si) => { const ps = secoes[si].pecas; b.style.setProperty('--p', (ps.filter(p => appVistas.has(p.dataset.slug)).length / ps.length * 100).toFixed(1) + '%'); }); }
+  function appVideo() { const v = el.querySelector('#app-video'); if (calmo) v.controls = true; else v.play().catch(() => {}); }
   function appMonta() {
     if (appMontado) return; appMontado = true;
     const ss = el.querySelector('#app-secoes');
     secoes.forEach((s, si) => { const b = document.createElement('button'); b.innerHTML = svg(s.ic || '', 18); b.setAttribute('aria-label', s.nome); b.dataset.eDica = s.nome; b.style.setProperty('--vit-c', s.cor); b.addEventListener('click', () => appMostra(s.pecas[0])); ss.appendChild(b); });
-    // o maço: clicar num cartão traz ele para a frente
-    const maco = el.querySelector('#app-maco');
-    const frente = c => { maco.querySelectorAll('.app-carta').forEach(x => { const on = x === c; x.classList.toggle('e-frente', on); x.querySelector('.app-carta-cab').setAttribute('aria-expanded', on); }); const ordem = [...maco.children].filter(x => x !== c); ordem.push(c); ordem.forEach((x, i) => x.style.setProperty('--i', i)); if (c.dataset.c === 'video') appVideo(); else el.querySelector('#app-video').pause(); };
-    maco.querySelectorAll('.app-carta').forEach(c => c.querySelector('.app-carta-cab').addEventListener('click', () => frente(c)));
-    frente(maco.querySelector('[data-c="quando"]'));
+    // o vídeo toca com o mouse em cima (ou no foco)
+    const vc = el.querySelector('.app-video-caixa');
+    ['pointerenter', 'focusin'].forEach(ev => vc.addEventListener(ev, appVideo)); ['pointerleave', 'focusout'].forEach(ev => vc.addEventListener(ev, () => el.querySelector('#app-video').pause()));
+    // a bancada: o tamanho da tela e o tema só da peça
+    const tam = el.querySelector('#app-tam'); if (EclipseUI.seletor) EclipseUI.seletor(tam);
+    tam.addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (!b) return; tam.querySelectorAll('button').forEach(x => x.classList.toggle('e-on', x === b)); const tela = el.querySelector('#app-tela'); tela.style.maxWidth = b.dataset.w ? b.dataset.w + 'px' : ''; tela.classList.toggle('e-moldura', !!b.dataset.w); requestAnimationFrame(appEncaixa); });
+    el.querySelector('#app-tema').addEventListener('click', () => { const v = el.querySelector('#app-vivo'), atual = v.dataset.eui || document.documentElement.dataset.eui || 'escuro'; v.dataset.eui = atual === 'claro' ? 'escuro' : 'claro'; });
+    new ResizeObserver(() => requestAnimationFrame(appEncaixa)).observe(el.querySelector('#app-vivo'));
     el.querySelector('#app-jeitos').addEventListener('click', e => { const b = e.target.closest('[data-j]'); if (!b) return; appJeito = b.dataset.j; el.querySelectorAll('#app-jeitos [data-j]').forEach(x => x.classList.toggle('e-on', x === b)); el.querySelector('#app-cod').innerHTML = EclipseUI.colore(appCodigo()); });
-    el.querySelector('#app-copia').addEventListener('click', async () => { if (await EclipseUI.copia(appCodigo())) EclipseUI.toast(`Código copiado · <b>${appQ.dataset.nome}</b>`); else EclipseUI.toast('Não deu para copiar. Abra o cartão Código.'); });
+    el.querySelector('#app-copia').addEventListener('click', async () => { if (await EclipseUI.copia(appCodigo())) EclipseUI.toast(`Código copiado · <b>${appQ.dataset.nome}</b>`); else { getSelection().selectAllChildren(el.querySelector('#app-cod')); EclipseUI.toast('Não deu para copiar. O código ficou selecionado.'); } });
     el.querySelector('#app-ant').addEventListener('click', () => { const l = pecas(); appMostra(l[l.indexOf(appQ) - 1]); });
     el.querySelector('#app-prox').addEventListener('click', () => { const l = pecas(); appMostra(l[l.indexOf(appQ) + 1]); });
     // o leque dos modelos
@@ -1828,7 +1869,7 @@ const vit = (() => {
   const doLink = () => { const m = location.hash.match(/^#p\/(.+)$/); if (!m) return -1; return quadros.findIndex(q => q.dataset.slug === m[1]); };
   const comeca = () => { mede(); montaCatalogo(); { const ma = location.hash.match(/^#app\/(.+)$/); if (noApp() || ma) { pronto = true; const qp2 = daPagina(), i2 = doLink(); const alvo = ma ? quadros.find(x => x.dataset.slug === ma[1] && x.classList.contains('peca')) : qp2 || (i2 >= 0 ? quadros[i2] : null); vaiApp(alvo, !!alvo); return; } } const qp = daPagina(); if (noCatalogo()) { pronto = true; const i = doLink(); if (qp) abrePagina(qp); else if (i >= 0) abrePagina(quadros[i]); return; } if (qp) { pronto = true; ir(quadros.indexOf(qp), false); setTimeout(() => abrePagina(qp), 300); return; } const i = doLink(); if (i >= 0) { ir(i, false); requestAnimationFrame(() => { anda(); pronto = true; }); } else pronto = true; };
   requestAnimationFrame(comeca); addEventListener('load', mede);
-  addEventListener('hashchange', () => { const i = doLink(); if (i >= 0 && noApp()) { vaiApp(quadros[i]); return; } if (i >= 0 && noCatalogo()) { abrePagina(quadros[i]); return; } if (i >= 0) { const longe = !naVitrine() || Math.abs(i - atual) > 12; ir(i, !longe); } });
+  addEventListener('hashchange', () => { const ma = location.hash.match(/^#app\/(.+)$/); if (ma) { const q = quadros.find(x => x.dataset.slug === ma[1] && x.classList.contains('peca')); if (q && q !== appQ) vaiApp(q, false); return; } const i = doLink(); if (i >= 0 && noApp()) { vaiApp(quadros[i]); return; } if (i >= 0 && noCatalogo()) { abrePagina(quadros[i]); return; } if (i >= 0) { const longe = !naVitrine() || Math.abs(i - atual) > 12; ir(i, !longe); } });
   return { ir: q => ir(quadros.indexOf(q)), quadros: quadros.filter(q => q.classList.contains('peca')), todos: quadros, el, abreGeral, secoes, svg };
 })();
 
