@@ -1,6 +1,6 @@
 {
   "name": "@lucas.sckenal/eclipse-ui-react",
-  "version": "0.14.0",
+  "version": "0.14.1",
   "description": "Os componentes da Eclipse UI para React, por cima da lib de CSS e JS puro.",
   "type": "module",
   "license": "MIT",
@@ -35,7 +35,7 @@
     "react-dom": ">=18"
   },
   "dependencies": {
-    "@lucas.sckenal/eclipse-ui": "^0.14.0"
+    "@lucas.sckenal/eclipse-ui": "^0.14.1"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
