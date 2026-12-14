@@ -836,6 +836,30 @@ html[data-eui="claro"]{background:#EEF1F7}
   .app.e-barra-aberta .app-eu{width:52px;border-radius:50%}.app.e-barra-aberta .app-eu-tx{display:none}
 }
 
+/* ---- a barra do catálogo: um painel como o do app, com a Ayla da Ilha, os ícones das seções e a seção atual marcada na cor dela ---- */
+.cat-trilho{gap:0;padding:14px 10px 10px;border-radius:30px;background:color-mix(in srgb,#14151B 82%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 30px 80px -40px rgba(0,0,0,.8);justify-items:stretch;align-self:start;top:84px}
+[data-eui="claro"] .cat-trilho{background:color-mix(in srgb,#FFFFFF 80%,transparent);box-shadow:inset 0 0 0 1px rgba(0,0,0,.07),0 30px 80px -40px rgba(20,30,60,.35)}
+.cat-cabeca{display:flex;align-items:center;gap:12px;padding:2px 6px 14px;margin-bottom:8px;border-bottom:1px solid var(--eui-fio)}
+.cat-trilho .cat-cabeca eui-lua{margin:0;filter:none}
+.cat-cabeca span{display:grid;gap:2px;min-width:0}
+.cat-cabeca b{font:600 15.5px var(--eui-fonte-titulo);color:var(--eui-tinta)}
+.cat-cabeca small{font:500 11px var(--eui-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--vit-c);transition:color .6s}
+#cat-nav{gap:2px}
+#cat-nav button{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;margin:0;padding:6px 10px 6px 6px;border-radius:14px}
+#cat-nav button i{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;color:var(--eui-tinta-3);transition:color .25s,background .25s,box-shadow .25s}
+#cat-nav button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cat-nav button.e-on span::before{display:none}
+#cat-nav button:hover i{color:var(--vit-c)}
+#cat-nav button.e-on{background:color-mix(in srgb,var(--vit-c) 12%,transparent);color:var(--eui-tinta)}
+#cat-nav button.e-on i{color:var(--vit-c);background:color-mix(in srgb,var(--vit-c) 18%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--vit-c) 35%,transparent),0 0 18px -6px var(--vit-c)}
+#cat-nav button.e-on small{color:var(--vit-c)}
+.cat-ir-app{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:11px 14px;border-radius:16px;background:var(--eui-toque);color:var(--eui-tinta);font:600 13.5px var(--eui-fonte);text-decoration:none;transition:background .25s,color .25s}
+.cat-ir-app:hover{background:var(--vit-c);color:#0A0C15}
+.cat-ir-app svg{transition:transform .35s var(--eui-mola)}
+.cat-ir-app:hover svg{transform:translateX(3px)}
+/* o título de cada seção usa o ícone dela, no lugar da lua antiga */
+.cat-sec-ic{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;font-style:normal;color:var(--vit-c);background:color-mix(in srgb,var(--vit-c) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--vit-c) 30%,transparent),0 0 24px -8px var(--vit-c)}
+
 </style>
 </head>
 <body>
@@ -1498,7 +1522,7 @@ const vit = (() => {
       <div class="cat-ferr"><label class="cat-busca"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="cat-q" placeholder="Filtrar peças" aria-label="Filtrar as peças do catálogo" autocomplete="off"></label><button class="e-bt e-destaque e-pq" id="cat-app">Abrir o app</button><button class="e-bt e-sec e-pq" id="cat-monta">Montar</button><button class="e-bt e-sec e-pq" id="cat-fita">Ver uma a uma</button></div></header>
     <div class="cat-secoes" id="cat-secoes" role="group" aria-label="Seções"></div>
     <div class="cat-corpo">
-      <aside class="cat-trilho" aria-label="Seções do catálogo"><eui-lua id="cat-lua" tamanho="112" sombra="0"></eui-lua><p class="cat-onde" id="cat-onde">O básico</p><nav id="cat-nav"></nav></aside>
+      <aside class="cat-trilho" aria-label="Seções do catálogo"><div class="cat-cabeca"><eui-lua id="cat-lua" class="e-ayla" tamanho="48" sombra="0.48" olha></eui-lua><span><b>Eclipse UI</b><small id="cat-onde">O básico</small></span></div><nav id="cat-nav"></nav><a class="cat-ir-app" href="#app">Abrir o app<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></aside>
       <div><div class="cat-grade" id="cat-grade"></div><p class="cat-nada e-fraco" id="cat-nada" hidden>Nenhuma peça com esse nome. <button class="e-link" id="cat-limpa">Limpar a busca</button></p></div>
     </div>
   </section>
@@ -1860,9 +1884,9 @@ const vit = (() => {
       if (q.classList.contains('vit-fim')) return;
       if (q.classList.contains('vit-capa')) {
         const si = +q.dataset.secao, h = document.createElement('h3'); h.className = 'cat-sec'; h.id = 'cat-sec-' + si; h.dataset.sec = si; h.style.setProperty('--vit-c', secoes[si].cor);
-        h.innerHTML = `<eui-lua tamanho="34" sombra="${(si / Math.max(1, secoes.length - 1)).toFixed(2)}"></eui-lua><span class="cat-sec-tx"><b data-e-revela="palavras">${q.dataset.grupo}</b><small data-e-revela="sobe">${secoes[si].frase || ''}</small></span><em>${String(si + 1).padStart(2, '0')}</em>`;
+        h.innerHTML = `<i class="cat-sec-ic" aria-hidden="true">${svg(secoes[si].ic || '', 18)}</i><span class="cat-sec-tx"><b data-e-revela="palavras">${q.dataset.grupo}</b><small data-e-revela="sobe">${secoes[si].frase || ''}</small></span><em>${String(si + 1).padStart(2, '0')}</em>`;
         cg.appendChild(h);
-        const n = document.createElement('button'); n.dataset.sec = si; n.style.setProperty('--vit-c', secoes[si].cor); n.innerHTML = `<span>${q.dataset.grupo}</span><small>${secoes[si].pecas.length}</small>`;
+        const n = document.createElement('button'); n.dataset.sec = si; n.style.setProperty('--vit-c', secoes[si].cor); n.innerHTML = `<i aria-hidden="true">${svg(secoes[si].ic || '', 16)}</i><span>${q.dataset.grupo}</span><small>${secoes[si].pecas.length}</small>`;
         n.addEventListener('click', () => h.scrollIntoView({ behavior: calmo ? 'instant' : 'smooth', block: 'start' })); el.querySelector('#cat-nav').appendChild(n);
         return;
       }
@@ -1896,7 +1920,7 @@ const vit = (() => {
     el.querySelector('#cat-q').addEventListener('input', filtra);
     el.querySelector('#cat-limpa').addEventListener('click', () => { const i = el.querySelector('#cat-q'); i.value = ''; filtra(); i.focus(); });
     const lua = el.querySelector('#cat-lua'), onde = el.querySelector('#cat-onde'), cat = el.querySelector('#catalogo');
-    const marca = si => { el.querySelectorAll('#cat-nav button').forEach(b => b.classList.toggle('e-on', +b.dataset.sec === si)); lua.setAttribute('sombra', (si / Math.max(1, secoes.length - 1)).toFixed(2)); onde.textContent = secoes[si].nome; cat.style.setProperty('--vit-c', secoes[si].cor); };
+    const marca = si => { el.querySelectorAll('#cat-nav button').forEach(b => b.classList.toggle('e-on', +b.dataset.sec === si)); onde.textContent = secoes[si].nome; cat.style.setProperty('--vit-c', secoes[si].cor); };
     const olho = new IntersectionObserver(es => { const vis = es.filter(e => e.isIntersecting); if (vis.length) marca(+vis[vis.length - 1].target.dataset.sec); }, { rootMargin: '-20% 0px -70% 0px' });
     cg.querySelectorAll('.cat-sec').forEach(h => olho.observe(h)); marca(0);
     if (EclipseUI.revela) EclipseUI.revela(cg);
