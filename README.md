@@ -209,20 +209,27 @@ Para pôr no ar:
 
 Para ver como vai ficar antes: `node site.mjs` e sirva a pasta `_site` (um servidor simples, como `python -m http.server`).
 
+## Pela CDN, sem baixar nada
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@lucas.sckenal/eclipse-ui@0.14/eclipse-ui.css">
+<script src="https://cdn.jsdelivr.net/npm/@lucas.sckenal/eclipse-ui@0.14/eclipse-ui.js"></script>
+```
+
 ## Com npm e TypeScript
 
-O pacote já está pronto (`package.json` com `exports`, `style` e `types`), mas ainda não foi publicado. Quando for:
+O pacote está no npm:
 
 ```bash
 npm install @lucas.sckenal/eclipse-ui
 ```
 
 ```js
-import 'eclipse-ui';            // liga as peças sozinho
+import '@lucas.sckenal/eclipse-ui'; // liga as peças sozinho
 import '@lucas.sckenal/eclipse-ui/eclipse-ui.css';
 ```
 
-Os tipos (`eclipse-ui.d.ts`) cobrem o `EclipseUI` global, os elementos `eui-*` e os eventos (`moveu`, `escolheu`, `segurou`…). Em TypeScript: `import type { EclipseUI } from 'eclipse-ui'`.
+Os tipos (`eclipse-ui.d.ts`) cobrem o `EclipseUI` global, os elementos `eui-*` e os eventos (`moveu`, `escolheu`, `segurou`…). Em TypeScript: `import type { EclipseUI } from '@lucas.sckenal/eclipse-ui'`.
 
 ## Com React
 
