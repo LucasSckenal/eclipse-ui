@@ -910,6 +910,19 @@ footer a:hover{color:var(--eui-tinta)}
 .app-prox-maco .app-carta-cab{position:relative}
 .app-prox-nome{position:absolute;left:46px;bottom:12px;max-width:calc(100% - 64px);padding:2px 8px;border-radius:7px;background:color-mix(in srgb,var(--app-painel-2) 86%,transparent);color:var(--eui-tinta);font:600 12px var(--eui-fonte);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .app-prox-maco .app-carta.e-frente .app-prox-nome{display:none}
+
+.cat-ver-todas{grid-column:1/-1;justify-self:center;margin:4px 0 10px}
+.cat-ver-todas[hidden]{display:none}
+
+/* ritual 3: Copiar nos blocos do Começar, os chips do Baixe perto do texto, o título do Começar com ar, a busca do catálogo inteira no celular, as cartas fechadas do A seguir com o ponto da seção, foco firme no Procurar */
+.cod-caixa{position:relative}
+.cod-caixa:has(>pre[hidden]){display:none}
+.cod-copia{position:absolute;top:6px;right:6px;width:30px;height:30px;background:color-mix(in srgb,var(--eui-janela) 80%,transparent)}
+.passos3 #passo1-bt,.passos3 #passo1-skill{margin-top:14px!important}
+.fim-noite .comecar>header .e-fraco{margin-top:18px!important}
+@media (max-width:560px){.cat-ferr{flex-wrap:wrap}.cat-ferr .cat-busca{flex:1 1 100%!important}}
+.app-prox-maco .app-carta:not(.e-frente) .app-carta-cab i{width:8px;height:8px;border-radius:50%;box-shadow:0 0 8px var(--vit-c);background:var(--vit-c);opacity:.7}
+.atalho:focus-visible{outline:2px solid var(--eui-destaque);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -1713,6 +1726,7 @@ const vit = (() => {
   };
   const secoes = mains.map(m => ({ id: m.id, nome: m.querySelector('h2').textContent.trim(), pecas: [...m.querySelectorAll('.peca')], ...(info[m.id] || {}) }));
   const total = secoes.reduce((n, s) => n + s.pecas.length, 0);
+  document.querySelectorAll('.sb-total').forEach(b => b.textContent = total);
   const toque = matchMedia('(pointer: coarse)').matches;
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const svg = (d, t = 24) => `<svg viewBox="0 0 24 24" width="${t}" height="${t}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -2115,9 +2129,15 @@ const vit = (() => {
       });
       cg.appendChild(t);
     });
+    const catAbertas = new Set();
     const filtra = () => {
       const termo = semAcento(el.querySelector('#cat-q').value.trim()); let vistas = 0;
-      cg.querySelectorAll('.cat-mini').forEach(m => { const ok = (catSec < 0 || +m.dataset.sec === catSec) && (!termo || m.dataset.busca.includes(termo)); m.hidden = !ok; if (ok) vistas++; });
+      // no celular, sem filtro, cada seção mostra 4 peças e um "Ver todas" (a página não vira 38 telas de rolagem)
+      const curto = matchMedia('(max-width: 760px)').matches && !termo && catSec < 0, conta = {};
+      cg.querySelectorAll('.cat-mini').forEach(m => { const sc = m.dataset.sec; conta[sc] = (conta[sc] || 0) + 1; const ok = (catSec < 0 || +sc === catSec) && (!termo || m.dataset.busca.includes(termo)) && !(curto && !catAbertas.has(sc) && conta[sc] > 4); m.hidden = !ok; if (ok) vistas++; });
+      cg.querySelectorAll('.cat-sec').forEach(h => { const sc = h.dataset.sec, ms = [...cg.querySelectorAll(`.cat-mini[data-sec="${sc}"]`)]; let b = cg.querySelector(`.cat-ver-todas[data-sec="${sc}"]`);
+        if (!b) { b = document.createElement('button'); b.className = 'e-bt e-sec e-pq cat-ver-todas'; b.dataset.sec = sc; b.addEventListener('click', () => { catAbertas.add(sc); filtra(); }); ms[ms.length - 1].after(b); }
+        b.textContent = `Ver as ${ms.length} de ${secoes[+sc].nome}`; b.hidden = !(curto && !catAbertas.has(sc) && ms.length > 4); });
       cg.querySelectorAll('.cat-sec').forEach(h => { h.hidden = ![...cg.querySelectorAll(`.cat-mini[data-sec="${h.dataset.sec}"]`)].some(m => !m.hidden); });
       el.querySelector('#cat-nada').hidden = vistas > 0; ajustaCat();
     };
@@ -2131,7 +2151,7 @@ const vit = (() => {
     cs.addEventListener('click', e => { const b = e.target.closest('[data-sec]'); if (!b) return; catSec = +b.dataset.sec; cs.querySelectorAll('.e-chip').forEach(x => x.classList.toggle('e-on', x === b)); filtra(); });
     el.querySelector('#cat-monta').addEventListener('click', () => el.querySelector('#vit-monta-bt').click());
     el.querySelector('#cat-fita').addEventListener('click', () => vaiFita(0));
-    ajustaCat(); addEventListener('resize', ajustaCat);
+    filtra(); ajustaCat(); addEventListener('resize', ajustaCat);
   }
   const ajustaCat = () => { const cg = el.querySelector('#cat-grade'), v = cg.querySelector('.cat-mini:not([hidden]) .vit-mini-vista'); if (!v || !v.clientWidth) return; cg.style.setProperty('--k', Math.min(.62, (v.clientWidth - 12) / 420).toFixed(3)); };
   // da fita para o catálogo e de volta
@@ -2944,6 +2964,11 @@ const comecarJeito = j => {
   const prosa = j === 'claude'; ['#passo2', '#passo3'].forEach((id, k) => { const e = $(id); e.classList.toggle('e-prosa', prosa); if (prosa) e.textContent = c[k + 1]; else e.innerHTML = EclipseUI.colore(c[k + 1]); });
   document.querySelectorAll('.fim-noite [data-html]').forEach(e => e.textContent = e.dataset[j]);
 };
+// cada bloco de código do Começar ganha o Copiar
+['#passo1', '#passo2', '#passo3'].forEach(id => { const pre = $(id), cx = document.createElement('div'); cx.className = 'cod-caixa'; pre.before(cx); cx.append(pre);
+  const b = document.createElement('button'); b.className = 'e-ic cod-copia'; b.setAttribute('aria-label', 'Copiar'); b.dataset.eDica = 'Copiar';
+  b.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg>';
+  b.addEventListener('click', async () => { if (await EclipseUI.copia(pre.innerText.trim())) EclipseUI.toast('Copiado'); }); cx.append(b); });
 comecarJeito('html');
 $('#comecar-jeito').addEventListener('click', e => { const b = e.target.closest('[data-j]'); if (b) comecarJeito(b.dataset.j); });
 (() => { const b = EclipseUI.botao($('#bt-primeira')); $('#bt-primeira').onclick = () => { b.carregar(); setTimeout(() => b.pronto(), 900); }; })();

@@ -1511,7 +1511,7 @@
   // ---- comandos (⌘K): EclipseUI.comandos([{ nome, grupo, palavras, acao, cor, icone, dica }]) ----
   EclipseUI.comandos = (itens, { tecla = 'k', dica = 'Procurar' } = {}) => {
     const d = document.createElement('dialog'); d.className = 'e-comandos';
-    d.innerHTML = `<div class="e-busca e-janela" data-e-sozinho><label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input placeholder="${dica}" aria-label="${dica}"><kbd class="e-tecla">Esc</kbd></label><div class="e-resultados" role="listbox"></div><p class="e-comandos-nada">Nada com esse nome.</p></div>`;
+    d.innerHTML = `<div class="e-busca e-janela" data-e-sozinho><label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input placeholder="${dica}" aria-label="${dica}"><kbd class="e-tecla">Esc</kbd></label><div class="e-resultados" role="listbox"></div><p class="e-comandos-nada">Nada com esse nome. Tente uma seção ou uma peça, como botão ou tabela.</p></div>`;
     document.body.appendChild(d);
     const inp = d.querySelector('input'), res = d.querySelector('.e-resultados');
     const tira = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -1535,7 +1535,10 @@
       bts.forEach(b => b.hidden = !q.every(w => b._chave.includes(w)));
       res.querySelectorAll('p[data-grupo]').forEach(p => p.hidden = !bts.some(b => !b.hidden && b.dataset.grupo === p.dataset.grupo));
       d.classList.toggle('e-vazia', !visiveis().length);
-      marca(0);
+      // o primeiro marcado é o que mais combina: o nome igual, depois o que começa assim, depois o que tem a palavra no nome
+      const frase = q.join(' '), nota = b => { const n = tira(b.children[1].textContent); return n === frase ? 4 : n.startsWith(frase) ? 3 : q.every(w => n.includes(w)) ? 2 : 1; };
+      const v = visiveis(); let melhor = 0; if (frase) v.forEach((b, i) => { if (nota(b) > nota(v[melhor])) melhor = i; });
+      marca(melhor);
     };
     inp.addEventListener('input', filtra);
     inp.addEventListener('keydown', e => {
@@ -1543,8 +1546,9 @@
       else if (e.key === 'ArrowUp') { e.preventDefault(); marca(sel - 1); }
       else if (e.key === 'Enter') { e.preventDefault(); const b = visiveis()[sel]; b && b.click(); }
     });
-    const abre = () => { if (d.open) return; inp.value = ''; filtra(); d.showModal(); requestAnimationFrame(() => d.classList.add('e-ve')); inp.focus(); };
-    const fecha = () => { d.classList.remove('e-ve'); setTimeout(() => d.open && d.close(), 220); };
+    let antes = null;
+    const abre = () => { if (d.open) return; antes = document.activeElement; inp.value = ''; filtra(); d.showModal(); requestAnimationFrame(() => d.classList.add('e-ve')); inp.focus(); };
+    const fecha = () => { d.classList.remove('e-ve'); setTimeout(() => { if (d.open) d.close(); if (antes && antes.isConnected && antes !== document.body) antes.focus({ preventScroll: true }); }, 220); };
     d.addEventListener('cancel', e => { e.preventDefault(); fecha(); });
     d.addEventListener('pointerdown', e => { if (e.target === d) fecha(); });
     document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === tecla) { e.preventDefault(); d.open ? fecha() : abre(); } });
