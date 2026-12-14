@@ -1793,13 +1793,12 @@ eui-rosca.e-pronto .e-fatia{stroke-dasharray:var(--tam) 100}
 eui-area{--e-cor:var(--eui-destaque);display:grid;gap:8px}
 .e-area-plano{position:relative;height:var(--e-altura,140px);background:repeating-linear-gradient(transparent 0 calc(25% - 1px),var(--eui-fio) calc(25% - 1px) 25%)}
 .e-area-plano svg{display:block;width:100%;height:100%;overflow:visible}
-.e-area-linha{fill:none;stroke:var(--e-cor);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s var(--eui-curva);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--e-cor) 60%,transparent))}
-.e-area-cheio{opacity:0;transition:opacity 1s .5s}
-eui-area.e-pronto .e-area-linha{stroke-dashoffset:0}
-eui-area.e-pronto .e-area-cheio{opacity:1}
+.e-area-linha{fill:none;stroke:var(--e-cor);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linecap:round;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--e-cor) 60%,transparent))}
+.e-area-plano svg{clip-path:inset(-20% 100% -20% 0);transition:clip-path 1.4s var(--eui-curva)}
+eui-area.e-pronto .e-area-plano svg{clip-path:inset(-20% 0 -20% 0)}
 .e-area-guia{position:absolute;top:0;bottom:0;width:1px;background:var(--eui-fio);pointer-events:none}
 .e-area-ponto{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--e-cor);box-shadow:0 0 0 3px color-mix(in srgb,var(--e-cor) 30%,transparent);pointer-events:none}
 .e-area-dica{position:absolute;top:-6px;translate:-50% -100%;padding:3px 8px;border-radius:8px;background:var(--eui-tinta);color:var(--eui-janela);font:600 11.5px var(--eui-fonte);white-space:nowrap;pointer-events:none}
 .e-area-guia[hidden],.e-area-ponto[hidden],.e-area-dica[hidden]{display:none}
 .e-area-rotulos{display:flex;justify-content:space-between;color:var(--eui-tinta-3);font:500 11px var(--eui-mono)}
-@media (prefers-reduced-motion:reduce){eui-barras .e-barra i{animation:none}.e-rosca-disco .e-fatia,.e-area-linha,.e-area-cheio{transition:none}}
+@media (prefers-reduced-motion:reduce){eui-barras .e-barra i{animation:none}.e-rosca-disco .e-fatia,.e-area-plano svg{transition:none}}
