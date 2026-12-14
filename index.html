@@ -537,16 +537,123 @@ body{overflow-x:clip}
 .cat-secoes{transition:top .45s var(--eui-curva)}
 @media (max-width:1000px){.canto:not(.some)~.vitrine .cat-secoes{top:62px}}
 
-/* ---- a abertura é a Ayla em eclipse total: a sombra cobre a lua inteira (só a borda acende),
-   os olhos pequenos com a luz que volta da Terra e a estrela sentada na borda como anel de diamante.
-   Ao rolar, a sombra sai e a lua acende, como antes ---- */
-#lua-grande .e-lua-sombra{inset:-1.5%;transform:none}
-#lua-grande .e-lua-bola{box-shadow:0 0 0 1.5px rgba(255,255,255,.92),0 0 10px 2px rgba(255,255,255,.6),0 0 46px 12px rgba(170,215,255,.16)}
-/* a Ayla do Dock no meio do eclipse: a estrela esmeralda brilhando sobre o disco escuro, com a luz em volta */
-#lua-grande .e-lua-olho{display:none}
-#lua-grande .e-lua-estrela{right:auto;left:50%;top:50%;width:44%;height:47%;translate:-50% -50%;z-index:2}
-#lua-grande::after{content:"";position:absolute;left:50%;top:50%;z-index:1;width:78%;height:78%;translate:-50% -50%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(61,220,151,.34),rgba(61,220,151,.12) 38%,transparent 68%);opacity:0;transition:opacity 1.4s var(--eui-curva)}
-.abre.a3 #lua-grande::after{opacity:1}
+/* ---- a abertura é a Ayla da Ilha, a mesma bola da barra: a lua branca com o brilho em cima à esquerda, os dois
+   olhinhos verticais (pílulas escuras, um pouco inclinados, que seguem o mouse e piscam), a sombra do eclipse passando
+   pela direita (onde ela cobre, o olho acende branco), o fio de luz na borda, o halo quente e a estrela pequena ao lado ---- */
+#lua-grande .e-lua-bola{background:radial-gradient(circle at 36% 27%,#FFFFFF,#F6F6F8 42%,#B2B2BA 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 0 3px rgba(255,214,140,.5),0 0 26px 8px rgba(255,200,120,.38),0 0 80px 20px rgba(255,190,110,.12)}
+#lua-grande .e-lua-sombra{inset:-5%;background:#0C0C0E;box-shadow:0 0 0 1.5px rgba(255,255,255,.45);transform:translateX(58%);transition:transform 2.4s var(--eui-curva)}
+.abre:not(.a1) #lua-grande .e-lua-sombra{transform:translateX(0)}
+#lua-grande .e-lua-olho{width:12.5%;height:27%;top:39.5%;border-radius:99px;background:#fff;mix-blend-mode:difference;rotate:8deg;translate:calc(var(--e-ox,0) * var(--t) * .11) calc(var(--e-oy,0) * var(--t) * .08);transition:height .12s,top .12s,translate .35s var(--eui-curva)}
+#lua-grande .e-lua-olho.e-e{left:30.75%;top:46.5%}#lua-grande .e-lua-olho.e-d{left:55.75%;top:43%}
+#lua-grande[humor="dorme"] .e-lua-olho{height:5%;top:54%;border:0;background:#fff;border-radius:99px}
+#lua-grande .e-lua-estrela{right:auto;left:86%;top:-3%;width:20%;height:21%;opacity:.6;transition:opacity 1s}
+.abre.a3 #lua-grande .e-lua-estrela{opacity:1;filter:drop-shadow(0 0 6px rgba(61,220,151,.9))}
+#lua-grande[humor="feliz"] .e-lua-olho{height:9%;background:none;border:max(2px,calc(var(--t) * .03)) solid #fff;border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0}
+
+/* ---- o app: a vitrine como uma janela de app (trilho, palco vivo, chips, maço de cartões, leque dos modelos) ---- */
+.vitrine:not(.modo-app) .app{display:none}
+.modo-app .cat{display:none}
+.app{--vit-c:#3DDC97;--app-fundo:#0D0D10;--app-painel:#1A1A1E;--app-painel-2:#232328;--app-r:30px;--app-gap:12px;padding:clamp(12px,2.4vw,28px);transition:--vit-c 1s var(--eui-curva)}
+[data-eui="claro"] .app{--app-fundo:#E4E4EA;--app-painel:#FFFFFF;--app-painel-2:#F2F2F6}
+.app-moldura{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) minmax(260px,320px);gap:var(--app-gap);height:min(calc(100svh - 56px),940px);min-height:620px;max-width:1500px;margin:0 auto;padding:var(--app-gap);border-radius:calc(var(--app-r) + 10px);background:var(--app-fundo);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--eui-tinta) 10%,transparent),0 40px 120px -40px rgba(0,0,0,.8)}
+/* o trilho */
+.app-trilho{position:relative;display:grid;grid-template-rows:auto 1fr auto;gap:var(--app-gap);min-height:0}
+.app-ayla,.app-eu{width:64px;height:64px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--app-painel);color:var(--eui-tinta);cursor:pointer;transition:transform .35s var(--eui-mola)}
+.app-ayla:hover,.app-eu:hover{transform:scale(1.06)}
+.app-ayla svg{width:30px;height:30px;filter:drop-shadow(0 0 8px rgba(61,220,151,.7))}
+.app-estrela-p{fill:#3DDC97}
+.app-secoes{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0;border-radius:999px;background:var(--app-painel);min-height:0;overflow:auto;scrollbar-width:none}
+.app-secoes button{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;border-radius:14px;background:none;color:var(--eui-tinta-3);cursor:pointer;transition:color .25s,background .25s}
+.app-secoes button svg{width:18px;height:18px}
+.app-secoes button:hover{color:var(--eui-tinta);background:var(--eui-toque)}
+.app-secoes button.e-on{color:var(--vit-c)}
+[data-eui="claro"] .app-secoes button.e-on{color:color-mix(in oklab,var(--vit-c) 45%,#000)}
+/* o botão que desliza: um círculo na borda do trilho, recortado no fundo (o encaixe do desenho) */
+.app-botao{position:absolute;left:calc(100% - 4px);top:calc(var(--y,120px) - 17px);z-index:3;width:34px;height:34px;border-radius:50%;background:var(--app-painel-2);box-shadow:0 0 0 var(--app-gap) var(--app-fundo),inset 0 0 0 1px color-mix(in srgb,var(--eui-tinta) 12%,transparent),0 0 24px -4px color-mix(in srgb,var(--vit-c) 70%,transparent);transition:top .6s var(--eui-mola),box-shadow 1s}
+.app-botao::after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--vit-c);box-shadow:0 0 12px var(--vit-c)}
+/* o palco em L: o painel dos chips entra no canto de baixo à direita */
+.app-palco-area{position:relative;min-height:0;min-width:0}
+.app-palco{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr;border-radius:var(--app-r);overflow:hidden;background:radial-gradient(70% 60% at 30% 0%,color-mix(in srgb,var(--vit-c) 16%,transparent),transparent 70%),var(--app-painel)}
+.app-cab{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:24px 26px 0}
+.app-cab .e-rotulo{color:var(--vit-c)}
+[data-eui="claro"] .app-cab .e-rotulo{color:color-mix(in oklab,var(--vit-c) 45%,#000)}
+.app-cab h2{margin:6px 0 0;font:600 clamp(26px,2.6vw,38px)/1.04 var(--eui-fonte-titulo);letter-spacing:-.03em}
+.app-setas{display:flex;gap:6px}
+.app-vivo{display:grid;place-items:center;min-height:0;overflow:auto;padding:12px 28px calc(var(--app-chips-h,210px) + 20px) 28px;scrollbar-width:none}
+.app-vivo>.palco{width:100%;max-width:720px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;transform:scale(1.12);transform-origin:50% 50%}
+@media (max-width:1300px){.app-vivo>.palco{transform:none}}
+.app-chips{position:absolute;right:0;bottom:0;z-index:2;width:min(52%,560px);height:var(--app-chips-h,210px);display:grid;grid-template-rows:auto 1fr auto;gap:10px;padding:16px 18px;border-radius:var(--app-r);background:var(--app-painel);box-shadow:0 0 0 var(--app-gap) var(--app-fundo)}
+.app-chips header{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.app-chips header b{font:600 15px var(--eui-fonte-titulo)}
+.app-chips header small{font:500 11.5px var(--eui-mono);color:var(--eui-tinta-3)}
+.app-chips-lista{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;overflow:auto;scrollbar-width:thin;min-height:0}
+.app-chips-lista .e-chip.app-visto-ok:not(.e-on){color:var(--eui-tinta)}
+.app-visto{height:3px;border-radius:2px;background:var(--eui-fio);overflow:hidden}
+.app-visto>i{display:block;height:100%;width:0;background:var(--vit-c);transition:width .6s var(--eui-curva)}
+/* a busca única, no pé do palco */
+.app-busca-caixa{position:absolute;left:18px;bottom:18px;z-index:3;width:calc(100% - min(52%,560px) - 48px);max-width:460px}
+.app-busca{display:flex;align-items:center;gap:10px;height:48px;padding:0 16px 0 8px;border-radius:999px;background:color-mix(in srgb,var(--app-fundo) 70%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--eui-tinta) 12%,transparent)}
+[data-eui="claro"] .app-busca{background:color-mix(in srgb,#fff 80%,transparent)}
+.app-busca:focus-within{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--vit-c) 70%,transparent),0 0 30px -10px var(--vit-c)}
+.app-busca-ic{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;background:#0B0B0D}
+.app-busca-ic svg{width:16px;height:16px;filter:drop-shadow(0 0 5px rgba(61,220,151,.8))}
+.app-busca input{flex:1;min-width:0;border:0;background:none;color:var(--eui-tinta);font:14.5px var(--eui-fonte);outline:0}
+.app-busca input::placeholder{color:var(--eui-tinta-3)}
+.app-res{position:absolute;left:0;right:0;bottom:calc(100% + 8px);display:grid;gap:2px;padding:6px;border-radius:20px;background:var(--app-painel-2);box-shadow:inset 0 0 0 1px var(--eui-fio),var(--eui-sombra);animation:e-menu var(--eui-tempo-troca) var(--eui-curva)}
+.app-res button{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 12px;border:0;border-radius:12px;background:none;color:var(--eui-tinta);font:14px var(--eui-fonte);text-align:left;cursor:pointer}
+.app-res button small{color:var(--eui-tinta-3);font-size:12px}
+.app-res button.e-on,.app-res button:hover{background:var(--eui-toque)}
+.app-res p{margin:8px 12px}
+.app-res[hidden]{display:none}
+.app-res[hidden]{display:none}
+/* a coluna da direita */
+.app-lado{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:var(--app-gap);min-height:0}
+.app-copia{height:52px;border:0;border-radius:999px;background:var(--app-painel);color:var(--eui-tinta);font:600 14px var(--eui-fonte);cursor:pointer;transition:background .25s,transform .3s var(--eui-mola)}
+.app-copia:hover{background:var(--app-painel-2)}.app-copia:active{transform:scale(.97)}
+/* o maço: os cartões de fundo mostram só a cabeça; o da frente abre */
+.app-maco{position:relative;min-height:0}
+.app-carta{position:absolute;left:0;right:0;top:calc(var(--i,0) * 58px);bottom:0;z-index:var(--i,0);display:grid;grid-template-rows:auto 1fr;border-radius:var(--app-r);background:var(--app-painel);box-shadow:0 -10px 30px -18px rgba(0,0,0,.7);transition:top .55s var(--eui-mola),background .3s;overflow:hidden}
+.app-carta:not(.e-frente){background:color-mix(in srgb,var(--app-painel) 82%,var(--app-fundo))}
+.app-carta.e-frente{background:var(--app-painel-2)}
+.app-carta-cab{display:flex;align-items:center;gap:12px;height:58px;padding:0 18px;border:0;background:none;color:var(--eui-tinta-2);font:600 14px var(--eui-fonte);text-align:left;cursor:pointer}
+.app-carta.e-frente .app-carta-cab{color:var(--eui-tinta)}
+.app-carta-cab i{width:12px;height:22px;border-radius:999px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--eui-tinta) 30%,transparent);transition:background .3s}
+.app-carta.e-frente .app-carta-cab i{background:var(--vit-c);box-shadow:none}
+.app-carta-corpo{min-height:0;overflow:auto;padding:0 18px 18px;display:grid;align-content:start;gap:10px;opacity:0;transition:opacity .3s}
+.app-carta.e-frente .app-carta-corpo{opacity:1}
+.app-carta-corpo p{margin:0;font-size:14px;line-height:1.55}
+.app-carta-corpo code{font:12.5px var(--eui-mono);padding:1px 5px;border-radius:5px;background:var(--eui-elevado)}
+.app-carta-corpo pre{margin:0;max-height:none;font-size:12px}
+.app-carta-corpo pre>span{white-space:pre-wrap;overflow-wrap:anywhere}
+.app-jeitos{display:flex;gap:6px}
+.app-carta-corpo video{width:100%;border-radius:16px;background:#141416}
+/* o leque dos modelos */
+.app-modelos{position:relative;height:190px;border-radius:var(--app-r);background:var(--app-painel);overflow:hidden;padding:16px 18px}
+.app-modelos header{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+.app-modelos header b{font:600 15px var(--eui-fonte-titulo)}
+.app-modelos-ir{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--eui-tinta) 25%,transparent);color:var(--eui-tinta);transition:transform .3s var(--eui-mola)}
+.app-modelos-ir:hover{transform:rotate(45deg)}
+.app-leque{position:absolute;left:18px;right:18px;bottom:-34px;height:140px}
+.app-modelo{position:absolute;left:calc(var(--i) * (100% - 112px) / (var(--n) - 1));bottom:0;width:112px;height:140px;display:flex;align-items:flex-start;padding:12px;border-radius:18px;background:linear-gradient(160deg,color-mix(in srgb,var(--eui-tinta) 22%,var(--app-painel-2)),var(--app-painel-2));box-shadow:-6px 0 18px -8px rgba(0,0,0,.6);color:var(--eui-tinta);font:600 12px var(--eui-fonte);text-decoration:none;transform-origin:50% 140%;rotate:calc((var(--i) - (var(--n) - 1) / 2) * 7deg);transition:rotate .5s var(--eui-mola),translate .5s var(--eui-mola)}
+.app-modelo span{line-height:1.2}
+.app-leque:hover .app-modelo{rotate:calc((var(--i) - (var(--n) - 1) / 2) * 11deg);translate:0 -8px}
+.app-modelo:hover{translate:0 -16px!important}
+/* celular: o trilho vira o Dock embaixo, o palco ocupa a tela, o resto desce */
+@media (max-width:900px){
+  .app{padding:8px}
+  .app-moldura{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;height:auto;min-height:0;padding:8px;gap:10px}
+  .app-trilho{order:3;position:sticky;bottom:8px;z-index:5;grid-template-columns:auto 1fr auto;grid-template-rows:auto}
+  .app-ayla,.app-eu{width:52px;height:52px}
+  .app-secoes{flex-direction:row;justify-content:space-around;padding:0 8px}
+  .app-botao{display:none}
+  .app-palco-area{display:grid;gap:10px}
+  .app-palco{position:relative;min-height:64svh}
+  .app-vivo{padding:8px 14px 84px}
+  .app-busca-caixa{width:calc(100% - 36px);max-width:none}
+  .app-chips{position:relative;width:auto;height:auto;max-height:220px;box-shadow:none}
+  .app-lado{grid-template-rows:auto auto auto}
+  .app-maco{height:420px}
+}
 
 </style>
 </head>
@@ -1202,15 +1309,42 @@ const vit = (() => {
   const svg = (d, t = 24) => `<svg viewBox="0 0 24 24" width="${t}" height="${t}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const pedeModo = new URLSearchParams(location.search).get('modo');
   const querIlha = !toque && (pedeModo === 'ilha' || (localStorage.getItem('eui-modo') === 'ilha' && pedeModo !== 'fita'));
-  const el = document.createElement('main'); el.className = 'vitrine' + (toque ? ' toque' : '') + (querIlha ? ' modo-ilha' : '') + (pedeModo === 'fita' || pedeModo === 'ilha' ? '' : ' modo-catalogo');
+  const el = document.createElement('main'); el.className = 'vitrine' + (toque ? ' toque' : '') + (querIlha ? ' modo-ilha' : '') + (pedeModo === 'fita' || pedeModo === 'ilha' ? '' : pedeModo === 'app' ? ' modo-catalogo modo-app' : ' modo-catalogo');
   const noCatalogo = () => el.classList.contains('modo-catalogo'); el.id = 'vitrine'; el.setAttribute('aria-label', 'As peças');
   el.innerHTML = `<section class="cat" id="catalogo" aria-labelledby="cat-t">
     <header class="cat-cab"><div><h2 class="e-titulo" id="cat-t">As peças</h2><p class="e-fraco">${total} peças vivas. Clique numa para ver de perto, copiar o código e baixar o vídeo.</p></div>
-      <div class="cat-ferr"><label class="cat-busca"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="cat-q" placeholder="Filtrar peças" aria-label="Filtrar as peças do catálogo" autocomplete="off"></label><button class="e-bt e-sec e-pq" id="cat-monta">Montar</button><button class="e-bt e-sec e-pq" id="cat-fita">Ver uma a uma</button></div></header>
+      <div class="cat-ferr"><label class="cat-busca"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="cat-q" placeholder="Filtrar peças" aria-label="Filtrar as peças do catálogo" autocomplete="off"></label><button class="e-bt e-destaque e-pq" id="cat-app">Abrir o app</button><button class="e-bt e-sec e-pq" id="cat-monta">Montar</button><button class="e-bt e-sec e-pq" id="cat-fita">Ver uma a uma</button></div></header>
     <div class="cat-secoes" id="cat-secoes" role="group" aria-label="Seções"></div>
     <div class="cat-corpo">
       <aside class="cat-trilho" aria-label="Seções do catálogo"><eui-lua id="cat-lua" tamanho="112" sombra="0"></eui-lua><p class="cat-onde" id="cat-onde">O básico</p><nav id="cat-nav"></nav></aside>
       <div><div class="cat-grade" id="cat-grade"></div><p class="cat-nada e-fraco" id="cat-nada" hidden>Nenhuma peça com esse nome. <button class="e-link" id="cat-limpa">Limpar a busca</button></p></div>
+    </div>
+  </section>
+  <section class="app" id="app" aria-label="A Eclipse UI como app">
+    <div class="app-moldura">
+      <nav class="app-trilho" aria-label="Seções">
+        <button class="app-ayla" id="app-ayla" data-e-dica="Pergunte à Ayla" aria-label="Pergunte à Ayla"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="app-estrela-p" d="M50 0C52 34 66 48 100 50C66 52 52 66 50 100C48 66 34 52 0 50C34 48 48 34 50 0Z"/></svg></button>
+        <div class="app-secoes" id="app-secoes"></div>
+        <button class="app-eu" id="app-cat" data-e-dica="Voltar ao catálogo" aria-label="Voltar ao catálogo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg></button>
+        <i class="app-botao" id="app-botao" aria-hidden="true"></i>
+      </nav>
+      <div class="app-palco-area">
+        <div class="app-palco" id="app-palco-caixa">
+          <header class="app-cab"><div><span class="e-rotulo" id="app-onde"></span><h2 id="app-nome"></h2></div><div class="app-setas"><button class="e-ic" id="app-ant" data-e-dica="Anterior (←)" aria-label="Peça anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="e-ic" id="app-prox" data-e-dica="Próxima (→)" aria-label="Próxima peça"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></header>
+          <div class="app-vivo" id="app-vivo"></div>
+          <div class="app-busca-caixa"><label class="app-busca"><span class="app-busca-ic"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="app-estrela-p" d="M50 0C52 34 66 48 100 50C66 52 52 66 50 100C48 66 34 52 0 50C34 48 48 34 50 0Z"/></svg></span><input type="search" id="app-q" placeholder="Pergunte à Ayla ou procure uma peça" aria-label="Procurar uma peça" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="app-res"></label><div class="app-res" id="app-res" role="listbox" hidden></div></div>
+        </div>
+        <div class="app-chips" id="app-chips-caixa"><header><b id="app-sec-nome"></b><small id="app-sec-conta"></small></header><div class="app-chips-lista" id="app-chips"></div><div class="app-visto"><i id="app-visto"></i></div></div>
+      </div>
+      <aside class="app-lado">
+        <button class="app-copia" id="app-copia">Copiar o código</button>
+        <div class="app-maco" id="app-maco">
+          <article class="app-carta" data-c="quando"><button class="app-carta-cab"><i></i>Quando usar</button><div class="app-carta-corpo"><p id="app-quando"></p><p class="e-fraco" id="app-dica"></p></div></article>
+          <article class="app-carta" data-c="codigo"><button class="app-carta-cab"><i></i>Código</button><div class="app-carta-corpo"><div class="app-jeitos" id="app-jeitos"><button class="e-chip e-on" data-j="html">HTML</button><button class="e-chip" data-j="react">React</button><button class="e-chip" data-j="vue">Vue</button></div><pre class="e-codigo" id="app-cod"></pre></div></article>
+          <article class="app-carta" data-c="video"><button class="app-carta-cab"><i></i>Vídeo</button><div class="app-carta-corpo"><video id="app-video" muted loop playsinline preload="none" aria-label="Vídeo curto da peça"></video><a class="e-link" id="app-baixa" download>Baixar o vídeo</a></div></article>
+        </div>
+        <div class="app-modelos" id="app-modelos"><header><b>Modelos</b><a class="app-modelos-ir" href="#modelos" aria-label="Ver os modelos" data-e-dica="Ver os modelos"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></header><div class="app-leque" id="app-leque"></div></div>
+      </aside>
     </div>
   </section>
   <div class="vit-fixa">
@@ -1594,12 +1728,79 @@ const vit = (() => {
   const ajustaCat = () => { const cg = el.querySelector('#cat-grade'), v = cg.querySelector('.cat-mini:not([hidden]) .vit-mini-vista'); if (!v) return; cg.style.setProperty('--k', Math.min(.62, (v.clientWidth - 12) / 420).toFixed(3)); };
   // da fita para o catálogo e de volta
   function vaiFita(i) { el.classList.remove('modo-catalogo'); requestAnimationFrame(() => { mede(); atual = -1; ir(i, false); anda(); el.querySelector('.vit-fixa').scrollIntoView({ block: 'start' }); }); }
+  // ---- o app: trilho de seções, a peça viva no palco, os chips da seção, o maço de cartões e o leque dos modelos ----
+  const app = el.querySelector('#app'); let appQ = null, appJeito = 'html', appMontado = false; const appVistas = new Set();
+  const noApp = () => el.classList.contains('modo-app');
+  const appDevolve = () => { if (!appQ) return; const pc = el.querySelector('#app-vivo').firstElementChild; if (pc) appQ.prepend(pc); };
+  const appCodigo = () => { if (!appQ) return ''; const c = (appQ.querySelector('[data-copia]') || {}).dataset?.copia || ''; return jeitos[appJeito](c, appQ.dataset.nome); };
+  async function appMostra(q, foco) {
+    if (!q || !q.classList.contains('peca')) return;
+    if (!quando) { try { quando = await (await fetch('skill/quando.json')).json(); } catch { quando = {}; } }
+    appDevolve(); desvira(q); appQ = q; appVistas.add(q.dataset.slug);
+    const palco = q.querySelector(':scope > .palco'); const vivo = el.querySelector('#app-vivo'); if (palco) { vivo.appendChild(palco); [...vivo.children].forEach(c => c.inert = false); }
+    const si = +q.dataset.secao, s = secoes[si];
+    app.style.setProperty('--vit-c', s.cor);
+    el.querySelector('#app-onde').textContent = `${q.dataset.grupo} · ${q.dataset.n} de ${total}`;
+    el.querySelector('#app-nome').textContent = q.dataset.nome;
+    const rot = q.querySelector('.pe .e-rotulo'), dica = rot ? rot.textContent.split(' · ').slice(1).join(' · ') : '';
+    el.querySelector('#app-quando').innerHTML = (quando[q.dataset.slug] || 'Uma peça da lib.').replace(/</g, '&lt;').replace(/`([^`]+)`/g, '<code>$1</code>');
+    el.querySelector('#app-dica').textContent = dica ? 'Experimente: ' + dica + '.' : '';
+    el.querySelector('#app-cod').innerHTML = EclipseUI.colore(appCodigo());
+    const u = 'video/pecas/' + q.dataset.slug + '.mp4', v = el.querySelector('#app-video'); v.pause(); v.dataset.src = u; v.removeAttribute('src'); el.querySelector('#app-baixa').href = u; el.querySelector('#app-baixa').download = 'eclipse-ui-' + q.dataset.slug + '.mp4';
+    if (el.querySelector('.app-carta.e-frente')?.dataset.c === 'video') appVideo();
+    // o trilho, o botão que desliza até a seção e os chips da seção
+    el.querySelectorAll('#app-secoes button').forEach((b, k) => { b.classList.toggle('e-on', k === si); b.setAttribute('aria-current', k === si ? 'true' : 'false'); });
+    const bs = el.querySelectorAll('#app-secoes button')[si]; if (bs) { const t = el.querySelector('.app-trilho').getBoundingClientRect(), r = bs.getBoundingClientRect(); el.querySelector('#app-botao').style.setProperty('--y', (r.top - t.top + r.height / 2) + 'px'); }
+    const lista = el.querySelector('#app-chips');
+    if (lista.dataset.sec !== String(si)) { lista.dataset.sec = si; lista.innerHTML = ''; s.pecas.forEach(pc => { const c = document.createElement('button'); c.className = 'e-chip'; c.textContent = pc.dataset.nome; c.dataset.slug = pc.dataset.slug; c.addEventListener('click', () => appMostra(pc)); lista.appendChild(c); }); el.querySelector('#app-sec-nome').textContent = s.nome; }
+    lista.querySelectorAll('.e-chip').forEach(c => { c.classList.toggle('e-on', c.dataset.slug === q.dataset.slug); c.classList.toggle('app-visto-ok', appVistas.has(c.dataset.slug)); });
+    const ativo = lista.querySelector('.e-on'); if (ativo) ativo.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    const vistos = s.pecas.filter(pc => appVistas.has(pc.dataset.slug)).length;
+    el.querySelector('#app-sec-conta').textContent = `${vistos} de ${s.pecas.length} vistas`; el.querySelector('#app-visto').style.width = (vistos / s.pecas.length * 100) + '%';
+    const l = pecas(), k = l.indexOf(q); el.querySelector('#app-ant').disabled = k <= 0; el.querySelector('#app-prox').disabled = k >= l.length - 1;
+    if (!calmo) EclipseUI.coreografia([el.querySelector('.app-cab'), vivo], { passo: 50 });
+    history.replaceState(null, '', '#app/' + q.dataset.slug);
+    if (foco) el.querySelector('#app-nome').focus?.();
+  }
+  function appVideo() { const v = el.querySelector('#app-video'); if (v.dataset.src && v.getAttribute('src') !== v.dataset.src) v.src = v.dataset.src; if (calmo) v.controls = true; else v.play().catch(() => {}); }
+  function appMonta() {
+    if (appMontado) return; appMontado = true;
+    const ss = el.querySelector('#app-secoes');
+    secoes.forEach((s, si) => { const b = document.createElement('button'); b.innerHTML = svg(s.ic || '', 18); b.setAttribute('aria-label', s.nome); b.dataset.eDica = s.nome; b.style.setProperty('--vit-c', s.cor); b.addEventListener('click', () => appMostra(s.pecas[0])); ss.appendChild(b); });
+    // o maço: clicar num cartão traz ele para a frente
+    const maco = el.querySelector('#app-maco');
+    const frente = c => { maco.querySelectorAll('.app-carta').forEach(x => { const on = x === c; x.classList.toggle('e-frente', on); x.querySelector('.app-carta-cab').setAttribute('aria-expanded', on); }); const ordem = [...maco.children].filter(x => x !== c); ordem.push(c); ordem.forEach((x, i) => x.style.setProperty('--i', i)); if (c.dataset.c === 'video') appVideo(); else el.querySelector('#app-video').pause(); };
+    maco.querySelectorAll('.app-carta').forEach(c => c.querySelector('.app-carta-cab').addEventListener('click', () => frente(c)));
+    frente(maco.querySelector('[data-c="quando"]'));
+    el.querySelector('#app-jeitos').addEventListener('click', e => { const b = e.target.closest('[data-j]'); if (!b) return; appJeito = b.dataset.j; el.querySelectorAll('#app-jeitos [data-j]').forEach(x => x.classList.toggle('e-on', x === b)); el.querySelector('#app-cod').innerHTML = EclipseUI.colore(appCodigo()); });
+    el.querySelector('#app-copia').addEventListener('click', async () => { if (await EclipseUI.copia(appCodigo())) EclipseUI.toast(`Código copiado · <b>${appQ.dataset.nome}</b>`); else EclipseUI.toast('Não deu para copiar. Abra o cartão Código.'); });
+    el.querySelector('#app-ant').addEventListener('click', () => { const l = pecas(); appMostra(l[l.indexOf(appQ) - 1]); });
+    el.querySelector('#app-prox').addEventListener('click', () => { const l = pecas(); appMostra(l[l.indexOf(appQ) + 1]); });
+    // o leque dos modelos
+    const leque = el.querySelector('#app-leque'), mods = [...document.querySelectorAll('#mod-abas [data-mod]')].slice(0, 5);
+    mods.forEach((m, i) => { const a = document.createElement('a'); a.className = 'app-modelo'; a.href = 'modelos/' + m.dataset.mod + '.html'; a.target = '_blank'; a.rel = 'noopener'; a.style.setProperty('--i', i); a.style.setProperty('--n', mods.length); a.innerHTML = `<span>${m.textContent}</span>`; leque.appendChild(a); });
+    // a busca única: peças e modelos, com Enter na primeira
+    const q = el.querySelector('#app-q'), res = el.querySelector('#app-res'); let achados = [], sel = 0;
+    const desenha = () => { res.innerHTML = achados.map((p, i) => `<button role="option" aria-selected="${i === sel}" class="${i === sel ? 'e-on' : ''}" data-i="${i}"><b>${p.dataset.nome}</b><small>${p.dataset.grupo}</small></button>`).join('') || '<p class="e-fraco">Nenhuma peça com esse nome.</p>'; res.hidden = !q.value.trim(); q.setAttribute('aria-expanded', !res.hidden); };
+    q.addEventListener('input', () => { const t = semAcento(q.value.trim()); achados = t ? pecas().filter(p => semAcento(p.dataset.nome + ' ' + p.dataset.grupo + ' ' + (quando?.[p.dataset.slug] || '')).includes(t)).slice(0, 7) : []; sel = 0; desenha(); });
+    q.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, Math.min(achados.length - 1, sel + (e.key === 'ArrowDown' ? 1 : -1))); desenha(); } else if (e.key === 'Enter' && achados[sel]) { e.preventDefault(); appMostra(achados[sel]); q.value = ''; desenha(); q.blur(); } else if (e.key === 'Escape') { q.value = ''; desenha(); } });
+    res.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { appMostra(achados[+b.dataset.i]); q.value = ''; desenha(); } });
+    el.querySelector('#app-ayla').addEventListener('click', () => q.focus());
+    el.querySelector('#app-cat').addEventListener('click', () => vaiCatalogo());
+    // as setas trocam de peça (se a peça e o campo não usaram a tecla)
+    addEventListener('keydown', e => { if (!noApp() || e.defaultPrevented || !pg.hidden || e.target.closest?.('input,textarea,select,[contenteditable],.app-vivo,pre')) return; if (e.key === 'ArrowRight') { e.preventDefault(); el.querySelector('#app-prox').click(); } else if (e.key === 'ArrowLeft') { e.preventDefault(); el.querySelector('#app-ant').click(); } });
+    addEventListener('resize', () => { if (noApp() && appQ) { const si = +appQ.dataset.secao, bs = el.querySelectorAll('#app-secoes button')[si], t = el.querySelector('.app-trilho').getBoundingClientRect(); if (bs) { const r = bs.getBoundingClientRect(); el.querySelector('#app-botao').style.setProperty('--y', (r.top - t.top + r.height / 2) + 'px'); } } });
+  }
+  function vaiApp(q) { el.classList.add('modo-app'); appMonta(); requestAnimationFrame(() => { appMostra(q || appQ || pecas()[0]); app.scrollIntoView({ block: 'start' }); }); }
+  function vaiCatalogo() { appDevolve(); appQ = null; el.classList.remove('modo-app'); history.replaceState(null, '', '#catalogo'); el.querySelector('#catalogo').scrollIntoView({ block: 'start' }); }
+  el.querySelector('#cat-app').addEventListener('click', () => vaiApp());
+
   el.querySelector('#vit-cat').addEventListener('click', () => { el.classList.add('modo-catalogo'); mede(); el.querySelector('#catalogo').scrollIntoView({ block: 'start' }); });
 
   // começa: todos os quadros com o conteúdo inerte, menos o do meio; o link direto leva até a peça
   quadros.forEach(q => { q.tabIndex = -1; [...q.children].forEach(c => c.inert = true); });
   const doLink = () => { const m = location.hash.match(/^#p\/(.+)$/); if (!m) return -1; return quadros.findIndex(q => q.dataset.slug === m[1]); };
-  const comeca = () => { mede(); montaCatalogo(); const qp = daPagina(); if (noCatalogo()) { pronto = true; const i = doLink(); if (qp) abrePagina(qp); else if (i >= 0) abrePagina(quadros[i]); return; } if (qp) { pronto = true; ir(quadros.indexOf(qp), false); setTimeout(() => abrePagina(qp), 300); return; } const i = doLink(); if (i >= 0) { ir(i, false); requestAnimationFrame(() => { anda(); pronto = true; }); } else pronto = true; };
+  const comeca = () => { mede(); montaCatalogo(); { const ma = location.hash.match(/^#app\/(.+)$/); if (noApp() || ma) { pronto = true; vaiApp(ma ? quadros.find(x => x.dataset.slug === ma[1] && x.classList.contains('peca')) : null); return; } } const qp = daPagina(); if (noCatalogo()) { pronto = true; const i = doLink(); if (qp) abrePagina(qp); else if (i >= 0) abrePagina(quadros[i]); return; } if (qp) { pronto = true; ir(quadros.indexOf(qp), false); setTimeout(() => abrePagina(qp), 300); return; } const i = doLink(); if (i >= 0) { ir(i, false); requestAnimationFrame(() => { anda(); pronto = true; }); } else pronto = true; };
   requestAnimationFrame(comeca); addEventListener('load', mede);
   addEventListener('hashchange', () => { const i = doLink(); if (i >= 0 && noCatalogo()) { abrePagina(quadros[i]); return; } if (i >= 0) { const longe = !naVitrine() || Math.abs(i - atual) > 12; ir(i, !longe); } });
   return { ir: q => ir(quadros.indexOf(q)), quadros: quadros.filter(q => q.classList.contains('peca')), todos: quadros, el, abreGeral, secoes, svg };
