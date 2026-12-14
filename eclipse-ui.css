@@ -1669,3 +1669,16 @@ a.e-bt{text-decoration:none}
 .e-ne-estrela::before{background:radial-gradient(circle at 50% 50%,#EFFFF8 0 14%,#3DDC97 28%)}
 [data-eui="claro"] .e-lua-estrela{background:radial-gradient(circle at 50% 50%,#B8F5DA 0 12%,#1FA572 24%,#147D56)}
 [data-eui="claro"] .e-ne-estrela::before{background:radial-gradient(circle at 50% 50%,#B8F5DA 0 12%,#1FA572 24%,#147D56)}
+
+/* ---- a Ayla da Ilha numa <eui-lua class="e-ayla">: a mesma bola da barra e do Dock. A lua branca com o brilho
+   em cima à esquerda, os dois olhinhos verticais (pílulas escuras, um pouco inclinados, que seguem o mouse com
+   o atributo olha), a sombra do eclipse entrando pela direita (o atributo sombra diz quanto; onde ela cobre, o
+   olho acende branco), o fio de luz na borda, o anel dourado e a estrelinha ao lado ---- */
+eui-lua.e-ayla .e-lua-bola{background:radial-gradient(circle at 36% 27%,#FFFFFF,#F6F6F8 42%,#B2B2BA 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 0 max(1.5px,calc(var(--t,40px) * .014)) rgba(255,214,140,.55),0 0 calc(var(--t,40px) * .12) calc(var(--t,40px) * .03) rgba(255,200,120,.4)}
+eui-lua.e-ayla .e-lua-sombra{inset:-5%;background:#0C0C0E;box-shadow:0 0 0 max(1px,calc(var(--t,40px) * .007)) rgba(255,255,255,.45)}
+eui-lua.e-ayla .e-lua-olho{width:12.5%;height:27%;border-radius:99px;background:#fff;mix-blend-mode:difference;rotate:8deg;translate:calc(var(--e-ox,0) * var(--t,40px) * .11) calc(var(--e-oy,0) * var(--t,40px) * .08)}
+eui-lua.e-ayla .e-lua-olho.e-e{left:30.75%;top:46.5%}
+eui-lua.e-ayla .e-lua-olho.e-d{left:55.75%;top:43%}
+eui-lua.e-ayla[humor="dorme"] .e-lua-olho,eui-lua.e-ayla.e-dorme .e-lua-olho{height:5%;top:54%;border:0;background:#fff}
+eui-lua.e-ayla[humor="feliz"] .e-lua-olho{height:9%;background:none;border:max(1.5px,calc(var(--t,40px) * .03)) solid #fff;border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0}
+eui-lua.e-ayla .e-lua-estrela{right:auto;left:86%;top:-3%;width:20%;height:21%}
