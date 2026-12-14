@@ -855,7 +855,7 @@ html[data-eui="claro"]{background:#EEF1F7}
 #cat-nav button.e-on i{color:var(--vit-c);background:color-mix(in srgb,var(--vit-c) 18%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--vit-c) 35%,transparent),0 0 18px -6px var(--vit-c)}
 #cat-nav button.e-on small{color:var(--vit-c)}
 .cat-ir-app{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:11px 14px;border-radius:16px;background:var(--eui-toque);color:var(--eui-tinta);font:600 13.5px var(--eui-fonte);text-decoration:none;transition:background .25s,color .25s}
-.cat-ir-app:hover{background:var(--vit-c);color:#0A0C15}
+.cat-ir-app:hover{background:var(--vit-c,#3DDC97);color:#0A0C15}
 .cat-ir-app svg{transition:transform .35s var(--eui-mola)}
 .cat-ir-app:hover svg{transform:translateX(3px)}
 /* o título de cada seção usa o ícone dela, no lugar da lua antiga */
@@ -2060,6 +2060,7 @@ const vit = (() => {
   function vaiApp(q, rolar = true) { el.classList.add('modo-app'); appMonta(); requestAnimationFrame(() => { appMostra(q || appQ || pecas()[0], false, !rolar); if (rolar) app.scrollIntoView({ block: 'start' }); }); }
   function vaiCatalogo() { appDevolve(); appQ = null; el.classList.remove('modo-app'); history.replaceState(null, '', '#catalogo'); el.querySelector('#catalogo').scrollIntoView({ block: 'start' }); }
   el.querySelector('#cat-app').addEventListener('click', () => vaiApp());
+  el.querySelector('.cat-ir-app').addEventListener('click', e => { e.preventDefault(); vaiApp(); });
 
   el.querySelector('#vit-cat').addEventListener('click', () => { el.classList.add('modo-catalogo'); mede(); el.querySelector('#catalogo').scrollIntoView({ block: 'start' }); });
 
