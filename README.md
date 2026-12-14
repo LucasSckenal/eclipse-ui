@@ -257,11 +257,11 @@ Páginas inteiras em `modelos/`: Painel do agente, Chat com IA, Projeto, Meu dia
 ## Para agentes
 
 A pasta `skill/eclipse-ui` é uma skill: ensina um agente (o Claude, por exemplo) a montar telas só com as peças da lib.
-Traz o `SKILL.md` (regras e tokens), o `pecas.md` (as 94 peças: quando usar e o código), a lib em `lib/` e o
+Traz o `SKILL.md` (regras e tokens), o `pecas.md` (as 136 peças: quando usar e o código), a lib em `lib/` e o
 `confere.mjs`, que aponta classe ou função que não existe (`node confere.mjs pagina.html`).
 
 Depois de mudar a vitrine ou a lib, gere de novo: `node skill/gerar.mjs`. O "quando usar" de cada peça mora em `skill/quando.json`.
-Para instalar no Claude Code, copie `skill/eclipse-ui` para `~/.claude/skills/`; depois disso o `gerar.mjs` atualiza a cópia instalada sozinho.
+Para instalar no Claude Code, baixe `eclipse-ui-skill.zip` (no site, em Começar › Com o Claude) e descompacte em `~/.claude/skills/`, ou copie `skill/eclipse-ui` para lá; depois disso o `gerar.mjs` atualiza a cópia instalada sozinho.
 
 ## Do seu jeito
 

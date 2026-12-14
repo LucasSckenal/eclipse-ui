@@ -38,3 +38,25 @@ console.log('lib copiada para skill/eclipse-ui/lib');
 // se a skill já está instalada no Claude Code, ela é atualizada junto
 const casa = (await import('node:os')).homedir() + '/.claude/skills/eclipse-ui';
 if (fs.existsSync(casa)) { fs.cpSync('skill/eclipse-ui', casa, { recursive: true }); console.log('skill instalada atualizada:', casa); }
+
+// o .zip da skill para baixar no site (Começar › Claude): zip simples, sem compressão, sem dependências
+{
+  const crcT = new Uint32Array(256).map((_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+  const crc = b => { let c = 0xFFFFFFFF; for (const x of b) c = crcT[(c ^ x) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  const arquivos = []; const anda = d => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = d + '/' + f.name; f.isDirectory() ? anda(p) : arquivos.push(p); } };
+  anda('skill/eclipse-ui');
+  const partes = [], centro = []; let pos = 0;
+  for (const p of arquivos.sort()) {
+    const nome = Buffer.from(p.replace(/^skill\//, '')), dados = fs.readFileSync(p), c = crc(dados);
+    const loc = Buffer.alloc(30); loc.writeUInt32LE(0x04034b50, 0); loc.writeUInt16LE(20, 4); loc.writeUInt16LE(0x0800, 6); loc.writeUInt16LE(0, 8); loc.writeUInt32LE(0x5C210000, 10);
+    loc.writeUInt32LE(c, 14); loc.writeUInt32LE(dados.length, 18); loc.writeUInt32LE(dados.length, 22); loc.writeUInt16LE(nome.length, 26); loc.writeUInt16LE(0, 28);
+    partes.push(loc, nome, dados);
+    const cen = Buffer.alloc(46); cen.writeUInt32LE(0x02014b50, 0); cen.writeUInt16LE(20, 4); cen.writeUInt16LE(20, 6); cen.writeUInt16LE(0x0800, 8); cen.writeUInt16LE(0, 10); cen.writeUInt32LE(0x5C210000, 12);
+    cen.writeUInt32LE(c, 16); cen.writeUInt32LE(dados.length, 20); cen.writeUInt32LE(dados.length, 24); cen.writeUInt16LE(nome.length, 28); cen.writeUInt32LE(pos, 42);
+    centro.push(cen, nome); pos += 30 + nome.length + dados.length;
+  }
+  const tamCentro = centro.reduce((n, b) => n + b.length, 0), fim = Buffer.alloc(22);
+  fim.writeUInt32LE(0x06054b50, 0); fim.writeUInt16LE(arquivos.length, 8); fim.writeUInt16LE(arquivos.length, 10); fim.writeUInt32LE(tamCentro, 12); fim.writeUInt32LE(pos, 16);
+  fs.writeFileSync('eclipse-ui-skill.zip', Buffer.concat([...partes, ...centro, fim]));
+  console.log('skill em zip: eclipse-ui-skill.zip (' + arquivos.length + ' arquivos)');
+}

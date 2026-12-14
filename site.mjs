@@ -1,4 +1,4 @@
-// Monta _site/ só com o que o site usa (sem os projetos dos vídeos, a skill, o React e os rascunhos).
+// Monta _site/ só com o que o site usa (sem os projetos dos vídeos, o React e os rascunhos; a skill vai só no .zip).
 // Uso: node site.mjs [endereço do site]   (ex.: node site.mjs https://usuario.github.io/eclipse-ui)
 // Com o endereço, a imagem de compartilhamento vira absoluta (WhatsApp, X e afins pedem assim).
 import fs from 'node:fs';
@@ -8,7 +8,7 @@ const raiz = path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, 
 const saida = path.join(raiz, '_site');
 const base = (process.argv[2] || '').replace(/\/$/, '');
 const itens = ['index.html', 'vidro.html', 'testes.html', '404.html', 'favicon.svg', 'apple-touch-icon.png', 'og.png',
-  'eclipse-ui.css', 'eclipse-ui.js', 'eclipse-ui.d.ts', 'LICENSE', 'modelos', 'video/pecas', 'skill/quando.json'];
+  'eclipse-ui.css', 'eclipse-ui.js', 'eclipse-ui.d.ts', 'LICENSE', 'modelos', 'video/pecas', 'skill/quando.json', 'eclipse-ui-skill.zip'];
 
 fs.rmSync(saida, { recursive: true, force: true });
 for (const i of itens) {

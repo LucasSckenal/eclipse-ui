@@ -1619,11 +1619,11 @@ html[data-eui="claro"]{background:#EEF1F7}
 </section>
 
 <div class="fim-noite e-noite" style="--e-lua-x:82%;--e-lua-y:24%"><section class="comecar" id="comecar">
-  <header><h2 class="e-titulo fim-titulo" data-e-revela="palavras">Começar</h2><p class="e-fraco" data-e-revela="sobe" style="--e-atraso:.2s" data-html="Três passos. Nenhum build." data-react="Três passos. Os mesmos componentes, com props.">Três passos. Nenhum build.</p><div class="e-seletor comecar-jeito" id="comecar-jeito" role="group" aria-label="Como usar"><button class="e-on" data-j="html">HTML</button><button data-j="react">React</button></div></header>
+  <header><h2 class="e-titulo fim-titulo" data-e-revela="palavras">Começar</h2><p class="e-fraco" data-e-revela="sobe" style="--e-atraso:.2s" data-html="Três passos. Nenhum build." data-react="Três passos. Os mesmos componentes, com props." data-claude="A skill ensina o Claude a montar telas só com as peças da lib.">Três passos. Nenhum build.</p><div class="e-seletor comecar-jeito" id="comecar-jeito" role="group" aria-label="Como usar"><button class="e-on" data-j="html">HTML</button><button data-j="react">React</button><button data-j="claude">Com o Claude</button></div></header>
   <ol class="passos3" data-e-revela="filhos">
-    <li class="e-cartao"><span class="num3">1</span><h3 data-html="Baixe" data-react="Instale">Baixe</h3><p class="e-fraco" data-html="Dois arquivos, nada mais." data-react="A lib de React por cima da de CSS. Ainda não está no npm: use a pasta react do repositório.">Dois arquivos, nada mais.</p><pre class="e-codigo" id="passo1" hidden></pre><div class="linha3" id="passo1-bt"><a class="e-bt e-sec e-pq" href="eclipse-ui.css" download>eclipse-ui.css</a><a class="e-bt e-sec e-pq" href="eclipse-ui.js" download>eclipse-ui.js</a></div></li>
-    <li class="e-cartao"><span class="num3">2</span><h3>Ligue</h3><p class="e-fraco" data-html="No &lt;head&gt; da sua página." data-react="Uma vez, na raiz do app.">No &lt;head&gt; da sua página.</p><pre class="e-codigo" id="passo2"></pre></li>
-    <li class="e-cartao"><span class="num3">3</span><h3>Use</h3><p class="e-fraco">A primeira peça já funciona.</p><pre class="e-codigo" id="passo3"></pre><div class="linha3 ao-vivo"><button class="e-bt e-destaque" id="bt-primeira" data-e-estados>Salvar</button><eui-lua class="e-ayla" tamanho="38" sombra="0.48" olha></eui-lua></div></li>
+    <li class="e-cartao"><span class="num3">1</span><h3 data-html="Baixe" data-react="Instale" data-claude="Baixe a skill">Baixe</h3><p class="e-fraco" data-html="Dois arquivos, nada mais." data-react="A lib de React por cima da de CSS. Ainda não está no npm: use a pasta react do repositório." data-claude="As regras, todas as peças com o quando usar e a lib junto.">Dois arquivos, nada mais.</p><pre class="e-codigo" id="passo1" hidden></pre><div class="linha3" id="passo1-skill" hidden><a class="e-bt e-destaque e-pq" href="eclipse-ui-skill.zip" download><eui-icone nome="baixar" vivo tamanho="15"></eui-icone>eclipse-ui-skill.zip</a></div><div class="linha3" id="passo1-bt"><a class="e-bt e-sec e-pq" href="eclipse-ui.css" download>eclipse-ui.css</a><a class="e-bt e-sec e-pq" href="eclipse-ui.js" download>eclipse-ui.js</a></div></li>
+    <li class="e-cartao"><span class="num3">2</span><h3 data-html="Ligue" data-react="Ligue" data-claude="Instale">Ligue</h3><p class="e-fraco" data-html="No &lt;head&gt; da sua página." data-react="Uma vez, na raiz do app." data-claude="Descompacte na pasta de skills do Claude Code.">No &lt;head&gt; da sua página.</p><pre class="e-codigo" id="passo2"></pre></li>
+    <li class="e-cartao"><span class="num3">3</span><h3 data-html="Use" data-react="Use" data-claude="Peça">Use</h3><p class="e-fraco" data-html="A primeira peça já funciona." data-react="A primeira peça já funciona." data-claude="Ele monta com as peças, sem CSS solto.">A primeira peça já funciona.</p><pre class="e-codigo" id="passo3"></pre><div class="linha3 ao-vivo"><button class="e-bt e-destaque" id="bt-primeira" data-e-estados>Salvar</button><eui-lua class="e-ayla" tamanho="38" sombra="0.48" olha></eui-lua></div></li>
   </ol>
 </section></div>
 <footer><eui-lua class="e-ayla" tamanho="26" sombra="0.48"></eui-lua>MIT · Lucas Sckenal</footer>
@@ -2886,11 +2886,13 @@ const tour = (() => {
 // Começar em HTML ou em React (a nossa eclipse-ui-react, por cima da mesma lib)
 const comecarCod = {
   html: ['', '<link rel="stylesheet" href="eclipse-ui.css">\n<script src="eclipse-ui.js"><\/script>', '<button class="e-bt e-destaque" data-e-estados>\n  Salvar\n</button>\n<eui-lua class="e-ayla" olha></eui-lua>'],
+  claude: ['', '# Windows (PowerShell)\nExpand-Archive eclipse-ui-skill.zip $HOME\\.claude\\skills\n# macOS e Linux\nunzip eclipse-ui-skill.zip -d ~/.claude/skills', 'Monta uma tela de login com a Eclipse UI:\nentrar com Google, e-mail e senha,\ne a Ayla olhando o campo.'],
   react: ['npm install eclipse-ui-react eclipse-ui', "import 'eclipse-ui/eclipse-ui.css';\nimport { EclipseProvider } from 'eclipse-ui-react';\n<EclipseProvider tema=\"escuro\">\n  <App />\n</EclipseProvider>", "import { Botao, Lua } from 'eclipse-ui-react';\n<Botao destaque estados>Salvar</Botao>\n<Lua className=\"e-ayla\" olha />"]
 };
 const comecarJeito = j => {
   const c = comecarCod[j];
-  $('#passo1').hidden = !c[0]; $('#passo1-bt').hidden = !!c[0]; if (c[0]) $('#passo1').innerHTML = EclipseUI.colore(c[0]);
+  $('#passo1').hidden = !c[0]; $('#passo1-bt').hidden = !!c[0] || j === 'claude'; $('#passo1-skill').hidden = j !== 'claude'; if (c[0]) $('#passo1').innerHTML = EclipseUI.colore(c[0]);
+  document.querySelector('.ao-vivo').hidden = j === 'claude';
   $('#passo2').innerHTML = EclipseUI.colore(c[1]); $('#passo3').innerHTML = EclipseUI.colore(c[2]);
   document.querySelectorAll('.fim-noite [data-html]').forEach(e => e.textContent = e.dataset[j]);
 };
