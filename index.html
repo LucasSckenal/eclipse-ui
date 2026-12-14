@@ -948,6 +948,20 @@ footer a{white-space:nowrap}
 .app-op b{color:var(--eui-tinta-3);font:600 11.5px var(--eui-mono);letter-spacing:.06em;text-transform:uppercase}
 .app-op span{display:flex;flex-wrap:wrap;gap:5px}
 .app-op code{padding:2px 7px;border-radius:7px;background:var(--eui-toque);color:var(--eui-tinta);font:12.5px var(--eui-mono)}
+
+/* a demonstração do Com o Claude */
+.claude-demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;margin-top:18px}
+.claude-demo[hidden]{display:none}
+.cd-term,.cd-tela{border-radius:18px;overflow:hidden;background:#0B0C10;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 24px 60px -30px rgba(0,0,0,.8)}
+.cd-cab{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-bottom:1px solid rgba(255,255,255,.07);color:#8E8E93;font:500 12px var(--eui-mono)}
+.cd-cab i{width:9px;height:9px;border-radius:50%;background:#3A3A3F}
+.cd-cab span{margin-left:8px}.cd-cab em{margin-left:auto;font-style:normal;font-size:11px;padding:1px 8px;border-radius:99px;background:rgba(255,255,255,.06)}
+#cd-linhas{margin:0;padding:14px 16px;min-height:220px;color:#E5E5EA;font:13px/1.65 var(--eui-mono);white-space:pre-wrap}
+#cd-linhas .cd-eu{color:#F5F5F7}#cd-linhas .cd-fraco{color:#9A9AA0}#cd-linhas .cd-ok{color:var(--eui-destaque)}
+.cd-moldura{position:relative;height:260px;overflow:hidden}
+.cd-moldura iframe{position:absolute;left:0;top:0;width:200%;height:200%;border:0;transform:scale(.5);transform-origin:0 0;opacity:0;transition:opacity .8s}
+.claude-demo.e-pronta .cd-moldura iframe{opacity:1}
+@media (max-width:760px){.claude-demo{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1697,6 +1711,10 @@ footer a{white-space:nowrap}
     <li class="e-cartao"><span class="num3">2</span><h3 data-html="Ligue" data-react="Ligue" data-claude="Peça">Ligue</h3><p class="e-fraco" data-html="No &lt;head&gt; da sua página." data-react="Uma vez, na raiz do app." data-claude="Escreva o que quer, como pediria a alguém do time.">No &lt;head&gt; da sua página.</p><pre class="e-codigo" id="passo2"></pre><div class="linha3" id="passo2-skill" hidden><a class="e-bt e-sec e-pq" href="eclipse-ui-skill.zip" download><eui-icone nome="baixar" vivo tamanho="15"></eui-icone>eclipse-ui-skill.zip</a></div></li>
     <li class="e-cartao"><span class="num3">3</span><h3 data-html="Use" data-react="Use" data-claude="Ajuste">Use</h3><p class="e-fraco" data-html="A primeira peça já funciona." data-react="A primeira peça já funciona." data-claude="Ele monta só com as peças; peça mudanças do mesmo jeito.">A primeira peça já funciona.</p><pre class="e-codigo" id="passo3"></pre><div class="linha3 ao-vivo"><button class="e-bt e-destaque" id="bt-primeira" data-e-estados>Salvar</button><eui-lua class="e-ayla" tamanho="38" sombra="0.48" olha></eui-lua></div></li>
   </ol>
+  <div class="claude-demo" id="claude-demo" hidden aria-label="Demonstração: o Claude montando uma tela com a skill">
+    <div class="cd-term" aria-hidden="true"><div class="cd-cab"><i></i><i></i><i></i><span>claude</span><em>demonstração</em></div><pre id="cd-linhas"></pre></div>
+    <div class="cd-tela"><div class="cd-cab"><i></i><i></i><i></i><span>entrar.html</span></div><div class="cd-moldura"><iframe title="A tela que o Claude montou" loading="lazy" tabindex="-1" data-src="modelos/entrar.html"></iframe></div></div>
+  </div>
 </section></div>
 <footer><eui-lua class="e-ayla" tamanho="26" sombra="0.48"></eui-lua>MIT · Lucas Sckenal · <a href="https://github.com/LucasSckenal/eclipse-ui">GitHub</a> · <a href="https://github.com/LucasSckenal/eclipse-ui#readme">Documentação</a> · <a href="#mudou">O que mudou</a></footer>
 <div class="copiado e-bt e-pq" id="copiado" aria-live="polite">Copiado</div>
@@ -2992,6 +3010,22 @@ const tour = (() => {
 // as peças Puxar para atualizar e Estrelas
 (() => { const p = document.querySelector('[data-demo-puxa]'); if (p) EclipseUI.puxa(p, () => new Promise(r => setTimeout(r, 1400)));
   document.querySelectorAll('[data-demo-estrelas]').forEach(b => b.addEventListener('click', () => EclipseUI.estrelas(b))); })();
+// a demonstração do Com o Claude: o pedido, a skill lida, as peças escolhidas e a tela pronta ao lado
+const claudeDemo = (() => { let rodando = false, t = [];
+  const linhas = [['> ', 'Monta uma tela de login com a Eclipse UI: entrar com Google, e-mail e senha, e a Ayla olhando o campo.', 'cd-eu'], ['', 'Lendo a skill eclipse-ui…', 'cd-fraco'], ['', 'Peças: e-noite, eui-lua.e-ayla, e-seletor, e-flutua, e-forca, e-bt', 'cd-fraco'], ['', 'Sem CSS solto: só os tokens da lib.', 'cd-fraco'], ['✓ ', 'Pronto: entrar.html', 'cd-ok']];
+  return on => {
+    const box = $('#claude-demo'), pre = $('#cd-linhas'), fr = box.querySelector('iframe');
+    box.hidden = !on; t.forEach(clearTimeout); t = []; if (!on) { rodando = false; return; }
+    if (rodando) return; rodando = true; pre.innerHTML = ''; box.classList.remove('e-pronta');
+    const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let atraso = 300;
+    linhas.forEach(([pre0, tx, cls], k) => {
+      t.push(setTimeout(() => { const l = document.createElement('div'); l.className = cls; l.textContent = pre0; pre.append(l); let n = 0; const dig = () => { l.textContent = pre0 + tx.slice(0, n); if (n++ < tx.length) t.push(setTimeout(dig, calmo || k ? 6 : 18)); }; dig(); }, atraso));
+      atraso += k === 0 ? 2300 : 750;
+    });
+    t.push(setTimeout(() => { if (!fr.src) fr.src = fr.dataset.src; box.classList.add('e-pronta'); }, atraso));
+  };
+})();
 // Começar em HTML ou em React (a nossa eclipse-ui-react, por cima da mesma lib)
 const comecarCod = {
   html: ['', '<link rel="stylesheet" href="eclipse-ui.css">\n<script src="eclipse-ui.js"><\/script>', '<button class="e-bt e-destaque" data-e-estados>\n  Salvar\n</button>\n<eui-lua class="e-ayla" olha></eui-lua>'],
@@ -3004,6 +3038,7 @@ const comecarJeito = j => {
   document.querySelector('.ao-vivo').hidden = j === 'claude';
   const prosa = j === 'claude'; ['#passo2', '#passo3'].forEach((id, k) => { const e = $(id); e.classList.toggle('e-prosa', prosa); if (prosa) e.textContent = c[k + 1]; else e.innerHTML = EclipseUI.colore(c[k + 1]); });
   document.querySelectorAll('.fim-noite [data-html]').forEach(e => e.textContent = e.dataset[j]);
+  claudeDemo(j === 'claude');
 };
 // cada bloco de código do Começar ganha o Copiar
 ['#passo1', '#passo2', '#passo3'].forEach(id => { const pre = $(id), cx = document.createElement('div'); cx.className = 'cod-caixa'; pre.before(cx); cx.append(pre);
