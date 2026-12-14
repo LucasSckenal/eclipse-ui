@@ -1858,11 +1858,12 @@ const vit = (() => {
     }
     { const l = pecas(), k = l.indexOf(q), maco = el.querySelector('#app-maco'); maco.innerHTML = '';
       // as próximas quatro: a de cima é a mais longe, a da frente é a seguinte
-      const prox = l.slice(k + 1, k + 5).reverse();
-      const frente = c => { maco.querySelectorAll('.app-carta').forEach(x => { const on = x === c; x.classList.toggle('e-frente', on); x.querySelector('.app-carta-cab').setAttribute('aria-expanded', on); }); const ordem = [...maco.children].filter(x => x !== c); ordem.push(c); ordem.forEach((x, n) => x.style.setProperty('--i', n)); };
+      const prox = l.slice(k + 1, k + 5);
+      // as cartas não trocam de ordem: a escolhida abre no lugar dela, as de cima ficam em cima e as de baixo descem
+      const frente = c => { const cs = [...maco.querySelectorAll('.app-carta')], o = cs.indexOf(c), N = cs.length; cs.forEach((x, n) => { const on = x === c; x.classList.toggle('e-frente', on); x.querySelector('.app-carta-cab').setAttribute('aria-expanded', on); x.style.setProperty('--i', n); x.style.top = n <= o ? `${n * 58}px` : `calc(100% - ${(N - n) * 58}px)`; }); };
       prox.forEach(pc => {
         const c = document.createElement('article'); c.className = 'app-carta';
-        c.innerHTML = `<button class="app-carta-cab" aria-label="${pc.dataset.nome}" data-e-dica="${pc.dataset.nome}"><i></i><b class="app-prox-rot">A seguir</b></button><div class="app-carta-corpo app-prox-corpo"></div>`;
+        c.innerHTML = `<button class="app-carta-cab" aria-label="${pc.dataset.nome}" data-e-dica="${pc.dataset.nome}"><i></i><b class="app-prox-rot">${pc.dataset.nome}</b></button><div class="app-carta-corpo app-prox-corpo"></div>`;
         const mini = document.createElement('span'); mini.className = 'vit-mini-vista app-prox-mini'; mini.setAttribute('aria-hidden', 'true'); mini.appendChild(clonaPalco(pc.querySelector('.palco'))); c.querySelector('.app-carta-cab').appendChild(mini);
         const vista = document.createElement('button'); vista.className = 'vit-mini-vista app-prox-vista'; vista.setAttribute('aria-label', 'Abrir ' + pc.dataset.nome); vista.appendChild(clonaPalco(pc.querySelector('.palco')));
         const ir = document.createElement('button'); ir.className = 'e-bt e-sec e-pq app-prox-ir'; ir.textContent = 'Abrir ' + pc.dataset.nome;
@@ -1871,7 +1872,7 @@ const vit = (() => {
         c.querySelector('.app-carta-cab').addEventListener('click', () => c.classList.contains('e-frente') ? appMostra(pc) : frente(c));
         maco.appendChild(c);
       });
-      if (maco.lastElementChild) frente(maco.lastElementChild);
+      if (maco.firstElementChild) frente(maco.firstElementChild);
       if (!prox.length) maco.innerHTML = '<p class="app-fim e-fraco">Você chegou à última peça.</p>'; }
     const l = pecas(), k = l.indexOf(q); el.querySelector('#app-ant').disabled = k <= 0; el.querySelector('#app-prox').disabled = k >= l.length - 1;
     if (!calmo) EclipseUI.coreografia([el.querySelector('.app-cab'), vivo], { passo: 50 });
