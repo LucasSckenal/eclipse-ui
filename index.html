@@ -468,7 +468,7 @@ body{overflow-x:clip}
 .cat-busca:focus-within{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--eui-tinta) 35%,transparent)}
 .cat-busca input{width:min(220px,46vw);border:0;background:none;color:var(--eui-tinta);font:14px var(--eui-fonte);outline:0}
 .cat-busca input::placeholder{color:var(--eui-tinta-3)}
-.cat-secoes{position:sticky;top:0;z-index:4;display:flex;gap:6px;flex-wrap:wrap;margin:0 -8px 8px;padding:12px 12px;background:linear-gradient(var(--eui-fundo) 70%,transparent)}
+.cat-secoes{position:sticky;top:0;z-index:4;display:flex;gap:6px;flex-wrap:wrap;margin:0 -8px 8px;padding:10px 12px;border-radius:22px;background:color-mix(in srgb,var(--eui-fundo) 52%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 .cat-secoes .e-chip.e-on{box-shadow:inset 0 0 0 1.5px var(--vit-c,var(--eui-tinta))}
 .cat-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px 16px}
 .cat-sec{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:26px 4px 0;font:600 20px var(--eui-fonte-titulo);letter-spacing:-.01em}
@@ -1684,7 +1684,8 @@ const vit = (() => {
   const svg = (d, t = 24) => `<svg viewBox="0 0 24 24" width="${t}" height="${t}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const pedeModo = new URLSearchParams(location.search).get('modo');
   const querIlha = !toque && (pedeModo === 'ilha' || (localStorage.getItem('eui-modo') === 'ilha' && pedeModo !== 'fita'));
-  const el = document.createElement('main'); el.className = 'vitrine' + (toque ? ' toque' : '') + (querIlha ? ' modo-ilha' : '') + (pedeModo === 'fita' || pedeModo === 'ilha' ? '' : pedeModo === 'catalogo' ? ' modo-catalogo' : ' modo-catalogo modo-app');
+  const el = document.createElement('main'); el.className = 'vitrine' + (toque ? ' toque' : '') + (querIlha ? ' modo-ilha' : '') + (pedeModo === 'fita' || pedeModo === 'ilha' ? '' : pedeModo === 'catalogo' || (pedeModo !== 'app' && matchMedia('(max-width: 900px)').matches) ? ' modo-catalogo' : ' modo-catalogo modo-app'); // no celular o padrão é o catálogo; o app abre pelo botão
+  if (matchMedia('(max-width: 900px)').matches) document.querySelectorAll('a[href="#app"]').forEach(x => x.setAttribute('href', '#catalogo'));
   const noCatalogo = () => el.classList.contains('modo-catalogo'); el.id = 'vitrine'; el.setAttribute('aria-label', 'As peças');
   el.innerHTML = `<section class="cat" id="catalogo" aria-labelledby="cat-t">
     <header class="cat-cab"><div><h2 class="e-titulo" id="cat-t">As peças</h2><p class="e-fraco">${total} peças vivas. Clique numa para ver de perto, copiar o código e baixar o vídeo.</p></div>
