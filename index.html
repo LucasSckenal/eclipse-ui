@@ -711,7 +711,6 @@ html[data-eui="claro"]{background:#EEF1F7}
 .app-prox-tx small{color:var(--eui-tinta-3);font-size:11.5px}
 .app-prox-tx b{font:600 14px var(--eui-fonte);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .app-titulo{min-width:0}
-.app-cab{padding-left:44px}
 .app-titulo p{margin:8px 0 0;max-width:58ch;color:var(--eui-tinta-2);font-size:14px;line-height:1.5}
 .app-titulo p code{font:12.5px var(--eui-mono);padding:1px 5px;border-radius:5px;background:var(--eui-elevado)}
 .app-titulo .app-dica{margin-top:4px;color:var(--eui-tinta-3);font-size:12.5px}
@@ -756,6 +755,11 @@ html[data-eui="claro"]{background:#EEF1F7}
 .app-prox-maco .app-carta.e-frente .app-prox-mini{display:none}
 .app-prox-rot{display:none;font:600 15px var(--eui-fonte-titulo);color:var(--eui-tinta)}
 .app-prox-maco .app-carta.e-frente .app-prox-rot{display:block}
+
+/* a seção atual fica marcada no próprio trilho; a bolha que saía para o palco (com o anel escuro) some */
+.app-botao{display:none!important}
+.app-secoes button{position:relative}
+.app-secoes button.e-on{background:color-mix(in srgb,var(--vit-c) 15%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--vit-c) 30%,transparent),0 0 22px -6px color-mix(in srgb,var(--vit-c) 70%,transparent)}
 
 </style>
 </head>
