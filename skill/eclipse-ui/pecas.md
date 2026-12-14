@@ -1079,7 +1079,7 @@ Na vitrine: o caminho no tempo. Precisa do `eclipse-ui.js`.
 
 ### Ícones
 
-Os ícones da lib, no mesmo traço de tudo: `nome` escolhe (52 no total, em `EclipseUI.icones`), a cor vem do texto.
+Os ícones da lib, no mesmo traço de tudo: `nome` escolhe (127 no total, em `EclipseUI.icones`), a cor vem do texto.
 
 Na vitrine: traço fino. Precisa do `eclipse-ui.js`.
 

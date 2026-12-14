@@ -102,7 +102,7 @@
   "barras": "Comparar poucos números lado a lado (dias, meses, pessoas). A maior ganha a cor sozinha; `destaque` escolhe outra. Mais de 12 barras, use Área.",
   "rosca": "Mostrar como um total se divide em até 5 partes, com o número no meio. Para uma parte só, use o Anel.",
   "area": "A tendência de um número ao longo do tempo. Passe o mouse para ver cada ponto. `--e-cor` muda a cor.",
-  "icones": "Os ícones da lib, no mesmo traço de tudo: `nome` escolhe (52 no total, em `EclipseUI.icones`), a cor vem do texto.",
+  "icones": "Os ícones da lib, no mesmo traço de tudo: `nome` escolhe (127 no total, em `EclipseUI.icones`), a cor vem do texto.",
   "cronograma-do-dia": "O dia em blocos de horário, com a linha vermelha do agora. Para a semana ou o mês, use o Mês.",
   "trilho-de-app": "A navegação principal de um app com até 7 lugares. A marca do lugar atual é `e-on`; `e-ponto-novo` avisa que tem novidade.",
   "busca-com-atalho": "O campo de procurar do topo de um app, com o atalho à mostra. Para filtrar uma lista pequena, use o Campo que sobe.",
