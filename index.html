@@ -655,10 +655,25 @@ body{overflow-x:clip}
   .app-maco{height:420px}
 }
 
+/* ---- o céu vivo: uma nebulosa lenta (azul-fundo, ciano e o quente da Ayla) atrás da página inteira, estrelas em
+   camadas e, de vez em quando, uma estrela cadente. No claro, um amanhecer suave ---- */
+html{background:#03050D}
+[data-eui="claro"]{background:#EEF1F7}
+#fundo-neb,#fundo-est{position:fixed;inset:0;z-index:-1;width:100vw;height:100vh;pointer-events:none}
+#fundo-neb{filter:blur(28px) saturate(1.2);transform:scale(1.12)}
+.abre{background:radial-gradient(60% 50% at 50% 36%,rgba(30,44,90,.35),transparent 70%)!important}
+.abre::after{background:linear-gradient(transparent,rgba(3,5,13,.35))}
+/* a janela do app quase opaca, com o céu borrado atrás dela */
+.app{--app-fundo:rgba(9,11,20,.86);--app-painel:rgba(24,25,31,.92);--app-painel-2:rgba(34,35,42,.95)}
+.app-moldura{-webkit-backdrop-filter:blur(26px) saturate(1.3);backdrop-filter:blur(26px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 60px 160px -50px rgba(0,0,0,.9),0 0 120px -40px color-mix(in srgb,var(--vit-c) 40%,transparent)}
+[data-eui="claro"] .app{--app-fundo:rgba(232,235,243,.86);--app-painel:rgba(255,255,255,.94);--app-painel-2:#FFFFFF}
+@media (prefers-reduced-motion:reduce){#fundo-neb{transform:none}}
+
 </style>
 </head>
 <body>
 <a class="pula" href="#vitrine">Pular para as peças</a>
+<canvas id="fundo-neb" aria-hidden="true"></canvas><canvas id="fundo-est" aria-hidden="true"></canvas>
 <div class="canto" aria-label="Busca, estúdio e tema">
   <button class="atalho" id="abre-busca" aria-label="Procurar uma peça">Procurar <kbd class="e-tecla">Ctrl K</kbd></button>
   <button class="e-ic" data-e-gaveta="estudio" data-e-dica="Estúdio" aria-label="Abrir o estúdio de tema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
@@ -675,7 +690,7 @@ body{overflow-x:clip}
     <p>Componentes calmos para interfaces escuras.</p>
     <div class="acoes">
       <span class="instala"><span>&lt;link href="eclipse-ui.css"&gt;</span><button class="e-ic" data-copia="&lt;link rel=&quot;stylesheet&quot; href=&quot;eclipse-ui.css&quot;&gt;&#10;&lt;script src=&quot;eclipse-ui.js&quot;&gt;&lt;/script&gt;" aria-label="Copiar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></span>
-      <a class="e-bt" href="#catalogo">Ver as peças</a><a class="e-bt e-sec" href="#modelos">Ver os modelos</a><a class="e-bt e-sec" href="vidro.html">A lente</a>
+      <a class="e-bt" href="#app">Ver as peças</a><a class="e-bt e-sec" href="#modelos">Ver os modelos</a><a class="e-bt e-sec" href="vidro.html">A lente</a>
     </div>
   </div>
   <span class="desce">role</span>
@@ -1309,7 +1324,7 @@ const vit = (() => {
   const svg = (d, t = 24) => `<svg viewBox="0 0 24 24" width="${t}" height="${t}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const pedeModo = new URLSearchParams(location.search).get('modo');
   const querIlha = !toque && (pedeModo === 'ilha' || (localStorage.getItem('eui-modo') === 'ilha' && pedeModo !== 'fita'));
-  const el = document.createElement('main'); el.className = 'vitrine' + (toque ? ' toque' : '') + (querIlha ? ' modo-ilha' : '') + (pedeModo === 'fita' || pedeModo === 'ilha' ? '' : pedeModo === 'app' ? ' modo-catalogo modo-app' : ' modo-catalogo');
+  const el = document.createElement('main'); el.className = 'vitrine' + (toque ? ' toque' : '') + (querIlha ? ' modo-ilha' : '') + (pedeModo === 'fita' || pedeModo === 'ilha' ? '' : pedeModo === 'catalogo' ? ' modo-catalogo' : ' modo-catalogo modo-app');
   const noCatalogo = () => el.classList.contains('modo-catalogo'); el.id = 'vitrine'; el.setAttribute('aria-label', 'As peças');
   el.innerHTML = `<section class="cat" id="catalogo" aria-labelledby="cat-t">
     <header class="cat-cab"><div><h2 class="e-titulo" id="cat-t">As peças</h2><p class="e-fraco">${total} peças vivas. Clique numa para ver de perto, copiar o código e baixar o vídeo.</p></div>
@@ -1733,7 +1748,7 @@ const vit = (() => {
   const noApp = () => el.classList.contains('modo-app');
   const appDevolve = () => { if (!appQ) return; const pc = el.querySelector('#app-vivo').firstElementChild; if (pc) appQ.prepend(pc); };
   const appCodigo = () => { if (!appQ) return ''; const c = (appQ.querySelector('[data-copia]') || {}).dataset?.copia || ''; return jeitos[appJeito](c, appQ.dataset.nome); };
-  async function appMostra(q, foco) {
+  async function appMostra(q, foco, semLink) {
     if (!q || !q.classList.contains('peca')) return;
     if (!quando) { try { quando = await (await fetch('skill/quando.json')).json(); } catch { quando = {}; } }
     appDevolve(); desvira(q); appQ = q; appVistas.add(q.dataset.slug);
@@ -1754,12 +1769,13 @@ const vit = (() => {
     const lista = el.querySelector('#app-chips');
     if (lista.dataset.sec !== String(si)) { lista.dataset.sec = si; lista.innerHTML = ''; s.pecas.forEach(pc => { const c = document.createElement('button'); c.className = 'e-chip'; c.textContent = pc.dataset.nome; c.dataset.slug = pc.dataset.slug; c.addEventListener('click', () => appMostra(pc)); lista.appendChild(c); }); el.querySelector('#app-sec-nome').textContent = s.nome; }
     lista.querySelectorAll('.e-chip').forEach(c => { c.classList.toggle('e-on', c.dataset.slug === q.dataset.slug); c.classList.toggle('app-visto-ok', appVistas.has(c.dataset.slug)); });
-    const ativo = lista.querySelector('.e-on'); if (ativo) ativo.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    // rola só a lista dos chips até a peça (scrollIntoView levaria a página junto)
+    const ativo = lista.querySelector('.e-on'); if (ativo) { const t = ativo.offsetTop - lista.offsetTop; if (t < lista.scrollTop || t > lista.scrollTop + lista.clientHeight - ativo.offsetHeight) lista.scrollTop = t - 8; }
     const vistos = s.pecas.filter(pc => appVistas.has(pc.dataset.slug)).length;
     el.querySelector('#app-sec-conta').textContent = `${vistos} de ${s.pecas.length} vistas`; el.querySelector('#app-visto').style.width = (vistos / s.pecas.length * 100) + '%';
     const l = pecas(), k = l.indexOf(q); el.querySelector('#app-ant').disabled = k <= 0; el.querySelector('#app-prox').disabled = k >= l.length - 1;
     if (!calmo) EclipseUI.coreografia([el.querySelector('.app-cab'), vivo], { passo: 50 });
-    history.replaceState(null, '', '#app/' + q.dataset.slug);
+    if (!semLink) history.replaceState(null, '', '#app/' + q.dataset.slug);
     if (foco) el.querySelector('#app-nome').focus?.();
   }
   function appVideo() { const v = el.querySelector('#app-video'); if (v.dataset.src && v.getAttribute('src') !== v.dataset.src) v.src = v.dataset.src; if (calmo) v.controls = true; else v.play().catch(() => {}); }
@@ -1791,7 +1807,7 @@ const vit = (() => {
     addEventListener('keydown', e => { if (!noApp() || e.defaultPrevented || !pg.hidden || e.target.closest?.('input,textarea,select,[contenteditable],.app-vivo,pre')) return; if (e.key === 'ArrowRight') { e.preventDefault(); el.querySelector('#app-prox').click(); } else if (e.key === 'ArrowLeft') { e.preventDefault(); el.querySelector('#app-ant').click(); } });
     addEventListener('resize', () => { if (noApp() && appQ) { const si = +appQ.dataset.secao, bs = el.querySelectorAll('#app-secoes button')[si], t = el.querySelector('.app-trilho').getBoundingClientRect(); if (bs) { const r = bs.getBoundingClientRect(); el.querySelector('#app-botao').style.setProperty('--y', (r.top - t.top + r.height / 2) + 'px'); } } });
   }
-  function vaiApp(q) { el.classList.add('modo-app'); appMonta(); requestAnimationFrame(() => { appMostra(q || appQ || pecas()[0]); app.scrollIntoView({ block: 'start' }); }); }
+  function vaiApp(q, rolar = true) { el.classList.add('modo-app'); appMonta(); requestAnimationFrame(() => { appMostra(q || appQ || pecas()[0], false, !rolar); if (rolar) app.scrollIntoView({ block: 'start' }); }); }
   function vaiCatalogo() { appDevolve(); appQ = null; el.classList.remove('modo-app'); history.replaceState(null, '', '#catalogo'); el.querySelector('#catalogo').scrollIntoView({ block: 'start' }); }
   el.querySelector('#cat-app').addEventListener('click', () => vaiApp());
 
@@ -1800,10 +1816,83 @@ const vit = (() => {
   // começa: todos os quadros com o conteúdo inerte, menos o do meio; o link direto leva até a peça
   quadros.forEach(q => { q.tabIndex = -1; [...q.children].forEach(c => c.inert = true); });
   const doLink = () => { const m = location.hash.match(/^#p\/(.+)$/); if (!m) return -1; return quadros.findIndex(q => q.dataset.slug === m[1]); };
-  const comeca = () => { mede(); montaCatalogo(); { const ma = location.hash.match(/^#app\/(.+)$/); if (noApp() || ma) { pronto = true; vaiApp(ma ? quadros.find(x => x.dataset.slug === ma[1] && x.classList.contains('peca')) : null); return; } } const qp = daPagina(); if (noCatalogo()) { pronto = true; const i = doLink(); if (qp) abrePagina(qp); else if (i >= 0) abrePagina(quadros[i]); return; } if (qp) { pronto = true; ir(quadros.indexOf(qp), false); setTimeout(() => abrePagina(qp), 300); return; } const i = doLink(); if (i >= 0) { ir(i, false); requestAnimationFrame(() => { anda(); pronto = true; }); } else pronto = true; };
+  const comeca = () => { mede(); montaCatalogo(); { const ma = location.hash.match(/^#app\/(.+)$/); if (noApp() || ma) { pronto = true; const qp2 = daPagina(), i2 = doLink(); const alvo = ma ? quadros.find(x => x.dataset.slug === ma[1] && x.classList.contains('peca')) : qp2 || (i2 >= 0 ? quadros[i2] : null); vaiApp(alvo, !!alvo); return; } } const qp = daPagina(); if (noCatalogo()) { pronto = true; const i = doLink(); if (qp) abrePagina(qp); else if (i >= 0) abrePagina(quadros[i]); return; } if (qp) { pronto = true; ir(quadros.indexOf(qp), false); setTimeout(() => abrePagina(qp), 300); return; } const i = doLink(); if (i >= 0) { ir(i, false); requestAnimationFrame(() => { anda(); pronto = true; }); } else pronto = true; };
   requestAnimationFrame(comeca); addEventListener('load', mede);
-  addEventListener('hashchange', () => { const i = doLink(); if (i >= 0 && noCatalogo()) { abrePagina(quadros[i]); return; } if (i >= 0) { const longe = !naVitrine() || Math.abs(i - atual) > 12; ir(i, !longe); } });
+  addEventListener('hashchange', () => { const i = doLink(); if (i >= 0 && noApp()) { vaiApp(quadros[i]); return; } if (i >= 0 && noCatalogo()) { abrePagina(quadros[i]); return; } if (i >= 0) { const longe = !naVitrine() || Math.abs(i - atual) > 12; ir(i, !longe); } });
   return { ir: q => ir(quadros.indexOf(q)), quadros: quadros.filter(q => q.classList.contains('peca')), todos: quadros, el, abreGeral, secoes, svg };
+})();
+
+// ======== o céu vivo atrás da página ========
+(() => {
+  const neb = document.getElementById('fundo-neb'), est = document.getElementById('fundo-est'), cn = neb.getContext('2d'), ce = est.getContext('2d');
+  const calmoC = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, dpr = 1, mx = .5, my = .4, ult = 0, cadente = null, proxCad = 4;
+  let sem = 11; const rn = () => (sem = (sem * 16807) % 2147483647) / 2147483647;
+  const est3 = Array.from({ length: 170 }, () => ({ x: rn(), y: rn(), r: .35 + rn() * 1.15, z: .15 + rn() * .85, f: rn() * 6.28, v: .4 + rn() * 1.4 }));
+  // as nuvens: onde ficam, o tamanho, a cor (escuro e claro) e o passo de cada uma
+  const nuvens = [
+    { x: .5, y: .28, r: .42, c: [255, 176, 96], cc: [255, 196, 150], a: .26, s: .05, p: 0 },
+    { x: .18, y: .35, r: .55, c: [36, 72, 190], cc: [160, 196, 255], a: .55, s: .03, p: 1.3 },
+    { x: .85, y: .42, r: .5, c: [18, 120, 176], cc: [170, 220, 255], a: .42, s: .04, p: 2.1 },
+    { x: .6, y: .78, r: .6, c: [24, 44, 130], cc: [255, 214, 180], a: .5, s: .025, p: 3.7 },
+    { x: .12, y: .85, r: .45, c: [14, 92, 128], cc: [200, 214, 255], a: .35, s: .035, p: 5.1 },
+    { x: .92, y: .1, r: .35, c: [60, 70, 170], cc: [255, 226, 190], a: .3, s: .045, p: 4.4 },
+  ];
+  const mede = () => { W = innerWidth; H = innerHeight; dpr = Math.min(1.5, devicePixelRatio || 1); neb.width = Math.ceil(W / 8); neb.height = Math.ceil(H / 8); est.width = W * dpr; est.height = H * dpr; };
+  addEventListener('resize', mede); mede();
+  addEventListener('pointermove', e => { mx = e.clientX / W; my = e.clientY / H; }, { passive: true });
+  const claro = () => document.documentElement.dataset.eui === 'claro';
+  function quadro(ms) {
+    const t = ms / 1000, rola = scrollY / Math.max(1, innerHeight), cl = claro();
+    // a nebulosa (pequena; o CSS amplia e borra), 30 vezes por segundo
+    if (ms - ult > 33 || calmoC) {
+      ult = ms; const w = neb.width, h = neb.height;
+      cn.globalCompositeOperation = 'source-over'; cn.fillStyle = cl ? '#EEF1F7' : '#03050D'; cn.fillRect(0, 0, w, h);
+      cn.globalCompositeOperation = cl ? 'source-over' : 'lighter';
+      for (const n of nuvens) {
+        const x = (n.x + Math.sin(t * n.s + n.p) * .07 + (mx - .5) * .03) * w;
+        const y = (n.y + Math.cos(t * n.s * .8 + n.p) * .05 - ((rola * .18) % 1.4) + (my - .5) * .02) * h;
+        const yy = ((y % (h * 1.4)) + h * 1.4) % (h * 1.4) - h * .2, rr = n.r * Math.max(w, h);
+        const [r, g, b] = cl ? n.cc : n.c, a = n.a * (cl ? .9 : 1);
+        const gr = cn.createRadialGradient(x, yy, 0, x, yy, rr);
+        gr.addColorStop(0, `rgba(${r},${g},${b},${a})`); gr.addColorStop(.55, `rgba(${r},${g},${b},${a * .35})`); gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
+        cn.fillStyle = gr; cn.fillRect(0, 0, w, h);
+      }
+      // a faixa de luz: uma onda larga e fraca que atravessa o céu
+      cn.globalCompositeOperation = cl ? 'source-over' : 'lighter';
+      cn.strokeStyle = cl ? 'rgba(255,255,255,.35)' : 'rgba(90,170,255,.10)'; cn.lineWidth = h * .14; cn.beginPath();
+      for (let i = 0; i <= 24; i++) { const xx = i / 24 * w, yy = h * (.55 + Math.sin(i / 24 * 6.28 * 1.2 + t * .08) * .12 - (rola * .1) % 1); i ? cn.lineTo(xx, yy) : cn.moveTo(xx, yy); }
+      cn.stroke();
+    }
+    // as estrelas em camadas (só de noite) e a estrela cadente
+    ce.setTransform(dpr, 0, 0, dpr, 0, 0); ce.clearRect(0, 0, W, H);
+    if (!cl) {
+      for (const e of est3) {
+        const a = (.3 + .7 * (.5 + .5 * Math.sin(t * e.v + e.f))) * (.45 + .55 * e.z);
+        const y = ((e.y * H - scrollY * e.z * .12 - (my - .5) * e.z * 14) % H + H) % H, x = e.x * W - (mx - .5) * e.z * 20;
+        ce.globalAlpha = a; ce.fillStyle = e.z > .8 ? '#FFF3E0' : '#fff'; ce.beginPath(); ce.arc(x, y, e.r, 0, 6.283); ce.fill();
+      }
+      if (!calmoC) {
+        if (!cadente && t > proxCad) { cadente = { x: .15 + Math.random() * .6, y: .05 + Math.random() * .3, t0: t, d: .9 + Math.random() * .5, ang: .45 + Math.random() * .3 }; }
+        if (cadente) {
+          const k = (t - cadente.t0) / cadente.d;
+          if (k >= 1) { cadente = null; proxCad = t + 6 + Math.random() * 9; }
+          else {
+            const L = W * .16, x = cadente.x * W + k * W * .32 * Math.cos(cadente.ang), y = cadente.y * H + k * W * .32 * Math.sin(cadente.ang);
+            const gr = ce.createLinearGradient(x, y, x - L * Math.cos(cadente.ang), y - L * Math.sin(cadente.ang));
+            const al = Math.sin(k * Math.PI);
+            gr.addColorStop(0, `rgba(255,250,240,${al})`); gr.addColorStop(1, 'rgba(255,250,240,0)');
+            ce.globalAlpha = 1; ce.strokeStyle = gr; ce.lineWidth = 1.6; ce.beginPath(); ce.moveTo(x, y); ce.lineTo(x - L * Math.cos(cadente.ang), y - L * Math.sin(cadente.ang)); ce.stroke();
+          }
+        }
+      }
+      ce.globalAlpha = 1;
+    }
+    if (!calmoC) requestAnimationFrame(quadro);
+  }
+  requestAnimationFrame(quadro);
+  if (calmoC) { addEventListener('scroll', () => requestAnimationFrame(quadro), { passive: true }); new MutationObserver(() => requestAnimationFrame(quadro)).observe(document.documentElement, { attributes: true, attributeFilter: ['data-eui'] }); }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !calmoC) requestAnimationFrame(quadro); });
 })();
 
 // ======== a entrada: um eclipse total ========
@@ -1825,14 +1914,6 @@ function desenha(ms) {
   luz += (alvoLuz - luz) * .045; pulso *= .94;
   const I = Math.max(0, (luz + pulso) * (1 - rolado));
   c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
-  // o céu
-  const px = (mx / innerWidth - .5), py = (my / innerHeight - .5);
-  for (const e of estrelas) {
-    const a = (.25 + .75 * (.5 + .5 * Math.sin(t * e.v + e.f))) * Math.min(1, .35 + luz);
-    c.globalAlpha = a * (1 - rolado * .6); c.fillStyle = '#fff';
-    c.beginPath(); c.arc(e.x * W - px * e.z * 26, e.y * H - py * e.z * 18, e.r, 0, 6.283); c.fill();
-  }
-  c.globalAlpha = 1;
   // onde a lua está
   const rl = grande.getBoundingClientRect(), ra = abre.getBoundingClientRect();
   const X = rl.left - ra.left + rl.width / 2, Y = rl.top - ra.top + rl.height / 2, R = rl.width / 2;
