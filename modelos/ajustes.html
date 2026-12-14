@@ -71,9 +71,43 @@
     .acoes .e-bt { flex: 1; }
     .perigo { flex-direction: column; align-items: stretch; }
   }
+  /* a casca do app: o trilho da Ilha à esquerda, os ajustes ao lado */
+  .casca { display: grid; grid-template-columns: 72px minmax(0, 1fr); min-height: 100dvh; }
+  .trilho { position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 0; border-right: 1px solid var(--eui-fio); }
+  .trilho a { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; color: var(--eui-tinta-3); transition: background .2s, color .2s; }
+  .trilho a:hover { background: var(--eui-toque); color: var(--eui-tinta); }
+  .trilho a.on { background: color-mix(in srgb, var(--eui-destaque) 15%, transparent); color: var(--eui-destaque); }
+  .trilho .logo { margin-bottom: 14px; }
+  .trilho-meio { flex: 1; }
+  .trilho .e-avatar { width: 34px; height: 34px; margin-top: 8px; font-size: 12px; }
+  .pagina { margin: 0; max-width: 1080px; }
+  .busca { display: flex; align-items: center; gap: 8px; height: 38px; margin-bottom: 10px; padding: 0 12px; border-radius: 12px; background: var(--eui-toque); color: var(--eui-tinta-3); }
+  .busca input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--eui-tinta); font: 13.5px var(--eui-fonte); }
+  .uso { display: grid; gap: 10px; padding: 16px 0 20px; border-top: 1px solid var(--eui-fio); }
+  .uso-tx { display: flex; justify-content: space-between; } .uso-tx small { color: var(--eui-tinta-3); }
+  .uso-barra { display: flex; gap: 3px; height: 8px; border-radius: 99px; overflow: hidden; background: var(--eui-toque); }
+  .uso-barra i { width: var(--w); background: var(--c); }
+  .uso-leg { display: flex; gap: 16px; color: var(--eui-tinta-2); font-size: 12.5px; }
+  .uso-leg span::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--c); }
+  .disp { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: var(--eui-toque); color: var(--eui-tinta-2); }
+  .aqui, .ligado { color: var(--eui-destaque); font-size: 12.5px; font-weight: 500; }
+  .ajuste .e-fim { gap: 12px; }
+  @media (max-width: 760px) { .casca { grid-template-columns: 1fr; } .trilho { display: none; } }
 </style>
 </head>
 <body>
+<div class="casca">
+<nav class="trilho" aria-label="App">
+  <a class="logo" href="#" aria-label="Ilha"><eui-lua class="e-ayla" sombra="0.48" tamanho="30"></eui-lua></a>
+  <a href="#" data-e-dica="Início" aria-label="Início"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg></a>
+  <a href="#" data-e-dica="Notas" aria-label="Notas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg></a>
+  <a href="#" data-e-dica="Tarefas" aria-label="Tarefas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></a>
+  <a href="#" data-e-dica="Agenda" aria-label="Agenda"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></a>
+  <a href="#" data-e-dica="Conversas" aria-label="Conversas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18l-1 3 4-1.5A8.5 8.5 0 1 0 5 18z"/></svg></a>
+  <span class="trilho-meio"></span>
+  <a href="#" class="on" aria-current="page" data-e-dica="Ajustes" aria-label="Ajustes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></a>
+  <span class="e-avatar">MS</span>
+</nav>
 <main class="pagina">
 
   <header class="topo">
@@ -89,6 +123,7 @@
   <div class="corpo">
     <!-- navegação: lateral no computador -->
     <nav class="nav" aria-label="Seções dos ajustes">
+      <label class="busca"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="busca" placeholder="Procurar" aria-label="Procurar nos ajustes"></label>
       <button class="e-linha" data-vai="conta" aria-current="page">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg>Conta
       </button>
@@ -98,6 +133,9 @@
       <button class="e-linha" data-vai="avisos">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>Avisos
       </button>
+      <button class="e-linha" data-vai="integracoes">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/><path d="M10.5 6.75h3a3 3 0 0 1 3 3v3.75M13.5 17.25h-3a3 3 0 0 1-3-3V10.5"/></svg>Integrações
+      </button>
       <button class="e-linha" data-vai="privacidade">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Privacidade
       </button>
@@ -106,7 +144,7 @@
     <div>
       <!-- navegação: abas no celular -->
       <div class="e-abas abas-celular" aria-label="Seções dos ajustes">
-        <button class="e-on" data-vai="conta">Conta</button><button data-vai="aparencia">Aparência</button><button data-vai="avisos">Avisos</button><button data-vai="privacidade">Privacidade</button>
+        <button class="e-on" data-vai="conta">Conta</button><button data-vai="aparencia">Aparência</button><button data-vai="avisos">Avisos</button><button data-vai="integracoes">Integrações</button><button data-vai="privacidade">Privacidade</button>
       </div>
 
       <!-- Conta -->
@@ -132,9 +170,22 @@
           <span class="e-rotulo">Plano</span>
           <div class="e-cartao">
             <div class="e-linha ajuste">
-              <div class="txt"><b>Plano Pessoal</b><small>Até 3 projetos e 5 GB de arquivos.</small></div>
+              <div class="txt"><b>Plano Pessoal</b><small>Até 3 projetos e 5 GB de arquivos. Renova em 12 de janeiro.</small></div>
               <span class="e-fim"><button class="e-bt e-sec e-pq" id="ver-planos">Ver planos</button></span>
             </div>
+            <div class="uso">
+              <div class="uso-tx"><b>3,8 GB de 5 GB</b><small>2 de 3 projetos</small></div>
+              <div class="uso-barra" role="img" aria-label="76% do espaço usado"><i style="--w:41%;--c:#5B8CFF"></i><i style="--w:22%;--c:#3DDC97"></i><i style="--w:13%;--c:#F5B544"></i></div>
+              <div class="uso-leg"><span style="--c:#5B8CFF">Arquivos</span><span style="--c:#3DDC97">Notas</span><span style="--c:#F5B544">Gravações</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="grupo">
+          <span class="e-rotulo">Onde você está conectada</span>
+          <div class="e-cartao" id="sessoes">
+            <div class="e-linha ajuste"><span class="disp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><div class="txt"><b>Windows · Chrome</b><small>São Paulo · agora</small></div><span class="e-fim"><span class="aqui">Este aparelho</span></span></div>
+            <div class="e-linha ajuste"><span class="disp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg></span><div class="txt"><b>iPhone · app Ilha</b><small>São Paulo · há 2 horas</small></div><span class="e-fim"><button class="e-bt e-sec e-pq" data-sair>Sair</button></span></div>
+            <div class="e-linha ajuste"><span class="disp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><div class="txt"><b>Mac · Safari</b><small>Campinas · ontem</small></div><span class="e-fim"><button class="e-bt e-sec e-pq" data-sair>Sair</button></span></div>
           </div>
         </div>
       </section>
@@ -221,6 +272,11 @@
         </div>
       </section>
 
+      <!-- Integrações -->
+      <section class="painel" id="integracoes" aria-labelledby="t-integracoes" hidden>
+        <header><h2 class="e-titulo" id="t-integracoes">Integrações</h2><p class="e-fraco">Os apps que conversam com a Ilha.</p></header>
+        <div class="grupo"><span class="e-rotulo">Conectados e disponíveis</span><div class="e-cartao" id="integ"><div class="e-linha ajuste"><span class="disp" style="color:#5B8CFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><div class="txt"><b>Google Agenda</b><small>Suas reuniões entram nas tarefas do dia.</small></div><span class="e-fim"><span class="ligado">Conectado</span><button class="e-bt e-sec e-pq" data-desliga>Desligar</button></span></div><div class="e-linha ajuste"><span class="disp" style="color:#A9B1BD"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 3-3 3.5-6 4.5"/></svg></span><div class="txt"><b>GitHub</b><small>Commits e PRs viram notas do projeto.</small></div><span class="e-fim"><span class="ligado">Conectado</span><button class="e-bt e-sec e-pq" data-desliga>Desligar</button></span></div><div class="e-linha ajuste"><span class="disp" style="color:#E0607E"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span><div class="txt"><b>Slack</b><small>Mande notas para um canal.</small></div><span class="e-fim"><button class="e-bt e-sec e-pq" data-liga>Conectar</button></span></div><div class="e-linha ajuste"><span class="disp" style="color:#F5B544"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l6 11-4 7H6l-4-7z"/></svg></span><div class="txt"><b>Google Drive</b><small>Anexe arquivos sem baixar.</small></div><span class="e-fim"><button class="e-bt e-sec e-pq" data-liga>Conectar</button></span></div></div></div>
+      </section>
       <!-- Privacidade -->
       <section class="painel" id="privacidade" aria-labelledby="t-privacidade" hidden>
         <header><h2 class="e-titulo" id="t-privacidade">Privacidade</h2><p class="e-fraco">Você decide o que sai daqui.</p></header>
@@ -266,7 +322,7 @@
     </div>
   </div>
 </main>
-
+</div>
 <script src="../eclipse-ui.js"></script>
 <script>
   // ---- trocar de seção (a lateral e as abas do celular mostram o mesmo painel) ----
@@ -379,6 +435,13 @@
       }
     });
   });
+  // ---- a busca leva à seção que tem o ajuste ----
+  document.getElementById('busca').addEventListener('input', e => { const t = e.target.value.trim().toLowerCase(); if (!t) return; const p = paineis.find(p => p.textContent.toLowerCase().includes(t)); if (p) nav.find(b => b.dataset.vai === p.id)?.click(); });
+  // ---- sair de um aparelho e conectar apps ----
+  document.getElementById('sessoes').addEventListener('click', e => { const b = e.target.closest('[data-sair]'); if (!b) return; const l = b.closest('.ajuste'); l.style.opacity = .45; b.disabled = true; b.textContent = 'Saiu'; EclipseUI.aviso('Desconectado de ' + l.querySelector('b').textContent); });
+  document.getElementById('integ').addEventListener('click', e => { const b = e.target.closest('[data-liga],[data-desliga]'); if (!b) return; const fim = b.parentElement, nome = b.closest('.ajuste').querySelector('b').textContent;
+    if (b.dataset.liga !== undefined) { fim.innerHTML = '<span class="ligado">Conectado</span><button class="e-bt e-sec e-pq" data-desliga>Desligar</button>'; EclipseUI.aviso(nome + ' conectado'); }
+    else { fim.innerHTML = '<button class="e-bt e-sec e-pq" data-liga>Conectar</button>'; EclipseUI.aviso(nome + ' desligado'); } });
 </script>
 </body>
 </html>
