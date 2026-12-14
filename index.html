@@ -894,6 +894,8 @@ html[data-eui="claro"]{background:#EEF1F7}
 .app-vivo{place-items:safe center}
 .app-vivo>.palco{max-width:100%;transform:none;justify-content:safe center;align-items:safe center;overflow-x:auto;scrollbar-width:none}
 .app-prox-maco .app-carta.e-frente .app-carta-corpo{padding-bottom:calc(var(--abaixo,0) * 58px + 16px)}
+/* no celular as abas dos modelos rolam de lado: a ponta esmaece para mostrar que tem mais */
+@media (max-width:760px){#mod-abas{overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}#mod-abas::-webkit-scrollbar{display:none}#mod-abas>button{flex:none}}
 </style>
 </head>
 <body>
