@@ -747,6 +747,14 @@ html[data-eui="claro"]{background:#EEF1F7}
 .app-prox-ir{justify-self:start}
 .app-fim{margin:20px;text-align:center}
 
+/* a cabeça de cada cartão é a prévia da peça, não o nome */
+.app-prox-maco .app-carta-cab{padding:7px 10px 7px 18px}
+.app-prox-mini{flex:1;align-self:stretch;height:auto!important;min-height:0;--k:.2;border-radius:12px;pointer-events:none;opacity:.8;transition:opacity .25s}
+.app-prox-maco .app-carta-cab:hover .app-prox-mini{opacity:1}
+.app-prox-maco .app-carta.e-frente .app-prox-mini{display:none}
+.app-prox-rot{display:none;font:600 15px var(--eui-fonte-titulo);color:var(--eui-tinta)}
+.app-prox-maco .app-carta.e-frente .app-prox-rot{display:block}
+
 </style>
 </head>
 <body>
@@ -1854,9 +1862,10 @@ const vit = (() => {
       const frente = c => { maco.querySelectorAll('.app-carta').forEach(x => { const on = x === c; x.classList.toggle('e-frente', on); x.querySelector('.app-carta-cab').setAttribute('aria-expanded', on); }); const ordem = [...maco.children].filter(x => x !== c); ordem.push(c); ordem.forEach((x, n) => x.style.setProperty('--i', n)); };
       prox.forEach(pc => {
         const c = document.createElement('article'); c.className = 'app-carta';
-        c.innerHTML = `<button class="app-carta-cab"><i></i><span>${pc.dataset.nome}</span><small>${pc.dataset.grupo}</small></button><div class="app-carta-corpo app-prox-corpo"></div>`;
+        c.innerHTML = `<button class="app-carta-cab" aria-label="${pc.dataset.nome}" data-e-dica="${pc.dataset.nome}"><i></i><b class="app-prox-rot">A seguir</b></button><div class="app-carta-corpo app-prox-corpo"></div>`;
+        const mini = document.createElement('span'); mini.className = 'vit-mini-vista app-prox-mini'; mini.setAttribute('aria-hidden', 'true'); mini.appendChild(clonaPalco(pc.querySelector('.palco'))); c.querySelector('.app-carta-cab').appendChild(mini);
         const vista = document.createElement('button'); vista.className = 'vit-mini-vista app-prox-vista'; vista.setAttribute('aria-label', 'Abrir ' + pc.dataset.nome); vista.appendChild(clonaPalco(pc.querySelector('.palco')));
-        const ir = document.createElement('button'); ir.className = 'e-bt e-sec e-pq app-prox-ir'; ir.textContent = 'Abrir esta peça';
+        const ir = document.createElement('button'); ir.className = 'e-bt e-sec e-pq app-prox-ir'; ir.textContent = 'Abrir ' + pc.dataset.nome;
         vista.addEventListener('click', () => appMostra(pc)); ir.addEventListener('click', () => appMostra(pc));
         c.querySelector('.app-prox-corpo').append(vista, ir);
         c.querySelector('.app-carta-cab').addEventListener('click', () => c.classList.contains('e-frente') ? appMostra(pc) : frente(c));
