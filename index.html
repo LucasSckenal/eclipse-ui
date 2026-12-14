@@ -862,7 +862,10 @@ html[data-eui="claro"]{background:#EEF1F7}
 .cat-sec-ic{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;font-style:normal;color:var(--vit-c);background:color-mix(in srgb,var(--vit-c) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--vit-c) 30%,transparent),0 0 24px -8px var(--vit-c)}
 
 /* a abertura some no céu vivo embaixo, sem a emenda reta antes de "As peças" */
-.abre{-webkit-mask-image:linear-gradient(#000 calc(100% - 160px),transparent);mask-image:linear-gradient(#000 calc(100% - 160px),transparent)}
+/* o fade fica só no céu desenhado da abertura, para não apagar a hora e o "role" */
+.abre #ceu{-webkit-mask-image:linear-gradient(#000 calc(100% - 160px),transparent);mask-image:linear-gradient(#000 calc(100% - 160px),transparent)}
+.desce,.abre .agora{color:var(--eui-tinta-2)!important}
+.abre::after{display:none}
 /* sem emendas retas no céu: o brilho do catálogo e a noite do Começar somem nas bordas */
 .cat::before{-webkit-mask-image:linear-gradient(transparent,#000 260px,#000 calc(100% - 260px),transparent);mask-image:linear-gradient(transparent,#000 260px,#000 calc(100% - 260px),transparent)}
 .fim-noite{-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 72%,transparent)}
@@ -876,6 +879,21 @@ html[data-eui="claro"]{background:#EEF1F7}
 .app-chips.app-codigo header{flex-wrap:nowrap;min-width:0}
 .app-chips.app-codigo .app-jeitos{min-width:0}
 @container (max-width:380px){.app-copia-tx{display:none}#app-copia2{padding-inline:10px}}
+
+/* ritual: um só "Abrir o app" por vez (a barra do catálogo tem o seu no computador) */
+@media (min-width:1001px){#cat-app{display:none}}
+/* a prévia do Revelar ao rolar no catálogo mostra o texto já revelado (no catálogo não há rolagem dentro dela) */
+.vit-mini-vista [data-e-revela],.vit-mini-vista [data-e-revela] *{opacity:1!important;transform:none!important;clip-path:none!important;filter:none!important}
+
+/* ritual: um só Copiar no app (o do painel do código); a coluna da direita fica para o A seguir e o vídeo */
+#app-copia{display:none}
+@media (min-width:901px){.app-lado{grid-template-rows:minmax(0,1fr) 230px!important}}
+.app-prox-diz{margin:0;color:var(--eui-tinta-2);font-size:13px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.app-prox-corpo{grid-template-rows:minmax(0,1fr) auto auto!important}
+/* a peça larga não passa da borda esquerda do palco; a carta aberta do A seguir não fica embaixo das de baixo */
+.app-vivo{place-items:safe center}
+.app-vivo>.palco{max-width:100%;transform:none;justify-content:safe center;align-items:safe center;overflow-x:auto;scrollbar-width:none}
+.app-prox-maco .app-carta.e-frente .app-carta-corpo{padding-bottom:calc(var(--abaixo,0) * 58px + 16px)}
 </style>
 </head>
 <body>
@@ -897,7 +915,7 @@ html[data-eui="claro"]{background:#EEF1F7}
     <p>Componentes calmos para interfaces escuras.</p>
     <div class="acoes">
       <span class="instala"><span>&lt;link href="eclipse-ui.css"&gt;</span><button class="e-ic" data-copia="&lt;link rel=&quot;stylesheet&quot; href=&quot;eclipse-ui.css&quot;&gt;&#10;&lt;script src=&quot;eclipse-ui.js&quot;&gt;&lt;/script&gt;" aria-label="Copiar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></span>
-      <a class="e-bt" href="#app">Ver as peças</a><a class="e-bt e-sec" href="#modelos">Ver os modelos</a><a class="e-bt e-sec" href="vidro.html">A lente</a>
+      <a class="e-bt" href="#app">Ver as peças</a><a class="e-bt e-sec" href="#modelos">Ver os modelos</a><a class="e-bt e-sec" href="vidro.html">Vidro líquido</a>
     </div>
   </div>
   <span class="desce">role</span>
@@ -1070,7 +1088,7 @@ html[data-eui="claro"]{background:#EEF1F7}
       <div class="pe"><span class="e-rotulo">Revelar ao rolar · role</span><button class="e-ic" data-copia="&lt;h2 data-e-revela=&quot;palavras&quot;&gt;Uma frase que sobe&lt;/h2&gt;&#10;&lt;p data-e-revela=&quot;sobe&quot;&gt;Desfocado, depois nítido.&lt;/p&gt;&#10;&lt;div data-e-revela=&quot;cortina&quot;&gt;…imagem ou cartão…&lt;/div&gt;&#10;&lt;ul data-e-revela=&quot;filhos&quot;&gt;&lt;li&gt;…&lt;/li&gt;&lt;li&gt;…&lt;/li&gt;&lt;/ul&gt;&#10;&lt;div data-e-rola style=&quot;transform:scale(calc(.9 + var(--e-rola) * .1))&quot;&gt;…&lt;/div&gt;" data-e-dica="Copiar o código" aria-label="Copiar o código: revelar ao rolar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button></div>
     </article>
     <article class="peca e-luz e-cartao">
-      <div class="palco" style="flex-direction:column;gap:20px"><div class="sb-arquivos"><div class="sb-arq" style="--e-cor:#3A6FE0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><b>eclipse-ui.css</b><small id="sb-css">…</small></div><span class="sb-mais">+</span><div class="sb-arq" style="--e-cor:#FF9F0A"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><b>eclipse-ui.js</b><small id="sb-js">…</small></div></div><div class="sb-zero"><span><b>0</b> dependências</span><span><b>0</b> build</span><span><b>100</b> peças</span></div></div>
+      <div class="palco" style="flex-direction:column;gap:20px"><div class="sb-arquivos"><div class="sb-arq" style="--e-cor:#3A6FE0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><b>eclipse-ui.css</b><small id="sb-css">…</small></div><span class="sb-mais">+</span><div class="sb-arq" style="--e-cor:#FF9F0A"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><b>eclipse-ui.js</b><small id="sb-js">…</small></div></div><div class="sb-zero"><span><b>0</b> dependências</span><span><b>0</b> build</span><span><b class="sb-total">100</b> peças</span></div></div>
       <div class="pe"><span class="e-rotulo">Sem build</span></div>
     </article>
     <article class="peca e-luz e-cartao ">
@@ -1689,7 +1707,7 @@ const vit = (() => {
   const noCatalogo = () => el.classList.contains('modo-catalogo'); el.id = 'vitrine'; el.setAttribute('aria-label', 'As peças');
   el.innerHTML = `<section class="cat" id="catalogo" aria-labelledby="cat-t">
     <header class="cat-cab"><div><h2 class="e-titulo" id="cat-t">As peças</h2><p class="e-fraco">${total} peças vivas. Clique numa para ver de perto, copiar o código e baixar o vídeo.</p></div>
-      <div class="cat-ferr"><label class="cat-busca"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="cat-q" placeholder="Filtrar peças" aria-label="Filtrar as peças do catálogo" autocomplete="off"></label><button class="e-bt e-destaque e-pq" id="cat-app">Abrir o app</button><button class="e-bt e-sec e-pq" id="cat-monta">Montar</button><button class="e-bt e-sec e-pq" id="cat-fita">Ver uma a uma</button></div></header>
+      <div class="cat-ferr"><label class="cat-busca"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="cat-q" placeholder="Filtrar peças" aria-label="Filtrar as peças do catálogo" autocomplete="off"></label><button class="e-bt e-destaque e-pq" id="cat-app">Abrir o app</button><button class="e-bt e-sec e-pq" id="cat-monta">Montar uma tela</button><button class="e-bt e-sec e-pq" id="cat-fita">Ver em sequência</button></div></header>
     <div class="cat-secoes" id="cat-secoes" role="group" aria-label="Seções"></div>
     <div class="cat-corpo">
       <aside class="cat-trilho" aria-label="Seções do catálogo"><div class="cat-cabeca"><eui-lua id="cat-lua" class="e-ayla" tamanho="48" sombra="0.48" olha></eui-lua><span><b>Eclipse UI</b><small id="cat-onde">O básico</small></span></div><nav id="cat-nav"></nav><a class="cat-ir-app" href="#app">Abrir o app<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></aside>
@@ -2105,13 +2123,13 @@ const vit = (() => {
   // ---- o app: trilho de seções, a peça viva no palco, os chips da seção, o maço de cartões e o leque dos modelos ----
   const app = el.querySelector('#app'); let appQ = null, appJeito = 'html', appMontado = false; const appVistas = new Set();
   const noApp = () => el.classList.contains('modo-app');
-  const appDevolve = () => { if (!appQ) return; const pc = el.querySelector('#app-vivo').firstElementChild; if (pc) appQ.prepend(pc); };
+  const appDevolve = () => { if (!appQ) return; const pc = el.querySelector('#app-vivo').firstElementChild; if (pc) { pc.style.zoom = ''; appQ.prepend(pc); } };
   const appCodigo = () => { if (!appQ) return ''; const c = (appQ.querySelector('[data-copia]') || {}).dataset?.copia || ''; return jeitos[appJeito](c, appQ.dataset.nome); };
   async function appMostra(q, foco, semLink) {
     if (!q || !q.classList.contains('peca')) return;
     if (!quando) { try { quando = await (await fetch('skill/quando.json')).json(); } catch { quando = {}; } }
     appDevolve(); desvira(q); appQ = q; appVistas.add(q.dataset.slug);
-    const palco = q.querySelector(':scope > .palco'); const vivo = el.querySelector('#app-vivo'); if (palco) { vivo.appendChild(palco); [...vivo.children].forEach(c => c.inert = false); }
+    const palco = q.querySelector(':scope > .palco'); const vivo = el.querySelector('#app-vivo'); if (palco) palco.style.zoom = ''; if (palco) { vivo.appendChild(palco); [...vivo.children].forEach(c => c.inert = false); requestAnimationFrame(() => requestAnimationFrame(appEncaixa)); }
     const si = +q.dataset.secao, s = secoes[si];
     app.style.setProperty('--vit-c', s.cor);
     el.querySelector('#app-onde').textContent = `${q.dataset.grupo} · ${q.dataset.n} de ${total}`;
@@ -2138,7 +2156,7 @@ const vit = (() => {
       // as próximas quatro: a de cima é a mais longe, a da frente é a seguinte
       const prox = l.slice(k + 1, k + 5);
       // as cartas não trocam de ordem: a escolhida abre no lugar dela, as de cima ficam em cima e as de baixo descem
-      const frente = c => { const cs = [...maco.querySelectorAll('.app-carta')], o = cs.indexOf(c), N = cs.length; cs.forEach((x, n) => { const on = x === c; x.classList.toggle('e-frente', on); x.querySelector('.app-carta-cab').setAttribute('aria-expanded', on); x.style.setProperty('--i', n); x.style.top = n <= o ? `${n * 58}px` : `calc(100% - ${(N - n) * 58}px)`; }); };
+      const frente = c => { const cs = [...maco.querySelectorAll('.app-carta')], o = cs.indexOf(c), N = cs.length; cs.forEach((x, n) => { const on = x === c; x.classList.toggle('e-frente', on); x.querySelector('.app-carta-cab').setAttribute('aria-expanded', on); x.style.setProperty('--i', n); x.style.top = n <= o ? `${n * 58}px` : `calc(100% - ${(N - n) * 58}px)`; x.style.setProperty('--abaixo', on ? N - 1 - o : 0); }); };
       prox.forEach(pc => {
         const c = document.createElement('article'); c.className = 'app-carta';
         c.innerHTML = `<button class="app-carta-cab" aria-label="${pc.dataset.nome}" data-e-dica="${pc.dataset.nome}"><i></i><b class="app-prox-rot">${pc.dataset.nome}</b></button><div class="app-carta-corpo app-prox-corpo"></div>`;
@@ -2146,7 +2164,8 @@ const vit = (() => {
         const vista = document.createElement('button'); vista.className = 'vit-mini-vista app-prox-vista'; vista.setAttribute('aria-label', 'Abrir ' + pc.dataset.nome); vista.appendChild(clonaPalco(pc.querySelector('.palco')));
         const ir = document.createElement('button'); ir.className = 'e-bt e-sec e-pq app-prox-ir'; ir.textContent = 'Abrir ' + pc.dataset.nome;
         vista.addEventListener('click', () => appMostra(pc)); ir.addEventListener('click', () => appMostra(pc));
-        c.querySelector('.app-prox-corpo').append(vista, ir);
+        const diz = document.createElement('p'); diz.className = 'app-prox-diz'; diz.textContent = ((quando && quando[pc.dataset.slug]) || '').replace(/`/g, '').split(/(?<=\.)\s/)[0];
+        c.querySelector('.app-prox-corpo').append(vista, diz, ir);
         c.querySelector('.app-carta-cab').addEventListener('click', () => c.classList.contains('e-frente') ? appMostra(pc) : frente(c));
         maco.appendChild(c);
       });
@@ -2157,11 +2176,23 @@ const vit = (() => {
     if (!semLink) history.replaceState(null, '', '#app/' + q.dataset.slug);
     if (foco) el.querySelector('#app-nome').focus?.();
   }
+  // a peça pequena cresce para ocupar o palco (até 1,5x), sem passar do espaço livre
+  function appEncaixa() {
+    const vivo = el.querySelector('#app-vivo'), p = vivo && vivo.querySelector(':scope > .palco'); if (!p) return;
+    p.style.zoom = ''; const cs = getComputedStyle(vivo);
+    const livreW = vivo.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), livreH = vivo.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const filhos = [...p.children]; if (!filhos.length) return;
+    const r = filhos.reduce((m, f) => { const b = f.getBoundingClientRect(); return { w: Math.max(m.w, b.width), h: m.h + b.height }; }, { w: 0, h: 0 });
+    const z = Math.min(1.5, livreW * .82 / Math.max(1, r.w), livreH * .82 / Math.max(1, r.h + 24));
+    if (z > 1.02) { p.style.zoom = z.toFixed(3); if (p.scrollWidth > p.clientWidth + 2 || [...p.children].some(f => f.getBoundingClientRect().width > livreW + 4)) p.style.zoom = ''; }
+  }
+  addEventListener('resize', () => { if (appQ) appEncaixa(); });
   function appVideo() { const v = el.querySelector('#app-video'); if (calmo) v.controls = true; else v.play().catch(() => {}); }
   function appMonta() {
     if (appMontado) return; appMontado = true;
     const ss = el.querySelector('#app-secoes');
     el.querySelector('#app-total').textContent = total + ' peças vivas';
+    document.querySelectorAll('.sb-total').forEach(b => b.textContent = total);
     // a barra: cada seção é uma linha (ícone, nome, quantas); a seção atual abre a árvore das peças
     secoes.forEach((s, si) => {
       const it = document.createElement('div'); it.className = 'app-sec-it'; it.style.setProperty('--vit-c', s.cor);

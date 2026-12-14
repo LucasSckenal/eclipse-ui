@@ -2035,3 +2035,6 @@ eui-tendencia circle{fill:currentColor}
 /* ---- carregando com a Ayla ---- */
 eui-carrega{display:inline-flex;flex-direction:column;align-items:center;gap:10px;color:var(--eui-tinta-3);font-size:13px}
 eui-carrega eui-lua{filter:drop-shadow(0 0 14px rgba(200,215,255,.25))}
+
+/* o número do sino com contraste de leitura (branco sobre o vermelho mais escuro) */
+.e-sino>.e-conta{background:#D9342B}
