@@ -697,6 +697,40 @@ html[data-eui="claro"]{background:#EEF1F7}
 .app-modelos-corpo .app-leque{bottom:26px}
 @media (max-width:900px){.app-secao{height:auto;max-height:300px}.app-chips.app-codigo{max-height:300px}}
 
+/* ---- a direita: "A seguir" (as próximas peças, vivas) e o vídeo embaixo; o canto com Seção e Modelos ---- */
+.app-lado{grid-template-rows:auto minmax(0,1fr) 150px 230px!important}
+.app-proximas{display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;min-height:0;padding:14px;border-radius:var(--app-r);background:var(--app-painel)}
+.app-proximas header{display:flex;justify-content:space-between;align-items:baseline;padding:2px 4px 0}
+.app-proximas header b{font:600 15px var(--eui-fonte-titulo)}
+.app-proximas header small{font:500 11.5px var(--eui-mono);color:var(--eui-tinta-3)}
+.app-prox-lista{display:grid;grid-auto-rows:minmax(0,1fr);gap:8px;min-height:0;overflow:hidden}
+.app-prox{position:relative;display:grid;grid-template-columns:44% minmax(0,1fr);align-items:center;gap:12px;min-height:0;padding:6px;border:0;border-radius:18px;background:var(--app-painel-2);color:var(--eui-tinta);text-align:left;cursor:pointer;animation:e-chega-aviso .5s var(--eui-mola) both;animation-delay:calc(var(--i) * 70ms);transition:transform .35s var(--eui-mola),box-shadow .25s}
+.app-prox:hover,.app-prox:focus-visible{transform:translateX(-3px);box-shadow:0 0 0 2px var(--vit-c);outline:0}
+.app-prox .vit-mini-vista{height:100%;min-height:64px;--k:.3;border-radius:13px}
+.app-prox-tx{display:grid;gap:2px;min-width:0}
+.app-prox-tx small{color:var(--eui-tinta-3);font-size:11.5px}
+.app-prox-tx b{font:600 14px var(--eui-fonte);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app-titulo{min-width:0}
+.app-cab{padding-left:44px}
+.app-titulo p{margin:8px 0 0;max-width:58ch;color:var(--eui-tinta-2);font-size:14px;line-height:1.5}
+.app-titulo p code{font:12.5px var(--eui-mono);padding:1px 5px;border-radius:5px;background:var(--eui-elevado)}
+.app-titulo .app-dica{margin-top:4px;color:var(--eui-tinta-3);font-size:12.5px}
+.app-video-caixa{position:relative;border-radius:var(--app-r);overflow:hidden;background:var(--app-painel)}
+.app-video-caixa video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:.75;transition:opacity .35s}
+.app-video-caixa:hover video{opacity:1}
+.app-video-pe{position:absolute;left:12px;right:12px;bottom:10px;display:flex;justify-content:space-between;align-items:center;padding:6px 12px;border-radius:999px;background:rgba(10,10,14,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#F5F5F7;font-size:12.5px}
+.app-video-pe .e-link{color:#F5F5F7}
+.app-secao header{align-items:center}
+.app-canto-vista{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;min-height:0}
+.app-canto-vista[hidden]{display:none}
+.app-sec-nome{display:flex;align-items:center;gap:8px;font:600 14px var(--eui-fonte-titulo)}
+.app-sec-nome::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--vit-c);box-shadow:0 0 10px var(--vit-c)}
+.app-secao header b::before{display:none}
+.app-canto-vista.app-modelos-corpo{position:relative;display:block;min-height:0}
+.app-canto-vista.app-modelos-corpo .app-modelos-ir{position:absolute;right:0;top:0;z-index:2}
+.app-canto-vista.app-modelos-corpo .app-leque{bottom:22px}
+@media (max-width:900px){.app-lado{grid-template-rows:auto auto 180px auto!important}.app-prox-lista{grid-auto-rows:96px}}
+
 </style>
 </head>
 <body>
@@ -1373,7 +1407,7 @@ const vit = (() => {
       </nav>
       <div class="app-palco-area">
         <div class="app-palco" id="app-palco-caixa">
-          <header class="app-cab"><div><span class="e-rotulo" id="app-onde"></span><h2 id="app-nome"></h2></div><div class="app-setas"><button class="e-ic" id="app-ant" data-e-dica="Anterior (←)" aria-label="Peça anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="e-ic" id="app-prox" data-e-dica="Próxima (→)" aria-label="Próxima peça"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></header>
+          <header class="app-cab"><div class="app-titulo"><span class="e-rotulo" id="app-onde"></span><h2 id="app-nome"></h2><p id="app-quando"></p><p class="app-dica" id="app-dica"></p></div><div class="app-setas"><button class="e-ic" id="app-ant" data-e-dica="Anterior (←)" aria-label="Peça anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="e-ic" id="app-prox" data-e-dica="Próxima (→)" aria-label="Próxima peça"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></header>
           <div class="app-vivo" id="app-vivo"></div>
           <div class="app-busca-caixa"><label class="app-busca"><span class="app-busca-ic"><eui-lua class="e-ayla" tamanho="22" sombra="0.48"></eui-lua></span><input type="search" id="app-q" placeholder="Pergunte à Ayla ou procure uma peça" aria-label="Procurar uma peça" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="app-res"></label><div class="app-res" id="app-res" role="listbox" hidden></div></div>
         </div>
@@ -1381,12 +1415,9 @@ const vit = (() => {
       </div>
       <aside class="app-lado">
         <button class="app-copia" id="app-copia">Copiar o código</button>
-        <div class="app-maco" id="app-maco">
-          <article class="app-carta" data-c="quando"><button class="app-carta-cab"><i></i>Quando usar</button><div class="app-carta-corpo"><p id="app-quando"></p><p class="e-fraco" id="app-dica"></p></div></article>
-          <article class="app-carta" data-c="modelos"><button class="app-carta-cab"><i></i>Modelos</button><div class="app-carta-corpo app-modelos-corpo"><a class="app-modelos-ir" href="#modelos" aria-label="Ver os modelos" data-e-dica="Ver os modelos"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><div class="app-leque" id="app-leque"></div></div></article>
-          <article class="app-carta" data-c="video"><button class="app-carta-cab"><i></i>Vídeo</button><div class="app-carta-corpo"><video id="app-video" muted loop playsinline preload="none" aria-label="Vídeo curto da peça"></video><a class="e-link" id="app-baixa" download>Baixar o vídeo</a></div></article>
-        </div>
-        <section class="app-secao" aria-label="Peças da seção"><header><b id="app-sec-nome"></b><small id="app-sec-conta"></small></header><div class="app-chips-lista" id="app-chips"></div><div class="app-visto"><i id="app-visto"></i></div></section>
+        <section class="app-proximas" aria-label="As próximas peças"><header><b>A seguir</b><small id="app-prox-conta"></small></header><div class="app-prox-lista" id="app-prox-lista"></div></section>
+        <section class="app-video-caixa" aria-label="Vídeo da peça"><video id="app-video" muted loop playsinline preload="metadata" aria-label="Vídeo curto da peça"></video><div class="app-video-pe"><b>Vídeo</b><a class="e-link" id="app-baixa" download>Baixar</a></div></section>
+        <section class="app-secao" aria-label="Peças da seção e modelos"><header><div class="e-seletor e-pq" id="app-canto-abas"><button class="e-on" data-v="secao">Seção</button><button data-v="modelos">Modelos</button></div><small id="app-sec-conta"></small></header><div class="app-canto-vista" data-v="secao"><b class="app-sec-nome" id="app-sec-nome"></b><div class="app-chips-lista" id="app-chips"></div><div class="app-visto"><i id="app-visto"></i></div></div><div class="app-canto-vista app-modelos-corpo" data-v="modelos" hidden><a class="app-modelos-ir" href="#modelos" aria-label="Ver os modelos" data-e-dica="Ver os modelos"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><div class="app-leque" id="app-leque"></div></div></section>
       </aside>
     </div>
   </section>
@@ -1789,8 +1820,7 @@ const vit = (() => {
     el.querySelector('#app-quando').innerHTML = (quando[q.dataset.slug] || 'Uma peça da lib.').replace(/</g, '&lt;').replace(/`([^`]+)`/g, '<code>$1</code>');
     el.querySelector('#app-dica').textContent = dica ? 'Experimente: ' + dica + '.' : '';
     el.querySelector('#app-cod').innerHTML = EclipseUI.colore(appCodigo());
-    const u = 'video/pecas/' + q.dataset.slug + '.mp4', v = el.querySelector('#app-video'); v.pause(); v.dataset.src = u; v.removeAttribute('src'); el.querySelector('#app-baixa').href = u; el.querySelector('#app-baixa').download = 'eclipse-ui-' + q.dataset.slug + '.mp4';
-    if (el.querySelector('.app-carta.e-frente')?.dataset.c === 'video') appVideo();
+    const u = 'video/pecas/' + q.dataset.slug + '.mp4', v = el.querySelector('#app-video'); v.pause(); v.dataset.src = u; v.src = u + '#t=0.4'; el.querySelector('#app-baixa').href = u; el.querySelector('#app-baixa').download = 'eclipse-ui-' + q.dataset.slug + '.mp4';
     // o trilho, o botão que desliza até a seção e os chips da seção
     el.querySelectorAll('#app-secoes button').forEach((b, k) => { b.classList.toggle('e-on', k === si); b.setAttribute('aria-current', k === si ? 'true' : 'false'); });
     const bs = el.querySelectorAll('#app-secoes button')[si]; if (bs) { const t = el.querySelector('.app-trilho').getBoundingClientRect(), r = bs.getBoundingClientRect(); el.querySelector('#app-botao').style.setProperty('--y', (r.top - t.top + r.height / 2) + 'px'); }
@@ -1801,21 +1831,27 @@ const vit = (() => {
     const ativo = lista.querySelector('.e-on'); if (ativo) { const t = ativo.offsetTop - lista.offsetTop; if (t < lista.scrollTop || t > lista.scrollTop + lista.clientHeight - ativo.offsetHeight) lista.scrollTop = t - 8; }
     const vistos = s.pecas.filter(pc => appVistas.has(pc.dataset.slug)).length;
     el.querySelector('#app-sec-conta').textContent = `${vistos} de ${s.pecas.length} vistas`; el.querySelector('#app-visto').style.width = (vistos / s.pecas.length * 100) + '%';
+    { const l = pecas(), k = l.indexOf(q), lista2 = el.querySelector('#app-prox-lista'); lista2.innerHTML = '';
+      const prox = l.slice(k + 1, k + 4); el.querySelector('#app-prox-conta').textContent = k + 1 < l.length ? `${l.length - k - 1} depois desta` : 'Você chegou ao fim';
+      prox.forEach((pc, n) => { const b = document.createElement('button'); b.className = 'app-prox'; b.style.setProperty('--i', n); b.setAttribute('aria-label', 'Ver ' + pc.dataset.nome);
+        const vista = document.createElement('span'); vista.className = 'vit-mini-vista'; vista.appendChild(clonaPalco(pc.querySelector('.palco')));
+        b.innerHTML = `<span class="app-prox-tx"><small>${pc.dataset.grupo}</small><b>${pc.dataset.nome}</b></span>`; b.prepend(vista);
+        b.addEventListener('click', () => appMostra(pc)); lista2.appendChild(b); }); }
     const l = pecas(), k = l.indexOf(q); el.querySelector('#app-ant').disabled = k <= 0; el.querySelector('#app-prox').disabled = k >= l.length - 1;
     if (!calmo) EclipseUI.coreografia([el.querySelector('.app-cab'), vivo], { passo: 50 });
     if (!semLink) history.replaceState(null, '', '#app/' + q.dataset.slug);
     if (foco) el.querySelector('#app-nome').focus?.();
   }
-  function appVideo() { const v = el.querySelector('#app-video'); if (v.dataset.src && v.getAttribute('src') !== v.dataset.src) v.src = v.dataset.src; if (calmo) v.controls = true; else v.play().catch(() => {}); }
+  function appVideo() { const v = el.querySelector('#app-video'); if (calmo) v.controls = true; else v.play().catch(() => {}); }
   function appMonta() {
     if (appMontado) return; appMontado = true;
     const ss = el.querySelector('#app-secoes');
     secoes.forEach((s, si) => { const b = document.createElement('button'); b.innerHTML = svg(s.ic || '', 18); b.setAttribute('aria-label', s.nome); b.dataset.eDica = s.nome; b.style.setProperty('--vit-c', s.cor); b.addEventListener('click', () => appMostra(s.pecas[0])); ss.appendChild(b); });
     // o maço: clicar num cartão traz ele para a frente
-    const maco = el.querySelector('#app-maco');
-    const frente = c => { maco.querySelectorAll('.app-carta').forEach(x => { const on = x === c; x.classList.toggle('e-frente', on); x.querySelector('.app-carta-cab').setAttribute('aria-expanded', on); }); const ordem = [...maco.children].filter(x => x !== c); ordem.push(c); ordem.forEach((x, i) => x.style.setProperty('--i', i)); if (c.dataset.c === 'video') appVideo(); else el.querySelector('#app-video').pause(); };
-    maco.querySelectorAll('.app-carta').forEach(c => c.querySelector('.app-carta-cab').addEventListener('click', () => frente(c)));
-    frente(maco.querySelector('[data-c="quando"]'));
+    const vc = el.querySelector('.app-video-caixa');
+    ['pointerenter', 'focusin'].forEach(ev => vc.addEventListener(ev, appVideo)); ['pointerleave', 'focusout'].forEach(ev => vc.addEventListener(ev, () => el.querySelector('#app-video').pause()));
+    const ca = el.querySelector('#app-canto-abas'); if (EclipseUI.seletor) EclipseUI.seletor(ca);
+    ca.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; ca.querySelectorAll('button').forEach(x => x.classList.toggle('e-on', x === b)); el.querySelectorAll('.app-canto-vista').forEach(v => v.hidden = v.dataset.v !== b.dataset.v); el.querySelector('#app-sec-conta').hidden = b.dataset.v !== 'secao'; });
     el.querySelector('#app-jeitos').addEventListener('click', e => { const b = e.target.closest('[data-j]'); if (!b) return; appJeito = b.dataset.j; el.querySelectorAll('#app-jeitos [data-j]').forEach(x => x.classList.toggle('e-on', x === b)); el.querySelector('#app-cod').innerHTML = EclipseUI.colore(appCodigo()); });
     const appCopia = async () => { if (await EclipseUI.copia(appCodigo())) EclipseUI.toast(`Código copiado · <b>${appQ.dataset.nome}</b>`); else { getSelection().selectAllChildren(el.querySelector('#app-cod')); EclipseUI.toast('Não deu para copiar. O código ficou selecionado.'); } };
     el.querySelector('#app-copia').addEventListener('click', appCopia); el.querySelector('#app-copia2').addEventListener('click', appCopia);
