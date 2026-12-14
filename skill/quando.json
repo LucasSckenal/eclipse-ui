@@ -42,7 +42,7 @@
   "opcoes-em-cartao": "Escolher entre 2 a 4 modos com título e frase (Rápido, Cuidadoso).",
   "lua-de-etapa": "O estado de uma etapa numa lista: trabalhando, feito ou erro.",
   "mapa-de-fluxo": "Um fluxo em etapas (pedido → pesquisa → resposta) com a gota andando entre elas.",
-  "metrica": "Um número que importa, com rótulo e uma linha pequena de tendência.",
+  "metrica": "Um número que importa, com a variação e o caminho até ele. A lib desenha a área e o ponto do último valor.",
   "mudancas-diff-e-commit": "O que um agente mudou no código: arquivos, linhas e o commit.",
   "trilha-na-margem": "Passos feitos e o de agora, discretos na margem.",
   "artefato-e-anexos": "Um arquivo gerado pela IA para abrir, e anexos de uma mensagem com tirar.",
@@ -98,5 +98,16 @@
   "interruptor-e-deslizante-de-vidro": "Controles de um painel rápido (Wi-Fi, volume, brilho) sobre fundo vivo: a bolinha é uma gota de vidro que aumenta o trilho embaixo.",
   "aviso-de-vidro": "Um aviso ou cartão que flutua sobre foto, vídeo ou fundo vivo. `e-liquido` em qualquer caixa vira vidro.",
   "tocando-no-vidro": "Um mini player ou barra de controle que fica por cima do conteúdo, em vidro.",
-  "revelar-ao-rolar": "Páginas que se leem rolando (landing, portfólio, documentação): títulos sobem palavra por palavra, imagens abrem como cortina, listas chegam em sequência. Use poucos por tela e só no que importa. `data-e-rola` dá o progresso da rolagem para efeitos presos a ela. Quem pede menos movimento vê tudo parado."
+  "revelar-ao-rolar": "Páginas que se leem rolando (landing, portfólio, documentação): títulos sobem palavra por palavra, imagens abrem como cortina, listas chegam em sequência. Use poucos por tela e só no que importa. `data-e-rola` dá o progresso da rolagem para efeitos presos a ela. Quem pede menos movimento vê tudo parado.",
+  "barras": "Comparar poucos números lado a lado (dias, meses, pessoas). A maior ganha a cor sozinha; `destaque` escolhe outra. Mais de 12 barras, use Área.",
+  "rosca": "Mostrar como um total se divide em até 5 partes, com o número no meio. Para uma parte só, use o Anel.",
+  "area": "A tendência de um número ao longo do tempo. Passe o mouse para ver cada ponto. `--e-cor` muda a cor.",
+  "icones": "Os ícones da lib, no mesmo traço de tudo: `nome` escolhe (52 no total, em `EclipseUI.icones`), a cor vem do texto.",
+  "cronograma-do-dia": "O dia em blocos de horário, com a linha vermelha do agora. Para a semana ou o mês, use o Mês.",
+  "trilho-de-app": "A navegação principal de um app com até 7 lugares. A marca do lugar atual é `e-on`; `e-ponto-novo` avisa que tem novidade.",
+  "busca-com-atalho": "O campo de procurar do topo de um app, com o atalho à mostra. Para filtrar uma lista pequena, use o Campo que sobe.",
+  "quadro": "Poucos dados em linhas e colunas, dentro de uma resposta ou de um cartão. Muitas linhas pedem a Lista.",
+  "pensou-por": "Mostrar, sem atrapalhar, o que a IA fez antes de responder. Fica fechado; abre no clique.",
+  "chip-que-liga": "Ligar uma ferramenta só para a próxima mensagem. Avisa com o evento `mudou`. Para um ajuste que fica, use o Interruptor.",
+  "sugestoes": "A tela vazia de uma conversa: 2 a 4 pedidos prontos, com o verbo em destaque."
 }

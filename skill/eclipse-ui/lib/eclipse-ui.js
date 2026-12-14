@@ -253,6 +253,152 @@
   }
   if (!customElements.get('eui-anel')) customElements.define('eui-anel', EuiAnel);
 
+  // ---- ícones: <eui-icone nome="casa" tamanho="18"></eui-icone>; traço fino, cor do texto ----
+  const ICONES = {
+    casa: '<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
+    notas: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/>',
+    tarefas: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',
+    agenda: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+    projetos: '<rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="10" rx="2"/>',
+    conversa: '<path d="M5 18l-1 3 4-1.5A8.5 8.5 0 1 0 5 18z"/>',
+    ajustes: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+    busca: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',
+    mais: '<path d="M12 5v14M5 12h14"/>',
+    fechar: '<path d="M6 6l12 12M18 6L6 18"/>',
+    certo: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+    seta: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    voltar: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+    abaixo: '<path d="M6 9l6 6 6-6"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h10"/>',
+    filtro: '<path d="M4 5h16l-6 7.5V19l-4 2v-8.5z"/>',
+    copiar: '<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+    compartilhar: '<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12M7 8l5-5 5 5"/>',
+    baixar: '<path d="M12 4v12M7 11l5 5 5-5"/><path d="M5 20h14"/>',
+    anexo: '<path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7-7l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4L15.6 7.5"/>',
+    microfone: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    enviar: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+    globo: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    sino: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+    cadeado: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+    pessoa: '<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>',
+    pessoas: '<circle cx="9" cy="8.5" r="3.3"/><path d="M2.5 19.5a6.5 6.5 0 0 1 13 0"/><path d="M16 5.2a3.3 3.3 0 0 1 0 6.6M18 13.5a6.5 6.5 0 0 1 3.5 6"/>',
+    pasta: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    arquivo: '<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/>',
+    nuvem: '<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/>',
+    grafico: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    tendencia: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+    estrela: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+    coracao: '<path d="M12 20s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7.5 3c0 5.4-7.5 10-7.5 10z"/>',
+    lixo: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+    editar: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+    relogio: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    raio: '<path d="M13 2.5L5 14h6l-1 7.5L18 10h-6z"/>',
+    sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+    lua: '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',
+    chuva: '<path d="M7 15h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 8a3.5 3.5 0 0 0 1 7z"/><path d="M9 18l-1 2.5M13 18l-1 2.5M17 18l-1 2.5"/>',
+    tocar: '<path d="M8 5.5v13l10.5-6.5z"/>',
+    pausar: '<path d="M8 5v14M16 5v14"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    olho: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+    computador: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+    celular: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/>',
+    codigo: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>',
+    terminal: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9l3 3-3 3M12 15h5"/>',
+    cartao: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/>',
+    presente: '<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-2-4-6-3-5 0M12 8c2-4 6-3 5 0"/>',
+    escudo: '<path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/>',
+    faisca: '<path d="M12 3c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7z"/>',
+  };
+  class EuiIcone extends HTMLElement {
+    static get observedAttributes() { return ['nome', 'tamanho']; }
+    connectedCallback() { this.setAttribute('aria-hidden', 'true'); this.desenha(); }
+    attributeChangedCallback() { if (this.isConnected) this.desenha(); }
+    desenha() {
+      const t = parseFloat(this.getAttribute('tamanho')) || 18;
+      this.innerHTML = `<svg width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONES[this.getAttribute('nome')] || ''}</svg>`;
+    }
+  }
+  if (!customElements.get('eui-icone')) customElements.define('eui-icone', EuiIcone);
+  EclipseUI.icones = Object.keys(ICONES);
+
+  // ---- gráficos: barras, rosca e área. Os números vêm de atributos; entram animados e mostram o valor no toque ----
+  const lista = (el, a) => (el.getAttribute(a) || '').split(',').map(x => x.trim()).filter(x => x !== '');
+  const numeros = (el, a) => lista(el, a).map(Number).filter(n => !isNaN(n));
+  const fmt = (el, v) => (el.getAttribute('prefixo') || '') + v.toLocaleString('pt-BR') + (el.getAttribute('sufixo') || '');
+
+  // <eui-barras valores="4,7,3,9,6" rotulos="S,T,Q,Q,S" destaque="3" sufixo="h"></eui-barras>
+  class EuiBarras extends HTMLElement {
+    static get observedAttributes() { return ['valores', 'rotulos', 'destaque']; }
+    connectedCallback() { this.setAttribute('role', 'img'); this.desenha(); }
+    attributeChangedCallback() { if (this.isConnected) this.desenha(); }
+    desenha() {
+      const v = numeros(this, 'valores'), r = lista(this, 'rotulos'), max = Math.max(...v, 1), d = this.getAttribute('destaque');
+      const k = d === null ? v.indexOf(Math.max(...v)) : +d;
+      this.innerHTML = v.map((n, i) => `<div class="e-barra${i === k ? ' e-on' : ''}" style="--v:${(n / max).toFixed(3)};--i:${i}" tabindex="0"><span class="e-valor">${fmt(this, n)}</span><i></i><small>${r[i] ?? ''}</small></div>`).join('');
+      this.setAttribute('aria-label', v.map((n, i) => `${r[i] ?? i + 1}: ${fmt(this, n)}`).join(', '));
+    }
+  }
+  if (!customElements.get('eui-barras')) customElements.define('eui-barras', EuiBarras);
+
+  // <eui-rosca valores="41,22,13" cores="#5B8CFF,#3DDC97,#F5B544" rotulos="Arquivos,Notas,Gravações" texto="76%" legenda></eui-rosca>
+  class EuiRosca extends HTMLElement {
+    static get observedAttributes() { return ['valores', 'cores', 'rotulos', 'texto', 'total']; }
+    connectedCallback() { this.setAttribute('role', 'img'); this.desenha(); }
+    attributeChangedCallback() { if (this.isConnected) this.desenha(); }
+    desenha() {
+      const v = numeros(this, 'valores'), c = lista(this, 'cores'), r = lista(this, 'rotulos');
+      const soma = v.reduce((a, b) => a + b, 0), total = parseFloat(this.getAttribute('total')) || soma || 1, pad = cores => cores[0];
+      const paleta = ['var(--eui-destaque)', '#5B8CFF', '#F5B544', '#E0607E', '#A98BFF'];
+      let ac = 0;
+      const fatias = v.map((n, i) => { const f = n / total * 100, s = `<circle class="e-fatia" cx="50" cy="50" r="40" pathLength="100" style="--ini:${ac};--tam:${Math.max(0, f - .8)};--c:${c[i] || paleta[i % 5]};--i:${i}"><title>${r[i] ?? ''} ${fmt(this, n)}</title></circle>`; ac += f; return s; }).join('');
+      const leg = this.hasAttribute('legenda') ? `<ul class="e-rosca-leg">${v.map((n, i) => `<li style="--c:${c[i] || paleta[i % 5]}"><span>${r[i] ?? ''}</span><b>${fmt(this, n)}</b></li>`).join('')}</ul>` : '';
+      this.innerHTML = `<div class="e-rosca-disco"><svg viewBox="0 0 100 100"><circle class="e-trilha" cx="50" cy="50" r="40"/>${fatias}</svg><span class="e-rosca-meio">${this.getAttribute('texto') ?? ''}</span></div>${leg}`;
+      this.setAttribute('aria-label', v.map((n, i) => `${r[i] ?? i + 1}: ${fmt(this, n)}`).join(', '));
+      requestAnimationFrame(() => requestAnimationFrame(() => this.classList.add('e-pronto')));
+    }
+  }
+  if (!customElements.get('eui-rosca')) customElements.define('eui-rosca', EuiRosca);
+
+  // <eui-area valores="12,18,15,24,30,28,36" rotulos="seg,ter,qua,qui,sex,sáb,dom" sufixo=" mil"></eui-area>
+  class EuiArea extends HTMLElement {
+    static get observedAttributes() { return ['valores', 'rotulos']; }
+    connectedCallback() { this.setAttribute('role', 'img'); this.desenha(); }
+    attributeChangedCallback() { if (this.isConnected) this.desenha(); }
+    desenha() {
+      const v = numeros(this, 'valores'), r = lista(this, 'rotulos'); if (v.length < 2) { this.innerHTML = ''; return; }
+      const max = Math.max(...v) * 1.12, min = Math.min(0, ...v), W = 100, H = 40, id = 'e-a' + Math.random().toString(36).slice(2, 8);
+      const pts = v.map((n, i) => [i / (v.length - 1) * W, H - (n - min) / (max - min) * H]);
+      let d = `M${pts[0][0]},${pts[0][1]}`; for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], cx = (x0 + x1) / 2; d += ` C${cx},${y0} ${cx},${y1} ${x1},${y1}`; }
+      this.innerHTML = `<div class="e-area-plano"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--e-cor,var(--eui-destaque))" stop-opacity=".35"/><stop offset="1" style="stop-color:var(--e-cor,var(--eui-destaque))" stop-opacity="0"/></linearGradient></defs><path class="e-area-cheio" d="${d} L${W},${H} L0,${H} Z" style="fill:url(#${id})"/><path class="e-area-linha" d="${d}"/></svg><i class="e-area-guia" hidden></i><i class="e-area-ponto" hidden></i><span class="e-area-dica" hidden></span></div><div class="e-area-rotulos">${r.map(x => `<small>${x}</small>`).join('')}</div>`;
+      const plano = this.querySelector('.e-area-plano'), guia = plano.querySelector('.e-area-guia'), ponto = plano.querySelector('.e-area-ponto'), dica = plano.querySelector('.e-area-dica');
+      const mostra = i => { const [x, y] = pts[i]; [guia, ponto, dica].forEach(e => { e.hidden = false; e.style.left = x + '%'; }); ponto.style.top = (y / H * 100) + '%'; dica.textContent = (r[i] ? r[i] + ' · ' : '') + fmt(this, v[i]); };
+      plano.addEventListener('pointermove', e => { const b = plano.getBoundingClientRect(); mostra(Math.round((e.clientX - b.left) / b.width * (v.length - 1))); });
+      plano.addEventListener('pointerleave', () => [guia, ponto, dica].forEach(e => e.hidden = true));
+      this.setAttribute('aria-label', v.map((n, i) => `${r[i] ?? i + 1}: ${fmt(this, n)}`).join(', '));
+      requestAnimationFrame(() => requestAnimationFrame(() => this.classList.add('e-pronto')));
+    }
+  }
+  if (!customElements.get('eui-area')) customElements.define('eui-area', EuiArea);
+
+  // ---- cronograma do dia: <div class="e-cronograma" data-de="8" data-ate="18"><div class="e-evento" data-ini="9:00" data-fim="10:30" style="--c:#3DDC97"><b>…</b><small>…</small></div></div>
+  // a lib põe as horas do lado, os blocos no lugar e a linha do agora ----
+  EclipseUI.cronograma = el => {
+    if (el.dataset.eCronograma) return el; el.dataset.eCronograma = '1';
+    const de = +el.dataset.de || 8, ate = +el.dataset.ate || 18, span = (ate - de) * 60, min = t => { const [h, m] = String(t).split(':').map(Number); return h * 60 + (m || 0); };
+    const dia = document.createElement('div'); dia.className = 'e-cronograma-dia';
+    const horas = document.createElement('div'); horas.className = 'e-cronograma-horas';
+    for (let h = de; h <= ate; h += 2) horas.insertAdjacentHTML('beforeend', `<span style="--h:${(h - de) * 60 / span}">${h}h</span>`);
+    el.querySelectorAll(':scope > .e-evento').forEach(ev => { ev.style.setProperty('--ini', (min(ev.dataset.ini) - de * 60) / span); ev.style.setProperty('--dur', (min(ev.dataset.fim) - min(ev.dataset.ini)) / span); dia.append(ev); });
+    const agora = document.createElement('i'); agora.className = 'e-agora-linha'; dia.append(agora);
+    el.append(horas, dia);
+    const anda = () => { const d = new Date(), t = (d.getHours() * 60 + d.getMinutes() - de * 60) / span; agora.hidden = t < 0 || t > 1; agora.style.top = (Math.min(1, Math.max(0, t)) * 100) + '%'; };
+    anda(); setInterval(anda, 60000);
+    return el;
+  };
+
+  // ---- chip que liga e desliga: <button class="e-chip-liga" aria-pressed="false">Pesquisar</button> ----
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.e-chip-liga'); if (!b) return; b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); b.dispatchEvent(new CustomEvent('mudou', { bubbles: true, detail: b.getAttribute('aria-pressed') === 'true' })); });
+
   // ---- dígitos que rolam: cada casa é uma fita de 0 a 9 ----
   class EuiDigitos extends HTMLElement {
     static get observedAttributes() { return ['valor']; }
@@ -1183,7 +1329,26 @@
   };
 
   window.EclipseUI = EclipseUI;
+  // métrica: a linha ganha a área colorida embaixo e o ponto vivo no fim (o último valor)
+  EclipseUI.metrica = el => {
+    const svg = el.querySelector(':scope > svg'), linha = svg && svg.querySelector('path');
+    if (!linha || el.dataset.eMetrica) return el; el.dataset.eMetrica = '1';
+    const pts = (linha.getAttribute('d').match(/-?[\d.]+,-?[\d.]+/g) || []).map(p => p.split(',').map(Number));
+    if (pts.length < 2) return el;
+    const [vw, vh] = (svg.getAttribute('viewBox') || '0 0 100 30').split(/\s+/).slice(2).map(Number), id = 'e-m' + Math.random().toString(36).slice(2, 8), NS = 'http://www.w3.org/2000/svg';
+    const defs = document.createElementNS(NS, 'defs'); defs.innerHTML = `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--e-cor,currentColor)" stop-opacity=".34"/><stop offset="1" style="stop-color:var(--e-cor,currentColor)" stop-opacity="0"/></linearGradient>`;
+    const area = document.createElementNS(NS, 'path'); area.setAttribute('class', 'e-metrica-area'); area.style.fill = `url(#${id})`;
+    area.setAttribute('d', linha.getAttribute('d') + ` L${pts[pts.length - 1][0]},${vh} L${pts[0][0]},${vh} Z`);
+    svg.prepend(defs); linha.before(area);
+    const g = document.createElement('i'); g.className = 'e-metrica-grafico'; svg.replaceWith(g); g.append(svg);
+    const [x, y] = pts[pts.length - 1], pt = document.createElement('i'); pt.className = 'e-metrica-ponto';
+    pt.style.left = (x / vw * 100) + '%'; pt.style.top = (y / vh * 100) + '%'; g.append(pt);
+    return el;
+  };
+
   const comecar = () => {
+    document.querySelectorAll('.e-metrica').forEach(EclipseUI.metrica);
+    document.querySelectorAll('.e-cronograma').forEach(EclipseUI.cronograma);
     document.querySelectorAll('.e-seletor').forEach(EclipseUI.seletor);
     document.querySelectorAll('.e-menu[popover][id]').forEach(EclipseUI.menu);
     document.querySelectorAll('.e-deslizante').forEach(EclipseUI.deslizante);

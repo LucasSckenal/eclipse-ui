@@ -818,7 +818,8 @@ eui-fluxo .e-no.e-trabalhando{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(-
 
 /* ---- disco (Limpeza): uma barra em fatias coloridas e a legenda ---- */
 .e-disco{display:flex;height:12px;gap:2px;border-radius:calc(6px * var(--eui-arredonda));overflow:hidden;background:var(--eui-toque)}
-.e-disco>i{flex:var(--e-p,1) 0 0;background:var(--e-cor,var(--eui-tinta-3))}
+.e-disco>i{flex:var(--e-p,1) 0 0;background:var(--e-cor,var(--eui-tinta-3));transform-origin:left;animation:e-disco-enche .9s var(--eui-curva) both}
+@keyframes e-disco-enche{from{transform:scaleX(0)}}
 .e-legenda{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;color:var(--eui-tinta-2);font:12.5px var(--eui-fonte)}
 .e-legenda>span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:2px;background:var(--e-cor,var(--eui-tinta-3))}
 
@@ -1288,8 +1289,8 @@ eui-fluxo .e-no.e-trabalhando{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(-
 @property --e-ang{syntax:"<angle>";inherits:false;initial-value:0deg}
 .e-aura{--e-cor:#64A8FF;--e-cor2:#3DDC97;position:relative;isolation:isolate;border-radius:var(--e-raio,22px)}
 .e-aura::before,.e-aura::after{content:"";position:absolute;inset:-1.5px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--e-ang),transparent 0deg,var(--e-cor) 70deg,var(--e-cor2) 140deg,transparent 210deg,var(--e-cor) 300deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:e-aura-gira 4s linear infinite;opacity:0;transition:opacity .6s;pointer-events:none;z-index:2}
-.e-aura::after{inset:-10px;padding:10px;filter:blur(14px);opacity:0}
-.e-aura[data-estado]::before{opacity:1}.e-aura[data-estado]::after{opacity:.75}
+.e-aura::after{inset:-5px;padding:5px;filter:blur(9px);opacity:0}
+.e-aura[data-estado]::before{opacity:1}.e-aura[data-estado]::after{opacity:.45}
 .e-aura[data-estado="ouvindo"]{--e-cor:#64A8FF;--e-cor2:#9CC8FF}
 .e-aura[data-estado="pensando"]{--e-cor:#FF9F0A;--e-cor2:#FFD58F}
 .e-aura[data-estado="pensando"]::before,.e-aura[data-estado="pensando"]::after{animation-duration:1.6s}
@@ -1682,3 +1683,122 @@ eui-lua.e-ayla .e-lua-olho.e-d{left:55.75%;top:43%}
 eui-lua.e-ayla[humor="dorme"] .e-lua-olho,eui-lua.e-ayla.e-dorme .e-lua-olho{height:5%;top:54%;border:0;background:#fff}
 eui-lua.e-ayla[humor="feliz"] .e-lua-olho{height:9%;background:none;border:max(1.5px,calc(var(--t,40px) * .03)) solid #fff;border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0}
 eui-lua.e-ayla .e-lua-estrela{right:auto;left:86%;top:-3%;width:20%;height:21%}
+
+/* o eclipse da noite com os olhos da Ayla da Ilha: duas pílulas em pé, inclinadas, brancas no lado escuro */
+.e-ne-lua>i{top:auto;width:10.5%;height:24%;border-radius:99px;background:#F4F6FB;box-shadow:0 0 10px rgba(220,230,255,.45);transform:rotate(8deg)}
+.e-ne-lua>i:first-child{left:32%;top:38%}.e-ne-lua>i:last-child{left:56%;top:34.5%}
+[data-eui="claro"] .e-ne-lua>i{background:#1D1D1F;box-shadow:none}
+
+/* ---- métrica mais viva: --e-cor muda a cor; <em class="e-sobe|e-desce"> é a variação no canto;
+   a lib desenha a área embaixo da linha e o ponto que respira no último valor ---- */
+.e-metrica{--e-cor:var(--eui-destaque);position:relative;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 10px;padding:18px 20px 16px;overflow:hidden;color:var(--e-cor);background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--e-cor) 10%,transparent),transparent 60%),var(--eui-janela);transition:box-shadow .3s,transform .4s var(--eui-mola)}
+.e-metrica:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--e-cor) 35%,var(--eui-fio)),0 18px 40px -24px color-mix(in srgb,var(--e-cor) 60%,transparent)}
+.e-metrica>span{grid-column:1}
+.e-metrica>em{grid-column:2;grid-row:1;justify-self:end;padding:2px 8px;border-radius:999px;font:600 11.5px var(--eui-fonte);font-style:normal;background:var(--eui-toque);color:var(--eui-tinta-2)}
+.e-metrica>em.e-sobe{background:color-mix(in srgb,#3DDC97 16%,transparent);color:#3DDC97}
+.e-metrica>em.e-desce{background:color-mix(in srgb,#FF7A72 16%,transparent);color:#FF7A72}
+.e-metrica>b{grid-column:1/-1;font-size:40px;margin-top:4px}
+.e-metrica>svg,.e-metrica-grafico{grid-column:1/-1}
+.e-metrica-grafico{position:relative;display:block;height:46px;margin:10px -20px -16px}
+.e-metrica-grafico>svg{display:block;width:100%;height:100%;overflow:visible}
+.e-metrica svg path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.e-metrica svg path.e-metrica-area{stroke:none}
+.e-metrica-ponto{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 25%,transparent),0 0 14px currentColor;animation:e-metrica-respira 2.4s ease-in-out infinite}
+@keyframes e-metrica-respira{50%{box-shadow:0 0 0 7px color-mix(in srgb,currentColor 0%,transparent),0 0 18px currentColor}}
+
+/* ==== peças de app (vieram dos modelos) ==== */
+/* ---- trilho de app: <nav class="e-trilho-app"><a class="e-logo">…</a><a class="e-on">…</a><span class="e-meio"></span><span class="e-avatar">MS</span></nav> ---- */
+.e-trilho-app{display:flex;flex-direction:column;align-items:center;gap:6px;width:72px;padding:16px 0;border-right:1px solid var(--eui-fio)}
+.e-trilho-app>a,.e-trilho-app>button{position:relative;width:42px;height:42px;display:grid;place-items:center;padding:0;border:0;border-radius:13px;background:none;color:var(--eui-tinta-3);cursor:pointer;transition:background .2s,color .2s,transform .35s var(--eui-mola)}
+.e-trilho-app>a:hover,.e-trilho-app>button:hover{background:var(--eui-toque);color:var(--eui-tinta)}
+.e-trilho-app>a:active,.e-trilho-app>button:active{transform:scale(.92)}
+.e-trilho-app>.e-on,.e-trilho-app>[aria-current="page"]{background:color-mix(in srgb,var(--eui-destaque) 15%,transparent);color:var(--eui-destaque)}
+.e-trilho-app>.e-on::before,.e-trilho-app>[aria-current="page"]::before{content:"";position:absolute;left:-15px;top:11px;bottom:11px;width:3px;border-radius:0 3px 3px 0;background:var(--eui-destaque)}
+.e-trilho-app>.e-logo{margin-bottom:14px}
+.e-trilho-app>.e-logo::before{display:none}
+.e-trilho-app>.e-meio{flex:1}
+.e-trilho-app>.e-avatar{width:34px;height:34px;margin-top:8px;font-size:12px}
+.e-trilho-app .e-ponto-novo{position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;background:#FF6B5E;box-shadow:0 0 0 2px var(--eui-fundo)}
+/* ---- busca com atalho: <label class="e-busca"><eui-icone nome="busca"></eui-icone><input placeholder="Procurar"><kbd>Ctrl K</kbd></label> ---- */
+.e-busca{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border-radius:12px;background:var(--eui-toque);color:var(--eui-tinta-3);transition:box-shadow .2s,background .2s}
+.e-busca:focus-within{background:var(--eui-elevado);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--eui-destaque) 50%,transparent)}
+.e-busca input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--eui-tinta);font:13.5px var(--eui-fonte)}
+.e-busca input::placeholder{color:var(--eui-tinta-3)}
+.e-busca kbd{padding:2px 6px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--eui-fio);font:500 11px var(--eui-mono);color:var(--eui-tinta-3)}
+/* ---- cronograma do dia: <div class="e-cronograma" data-de="8" data-ate="18"><div class="e-evento" data-ini="9:00" data-fim="10:30"> (o JS põe as horas, os blocos e a linha do agora) ---- */
+.e-cronograma{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;height:var(--e-altura,340px)}
+.e-cronograma-horas,.e-cronograma-dia{position:relative}
+.e-cronograma-horas span{position:absolute;top:calc(var(--h) * 100%);translate:0 -50%;color:var(--eui-tinta-3);font:500 11px var(--eui-mono)}
+.e-cronograma-dia{background:repeating-linear-gradient(var(--eui-fio) 0 1px,transparent 1px 20%)}
+.e-evento{--c:var(--eui-destaque);position:absolute;left:0;right:0;top:calc(var(--ini) * 100% + 2px);height:calc(var(--dur) * 100% - 4px);min-height:26px;display:grid;align-content:start;gap:1px;padding:6px 12px;overflow:hidden;border-radius:10px;background:color-mix(in srgb,var(--c) 16%,transparent);box-shadow:inset 3px 0 0 var(--c);transition:background .2s,transform .35s var(--eui-mola)}
+.e-evento:hover{background:color-mix(in srgb,var(--c) 24%,transparent);transform:translateX(2px)}
+.e-evento b{font-size:13px;font-weight:600}.e-evento small{color:var(--eui-tinta-2);font-size:11.5px;white-space:nowrap}
+.e-agora-linha{position:absolute;left:-6px;right:0;height:2px;border-radius:2px;background:#FF6B5E;z-index:2}
+.e-agora-linha::before{content:"";position:absolute;left:0;top:-3px;width:8px;height:8px;border-radius:50%;background:#FF6B5E}
+.e-agora-linha[hidden]{display:none}
+/* ---- quadro (tabela leve): <div class="e-quadro"><table>…</table></div> ---- */
+.e-quadro{overflow-x:auto;border-radius:14px;box-shadow:inset 0 0 0 1px var(--eui-fio)}
+.e-quadro table{width:100%;border-collapse:collapse;font-size:13px}
+.e-quadro th,.e-quadro td{padding:9px 14px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--eui-fio)}
+.e-quadro thead th{color:var(--eui-tinta-3);font-weight:500;font-size:12px;background:var(--eui-toque)}
+.e-quadro tbody th{font-weight:600}.e-quadro tr:last-child>*{border-bottom:0}
+.e-quadro tbody tr{transition:background .2s}.e-quadro tbody tr:hover{background:var(--eui-toque)}
+/* ---- pensou: <details class="e-pensou"><summary>Pensou por 6s</summary><ol><li>…</li></ol></details> ---- */
+.e-pensou summary{display:inline-flex;align-items:center;gap:8px;padding:4px 10px 4px 6px;border-radius:999px;color:var(--eui-tinta-3);font-size:12.5px;cursor:pointer;list-style:none;transition:background .2s,color .2s}
+.e-pensou summary::-webkit-details-marker{display:none}
+.e-pensou summary:hover{background:var(--eui-toque);color:var(--eui-tinta-2)}
+.e-pensou eui-ascii{color:var(--eui-destaque)}
+.e-pensou ol{margin:6px 0 4px;padding:2px 0 2px 16px;border-left:1px solid var(--eui-fio);color:var(--eui-tinta-3);font-size:13px;list-style:none;display:grid;gap:4px}
+/* ---- chip que liga: <button class="e-chip-liga" aria-pressed="false"><eui-icone nome="globo"></eui-icone>Pesquisar</button> ---- */
+.e-chip-liga{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border:0;border-radius:999px;background:var(--eui-toque);color:var(--eui-tinta-2);font:500 12.5px var(--eui-fonte);cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,transform .3s var(--eui-mola)}
+.e-chip-liga:active{transform:scale(.95)}
+.e-chip-liga[aria-pressed="true"]{background:color-mix(in srgb,var(--eui-destaque) 18%,transparent);color:var(--eui-destaque)}
+/* ---- sugestões: <div class="e-sugestoes"><button><i>Organizar</i>minha semana</button>…</div> ---- */
+.e-sugestoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.e-sugestoes button{display:grid;gap:2px;padding:14px 16px;border:0;border-radius:16px;background:var(--eui-toque);color:var(--eui-tinta-2);font:13.5px var(--eui-fonte);text-align:left;cursor:pointer;transition:background .25s,transform .35s var(--eui-mola),color .2s}
+.e-sugestoes button i{font-style:normal;font-weight:600;color:var(--eui-tinta)}
+.e-sugestoes button:hover,.e-sugestoes button:focus-visible{background:color-mix(in srgb,var(--eui-destaque) 12%,var(--eui-toque));color:var(--eui-tinta);transform:translateY(-2px);outline:0}
+/* ---- "ou": <p class="e-ou"><span>ou com senha</span></p> ---- */
+.e-ou{display:flex;align-items:center;gap:12px;margin:18px 0 8px;color:var(--eui-tinta-3);font-size:12.5px}
+.e-ou::before,.e-ou::after{content:"";flex:1;height:1px;background:var(--eui-fio)}
+
+/* ==== ícones e gráficos ==== */
+eui-icone{display:inline-grid;place-items:center;line-height:0;flex:none}
+/* ---- barras: <eui-barras valores="4,7,3" rotulos="S,T,Q"></eui-barras> ---- */
+eui-barras{--e-cor:var(--eui-destaque);display:flex;align-items:flex-end;gap:var(--e-vao,8px);height:var(--e-altura,150px);padding-top:24px}
+eui-barras .e-barra{position:relative;flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;outline:0}
+eui-barras .e-barra i{width:100%;max-width:38px;height:calc(var(--v) * (100% - 22px));min-height:3px;border-radius:8px 8px 4px 4px;background:color-mix(in srgb,var(--eui-tinta) 16%,transparent);transform-origin:bottom;animation:e-barra-sobe .8s var(--eui-mola) both;animation-delay:calc(var(--i) * 50ms);transition:background .25s}
+eui-barras .e-barra.e-on i{background:linear-gradient(var(--e-cor),color-mix(in srgb,var(--e-cor) 55%,transparent));box-shadow:0 0 18px -4px var(--e-cor)}
+eui-barras .e-barra:hover i,eui-barras .e-barra:focus-visible i{background:color-mix(in srgb,var(--e-cor) 70%,transparent)}
+eui-barras small{color:var(--eui-tinta-3);font:500 11px var(--eui-mono);height:16px}
+eui-barras .e-valor{position:absolute;bottom:calc(var(--v) * (100% - 22px) + 26px);padding:2px 7px;border-radius:7px;background:var(--eui-tinta);color:var(--eui-janela);font:600 11px var(--eui-fonte);white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .3s var(--eui-mola);pointer-events:none}
+eui-barras .e-barra:hover .e-valor,eui-barras .e-barra:focus-visible .e-valor,eui-barras .e-barra.e-on .e-valor{opacity:1;transform:none}
+eui-barras .e-barra.e-on .e-valor{background:var(--e-cor);color:#0A0C15}
+eui-barras:hover .e-barra.e-on:not(:hover) .e-valor{opacity:0}
+@keyframes e-barra-sobe{from{transform:scaleY(0)}}
+/* ---- rosca: <eui-rosca valores="41,22,13" texto="76%" legenda></eui-rosca> ---- */
+eui-rosca{display:flex;align-items:center;gap:22px;--t:var(--e-tamanho,132px)}
+.e-rosca-disco{position:relative;width:var(--t);aspect-ratio:1;flex:none}
+.e-rosca-disco svg{width:100%;height:100%;rotate:-90deg;overflow:visible}
+.e-rosca-disco .e-trilha{fill:none;stroke:var(--eui-toque);stroke-width:11}
+.e-rosca-disco .e-fatia{fill:none;stroke:var(--c);stroke-width:11;stroke-linecap:round;stroke-dasharray:0 100;stroke-dashoffset:calc(var(--ini) * -1);transition:stroke-dasharray 1s var(--eui-curva) calc(var(--i) * 120ms),stroke-width .25s}
+eui-rosca.e-pronto .e-fatia{stroke-dasharray:var(--tam) 100}
+.e-rosca-disco .e-fatia:hover{stroke-width:14}
+.e-rosca-meio{position:absolute;inset:0;display:grid;place-items:center;font:600 calc(var(--t) * .17) var(--eui-fonte-titulo);letter-spacing:-.02em;color:var(--eui-tinta)}
+.e-rosca-leg{display:grid;gap:8px;margin:0;padding:0;list-style:none;font-size:13px}
+.e-rosca-leg li{display:flex;align-items:center;gap:10px;color:var(--eui-tinta-2)}
+.e-rosca-leg li::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--c)}
+.e-rosca-leg b{margin-left:auto;padding-left:14px;color:var(--eui-tinta);font-weight:600;font-variant-numeric:tabular-nums}
+/* ---- área: <eui-area valores="12,18,15,24" rotulos="seg,ter,qua,qui"></eui-area> ---- */
+eui-area{--e-cor:var(--eui-destaque);display:grid;gap:8px}
+.e-area-plano{position:relative;height:var(--e-altura,140px);background:repeating-linear-gradient(transparent 0 calc(25% - 1px),var(--eui-fio) calc(25% - 1px) 25%)}
+.e-area-plano svg{display:block;width:100%;height:100%;overflow:visible}
+.e-area-linha{fill:none;stroke:var(--e-cor);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linecap:round;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--e-cor) 60%,transparent))}
+.e-area-plano svg{clip-path:inset(-20% 100% -20% 0);transition:clip-path 1.4s var(--eui-curva)}
+eui-area.e-pronto .e-area-plano svg{clip-path:inset(-20% 0 -20% 0)}
+.e-area-guia{position:absolute;top:0;bottom:0;width:1px;background:var(--eui-fio);pointer-events:none}
+.e-area-ponto{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--e-cor);box-shadow:0 0 0 3px color-mix(in srgb,var(--e-cor) 30%,transparent);pointer-events:none}
+.e-area-dica{position:absolute;top:-6px;translate:-50% -100%;padding:3px 8px;border-radius:8px;background:var(--eui-tinta);color:var(--eui-janela);font:600 11.5px var(--eui-fonte);white-space:nowrap;pointer-events:none}
+.e-area-guia[hidden],.e-area-ponto[hidden],.e-area-dica[hidden]{display:none}
+.e-area-rotulos{display:flex;justify-content:space-between;color:var(--eui-tinta-3);font:500 11px var(--eui-mono)}
+@media (prefers-reduced-motion:reduce){eui-barras .e-barra i{animation:none}.e-rosca-disco .e-fatia,.e-area-plano svg{transition:none}}

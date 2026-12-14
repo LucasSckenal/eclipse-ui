@@ -1289,8 +1289,8 @@ eui-fluxo .e-no.e-trabalhando{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(-
 @property --e-ang{syntax:"<angle>";inherits:false;initial-value:0deg}
 .e-aura{--e-cor:#64A8FF;--e-cor2:#3DDC97;position:relative;isolation:isolate;border-radius:var(--e-raio,22px)}
 .e-aura::before,.e-aura::after{content:"";position:absolute;inset:-1.5px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--e-ang),transparent 0deg,var(--e-cor) 70deg,var(--e-cor2) 140deg,transparent 210deg,var(--e-cor) 300deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:e-aura-gira 4s linear infinite;opacity:0;transition:opacity .6s;pointer-events:none;z-index:2}
-.e-aura::after{inset:-10px;padding:10px;filter:blur(14px);opacity:0}
-.e-aura[data-estado]::before{opacity:1}.e-aura[data-estado]::after{opacity:.75}
+.e-aura::after{inset:-5px;padding:5px;filter:blur(9px);opacity:0}
+.e-aura[data-estado]::before{opacity:1}.e-aura[data-estado]::after{opacity:.45}
 .e-aura[data-estado="ouvindo"]{--e-cor:#64A8FF;--e-cor2:#9CC8FF}
 .e-aura[data-estado="pensando"]{--e-cor:#FF9F0A;--e-cor2:#FFD58F}
 .e-aura[data-estado="pensando"]::before,.e-aura[data-estado="pensando"]::after{animation-duration:1.6s}

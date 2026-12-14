@@ -1,4 +1,4 @@
-# As 100 peças da Eclipse UI
+# As 111 peças da Eclipse UI
 
 Gerado por `node skill/gerar.mjs` a partir da vitrine. Não edite à mão: mude `index.html` ou `skill/quando.json` e gere de novo.
 
@@ -362,7 +362,7 @@ Anunciar uma novidade com ícone colorido; a alça é a pílula de arrastar no t
 
 ## Conversa com IA
 
-Conversas · Agentes ao vivo · Pronto para ver · Pedido com faísca · Opções em cartão · Lua de etapa · Mapa de fluxo · Métrica · Mudanças, diff e commit · Trilha na margem · Artefato e anexos · Ao vivo, fio, digitando, girando · Ações da mensagem
+Conversas · Agentes ao vivo · Pronto para ver · Pedido com faísca · Opções em cartão · Lua de etapa · Mapa de fluxo · Métrica · Mudanças, diff e commit · Trilha na margem · Artefato e anexos · Ao vivo, fio, digitando, girando · Ações da mensagem · Pensou por · Chip que liga · Sugestões
 
 ### Conversas
 
@@ -439,7 +439,7 @@ Na vitrine: a gota anda. Precisa do `eclipse-ui.js`.
 
 ### Métrica
 
-Um número que importa, com rótulo e uma linha pequena de tendência.
+Um número que importa, com a variação e o caminho até ele. A lib desenha a área e o ponto do último valor.
 
 ```html
 <div class="e-metrica"><span>Rótulo</span><b>12,4<small>mil</small></b><svg>…</svg></div>
@@ -493,6 +493,40 @@ Na vitrine: passe o mouse.
 
 ```html
 <div class="e-com-acoes">…<div class="e-acoes-msg"><button>…</button></div></div>
+```
+
+### Pensou por
+
+Mostrar, sem atrapalhar, o que a IA fez antes de responder. Fica fechado; abre no clique.
+
+Na vitrine: os passos dela.
+
+```html
+<details class="e-pensou"><summary>Pensou por 6s</summary>
+  <ol><li>Li as suas notas</li></ol></details>
+```
+
+### Chip que liga
+
+Ligar uma ferramenta só para a próxima mensagem. Avisa com o evento `mudou`. Para um ajuste que fica, use o Interruptor.
+
+Na vitrine: ferramentas da caixa. Precisa do `eclipse-ui.js`.
+
+```html
+<button class="e-chip-liga" aria-pressed="false">
+  <eui-icone nome="globo" tamanho="14"></eui-icone>Pesquisar</button>
+```
+
+### Sugestões
+
+A tela vazia de uma conversa: 2 a 4 pedidos prontos, com o verbo em destaque.
+
+Na vitrine: para começar.
+
+```html
+<div class="e-sugestoes">
+  <button><i>Organizar</i>minha semana</button>
+</div>
 ```
 
 ## Área de trabalho
@@ -859,7 +893,7 @@ Proposta de mudança com diff para aceitar; escolher cor; algo travado atrás de
 
 ## Apps
 
-Abas, buscar e rodapé (Bloco) · A Ayla no trecho · Calculadora · Miniatura, alfinete e nota (Prancheta) · Pílula da janela, abas e endereço (Vela) · Nova aba · Carrossel (Farol) · Cartão de mídia · Nota da Ayla, horas e faixa · Mês (Calendário) · Disco (Limpeza) · Código e árvore (Âncora)
+Abas, buscar e rodapé (Bloco) · A Ayla no trecho · Calculadora · Miniatura, alfinete e nota (Prancheta) · Pílula da janela, abas e endereço (Vela) · Nova aba · Carrossel (Farol) · Cartão de mídia · Nota da Ayla, horas e faixa · Mês (Calendário) · Disco (Limpeza) · Código e árvore (Âncora) · Trilho de app · Busca com atalho · Quadro
 
 ### Abas, buscar e rodapé (Bloco)
 
@@ -971,6 +1005,98 @@ Quanto ocupa cada tipo de coisa num total (disco, orçamento).
 ```html
 <ul class="e-arvore"><li class="e-pasta">src</li><li style="--e-n:1" class="e-on">dock.rs</li></ul>
 <pre class="e-codigo"><span><span class="k">fn</span> …</span><span class="e-nova">…</span></pre>
+```
+
+### Trilho de app
+
+A navegação principal de um app com até 7 lugares. A marca do lugar atual é `e-on`; `e-ponto-novo` avisa que tem novidade.
+
+Na vitrine: o menu do lado. Precisa do `eclipse-ui.js`.
+
+```html
+<nav class="e-trilho-app">
+  <a class="e-logo"><eui-lua class="e-ayla"></eui-lua></a>
+  <a class="e-on"><eui-icone nome="casa"></eui-icone></a>
+  <span class="e-meio"></span><span class="e-avatar">MS</span>
+</nav>
+```
+
+### Busca com atalho
+
+O campo de procurar do topo de um app, com o atalho à mostra. Para filtrar uma lista pequena, use o Campo que sobe. Precisa do `eclipse-ui.js`.
+
+```html
+<label class="e-busca"><eui-icone nome="busca" tamanho="15"></eui-icone>
+  <input placeholder="Procurar"><kbd>Ctrl K</kbd></label>
+```
+
+### Quadro
+
+Poucos dados em linhas e colunas, dentro de uma resposta ou de um cartão. Muitas linhas pedem a Lista.
+
+Na vitrine: a tabela leve.
+
+```html
+<div class="e-quadro"><table>
+  <thead><tr><th>Dia</th><th>Manhã</th></tr></thead>
+  <tbody><tr><th>Seg</th><td>Cálculo</td></tr></tbody>
+</table></div>
+```
+
+## Dados e ícones
+
+Barras · Rosca · Área · Ícones · Cronograma do dia
+
+### Barras
+
+Comparar poucos números lado a lado (dias, meses, pessoas). A maior ganha a cor sozinha; `destaque` escolhe outra. Mais de 12 barras, use Área.
+
+Na vitrine: passe o mouse. Precisa do `eclipse-ui.js`.
+
+```html
+<eui-barras valores="2.5,3,1.5,4" rotulos="seg,ter,qua,qui" sufixo="h"></eui-barras>
+```
+
+### Rosca
+
+Mostrar como um total se divide em até 5 partes, com o número no meio. Para uma parte só, use o Anel.
+
+Na vitrine: o todo em partes. Precisa do `eclipse-ui.js`.
+
+```html
+<eui-rosca valores="41,22,13" total="100" rotulos="Arquivos,Notas,Gravações" texto="76%" legenda></eui-rosca>
+```
+
+### Área
+
+A tendência de um número ao longo do tempo. Passe o mouse para ver cada ponto. `--e-cor` muda a cor.
+
+Na vitrine: o caminho no tempo. Precisa do `eclipse-ui.js`.
+
+```html
+<eui-area valores="12,18,15,24,30" rotulos="seg,ter,qua,qui,sex" sufixo=" mil"></eui-area>
+```
+
+### Ícones
+
+Os ícones da lib, no mesmo traço de tudo: `nome` escolhe (52 no total, em `EclipseUI.icones`), a cor vem do texto.
+
+Na vitrine: traço fino. Precisa do `eclipse-ui.js`.
+
+```html
+<eui-icone nome="casa" tamanho="18"></eui-icone>
+```
+
+### Cronograma do dia
+
+O dia em blocos de horário, com a linha vermelha do agora. Para a semana ou o mês, use o Mês.
+
+Na vitrine: com a linha do agora.
+
+```html
+<div class="e-cronograma" data-de="8" data-ate="18">
+  <div class="e-evento" data-ini="9:00" data-fim="10:30" style="--c:#3DDC97"><b>Foco</b><small>9:00–10:30</small></div>
+</div>
 ```
 
 ## Vidro líquido
