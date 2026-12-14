@@ -830,7 +830,7 @@ eui-fluxo .e-no.e-trabalhando{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(-
 .e-codigo>span.e-nova{background:color-mix(in srgb,var(--eui-certo) 10%,transparent)}
 .e-codigo>span.e-nova::after{content:"";position:absolute;left:42px;top:2px;bottom:2px;width:2px;border-radius:1px;background:var(--eui-certo)}
 .e-codigo>span.e-cursor{background:var(--eui-toque)}
-.e-codigo .k{color:#FF7AB2}.e-codigo .s{color:#FC6A5D}.e-codigo .t{color:#5DD8FF}.e-codigo .c{color:#6C7986;font-style:italic}.e-codigo .n{color:#D0BF69}
+.e-codigo .k{color:#FF7AB2}.e-codigo .s{color:#FC6A5D}.e-codigo .t{color:#5DD8FF}.e-codigo .c{color:#8A97A6;font-style:italic}.e-codigo .n{color:#D0BF69}
 .e-arvore{margin:0;padding:0;list-style:none;font:13px var(--eui-fonte);color:var(--eui-tinta-2)}
 .e-arvore li{display:flex;align-items:center;gap:8px;height:28px;padding-left:calc(var(--e-n,0) * 16px + 8px);border-radius:calc(7px * var(--eui-arredonda));cursor:pointer}
 .e-arvore li:hover{background:var(--eui-toque);color:var(--eui-tinta)}
@@ -1660,7 +1660,7 @@ a.e-bt{text-decoration:none}
 
 /* selo de erro no escuro: o vermelho um tom mais claro passa de 4,5:1 */
 [data-eui="escuro"] .e-selo.e-perigo,[data-eui="escuro"] .e-selo.e-erro,:root:not([data-eui="claro"]) .e-selo.e-perigo,:root:not([data-eui="claro"]) .e-selo.e-erro{color:#FF7A72}
-.e-selo>.e-avatar{font-size:10px}
+.e-selo>.e-avatar{font-size:11px}
 
 /* ---- a estrela da Ayla tem a forma do Dock: quatro pontas de lados curvos (astroide), um pouco mais alta que larga,
    esmeralda com o miolo claro. Vale para a lua e para o eclipse do céu ---- */
@@ -2035,3 +2035,9 @@ eui-tendencia circle{fill:currentColor}
 /* ---- carregando com a Ayla ---- */
 eui-carrega{display:inline-flex;flex-direction:column;align-items:center;gap:10px;color:var(--eui-tinta-3);font-size:13px}
 eui-carrega eui-lua{filter:drop-shadow(0 0 14px rgba(200,215,255,.25))}
+
+/* o número do sino com contraste de leitura (branco sobre o vermelho mais escuro) */
+.e-sino>.e-conta{background:#D9342B}
+
+/* os rótulos dos cantos do seletor 2D com contraste de leitura */
+.e-seletor2d>small{color:#C7C7CC}
