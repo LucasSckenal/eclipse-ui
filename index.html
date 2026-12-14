@@ -962,6 +962,10 @@ footer a{white-space:nowrap}
 .cd-moldura iframe{position:absolute;left:0;top:0;width:200%;height:200%;border:0;transform:scale(.5);transform-origin:0 0;opacity:0;transition:opacity .8s}
 .claude-demo.e-pronta .cd-moldura iframe{opacity:1}
 @media (max-width:760px){.claude-demo{grid-template-columns:1fr}}
+/* a lua grande da abertura: o brilho fica no elemento (a bola tem máscara redonda por causa do Safari) */
+#lua-grande{box-shadow:0 0 0 3px rgba(255,214,140,.5),0 0 26px 8px rgba(255,200,120,.38),0 0 80px 20px rgba(255,190,110,.12)}
+/* no celular os botões da abertura não encostam na hora e no "role" do pé */
+@media (max-width:600px){.abre{padding-bottom:110px}}
 </style>
 </head>
 <body>

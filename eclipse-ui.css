@@ -2041,3 +2041,10 @@ eui-carrega eui-lua{filter:drop-shadow(0 0 14px rgba(200,215,255,.25))}
 
 /* os rótulos dos cantos do seletor 2D com contraste de leitura */
 .e-seletor2d>small{color:#C7C7CC}
+
+/* Safari no iPhone: com a sombra se movendo, ele ignorava o recorte redondo da bola (a sombra vazava como um retângulo).
+   A máscara redonda ele respeita; o brilho de fora vai para o próprio elemento, porque a máscara cortaria ele */
+.e-lua-bola{-webkit-mask-image:-webkit-radial-gradient(#fff,#000);mask-image:radial-gradient(#fff,#000)}
+eui-lua,.e-lua{border-radius:50%;box-shadow:0 calc(var(--t,40px)*.08) calc(var(--t,40px)*.25) -6px rgba(0,0,0,.45)}
+[data-eui="claro"] eui-lua,[data-eui="claro"] .e-lua{box-shadow:0 0 0 1px rgba(0,0,0,.14),0 calc(var(--t,40px)*.08) calc(var(--t,40px)*.25) -6px rgba(0,0,0,.3)}
+eui-lua.e-ayla{box-shadow:0 0 0 max(1.5px,calc(var(--t,40px) * .014)) rgba(255,214,140,.55),0 0 calc(var(--t,40px) * .12) calc(var(--t,40px) * .03) rgba(255,200,120,.4)}
