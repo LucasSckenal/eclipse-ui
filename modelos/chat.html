@@ -61,8 +61,6 @@
   .lista { gap: 14px; }
   #nova { justify-content: flex-start; gap: 10px; }
   #nova kbd { margin-left: auto; font: 500 11px var(--eui-mono); color: var(--eui-tinta-3); }
-  .busca { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border-radius: 12px; background: var(--eui-toque); color: var(--eui-tinta-3); }
-  .busca input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--eui-tinta); font: 13.5px var(--eui-fonte); }
   .grupo[hidden], .e-conversa-item[hidden] { display: none; }
   .eu-pe { display: flex; align-items: center; gap: 10px; padding: 12px 4px 0; border-top: 1px solid var(--eui-fio); }
   .eu-tx { display: grid; flex: 1; min-width: 0; line-height: 1.25; }
@@ -72,11 +70,6 @@
   .fala { display: grid; gap: 8px; min-width: 0; line-height: 1.6; }
   .fala p { margin: 0; } .fala ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
   .fala b { color: var(--eui-tinta); font-weight: 600; }
-  .quadro { overflow-x: auto; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--eui-fio); }
-  .quadro table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  .quadro th, .quadro td { padding: 9px 14px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--eui-fio); }
-  .quadro thead th { color: var(--eui-tinta-3); font-weight: 500; font-size: 12px; background: var(--eui-toque); }
-  .quadro tbody th { font-weight: 600; } .quadro tr:last-child > * { border-bottom: 0; }
   .feito { display: inline-flex; align-items: center; gap: 8px; justify-self: start; padding: 6px 12px; border-radius: 999px; background: color-mix(in srgb, var(--eui-destaque) 14%, transparent); color: var(--eui-destaque); font-size: 12.5px; font-weight: 500; }
   .acoes-msg { display: flex; gap: 2px; margin-left: -8px; opacity: .55; transition: opacity .2s; }
   .e-ela:hover .acoes-msg, .acoes-msg:focus-within { opacity: 1; }
@@ -86,27 +79,17 @@
   .e-escrever textarea { flex: 1 1 100%; }
   .ferr { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; }
   .ferr .voz { margin-left: auto; }
-  .chip-ferr { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border: 0; border-radius: 999px; background: var(--eui-toque); color: var(--eui-tinta-2); font: 500 12.5px var(--eui-fonte); cursor: pointer; white-space: nowrap; transition: background .2s, color .2s; }
-  .chip-ferr[aria-pressed="true"] { background: color-mix(in srgb, var(--eui-destaque) 18%, transparent); color: var(--eui-destaque); }
-  @media (max-width: 560px) { .chip-ferr { display: none; } #compartilhar { display: none; } }
+  @media (max-width: 560px) { .e-chip-liga { display: none; } #compartilhar { display: none; } }
   /* as peças vivas da lib no chat: o céu no fundo, o ASCII que vira a forma da ideia, a aura em volta da caixa */
   .principal { background: radial-gradient(90% 60% at 50% -10%, color-mix(in srgb, #5B8CFF 12%, transparent), transparent 60%), radial-gradient(60% 40% at 85% 110%, color-mix(in srgb, var(--eui-destaque) 8%, transparent), transparent 70%); }
   .vazio-novo { display: grid; justify-items: center; gap: 10px; text-align: center; }
   .vazio-novo eui-ascii { color: var(--eui-tinta); margin-bottom: 8px; filter: drop-shadow(0 0 22px color-mix(in srgb, #9DB8FF 35%, transparent)); }
   .vazio-novo > b { font: 600 30px var(--eui-fonte-titulo); letter-spacing: -.02em; }
   .vazio-novo > p { margin: 0 0 18px; color: var(--eui-tinta-2); }
-  .sugestoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: min(560px, 100%); }
-  .sugestoes button { display: grid; gap: 2px; padding: 14px 16px; border: 0; border-radius: 16px; background: var(--eui-toque); color: var(--eui-tinta-2); font: 13.5px var(--eui-fonte); text-align: left; cursor: pointer; transition: background .25s, transform .35s var(--eui-mola), color .2s; }
-  .sugestoes button i { font-style: normal; font-weight: 600; color: var(--eui-tinta); }
-  .sugestoes button:hover, .sugestoes button:focus-visible { background: color-mix(in srgb, var(--eui-destaque) 12%, var(--eui-toque)); color: var(--eui-tinta); transform: translateY(-2px); outline: 0; }
+  .sugestoes { grid-template-columns: 1fr 1fr; width: min(560px, 100%); }
   .pensando-agora { display: flex; align-items: center; gap: 14px; }
   .pensando-agora eui-ascii { color: #B9C9FF; filter: drop-shadow(0 0 12px rgba(150,180,255,.5)); }
-  .pensou { justify-self: start; border-radius: 12px; }
-  .pensou summary { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px 4px 6px; border-radius: 999px; color: var(--eui-tinta-3); font-size: 12.5px; cursor: pointer; list-style: none; transition: background .2s, color .2s; }
-  .pensou summary::-webkit-details-marker { display: none; }
-  .pensou summary:hover { background: var(--eui-toque); color: var(--eui-tinta-2); }
-  .pensou eui-ascii { color: var(--eui-destaque); opacity: .9; }
-  .pensou ol { margin: 6px 0 4px; padding: 2px 0 2px 16px; border-left: 1px solid var(--eui-fio); color: var(--eui-tinta-3); font-size: 13px; list-style: none; display: grid; gap: 4px; }
+  .e-pensou { justify-self: start; }
   /* a aura é só um fio de luz colado na caixa, e só aparece ouvindo ou pensando */
   .aura-caixa { --e-raio: calc(22px * var(--eui-arredonda)); }
   .aura-caixa::before { inset: -1px; padding: 1px; }
@@ -133,7 +116,7 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
       Nova conversa<kbd>Ctrl K</kbd>
     </button>
-    <label class="busca"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="busca" placeholder="Procurar nas conversas" aria-label="Procurar nas conversas"></label>
+    <label class="e-busca"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="busca" placeholder="Procurar nas conversas" aria-label="Procurar nas conversas"></label>
     <nav id="lista"></nav>
     <div class="eu-pe">
       <span class="e-avatar">MS</span><span class="eu-tx"><b>Marina Souza</b><small>Plano Pessoal</small></span>
@@ -164,8 +147,8 @@
         <textarea rows="1" placeholder="Pergunte à Ayla" aria-label="Mensagem"></textarea>
         <div class="ferr">
           <button type="button" class="e-ic" data-e-dica="Anexar um arquivo" aria-label="Anexar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7-7l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4L15.6 7.5"/></svg></button>
-          <button type="button" class="chip-ferr" aria-pressed="false" id="pesquisa"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Pesquisar na web</button>
-          <button type="button" class="chip-ferr" aria-pressed="false" id="notas"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/></svg>Usar minhas notas</button>
+          <button type="button" class="e-chip-liga" aria-pressed="false" id="pesquisa"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Pesquisar na web</button>
+          <button type="button" class="e-chip-liga" aria-pressed="false" id="notas"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/></svg>Usar minhas notas</button>
           <button type="button" class="e-ic voz" data-e-dica="Falar" aria-label="Falar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
         </div>
         <button aria-label="Mandar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
@@ -238,8 +221,8 @@
     if (quem === 'eu') { const p = criar('<p class="e-eu"></p>'); p.textContent = texto; return p; }
     const d = criar('<div class="e-ela e-com-lua"><eui-lua class="e-ayla" sombra="0.48"></eui-lua><div class="fala"></div></div>');
     const f = d.querySelector('.fala'); f.innerHTML = rico(texto);
-    if (extra && extra.pensou) { const [seg, ps] = extra.pensou; f.insertAdjacentHTML('afterbegin', `<details class="pensou"><summary><eui-ascii forma="estrela" style="--t:20px"></eui-ascii>Pensou por ${seg}s</summary><ol>${ps.map(x => `<li>${esc(x)}</li>`).join('')}</ol></details>`); }
-    if (extra && extra.quadro) { const [cab, ...linhas] = extra.quadro; f.insertAdjacentHTML('beforeend', `<div class="quadro"><table><thead><tr>${cab.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${linhas.map(l => `<tr>${l.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`); }
+    if (extra && extra.pensou) { const [seg, ps] = extra.pensou; f.insertAdjacentHTML('afterbegin', `<details class="e-pensou"><summary><eui-ascii forma="estrela" style="--t:20px"></eui-ascii>Pensou por ${seg}s</summary><ol>${ps.map(x => `<li>${esc(x)}</li>`).join('')}</ol></details>`); }
+    if (extra && extra.quadro) { const [cab, ...linhas] = extra.quadro; f.insertAdjacentHTML('beforeend', `<div class="e-quadro"><table><thead><tr>${cab.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${linhas.map(l => `<tr>${l.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`); }
     if (extra && extra.feito) f.insertAdjacentHTML('beforeend', `<p class="feito"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>${esc(extra.feito)}</p>`);
     f.insertAdjacentHTML('beforeend', `<div class="acoes-msg"><button class="e-ic" data-a="copiar" data-e-dica="Copiar" aria-label="Copiar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></button><button class="e-ic" data-a="refazer" data-e-dica="Responder de novo" aria-label="Responder de novo"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button><button class="e-ic" data-a="gostei" data-e-dica="Boa resposta" aria-label="Boa resposta" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 3 2l-1 4h6a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7"/></svg></button></div>`);
     f.querySelector('.acoes-msg').addEventListener('click', async e => { const b = e.target.closest('[data-a]'); if (!b) return;
@@ -278,7 +261,7 @@
     if (!atual.msgs.length) {
       coluna.classList.add('vazio-lugar');
       const vazio = criar(`<div class="vazio-novo"><eui-ascii id="ascii-vazio" forma="eclipse" vivo style="--t:260px"></eui-ascii><b>Boa tarde, Marina.</b><p>Sobre o que vamos falar? Ela lembra do que vocês já conversaram.</p>
-        <div class="sugestoes"><button data-f="engrenagem"><i>Organizar</i>minha semana de provas</button><button data-f="lupa"><i>Pesquisar</i>pousadas em Paraty em março</button><button data-f="onda"><i>Resumir</i>a gravação da reunião de ontem</button><button data-f="estrela"><i>Ideia</i>de jantar com o que tem na geladeira</button></div></div>`);
+        <div class="e-sugestoes sugestoes"><button data-f="engrenagem"><i>Organizar</i>minha semana de provas</button><button data-f="lupa"><i>Pesquisar</i>pousadas em Paraty em março</button><button data-f="onda"><i>Resumir</i>a gravação da reunião de ontem</button><button data-f="estrela"><i>Ideia</i>de jantar com o que tem na geladeira</button></div></div>`);
       const asc = vazio.querySelector('#ascii-vazio');
       vazio.querySelectorAll('.sugestoes button').forEach(b => { b.addEventListener('pointerenter', () => asc.setAttribute('forma', b.dataset.f)); b.addEventListener('focus', () => asc.setAttribute('forma', b.dataset.f)); b.addEventListener('click', () => enviar(b.innerText.replace('\n', ' '))); });
       vazio.querySelector('.sugestoes').addEventListener('pointerleave', () => asc.setAttribute('forma', 'eclipse'));
@@ -343,7 +326,6 @@
 
   // a busca filtra a lista; os botões da caixa ligam e desligam; o jeito da Ayla alterna
   document.getElementById('busca').addEventListener('input', e => { const t = e.target.value.trim().toLowerCase(); lista.querySelectorAll('.e-conversa-item').forEach(b => b.hidden = t && !b.textContent.toLowerCase().includes(t)); lista.querySelectorAll('.grupo').forEach(g => g.hidden = ![...g.querySelectorAll('.e-conversa-item')].some(b => !b.hidden)); });
-  document.querySelectorAll('.chip-ferr').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')));
   document.getElementById('modelo-ia').addEventListener('click', () => { const m = document.getElementById('modo-ia'); m.textContent = m.textContent === 'pensa com calma' ? 'rápida' : 'pensa com calma'; });
   document.getElementById('compartilhar').addEventListener('click', async () => { await EclipseUI.copia(location.href); EclipseUI.aviso('Link da conversa copiado'); });
   addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); document.getElementById('nova').click(); } });

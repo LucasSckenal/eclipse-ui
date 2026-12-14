@@ -58,11 +58,10 @@
   }
   .outros { width: 100%; display: grid; gap: 8px; }
   .outros .e-bt { width: 100%; height: 44px; justify-content: center; gap: 10px; }
-  .ou { width: 100%; display: flex; align-items: center; gap: 12px; margin: 18px 0 8px; color: var(--eui-tinta-3); font-size: 12.5px; }
-  .ou::before, .ou::after { content: ""; flex: 1; height: 1px; background: var(--eui-fio); }
   .caixa .e-seletor { margin-bottom: 22px; }
   .caixa > .e-fraco { margin-bottom: 24px; }
   .rodape a { color: var(--eui-tinta-2); }
+  .ou { width: 100%; }
 </style>
 </head>
 <body>
@@ -91,7 +90,7 @@
       <button type="button" class="e-bt e-sec" data-com="Google"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 12.2c0 4.6-3.2 7.8-8 7.8a8 8 0 1 1 5.4-13.9"/><path d="M12 12h8"/></svg>Continuar com Google</button>
       <button type="button" class="e-bt e-sec" data-com="link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>Receber um link por e-mail</button>
     </div>
-    <p class="ou"><span>ou com senha</span></p>
+    <p class="e-ou ou"><span>ou com senha</span></p>
 
     <form id="form" novalidate>
       <label class="e-flutua" id="campo-nome" hidden>

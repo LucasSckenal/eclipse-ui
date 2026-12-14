@@ -75,25 +75,20 @@
     .sino-caixa { position: static; }
     .sino-caixa .e-avisos-lista { left: 0; right: 0; width: auto; top: 46px; }
   }
-  /* a casca do app: o trilho da Ilha à esquerda */
   .casca { display: grid; grid-template-columns: 72px minmax(0, 1fr); min-height: 100dvh; }
-  .trilho { position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 0; border-right: 1px solid var(--eui-fio); }
-  .trilho a { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; color: var(--eui-tinta-3); transition: background .2s, color .2s; }
-  .trilho a:hover { background: var(--eui-toque); color: var(--eui-tinta); }
-  .trilho a.on { background: color-mix(in srgb, var(--eui-destaque) 15%, transparent); color: var(--eui-destaque); }
-  .trilho .logo { margin-bottom: 14px; }
-  .trilho-meio { flex: 1; }
-  .trilho .e-avatar { width: 34px; height: 34px; margin-top: 8px; font-size: 12px; }
+  .trilho { position: sticky; top: 0; height: 100dvh; }
   @media (max-width: 760px) { .casca { grid-template-columns: 1fr; } .trilho { display: none; } }
   .casca-conteudo { min-width: 0; position: relative; }
+  .graf-caixa { display: grid; gap: 22px; padding: 18px; }
+  .graf-caixa eui-rosca { padding-top: 18px; border-top: 1px solid var(--eui-fio); }
 </style>
 </head>
 <body>
 <div class="casca">
-<nav class="trilho" aria-label="App">
-  <a class="logo" href="#" aria-label="Ilha"><eui-lua class="e-ayla" sombra="0.48" tamanho="30"></eui-lua></a>
-  <a href="#" data-e-dica="Início" aria-label="Início"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg></a><a href="#" data-e-dica="Notas" aria-label="Notas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg></a><a href="#" data-e-dica="Tarefas" aria-label="Tarefas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></a><a href="#" data-e-dica="Agenda" aria-label="Agenda"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></a><a href="#" class="on" aria-current="page" data-e-dica="Projetos" aria-label="Projetos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="10" rx="2"/></svg></a><a href="#" data-e-dica="Conversas" aria-label="Conversas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18l-1 3 4-1.5A8.5 8.5 0 1 0 5 18z"/></svg></a>
-  <span class="trilho-meio"></span>
+<nav class="trilho e-trilho-app" aria-label="App">
+  <a class="e-logo" href="#" aria-label="Ilha"><eui-lua class="e-ayla" sombra="0.48" tamanho="30"></eui-lua></a>
+  <a href="#" data-e-dica="Início" aria-label="Início"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg></a><a href="#" data-e-dica="Notas" aria-label="Notas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg></a><a href="#" data-e-dica="Tarefas" aria-label="Tarefas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></a><a href="#" data-e-dica="Agenda" aria-label="Agenda"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></a><a href="#" class="e-on" aria-current="page" data-e-dica="Projetos" aria-label="Projetos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="10" rx="2"/></svg></a><a href="#" data-e-dica="Conversas" aria-label="Conversas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18l-1 3 4-1.5A8.5 8.5 0 1 0 5 18z"/></svg></a>
+  <span class="e-meio"></span>
   <a href="#" data-e-dica="Ajustes" aria-label="Ajustes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></a>
   <span class="e-avatar">MS</span>
 </nav>
@@ -174,6 +169,11 @@
     </section>
 
     <aside class="lado">
+      <section class="bloco grafs" aria-label="Ritmo do projeto">
+        <header><span class="e-rotulo">Ritmo</span><span class="e-fraco">tarefas fechadas por dia</span></header>
+        <div class="e-cartao graf-caixa"><eui-barras valores="1,3,2,4,2,5,3" rotulos="seg,ter,qua,qui,sex,sáb,dom" style="--e-altura:130px;--e-cor:#5B8CFF"></eui-barras>
+        <eui-rosca valores="5,3,2" cores="#5B8CFF,#F5B544,#3DDC97" rotulos="A fazer,Fazendo,Pronto" texto="10" legenda style="--e-tamanho:96px"></eui-rosca></div>
+      </section>
       <section class="bloco" aria-label="Últimas mudanças">
         <header><span class="e-rotulo">Últimas mudanças</span><span class="e-fraco">ramo carrinho</span></header>
         <div class="diff-caixa">
