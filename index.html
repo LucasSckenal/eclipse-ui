@@ -774,6 +774,68 @@ html[data-eui="claro"]{background:#EEF1F7}
 /* a linha fina da janela fica por cima de tudo (o anel do recorte e as quinas cobriam ela embaixo) */
 .app-moldura::after{content:"";position:absolute;inset:0;z-index:6;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
 [data-eui="claro"] .app-moldura::after{box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+/* ---- a barra lateral: fechada (só ícones, com a janelinha das peças) ou aberta (nomes e a árvore da seção) ---- */
+.app-moldura{transition:grid-template-columns .5s var(--eui-mola)}
+.app.e-barra-aberta .app-moldura{grid-template-columns:236px minmax(0,1fr) minmax(260px,320px)}
+.app-trilho{grid-template-rows:auto minmax(0,1fr) auto}
+.app-cabeca{display:flex;align-items:center;gap:12px;min-width:0}
+.app-marca{display:grid;gap:1px;min-width:0;white-space:nowrap;opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .4s var(--eui-mola);pointer-events:none}
+.app-marca b{font:600 16px var(--eui-fonte-titulo);color:var(--eui-tinta)}
+.app-marca small{font:500 11.5px var(--eui-mono);color:var(--eui-tinta-3)}
+.app.e-barra-aberta .app-marca{opacity:1;transform:none;transition-delay:.12s}
+.app-abre{position:absolute;left:calc(100% - 9px);top:23px;z-index:5;width:22px;height:22px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--app-painel-2);color:var(--eui-tinta-2);box-shadow:0 0 0 4px var(--app-fundo);cursor:pointer;transition:background .2s,color .2s,transform .4s var(--eui-mola)}
+.app-abre:hover{background:var(--vit-c);color:#0A0C15}
+.app.e-barra-aberta .app-abre{transform:rotate(180deg)}
+.app-secoes{align-items:stretch;padding:12px 10px;border-radius:32px;gap:2px;overscroll-behavior:contain}
+.app-sec-it{display:grid}
+.app-secoes .app-sec-bt{width:100%;height:44px;display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;justify-items:start;gap:12px;padding:0 13px;border:0;border-radius:14px;background:none;color:var(--eui-tinta-3);font:500 14px var(--eui-fonte);text-decoration:none;cursor:pointer;transition:color .25s,background .25s,box-shadow .25s}
+.app-secoes .app-sec-bt svg{width:18px;height:18px}
+.app-secoes .app-sec-bt:hover{color:var(--eui-tinta);background:var(--eui-toque)}
+.app-secoes .app-sec-bt.e-on{color:var(--vit-c);background:color-mix(in srgb,var(--vit-c) 15%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--vit-c) 30%,transparent),0 0 22px -6px color-mix(in srgb,var(--vit-c) 70%,transparent)}
+.app-sec-tx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app-sec-bt.e-on .app-sec-tx{color:var(--eui-tinta)}
+.app-sec-n{font:500 11px var(--eui-mono);color:var(--eui-tinta-3)}
+.app-sec-tx,.app-sec-n{opacity:0;transition:opacity .2s}
+.app:not(.e-barra-aberta) .app-secoes .app-sec-bt{grid-template-columns:18px 0 0;gap:0;overflow:hidden}
+.app.e-barra-aberta .app-sec-tx,.app.e-barra-aberta .app-sec-n{opacity:1;transition-delay:.15s}
+.app-sec-fio{display:block;height:1px;margin:10px 8px;background:var(--eui-fio)}
+/* a árvore: só na barra aberta, só da seção atual */
+.app-arvore{display:grid;grid-template-rows:0fr;overflow:hidden;transition:grid-template-rows .45s var(--eui-mola)}
+.app-arvore>*{min-height:0}
+.app-arvore{display:none;position:relative;margin:2px 0 6px 21px;padding-left:12px}
+.app-arvore{background:linear-gradient(var(--eui-fio),var(--eui-fio)) 0 4px/1px calc(100% - 8px) no-repeat}
+.app.e-barra-aberta .app-sec-it.e-on:not(.e-fechada) .app-arvore{display:flex;flex-direction:column;gap:1px;max-height:min(232px,38svh);overflow:auto;overscroll-behavior:contain;scrollbar-width:none;padding-right:2px;-webkit-mask:linear-gradient(#000 calc(100% - 22px),transparent);mask:linear-gradient(#000 calc(100% - 22px),transparent);animation:e-chega-aviso .4s var(--eui-mola) both}
+.app-secoes .app-folha,.app-voa .app-folha{position:relative;width:100%;height:auto;display:flex;align-items:center;gap:8px;padding:6px 10px;border:0;border-radius:10px;background:none;color:var(--eui-tinta-3);font:500 13px var(--eui-fonte);text-align:left;cursor:pointer;transition:color .2s,background .2s}
+.app-arvore .app-folha,.app-voa .app-folha{flex:none}
+.app-folha span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app-secoes .app-folha::before{content:"";position:absolute;left:-12px;display:none;top:50%;width:8px;height:1px;background:var(--eui-fio)}
+.app-folha:hover{color:var(--eui-tinta);background:var(--eui-toque)}
+.app-folha.e-vista::after{content:"";flex:none;width:5px;height:5px;margin-left:auto;border-radius:50%;background:var(--vit-c);opacity:.55}
+.app-folha.e-on{color:var(--eui-tinta);background:color-mix(in srgb,var(--vit-c) 13%,transparent)}
+.app-folha.e-on::after{opacity:1;box-shadow:0 0 8px var(--vit-c)}
+/* a janelinha da barra fechada */
+.app-voa{position:absolute;left:calc(100% + 10px);z-index:6;width:244px;max-height:min(calc(100% - 16px),520px);display:grid;grid-template-rows:auto minmax(0,1fr);gap:6px;padding:12px 8px 8px;border-radius:20px;background:color-mix(in srgb,var(--app-painel-2) 94%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px var(--eui-fio),0 24px 60px -20px rgba(0,0,0,.8);opacity:0;transform:translateX(-6px) scale(.98);transform-origin:0 20px;transition:opacity .2s,transform .35s var(--eui-mola)}
+.app-voa.e-ve{opacity:1;transform:none}
+.app-voa>b{display:flex;align-items:center;gap:8px;padding:0 10px 4px;font:600 13.5px var(--eui-fonte-titulo);color:var(--eui-tinta)}
+.app-voa>b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--vit-c);box-shadow:0 0 8px var(--vit-c)}
+.app-voa-lista{display:flex;flex-direction:column;gap:1px;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:10px;-webkit-mask:linear-gradient(transparent,#000 10px,#000 calc(100% - 24px),transparent);mask:linear-gradient(transparent,#000 10px,#000 calc(100% - 24px),transparent)}
+.app-voa-lista::-webkit-scrollbar{display:none}
+/* o pé: o catálogo vira uma linha na barra aberta */
+.app-eu-tx{display:none}
+.app.e-barra-aberta .app-eu{width:100%;border-radius:999px;display:flex;justify-content:center;gap:10px;font:600 14px var(--eui-fonte)}
+.app.e-barra-aberta .app-eu-tx{display:inline}
+.app.e-barra-aberta .app-eu[data-e-dica]::after{display:none}
+.app-ayla{flex:none}
+[data-eui="claro"] .app-abre{color:var(--eui-tinta-2)}
+@media (max-width:900px){
+  .app.e-barra-aberta .app-moldura{grid-template-columns:minmax(0,1fr)}
+  .app-abre,.app-marca,.app-voa,.app-arvore,.app-sec-tx,.app-sec-n,.app-sec-fio,.app-mod{display:none!important}
+  .app-secoes{padding:0 8px;border-radius:999px}
+  .app-secoes .app-sec-bt{width:44px;grid-template-columns:18px;padding:0 13px}
+  .app-sec-it{display:contents}
+  .app.e-barra-aberta .app-eu{width:52px;border-radius:50%}.app.e-barra-aberta .app-eu-tx{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -1443,9 +1505,11 @@ const vit = (() => {
   <section class="app" id="app" aria-label="A Eclipse UI como app">
     <div class="app-moldura">
       <nav class="app-trilho" aria-label="Seções">
-        <button class="app-ayla" id="app-ayla" data-e-dica="Pergunte à Ayla" aria-label="Pergunte à Ayla"><eui-lua class="e-ayla" tamanho="40" sombra="0.48" olha></eui-lua></button>
+        <div class="app-cabeca"><button class="app-ayla" id="app-ayla" data-e-dica="Pergunte à Ayla" aria-label="Pergunte à Ayla"><eui-lua class="e-ayla" tamanho="40" sombra="0.48" olha></eui-lua></button><span class="app-marca"><b>Eclipse UI</b><small>100 peças vivas</small></span></div>
+        <button class="app-abre" id="app-abre" aria-label="Abrir a barra" aria-expanded="false"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
         <div class="app-secoes" id="app-secoes"></div>
-        <button class="app-eu" id="app-cat" data-e-dica="Voltar ao catálogo" aria-label="Voltar ao catálogo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg></button>
+        <div class="app-voa" id="app-voa" hidden><b id="app-voa-nome"></b><div class="app-voa-lista" id="app-voa-lista"></div></div>
+        <button class="app-eu" id="app-cat" data-e-dica="Voltar ao catálogo" aria-label="Voltar ao catálogo"><span class="app-eu-tx">Catálogo</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg></button>
         <i class="app-botao" id="app-botao" aria-hidden="true"></i>
       </nav>
       <div class="app-palco-area">
@@ -1864,8 +1928,9 @@ const vit = (() => {
     el.querySelector('#app-cod').innerHTML = EclipseUI.colore(appCodigo());
     const u = 'video/pecas/' + q.dataset.slug + '.mp4', v = el.querySelector('#app-video'); v.pause(); v.dataset.src = u; v.src = u + '#t=0.4'; el.querySelector('#app-baixa').href = u; el.querySelector('#app-baixa').download = 'eclipse-ui-' + q.dataset.slug + '.mp4';
     // o trilho, o botão que desliza até a seção e os chips da seção
-    el.querySelectorAll('#app-secoes button').forEach((b, k) => { b.classList.toggle('e-on', k === si); b.setAttribute('aria-current', k === si ? 'true' : 'false'); });
-    const bs = el.querySelectorAll('#app-secoes button')[si]; if (bs) { const t = el.querySelector('.app-trilho').getBoundingClientRect(), r = bs.getBoundingClientRect(); el.querySelector('#app-botao').style.setProperty('--y', (r.top - t.top + r.height / 2) + 'px'); }
+    el.querySelectorAll('#app-secoes .app-sec-it').forEach((it, k) => { const on = k === si; it.classList.toggle('e-on', on); if (on && !it.classList.contains('e-on-antes')) it.classList.remove('e-fechada'); it.classList.toggle('e-on-antes', on); const b = it.querySelector('.app-sec-bt'); b.classList.toggle('e-on', on); b.setAttribute('aria-current', on ? 'true' : 'false'); it.querySelectorAll('.app-folha').forEach(f => { f.classList.toggle('e-on', f.dataset.slug === q.dataset.slug); f.classList.toggle('e-vista', appVistas.has(f.dataset.slug)); if (f.dataset.slug === q.dataset.slug) f.setAttribute('aria-current', 'true'); else f.removeAttribute('aria-current'); }); });
+    { const f = el.querySelector('#app-secoes .app-sec-it.e-on .app-folha.e-on'), ss2 = el.querySelector('#app-secoes .app-sec-it.e-on .app-arvore'); if (f && ss2 && ss2.scrollHeight > ss2.clientHeight) requestAnimationFrame(() => { const a = f.getBoundingClientRect(), c = ss2.getBoundingClientRect(); if (a.top < c.top + 40 || a.bottom > c.bottom - 40) ss2.scrollTop += a.top - c.top - c.height / 2; }); }
+    const bs = null; if (bs) { const t = el.querySelector('.app-trilho').getBoundingClientRect(), r = bs.getBoundingClientRect(); el.querySelector('#app-botao').style.setProperty('--y', (r.top - t.top + r.height / 2) + 'px'); }
     const lista = el.querySelector('#app-chips');
     if (lista) {
     if (lista.dataset.sec !== String(si)) { lista.dataset.sec = si; lista.innerHTML = ''; s.pecas.forEach(pc => { const c = document.createElement('button'); c.className = 'e-chip'; c.textContent = pc.dataset.nome; c.dataset.slug = pc.dataset.slug; c.addEventListener('click', () => appMostra(pc)); lista.appendChild(c); }); el.querySelector('#app-sec-nome').textContent = s.nome; }
@@ -1902,7 +1967,41 @@ const vit = (() => {
   function appMonta() {
     if (appMontado) return; appMontado = true;
     const ss = el.querySelector('#app-secoes');
-    secoes.forEach((s, si) => { const b = document.createElement('button'); b.innerHTML = svg(s.ic || '', 18); b.setAttribute('aria-label', s.nome); b.dataset.eDica = s.nome; b.style.setProperty('--vit-c', s.cor); b.addEventListener('click', () => appMostra(s.pecas[0])); ss.appendChild(b); });
+    // a barra: cada seção é uma linha (ícone, nome, quantas); a seção atual abre a árvore das peças
+    secoes.forEach((s, si) => {
+      const it = document.createElement('div'); it.className = 'app-sec-it'; it.style.setProperty('--vit-c', s.cor);
+      const b = document.createElement('button'); b.className = 'app-sec-bt'; b.innerHTML = svg(s.ic || '', 18) + `<span class="app-sec-tx">${s.nome}</span><small class="app-sec-n">${s.pecas.length}</small>`; b.setAttribute('aria-label', s.nome);
+      b.addEventListener('click', () => { if (appQ && +appQ.dataset.secao === si && barraAberta()) { it.classList.toggle('e-fechada'); return; } appMostra(s.pecas[0]); });
+      const arv = document.createElement('div'); arv.className = 'app-arvore'; arv.setAttribute('role', 'list');
+      s.pecas.forEach(pc => { const f = document.createElement('button'); f.className = 'app-folha'; f.setAttribute('role', 'listitem'); f.dataset.slug = pc.dataset.slug; f.innerHTML = `<span>${pc.dataset.nome}</span>`; f.addEventListener('click', () => appMostra(pc)); arv.appendChild(f); });
+      b.addEventListener('pointerenter', () => voa(si, b)); b.addEventListener('focus', () => voa(si, b));
+      it.append(b, arv); ss.appendChild(it);
+    });
+    const mod = document.createElement('a'); mod.className = 'app-sec-bt app-mod'; mod.href = '#modelos'; mod.setAttribute('aria-label', 'Modelos prontos');
+    mod.innerHTML = svg('<rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M7 20h10"/><path d="M8 8h5M8 11h8"/>', 18) + `<span class="app-sec-tx">Modelos prontos</span><small class="app-sec-n">${document.querySelectorAll('#mod-abas [data-mod]').length || 9}</small>`;
+    ss.append(Object.assign(document.createElement('i'), { className: 'app-sec-fio' }), mod);
+    // aberta ou fechada; lembra a escolha
+    const app = el.querySelector('.app'), abre = el.querySelector('#app-abre');
+    const barraAberta = () => app.classList.contains('e-barra-aberta');
+    const poeBarra = on => { app.classList.toggle('e-barra-aberta', on); abre.setAttribute('aria-expanded', on); abre.setAttribute('aria-label', on ? 'Fechar a barra' : 'Abrir a barra'); try { localStorage.setItem('eui-barra', on ? '1' : '0'); } catch {} escondeVoa(); };
+    abre.addEventListener('click', () => poeBarra(!barraAberta()));
+    // fechada: parar o mouse num ícone mostra a seção e as peças ao lado
+    const voaEl = el.querySelector('#app-voa'); let voaT = 0;
+    function voa(si, b) {
+      if (barraAberta() || matchMedia('(max-width:900px)').matches) return; clearTimeout(voaT);
+      const s = secoes[si], t = el.querySelector('.app-trilho').getBoundingClientRect(), r = b.getBoundingClientRect();
+      voaEl.style.setProperty('--vit-c', s.cor); el.querySelector('#app-voa-nome').textContent = s.nome;
+      const l = el.querySelector('#app-voa-lista'); l.innerHTML = '';
+      s.pecas.forEach(pc => { const f = document.createElement('button'); f.className = 'app-folha' + (pc === appQ ? ' e-on' : '') + (appVistas.has(pc.dataset.slug) ? ' e-vista' : ''); f.innerHTML = `<span>${pc.dataset.nome}</span>`; f.addEventListener('click', () => { appMostra(pc); escondeVoa(); }); l.appendChild(f); });
+      voaEl.hidden = false; const h = Math.min(voaEl.scrollHeight, t.height - 16); voaEl.style.top = Math.max(8, Math.min(r.top - t.top - 10, t.height - h - 8)) + 'px';
+      { const on = l.querySelector('.e-on'); l.scrollTop = on ? on.offsetTop - l.clientHeight / 2 : 0; }
+      requestAnimationFrame(() => voaEl.classList.add('e-ve'));
+    }
+    function escondeVoa() { voaEl.classList.remove('e-ve'); voaT = setTimeout(() => voaEl.hidden = true, 220); }
+    const tr = el.querySelector('.app-trilho'); let saiT = 0;
+    [ss, voaEl].forEach(x => { x.addEventListener('pointerleave', () => { saiT = setTimeout(escondeVoa, 260); }); x.addEventListener('pointerenter', () => clearTimeout(saiT)); });
+    voaEl.addEventListener('keydown', e => { if (e.key === 'Escape') escondeVoa(); });
+    try { if (localStorage.getItem('eui-barra') === '1') poeBarra(true); } catch {}
     // o maço: clicar num cartão traz ele para a frente
     const vc = el.querySelector('.app-video-caixa');
     ['pointerenter', 'focusin'].forEach(ev => vc.addEventListener(ev, appVideo)); ['pointerleave', 'focusout'].forEach(ev => vc.addEventListener(ev, () => el.querySelector('#app-video').pause()));
