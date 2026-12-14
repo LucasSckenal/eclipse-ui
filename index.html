@@ -738,6 +738,15 @@ html[data-eui="claro"]{background:#EEF1F7}
 .app-video-canto .app-video-pe{left:16px;right:16px;bottom:14px}
 @media (max-width:900px){.app-lado{grid-template-rows:auto auto 220px!important}}
 
+/* "A seguir" como o maço de cartões: cada cabeça é uma próxima peça; a da frente mostra a peça viva */
+.app-prox-maco .app-carta-cab span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app-prox-maco .app-carta-cab small{color:var(--eui-tinta-3);font:500 11.5px var(--eui-fonte)}
+.app-prox-corpo{grid-template-rows:minmax(0,1fr) auto;align-content:stretch!important;overflow:hidden!important}
+.app-prox-vista{display:block;width:100%;height:100%!important;min-height:120px;padding:0;border:0;cursor:pointer;--k:.6}
+.app-prox-vista:hover{box-shadow:inset 0 0 0 1px var(--eui-fio),0 0 0 2px var(--vit-c)}
+.app-prox-ir{justify-self:start}
+.app-fim{margin:20px;text-align:center}
+
 </style>
 </head>
 <body>
@@ -1422,7 +1431,7 @@ const vit = (() => {
       </div>
       <aside class="app-lado">
         <button class="app-copia" id="app-copia">Copiar o código</button>
-        <section class="app-proximas" aria-label="As próximas peças"><header><b>A seguir</b><small id="app-prox-conta"></small></header><div class="app-prox-lista" id="app-prox-lista"></div></section>
+        <div class="app-maco app-prox-maco" id="app-maco" aria-label="As próximas peças"></div>
         <section class="app-video-caixa app-video-canto" aria-label="Vídeo da peça"><video id="app-video" muted loop playsinline preload="metadata" aria-label="Vídeo curto da peça"></video><div class="app-video-pe"><b>Vídeo</b><a class="e-link" id="app-baixa" download>Baixar</a></div></section>
       </aside>
     </div>
@@ -1839,12 +1848,22 @@ const vit = (() => {
     const vistos = s.pecas.filter(pc => appVistas.has(pc.dataset.slug)).length;
     el.querySelector('#app-sec-conta').textContent = `${vistos} de ${s.pecas.length} vistas`; el.querySelector('#app-visto').style.width = (vistos / s.pecas.length * 100) + '%';
     }
-    { const l = pecas(), k = l.indexOf(q), lista2 = el.querySelector('#app-prox-lista'); lista2.innerHTML = '';
-      const prox = l.slice(k + 1, k + 6); el.querySelector('#app-prox-conta').textContent = k + 1 < l.length ? `${l.length - k - 1} depois desta` : 'Você chegou ao fim';
-      prox.forEach((pc, n) => { const b = document.createElement('button'); b.className = 'app-prox'; b.style.setProperty('--i', n); b.setAttribute('aria-label', 'Ver ' + pc.dataset.nome);
-        const vista = document.createElement('span'); vista.className = 'vit-mini-vista'; vista.appendChild(clonaPalco(pc.querySelector('.palco')));
-        b.innerHTML = `<span class="app-prox-tx"><small>${pc.dataset.grupo}</small><b>${pc.dataset.nome}</b></span>`; b.prepend(vista);
-        b.addEventListener('click', () => appMostra(pc)); lista2.appendChild(b); }); }
+    { const l = pecas(), k = l.indexOf(q), maco = el.querySelector('#app-maco'); maco.innerHTML = '';
+      // as próximas quatro: a de cima é a mais longe, a da frente é a seguinte
+      const prox = l.slice(k + 1, k + 5).reverse();
+      const frente = c => { maco.querySelectorAll('.app-carta').forEach(x => { const on = x === c; x.classList.toggle('e-frente', on); x.querySelector('.app-carta-cab').setAttribute('aria-expanded', on); }); const ordem = [...maco.children].filter(x => x !== c); ordem.push(c); ordem.forEach((x, n) => x.style.setProperty('--i', n)); };
+      prox.forEach(pc => {
+        const c = document.createElement('article'); c.className = 'app-carta';
+        c.innerHTML = `<button class="app-carta-cab"><i></i><span>${pc.dataset.nome}</span><small>${pc.dataset.grupo}</small></button><div class="app-carta-corpo app-prox-corpo"></div>`;
+        const vista = document.createElement('button'); vista.className = 'vit-mini-vista app-prox-vista'; vista.setAttribute('aria-label', 'Abrir ' + pc.dataset.nome); vista.appendChild(clonaPalco(pc.querySelector('.palco')));
+        const ir = document.createElement('button'); ir.className = 'e-bt e-sec e-pq app-prox-ir'; ir.textContent = 'Abrir esta peça';
+        vista.addEventListener('click', () => appMostra(pc)); ir.addEventListener('click', () => appMostra(pc));
+        c.querySelector('.app-prox-corpo').append(vista, ir);
+        c.querySelector('.app-carta-cab').addEventListener('click', () => c.classList.contains('e-frente') ? appMostra(pc) : frente(c));
+        maco.appendChild(c);
+      });
+      if (maco.lastElementChild) frente(maco.lastElementChild);
+      if (!prox.length) maco.innerHTML = '<p class="app-fim e-fraco">Você chegou à última peça.</p>'; }
     const l = pecas(), k = l.indexOf(q); el.querySelector('#app-ant').disabled = k <= 0; el.querySelector('#app-prox').disabled = k >= l.length - 1;
     if (!calmo) EclipseUI.coreografia([el.querySelector('.app-cab'), vivo], { passo: 50 });
     if (!semLink) history.replaceState(null, '', '#app/' + q.dataset.slug);
