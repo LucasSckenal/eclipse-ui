@@ -861,6 +861,11 @@ html[data-eui="claro"]{background:#EEF1F7}
 /* o título de cada seção usa o ícone dela, no lugar da lua antiga */
 .cat-sec-ic{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;font-style:normal;color:var(--vit-c);background:color-mix(in srgb,var(--vit-c) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--vit-c) 30%,transparent),0 0 24px -8px var(--vit-c)}
 
+/* a abertura some no céu vivo embaixo, sem a emenda reta antes de "As peças" */
+.abre{-webkit-mask-image:linear-gradient(#000 calc(100% - 160px),transparent);mask-image:linear-gradient(#000 calc(100% - 160px),transparent)}
+/* sem emendas retas no céu: o brilho do catálogo e a noite do Começar somem nas bordas */
+.cat::before{-webkit-mask-image:linear-gradient(transparent,#000 260px,#000 calc(100% - 260px),transparent);mask-image:linear-gradient(transparent,#000 260px,#000 calc(100% - 260px),transparent)}
+.fim-noite{-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 72%,transparent)}
 </style>
 </head>
 <body>
@@ -892,7 +897,7 @@ html[data-eui="claro"]{background:#EEF1F7}
 <section class="tela" id="tela">
   <header><h2 class="e-titulo" data-e-revela="palavras">Uma tela inteira.</h2><p class="e-fraco" data-e-revela="sobe" style="--e-atraso:.25s">Nada aqui é imagem: cada pedaço é uma peça da lib.</p></header>
   <div class="mesa-rola" data-e-rola><div class="mesa" id="mesa">
-    <div class="mesa-ilha"><div class="e-ilha" id="mesa-ilha"><div class="e-curta"><eui-lua tamanho="24" humor="pensa" id="mesa-lua"></eui-lua><span id="mesa-diz">Eclipse · trabalhando</span></div><div class="e-aberta-dentro" style="width:300px"><p class="e-titulo" style="font-size:16px;color:#F5F5F7;margin:0 0 6px">Trocar o vidro do Dock</p><p style="margin:0;color:#A1A1A6;font-size:13px">Ele lê, muda e testa sozinho. Só pergunta antes de apagar.</p></div></div></div>
+    <div class="mesa-ilha"><div class="e-ilha" id="mesa-ilha"><div class="e-curta"><eui-lua class="e-ayla" tamanho="24" sombra="0.48" humor="pensa" id="mesa-lua"></eui-lua><span id="mesa-diz">Eclipse · trabalhando</span></div><div class="e-aberta-dentro" style="width:300px"><p class="e-titulo" style="font-size:16px;color:#F5F5F7;margin:0 0 6px">Trocar o vidro do Dock</p><p style="margin:0;color:#A1A1A6;font-size:13px">Ele lê, muda e testa sozinho. Só pergunta antes de apagar.</p></div></div></div>
     <div class="e-aura mesa-jan" id="mesa-aura" data-estado="pensando">
       <div class="e-janela mesa-dentro">
         <header><span class="e-janela-pilula" aria-hidden="true"><button tabindex="-1"></button><button tabindex="-1"></button><button tabindex="-1"></button></span><b>Missão · trocar o vidro do Dock</b><small id="mesa-tempo">0:00</small></header>
