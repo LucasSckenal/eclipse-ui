@@ -40,7 +40,12 @@
     "eclipse-ui.d.ts",
     "LICENSE",
     "README.md",
-    "modelos/"
+    "modelos/",
+    "bin/",
+    "skill/eclipse-ui/"
   ],
-  "sideEffects": true
+  "sideEffects": true,
+  "bin": {
+    "eclipse-ui": "bin/eclipse-ui.mjs"
+  }
 }

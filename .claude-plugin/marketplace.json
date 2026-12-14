@@ -1,0 +1,17 @@
+{
+  "name": "eclipse-ui",
+  "owner": {
+    "name": "Lucas Sckenal"
+  },
+  "metadata": {
+    "description": "A skill da Eclipse UI para o Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "eclipse-ui",
+      "source": "./plugin",
+      "description": "Monta telas com a Eclipse UI, só com as peças da lib.",
+      "version": "0.14.0"
+    }
+  ]
+}

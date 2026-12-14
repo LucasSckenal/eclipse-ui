@@ -60,3 +60,10 @@ if (fs.existsSync(casa)) { fs.cpSync('skill/eclipse-ui', casa, { recursive: true
   fs.writeFileSync('eclipse-ui-skill.zip', Buffer.concat([...partes, ...centro, fim]));
   console.log('skill em zip: eclipse-ui-skill.zip (' + arquivos.length + ' arquivos)');
 }
+
+// o plugin do Claude Code (instalado pelo GitHub: /plugin marketplace add LucasSckenal/eclipse-ui) leva a mesma skill
+fs.rmSync('plugin/skills', { recursive: true, force: true });
+fs.cpSync('skill/eclipse-ui', 'plugin/skills/eclipse-ui', { recursive: true });
+{ const v = JSON.parse(fs.readFileSync('package.json', 'utf8')).version;
+  for (const f of ['plugin/.claude-plugin/plugin.json', '.claude-plugin/marketplace.json']) { const j = JSON.parse(fs.readFileSync(f, 'utf8')); if (j.version) j.version = v; (j.plugins || []).forEach(p => p.version = v); fs.writeFileSync(f, JSON.stringify(j, null, 2) + '\n'); } }
+console.log('plugin atualizado: plugin/skills/eclipse-ui');
