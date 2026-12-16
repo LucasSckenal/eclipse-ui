@@ -1959,7 +1959,7 @@ col+=(h(gl_FragCoord.xy+T)-.5)/255.;gl_FragColor=vec4(col,1.);}`;
     document.addEventListener('pointerdown', e => { if (aberta && !el.contains(e.target)) volta(); });
     el.addEventListener('keydown', e => { if (e.key === 'Escape' && aberta) { e.stopPropagation(); volta(); } });
     new ResizeObserver(mede).observe(el); mede();
-    return el._eBg = { abre, volta, confirma };
+    return el._eBg = { abre, volta, confirma, camada: cam, get aberta() { return aberta; } };
   };
 
   // ---- revelar ao rolar: data-e-revela="sobe|palavras|cortina|inclina|filhos" (data-e-revela-sempre repete ao voltar) ----
