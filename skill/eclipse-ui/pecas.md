@@ -1414,9 +1414,9 @@ Controles de um painel rápido (Wi-Fi, volume, brilho) sobre fundo vivo: a bolin
 
 ### Tema de vidro
 
-O botão de claro e escuro que vale a pena mostrar (cabeçalho de site, Ajustes): a lente de vidro leva o sol até a lua passando por um eclipse. Com data-e-tema troca o tema da página no meio do caminho. Ponha sobre fundo vivo (e-noite) e mude o tamanho com font-size.
+O botão de claro e escuro que vale a pena mostrar (cabeçalho de site, Ajustes): a lente de vidro leva o sol até a lua passando por um eclipse. Com data-e-tema troca o tema da página no meio do caminho. Ponha sobre fundo vivo (e-noite) e mude o tamanho com font-size; e-mini para barra de site. Segurar a lente liga o automático pela hora.
 
-Na vitrine: o sol vira eclipse e depois lua.
+Na vitrine: clique, arraste ou segure para o automático.
 
 ```html
 <label class="e-tema-vidro" data-e-tema><input type="checkbox" aria-label="Modo escuro"></label>

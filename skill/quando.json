@@ -96,7 +96,7 @@
   "lente": "Um momento de encanto: uma lente de vidro que se arrasta (ou anda com as setas) e entorta o que passa por baixo. Fica melhor sobre algo colorido (`e-aurora`). Refração de verdade no Chrome; nos outros, vidro fosco.",
   "abas-de-vidro": "Barra de navegação de app (3 a 5 destinos) flutuando sobre conteúdo: a gota de vidro desliza até a aba e estica no caminho. Setas trocam.",
   "interruptor-e-deslizante-de-vidro": "Controles de um painel rápido (Wi-Fi, volume, brilho) sobre fundo vivo: a bolinha é uma gota de vidro que aumenta o trilho embaixo.",
-  "tema-de-vidro": "O botão de claro e escuro que vale a pena mostrar (cabeçalho de site, Ajustes): a lente de vidro leva o sol até a lua passando por um eclipse. Com data-e-tema troca o tema da página no meio do caminho. Ponha sobre fundo vivo (e-noite) e mude o tamanho com font-size.",
+  "tema-de-vidro": "O botão de claro e escuro que vale a pena mostrar (cabeçalho de site, Ajustes): a lente de vidro leva o sol até a lua passando por um eclipse. Com data-e-tema troca o tema da página no meio do caminho. Ponha sobre fundo vivo (e-noite) e mude o tamanho com font-size; e-mini para barra de site. Segurar a lente liga o automático pela hora.",
   "aviso-de-vidro": "Um aviso ou cartão que flutua sobre foto, vídeo ou fundo vivo. `e-liquido` em qualquer caixa vira vidro.",
   "tocando-no-vidro": "Um mini player ou barra de controle que fica por cima do conteúdo, em vidro.",
   "revelar-ao-rolar": "Páginas que se leem rolando (landing, portfólio, documentação): títulos sobem palavra por palavra, imagens abrem como cortina, listas chegam em sequência. Use poucos por tela e só no que importa. `data-e-rola` dá o progresso da rolagem para efeitos presos a ela. Quem pede menos movimento vê tudo parado.",

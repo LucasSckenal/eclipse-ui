@@ -1462,6 +1462,11 @@ eui-lua[olha] .e-lua-olho{translate:calc(var(--e-ox,0) * var(--t,40px) * .07) ca
 .e-tema-vidro .e-tv-nucleo{fill:color-mix(in oklab,#1C1C1F,#05070F var(--e-tv-mix))}
 .e-tema-vidro .e-tv-olhos{fill:#F4F6FB}
 .e-tema-vidro .e-tv-diamante{fill:var(--eui-destaque);filter:drop-shadow(0 0 1.2px var(--eui-destaque))}
+/* automático (segurar a lente): um fio esmeralda em volta do trilho */
+.e-tema-vidro>b::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--eui-destaque) 70%,transparent);opacity:0;transition:opacity .4s var(--eui-curva)}
+.e-tema-vidro.e-auto>b::after{opacity:1}
+/* mini: para barras de site; só a lente com o desenho */
+.e-tema-vidro.e-mini{font-size:9px}.e-tema-vidro.e-mini>b>svg{display:none}
 /* deslizante de vidro: <label class="e-desliza-vidro"><input type="range"></label> */
 .e-desliza-vidro{--e-v:.5;position:relative;display:block;height:40px;min-width:160px}
 .e-desliza-vidro>input{position:absolute;inset:0;z-index:3;width:100%;margin:0;opacity:0;cursor:pointer}
@@ -1717,6 +1722,7 @@ eui-lua.e-ayla .e-lua-estrela{right:auto;left:86%;top:-3%;width:20%;height:21%}
 
 /* o eclipse da noite com os olhos da Ayla da Ilha: duas pílulas em pé, inclinadas, brancas no lado escuro */
 .e-ne-lua>i{top:auto;width:10.5%;height:24%;border-radius:99px;background:color-mix(in oklab,#1D1D1F,#F4F6FB calc(var(--c) * 100%));box-shadow:0 0 10px rgba(220,230,255,.45);transform:rotate(8deg)}
+.e-ne-lua>i{transition:background-color .55s var(--eui-curva),translate .35s var(--eui-curva),scale .08s ease}.e-ne-lua.e-ne-piscou>i{scale:1 .12!important}
 .e-ne-lua>i:first-child{left:32%;top:38%}.e-ne-lua>i:last-child{left:56%;top:34.5%}
 [data-eui="claro"] .e-ne-lua>i{box-shadow:none}
 
