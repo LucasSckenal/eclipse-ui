@@ -1798,7 +1798,7 @@ col+=(h(gl_FragCoord.xy+T)-.5)/255.;gl_FragColor=vec4(col,1.);}`;
     };
     let x = inp.checked ? 1 : 0, p = x, anim = 0, ladoTema = x > .5;
     // o céu (e-noite) segue a lente: --e-ceu-mao no <html> vai de 0 (dia) a 1 (noite) junto com ela
-    // o céu tem a sua própria mola, mais mole: sai junto com a lente, mas leva ~2 s para se espalhar (arrastando, fica grudado na lente)
+    // o céu anda junto com a lente; com data-e-ceu="lento" ele tem a sua própria mola, mais mole, e leva ~2 s para se espalhar (arrastando, fica grudado na lente)
     let ceuT = 0, cs = -1, vcs = 0, ceuAlvo = 0, ceuRaf = 0, ceuUlt = 0, ladoCeu = null;
     const CEU_W = 3.3;
     const aplicaCeu = () => {
@@ -1819,7 +1819,8 @@ col+=(h(gl_FragCoord.xy+T)-.5)/255.;gl_FragColor=vec4(col,1.);}`;
     const ceu = v => {
       if (!rotulo.hasAttribute('data-e-tema')) return; const c = Math.min(1, Math.max(0, v)); clearTimeout(ceuT);
       rotulo.style.setProperty('--e-tv-c', c.toFixed(3)); ceuAlvo = c;
-      if (cs < 0 || (pega && arrastou) || matchMedia('(prefers-reduced-motion: reduce)').matches) { cancelAnimationFrame(ceuRaf); ceuRaf = 0; cs = c; vcs = 0; aplicaCeu(); if (!(pega && arrastou)) solta_ceu(); return; }
+      // data-e-ceu="lento": o céu leva ~2 s para se espalhar; sem ele (o padrão) o céu anda junto com a lente
+      if (cs < 0 || (pega && arrastou) || rotulo.dataset.eCeu !== 'lento' || matchMedia('(prefers-reduced-motion: reduce)').matches) { cancelAnimationFrame(ceuRaf); ceuRaf = 0; cs = c; vcs = 0; aplicaCeu(); if (!(pega && arrastou)) solta_ceu(); return; }
       if (!ceuRaf) { ceuUlt = performance.now(); ceuRaf = requestAnimationFrame(passoCeu); }
     };
     const olha = () => { if (!rotulo.hasAttribute('data-e-tema')) return; const r = g.getBoundingClientRect(), lx = r.left + r.width / 2, ly = r.top + r.height / 2; document.querySelectorAll('.e-ne-lua').forEach(l => { const q = l.getBoundingClientRect(); if (!q.width) return; const dx = lx - (q.left + q.width / 2), dy = ly - (q.top + q.height / 2), n = Math.hypot(dx, dy) || 1, m = q.width * .055; l.querySelectorAll(':scope > i').forEach(o => { o.style.translate = `${(dx / n * m).toFixed(1)}px ${(dy / n * m * .7).toFixed(1)}px`; }); }); };
