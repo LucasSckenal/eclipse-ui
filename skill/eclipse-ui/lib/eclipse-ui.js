@@ -1479,9 +1479,11 @@
 
   // ---- tema: troca claro/escuro abrindo em círculo de onde foi o clique ----
   // EclipseUI.tema(evento) ou EclipseUI.tema(null, 'claro')
-  EclipseUI.tema = (ev, qual) => {
+  EclipseUI.tema = (ev, qual, o = {}) => {
     const r = document.documentElement, novo = qual || (r.dataset.eui === 'claro' ? 'escuro' : 'claro');
     const troca = () => { r.dataset.eui = novo; };
+    // suave: as cores da página inteira mudam devagar (sem o corte em círculo); é o que o tema de vidro usa
+    if (o.suave) { if (r.dataset.eui === novo) return novo; clearTimeout(r._eSuave); r.classList.add('e-tema-suave'); troca(); r._eSuave = setTimeout(() => r.classList.remove('e-tema-suave'), 1300); return novo; }
     if (!document.startViewTransition || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) { troca(); return novo; }
     const x = ev ? ev.clientX : innerWidth - 40, y = ev ? ev.clientY : 40, raio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     r.classList.add('e-trocando-tema');
@@ -1713,7 +1715,7 @@
     b.setAttribute('aria-hidden', 'true'); g.setAttribute('aria-hidden', 'true');
     const tr = 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
     b.innerHTML = `<svg viewBox="0 0 24 24" ${tr}><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg viewBox="0 0 24 24" ${tr}><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>`;
-    g.innerHTML = `<svg viewBox="0 0 32 32"><defs><mask id="${idm}" maskUnits="userSpaceOnUse" x="-8" y="-8" width="48" height="48"><rect x="-8" y="-8" width="48" height="48" fill="#fff"/><circle class="e-tv-sombra" cx="0" cy="16" r="7" fill="#000"/></mask></defs><g class="e-tv-raios" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></g><radialGradient id="${idm}g"><stop offset=".45" stop-color="#fff" stop-opacity=".0"/><stop offset=".52" stop-color="#fff" stop-opacity=".75"/><stop offset=".62" stop-color="#BFD8FF" stop-opacity=".35"/><stop offset="1" stop-color="#BFD8FF" stop-opacity="0"/></radialGradient><circle class="e-tv-halo" cx="16" cy="16" r="14" fill="url(#${idm}g)" opacity="0"/><circle class="e-tv-nucleo" cx="16" cy="16" r="6.9" opacity="0"/><circle class="e-tv-coroa" cx="16" cy="16" r="7.6" opacity="0"/><circle class="e-tv-disco" cx="16" cy="16" r="6" fill="currentColor" mask="url(#${idm})"/><g class="e-tv-olhos" opacity="0"><rect x="-.78" y="-2.2" width="1.56" height="4.4" rx=".78" transform="translate(-1.82 1.4) rotate(8)"/><rect x="-.78" y="-2.2" width="1.56" height="4.4" rx=".78" transform="translate(1.68 .91) rotate(8)"/></g><path class="e-tv-diamante" d="M0-1L.22-.22 1 0 .22.22 0 1-.22.22-1 0-.22-.22z" opacity="0"/></svg>`;
+    g.innerHTML = `<svg viewBox="0 0 32 32"><defs><mask id="${idm}" maskUnits="userSpaceOnUse" x="-8" y="-8" width="48" height="48"><rect x="-8" y="-8" width="48" height="48" fill="#fff"/><circle class="e-tv-sombra" cx="0" cy="16" r="7" fill="#000"/></mask></defs><g class="e-tv-raios" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></g><radialGradient id="${idm}g"><stop offset=".45" stop-color="#fff" stop-opacity=".0"/><stop offset=".52" stop-color="#fff" stop-opacity=".75"/><stop offset=".62" stop-color="#BFD8FF" stop-opacity=".35"/><stop offset="1" stop-color="#BFD8FF" stop-opacity="0"/></radialGradient><circle class="e-tv-halo" cx="16" cy="16" r="14" fill="url(#${idm}g)" opacity="0"/><circle class="e-tv-nucleo" cx="16" cy="16" r="6.9" opacity="0"/><circle class="e-tv-coroa" cx="16" cy="16" r="7.6" opacity="0"/><circle class="e-tv-disco" cx="16" cy="16" r="6" fill="currentColor" mask="url(#${idm})"/><g class="e-tv-olhos" opacity="0"><rect x="-.72" y="-1.65" width="1.45" height="3.3" rx=".72" transform="translate(-1.76 0) rotate(8)"/><rect x="-.72" y="-1.65" width="1.45" height="3.3" rx=".72" transform="translate(1.55 -.48) rotate(8)"/></g><path class="e-tv-diamante" d="M1.000 -0.000 L0.975 -0.002 L0.901 -0.019 L0.789 -0.061 L0.650 -0.135 L0.499 -0.244 L0.354 -0.382 L0.226 -0.539 L0.125 -0.701 L0.056 -0.852 L0.017 -0.973 L0.002 -1.053 L0.000 -1.080 L-0.002 -1.053 L-0.017 -0.973 L-0.056 -0.852 L-0.125 -0.701 L-0.226 -0.539 L-0.354 -0.382 L-0.499 -0.244 L-0.650 -0.135 L-0.789 -0.061 L-0.901 -0.019 L-0.975 -0.002 L-1.000 -0.000 L-0.975 0.002 L-0.901 0.019 L-0.789 0.061 L-0.650 0.135 L-0.499 0.244 L-0.354 0.382 L-0.226 0.539 L-0.125 0.701 L-0.056 0.852 L-0.017 0.973 L-0.002 1.053 L-0.000 1.080 L0.002 1.053 L0.017 0.973 L0.056 0.852 L0.125 0.701 L0.226 0.539 L0.354 0.382 L0.499 0.244 L0.650 0.135 L0.789 0.061 L0.901 0.019 L0.975 0.002Z" opacity="0"/></svg>`;
     const raios = g.querySelector('.e-tv-raios'), som = g.querySelector('.e-tv-sombra'), dis = g.querySelector('.e-tv-disco'), cor = g.querySelector('.e-tv-coroa'), dia = g.querySelector('.e-tv-diamante'), halo = g.querySelector('.e-tv-halo'), nuc = g.querySelector('.e-tv-nucleo'), olh = g.querySelector('.e-tv-olhos');
     for (let k = 0; k < 16; k++) { const l = document.createElementNS(ns, 'line'); l._a = k * Math.PI / 8; l._fio = k % 2; raios.appendChild(l); }
     const lerp = (a, z, t) => a + (z - a) * t, sino = (v, c, w) => Math.max(0, 1 - Math.abs(v - c) / w);
@@ -1731,31 +1733,41 @@
       halo.setAttribute('opacity', c.toFixed(2)); halo.setAttribute('r', (11 + c * 4).toFixed(2)); nuc.setAttribute('opacity', Math.min(1, c * 1.6).toFixed(2)); nuc.setAttribute('cx', ox.toFixed(2)); nuc.setAttribute('cy', oy.toFixed(2)); olh.setAttribute('opacity', Math.pow(sino(p, .5, .12), 1.5).toFixed(2)); olh.setAttribute('transform', `translate(${ox.toFixed(2)} ${oy.toFixed(2)})`);
       rotulo.style.setProperty('--e-tv-brilho', c.toFixed(3)); rotulo.style.setProperty('--e-tv-zoom', (1 + c * .32).toFixed(3));
     };
-    let x = inp.checked ? 1 : 0, p = x, anim = 0;
+    let x = inp.checked ? 1 : 0, p = x, anim = 0, ladoTema = x > .5;
     const poe = (nx, np, sx = 1) => { x = nx; p = np; rotulo.style.setProperty('--e-tv-x', nx.toFixed(4)); rotulo.style.setProperty('--e-tv-sx', sx.toFixed(3)); rotulo.style.setProperty('--e-tv-sy', (1 / Math.pow(sx, .7)).toFixed(3)); desenha(np); };
-    const suave = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, mola = t => 1 - Math.pow(1 - t, 3) * Math.cos(t * 4.2) ;
-    const vai = (escuro, ev) => {
+    // o tema troca quando a lente cruza o meio (no eclipse), indo ou voltando, clicando ou arrastando
+    const cruzou = ev => { const lado = x > .5; if (lado === ladoTema) return; ladoTema = lado; if (rotulo.hasAttribute('data-e-tema')) EclipseUI.tema(ev, lado ? 'escuro' : 'claro', { suave: true }); rotulo.dispatchEvent(new CustomEvent('eclipse', { detail: lado ? 'escuro' : 'claro' })); };
+    // caminho contínuo: W deixa a lente devagar perto do meio (o eclipse fica à vista) sem parar de vez
+    const K = 2.2, W = s => .5 + .5 * Math.sign(2 * s - 1) * Math.pow(Math.abs(2 * s - 1), K), Winv = v => .5 + .5 * Math.sign(2 * v - 1) * Math.pow(Math.abs(2 * v - 1), 1 / K);
+    const E = u => .5 - Math.cos(Math.PI * u) / 2;
+    const assenta = (v0 = 0) => { const t0 = performance.now(), A = Math.min(.09, .03 + v0 * 30); const f = agora => { const t = (agora - t0) / 420; if (t >= 1) { poe(x, p, 1); return; } poe(x, p, 1 + A * Math.sin(t * Math.PI * 3) * Math.pow(1 - t, 2)); anim = requestAnimationFrame(f); }; anim = requestAnimationFrame(f); };
+    const vai = escuro => {
       cancelAnimationFrame(anim);
-      const alvo = escuro ? 1 : 0, x0 = x, p0 = p, dir = alvo > x0 ? 1 : -1, quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const tema = () => { if (rotulo.hasAttribute('data-e-tema')) { const r = g.getBoundingClientRect(); EclipseUI.tema(ev && ev.clientX ? ev : { clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }, escuro ? 'escuro' : 'claro'); } };
-      if (quieto) { poe(alvo, alvo); tema(); return; }
-      // três tempos: chega ao meio, segura o eclipse, termina com mola. Se já passou do meio, só termina.
-      const cruza = (x0 - .5) * dir < -.02, A = cruza ? 360 * Math.abs(.5 - x0) * 2 : 0, H = cruza ? 300 : 0, C = 460, T = A + H + C, t0 = performance.now();
-      let trocou = !cruza; if (!cruza) tema();
-      const passo = agora => {
-        const t = agora - t0;
-        if (t < A) { const k = suave(t / A), v = Math.sin(Math.PI * t / A); poe(lerp(x0, .5, k), lerp(p0, .5, k), 1 + .26 * v); }
-        else if (t < A + H) { const k = (t - A) / H; if (!trocou) { trocou = true; tema(); } poe(.5 + dir * .015 * k, .5, 1 + .04 * Math.sin(Math.PI * k)); }
-        else if (t < T) { const k = (t - A - H) / C, xs = cruza ? .5 + dir * .015 : x0, ps = cruza ? .5 : p0; poe(lerp(xs, alvo, mola(k)), lerp(ps, alvo, Math.min(1, suave(Math.min(1, k * 1.35)))), 1 + .22 * Math.sin(Math.PI * Math.min(1, k * 1.6)) * (1 - k)); }
-        else { poe(alvo, alvo); return; }
-        anim = requestAnimationFrame(passo);
+      const alvo = escuro ? 1 : 0;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { poe(alvo, alvo); cruzou(); return; }
+      const s0 = Winv(Math.min(1, Math.max(0, x))), s1 = alvo, T = 380 + 820 * Math.abs(s1 - s0), t0 = performance.now();
+      let xa = x, ta = t0, vmax = 0;
+      const f = agora => {
+        const u = Math.min(1, (agora - t0) / T), nx = W(s0 + (s1 - s0) * E(u)), v = Math.abs(nx - xa) / Math.max(1, agora - ta); xa = nx; ta = agora; vmax = Math.max(vmax, v);
+        poe(nx, nx, 1 + Math.min(.3, v * 95)); cruzou();
+        if (u < 1) anim = requestAnimationFrame(f); else assenta(vmax);
       };
-      anim = requestAnimationFrame(passo);
+      anim = requestAnimationFrame(f);
     };
-    if (rotulo.hasAttribute('data-e-tema')) { inp.checked = document.documentElement.dataset.eui !== 'claro'; x = p = inp.checked ? 1 : 0; }
+    if (rotulo.hasAttribute('data-e-tema')) { inp.checked = document.documentElement.dataset.eui !== 'claro'; x = p = inp.checked ? 1 : 0; ladoTema = x > .5; }
     poe(x, p);
-    let ultimo = null; rotulo.addEventListener('pointerdown', e => { ultimo = e; });
-    inp.addEventListener('change', () => { vai(inp.checked, ultimo); ultimo = null; });
+    // arrastar: a lente segue o dedo e o desenho acompanha; ao soltar vai para o lado mais perto
+    let pega = null, arrastou = false;
+    inp.addEventListener('pointerdown', e => { if (e.button) return; cancelAnimationFrame(anim); pega = { x0: e.clientX, xi: x, larg: rotulo.offsetWidth * (4 / 7.5), t: performance.now(), ult: e.clientX }; arrastou = false; try { inp.setPointerCapture(e.pointerId); } catch {} });
+    inp.addEventListener('pointermove', e => {
+      if (!pega) return; const dx = e.clientX - pega.x0; if (!arrastou && Math.abs(dx) < 4) return; arrastou = true;
+      const nx = Math.min(1.06, Math.max(-.06, pega.xi + dx / pega.larg)), v = Math.abs(e.clientX - pega.ult) / Math.max(1, performance.now() - pega.t); pega.ult = e.clientX; pega.t = performance.now();
+      poe(nx, Math.min(1, Math.max(0, nx)), 1 + Math.min(.22, v * .25)); cruzou(e);
+    });
+    const solta = () => { if (!pega) return; pega = null; if (arrastou) { const escuro = x > .5; inp.checked = escuro; vai(escuro); } else if (x !== (inp.checked ? 1 : 0)) vai(inp.checked); };
+    inp.addEventListener('pointerup', solta); inp.addEventListener('pointercancel', solta);
+    inp.addEventListener('click', e => { if (arrastou) { e.preventDefault(); arrastou = false; } });
+    inp.addEventListener('change', () => vai(inp.checked));
     requestAnimationFrame(() => { EclipseUI.liquido(b, { borda: .3, forca: .5, desfoque: .4 }); EclipseUI.liquido(g, { borda: .42, forca: 1.25, desfoque: .1 }); });
     return rotulo._eTv = { vai: escuro => { inp.checked = escuro; vai(escuro); }, _quadro: (nx, np, sx) => { cancelAnimationFrame(anim); poe(nx, np, sx); } };
   };

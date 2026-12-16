@@ -263,7 +263,8 @@ export interface EclipseUI {
   /** Liga a .e-bolha-tempo (o timer; evento "acabou"). */
   bolhaTempo(el: HTMLElement): void;
   /** Troca o tema abrindo em círculo de onde foi o clique; devolve o tema novo. */
-  tema(evento?: { clientX: number; clientY: number } | null, qual?: EclipseUITema): EclipseUITema;
+  /** suave: as cores da página deslizam em vez do corte em círculo. */
+  tema(evento?: { clientX: number; clientY: number } | null, qual?: EclipseUITema, opcoes?: { suave?: boolean }): EclipseUITema;
   /** Devolve o HTML colorido das linhas para um <pre class="e-codigo">. */
   colore(texto: string): string;
   /** Cria a paleta de comandos (abre com Ctrl ou ⌘ + tecla). */
@@ -282,7 +283,7 @@ export interface EclipseUI {
   deslizanteVidro(rotulo: HTMLElement): void;
   /** Liga o .e-interruptor-vidro (a bolinha vira gota de vidro). */
   interruptorVidro(rotulo: HTMLElement): void;
-  /** Tema de vidro: a lente leva o sol até a lua passando por um eclipse. Com data-e-tema troca o tema da página no eclipse. */
+  /** Tema de vidro: a lente leva o sol até a lua passando por um eclipse. Com data-e-tema troca o tema da página no eclipse (suave). Dá para arrastar a lente; dispara "eclipse" ao cruzar o meio. */
   temaVidro(rotulo: HTMLElement): { vai(escuro: boolean): void } | undefined;
   /** Liga data-e-revela e data-e-rola dentro da raiz (padrão: o documento). */
   revela(raiz?: ParentNode): void;
