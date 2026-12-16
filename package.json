@@ -1,6 +1,6 @@
 {
   "name": "@lucas.sckenal/eclipse-ui",
-  "version": "0.15.1",
+  "version": "0.16.0",
   "description": "Componentes calmos para interfaces escuras e claras: CSS puro, um pouco de JS que se liga sozinho e a lua da Ayla. Sem build.",
   "keywords": [
     "css",
