@@ -1734,7 +1734,9 @@
       rotulo.style.setProperty('--e-tv-brilho', c.toFixed(3)); rotulo.style.setProperty('--e-tv-zoom', (1 + c * .1).toFixed(3));
     };
     let x = inp.checked ? 1 : 0, p = x, anim = 0, ladoTema = x > .5;
-    const poe = (nx, np, sx = 1) => { x = nx; p = np; rotulo.style.setProperty('--e-tv-x', nx.toFixed(4)); rotulo.style.setProperty('--e-tv-sx', sx.toFixed(3)); rotulo.style.setProperty('--e-tv-sy', (1 / Math.pow(sx, .7)).toFixed(3)); desenha(np); };
+    // o céu (e-noite) segue a lente: --e-ceu-mao no <html> vai de 0 (dia) a 1 (noite) junto com ela
+    let ceuT = 0; const ceu = v => { if (!rotulo.hasAttribute('data-e-tema')) return; const r = document.documentElement; clearTimeout(ceuT); r.style.setProperty('--e-ceu-mao', Math.min(1, Math.max(0, v)).toFixed(3)); ceuT = setTimeout(() => r.style.removeProperty('--e-ceu-mao'), 700); };
+    const poe = (nx, np, sx = 1) => { x = nx; p = np; if (pronto) ceu(nx); rotulo.style.setProperty('--e-tv-x', nx.toFixed(4)); rotulo.style.setProperty('--e-tv-sx', sx.toFixed(3)); rotulo.style.setProperty('--e-tv-sy', (1 / Math.pow(sx, .7)).toFixed(3)); desenha(np); };
     // o tema troca quando a lente cruza o meio (no eclipse), indo ou voltando, clicando ou arrastando
     const cruzou = ev => { const lado = x > .5; if (lado === ladoTema) return; ladoTema = lado; if (rotulo.hasAttribute('data-e-tema')) EclipseUI.tema(ev, lado ? 'escuro' : 'claro', { suave: true }); rotulo.dispatchEvent(new CustomEvent('eclipse', { detail: lado ? 'escuro' : 'claro' })); };
     // caminho contínuo: W deixa a lente devagar perto do meio (o eclipse fica à vista) sem parar de vez
@@ -1754,8 +1756,9 @@
       };
       anim = requestAnimationFrame(f);
     };
+    let pronto = false;
     if (rotulo.hasAttribute('data-e-tema')) { inp.checked = document.documentElement.dataset.eui !== 'claro'; x = p = inp.checked ? 1 : 0; ladoTema = x > .5; }
-    poe(x, p);
+    poe(x, p); pronto = true;
     // arrastar: a lente segue o dedo e o desenho acompanha; ao soltar vai para o lado mais perto
     let pega = null, arrastou = false;
     inp.addEventListener('pointerdown', e => { if (e.button) return; cancelAnimationFrame(anim); pega = { x0: e.clientX, xi: x, larg: rotulo.offsetWidth * (4 / 7.5), t: performance.now(), ult: e.clientX }; arrastou = false; try { inp.setPointerCapture(e.pointerId); } catch {} });
