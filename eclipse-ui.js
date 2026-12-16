@@ -1798,7 +1798,30 @@ col+=(h(gl_FragCoord.xy+T)-.5)/255.;gl_FragColor=vec4(col,1.);}`;
     };
     let x = inp.checked ? 1 : 0, p = x, anim = 0, ladoTema = x > .5;
     // o céu (e-noite) segue a lente: --e-ceu-mao no <html> vai de 0 (dia) a 1 (noite) junto com ela
-    let ceuT = 0; const ceu = v => { if (!rotulo.hasAttribute('data-e-tema')) return; const r = document.documentElement, c = Math.min(1, Math.max(0, v)); clearTimeout(ceuT); rotulo.style.setProperty('--e-tv-c', c.toFixed(3)); if (vista) rotulo.style.setProperty('--e-tv-local', (noite && noite._eCeu ? noite._eCeu.local(c) : c).toFixed(3)); if (!seguindo) { const q = g.getBoundingClientRect(); r.style.setProperty('--e-ceu-ox', (q.left + q.width / 2).toFixed(0)); r.style.setProperty('--e-ceu-oy', (q.top + q.height / 2).toFixed(0)); r.style.setProperty('--e-ceu-mao', c.toFixed(3)); r.style.setProperty('--e-ceu-pico', sino(c, .5, .22).toFixed(3)); } if (!auto) ceuT = setTimeout(() => { rotulo.style.removeProperty('--e-tv-c'); r.style.removeProperty('--e-ceu-mao'); r.style.removeProperty('--e-ceu-pico'); }, 700); };
+    // o céu tem a sua própria mola, mais mole: sai junto com a lente, mas leva ~2 s para se espalhar (arrastando, fica grudado na lente)
+    let ceuT = 0, cs = -1, vcs = 0, ceuAlvo = 0, ceuRaf = 0, ceuUlt = 0, ladoCeu = null;
+    const CEU_W = 3.3;
+    const aplicaCeu = () => {
+      const r = document.documentElement;
+      if (vista) rotulo.style.setProperty('--e-tv-local', (noite && noite._eCeu ? noite._eCeu.local(cs) : cs).toFixed(3));
+      if (!seguindo) { const q = g.getBoundingClientRect(); r.style.setProperty('--e-ceu-ox', (q.left + q.width / 2).toFixed(0)); r.style.setProperty('--e-ceu-oy', (q.top + q.height / 2).toFixed(0)); r.style.setProperty('--e-ceu-mao', cs.toFixed(3)); r.style.setProperty('--e-ceu-pico', sino(cs, .5, .22).toFixed(3)); }
+      const lado = cs > .5; if (ladoCeu === null) ladoCeu = lado;
+      // a página troca de tema quando o céu passa do meio
+      if (lado !== ladoCeu) { ladoCeu = lado; if (!seguindo) EclipseUI.tema(null, lado ? 'escuro' : 'claro', { suave: true }); }
+    };
+    const solta_ceu = () => { if (auto) return; clearTimeout(ceuT); ceuT = setTimeout(() => { const r = document.documentElement; rotulo.style.removeProperty('--e-tv-c'); r.style.removeProperty('--e-ceu-mao'); r.style.removeProperty('--e-ceu-pico'); }, 700); };
+    const passoCeu = agora => {
+      const dt = Math.min(.05, Math.max(.001, (agora - ceuUlt) / 1000)); ceuUlt = agora;
+      for (let k = 0; k < 3; k++) { const h = dt / 3, a = -CEU_W * CEU_W * (cs - ceuAlvo) - 2 * CEU_W * vcs; vcs += a * h; cs += vcs * h; }
+      if (Math.abs(cs - ceuAlvo) < .002 && Math.abs(vcs) < .01) { cs = ceuAlvo; vcs = 0; aplicaCeu(); ceuRaf = 0; solta_ceu(); return; }
+      aplicaCeu(); ceuRaf = requestAnimationFrame(passoCeu);
+    };
+    const ceu = v => {
+      if (!rotulo.hasAttribute('data-e-tema')) return; const c = Math.min(1, Math.max(0, v)); clearTimeout(ceuT);
+      rotulo.style.setProperty('--e-tv-c', c.toFixed(3)); ceuAlvo = c;
+      if (cs < 0 || (pega && arrastou) || matchMedia('(prefers-reduced-motion: reduce)').matches) { cancelAnimationFrame(ceuRaf); ceuRaf = 0; cs = c; vcs = 0; aplicaCeu(); if (!(pega && arrastou)) solta_ceu(); return; }
+      if (!ceuRaf) { ceuUlt = performance.now(); ceuRaf = requestAnimationFrame(passoCeu); }
+    };
     const olha = () => { if (!rotulo.hasAttribute('data-e-tema')) return; const r = g.getBoundingClientRect(), lx = r.left + r.width / 2, ly = r.top + r.height / 2; document.querySelectorAll('.e-ne-lua').forEach(l => { const q = l.getBoundingClientRect(); if (!q.width) return; const dx = lx - (q.left + q.width / 2), dy = ly - (q.top + q.height / 2), n = Math.hypot(dx, dy) || 1, m = q.width * .055; l.querySelectorAll(':scope > i').forEach(o => { o.style.translate = `${(dx / n * m).toFixed(1)}px ${(dy / n * m * .7).toFixed(1)}px`; }); }); };
     const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
     const diamante = () => { rotulo.classList.remove('e-tv-brilho-on'); void rotulo.offsetWidth; rotulo.classList.add('e-tv-brilho-on'); setTimeout(() => rotulo.classList.remove('e-tv-brilho-on'), 650); document.querySelectorAll('.e-ne-estrela').forEach(e => { e.classList.remove('e-ne-flash'); void e.offsetWidth; e.classList.add('e-ne-flash'); setTimeout(() => e.classList.remove('e-ne-flash'), 700); }); EclipseUI.som && EclipseUI.som.toca('brilho'); };
@@ -1806,7 +1829,7 @@ col+=(h(gl_FragCoord.xy+T)-.5)/255.;gl_FragColor=vec4(col,1.);}`;
     const pisca = () => document.querySelectorAll('.e-ne-lua').forEach(l => { l.classList.add('e-ne-piscou'); setTimeout(() => l.classList.remove('e-ne-piscou'), 170); });
     const poe = (nx, np, sx = 1) => { x = nx; p = np; if (pronto) { ceu(nx); if (!seguindo) olha(); } if (vista) requestAnimationFrame(mira); rotulo.style.setProperty('--e-tv-x', nx.toFixed(4)); rotulo.style.setProperty('--e-tv-sx', sx.toFixed(3)); rotulo.style.setProperty('--e-tv-sy', (1 / Math.pow(sx, .7)).toFixed(3)); desenha(np); };
     // o tema troca quando a lente cruza o meio (no eclipse), indo ou voltando, clicando ou arrastando
-    const cruzou = ev => { const lado = x > .5; if (lado === ladoTema) return; ladoTema = lado; if (rotulo.hasAttribute('data-e-tema')) { EclipseUI.tema(ev, lado ? 'escuro' : 'claro', { suave: true }); pisca(); if (!seguindo) { diamante(); if (lado) soltaEstrelas(); } if (!auto) guarda(lado ? 'escuro' : 'claro'); if (!seguindo) document.dispatchEvent(new CustomEvent('e-tema-vidro', { detail: { de: rotulo, escuro: lado } })); } rotulo.dispatchEvent(new CustomEvent('eclipse', { detail: lado ? 'escuro' : 'claro' })); };
+    const cruzou = ev => { const lado = x > .5; if (lado === ladoTema) return; ladoTema = lado; if (rotulo.hasAttribute('data-e-tema')) { pisca(); if (!seguindo) { diamante(); if (lado) soltaEstrelas(); } if (!auto) guarda(lado ? 'escuro' : 'claro'); if (!seguindo) document.dispatchEvent(new CustomEvent('e-tema-vidro', { detail: { de: rotulo, escuro: lado } })); } rotulo.dispatchEvent(new CustomEvent('eclipse', { detail: lado ? 'escuro' : 'claro' })); };
     // caminho contínuo: W deixa a lente devagar perto do meio (o eclipse fica à vista) sem parar de vez
     const K = 1.5, W = s => .5 + .5 * Math.sign(2 * s - 1) * Math.pow(Math.abs(2 * s - 1), K), Winv = v => .5 + .5 * Math.sign(2 * v - 1) * Math.pow(Math.abs(2 * v - 1), 1 / K);
     // mola de verdade: posição e velocidade, interrompível; guarda o embalo de um arraste ou de um clique no meio do caminho
