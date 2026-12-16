@@ -1080,6 +1080,7 @@
   EclipseUI.noite = el => {
     if (el.querySelector(':scope > .e-noite-eclipse')) return el;
     const e = document.createElement('i'); e.className = 'e-noite-eclipse'; e.setAttribute('aria-hidden', 'true');
+    const st = document.createElement('i'); st.className = 'e-ne-estrelas'; st.setAttribute('aria-hidden', 'true'); el.prepend(st);
     e.innerHTML = '<b class="e-ne-coroa"></b><b class="e-ne-coroa"></b><b class="e-ne-lua"><i></i><i></i></b><b class="e-ne-estrela"></b>';
     el.prepend(e); return el;
   };
@@ -1735,7 +1736,7 @@
     };
     let x = inp.checked ? 1 : 0, p = x, anim = 0, ladoTema = x > .5;
     // o céu (e-noite) segue a lente: --e-ceu-mao no <html> vai de 0 (dia) a 1 (noite) junto com ela
-    let ceuT = 0; const ceu = v => { if (!rotulo.hasAttribute('data-e-tema')) return; const r = document.documentElement; clearTimeout(ceuT); r.style.setProperty('--e-ceu-mao', Math.min(1, Math.max(0, v)).toFixed(3)); ceuT = setTimeout(() => r.style.removeProperty('--e-ceu-mao'), 700); };
+    let ceuT = 0; const ceu = v => { if (!rotulo.hasAttribute('data-e-tema')) return; const r = document.documentElement, c = Math.min(1, Math.max(0, v)); clearTimeout(ceuT); rotulo.style.setProperty('--e-tv-c', c.toFixed(3)); r.style.setProperty('--e-ceu-mao', c.toFixed(3)); r.style.setProperty('--e-ceu-pico', sino(c, .5, .22).toFixed(3)); ceuT = setTimeout(() => { rotulo.style.removeProperty('--e-tv-c'); r.style.removeProperty('--e-ceu-mao'); r.style.removeProperty('--e-ceu-pico'); }, 700); };
     const poe = (nx, np, sx = 1) => { x = nx; p = np; if (pronto) ceu(nx); rotulo.style.setProperty('--e-tv-x', nx.toFixed(4)); rotulo.style.setProperty('--e-tv-sx', sx.toFixed(3)); rotulo.style.setProperty('--e-tv-sy', (1 / Math.pow(sx, .7)).toFixed(3)); desenha(np); };
     // o tema troca quando a lente cruza o meio (no eclipse), indo ou voltando, clicando ou arrastando
     const cruzou = ev => { const lado = x > .5; if (lado === ladoTema) return; ladoTema = lado; if (rotulo.hasAttribute('data-e-tema')) EclipseUI.tema(ev, lado ? 'escuro' : 'claro', { suave: true }); rotulo.dispatchEvent(new CustomEvent('eclipse', { detail: lado ? 'escuro' : 'claro' })); };
@@ -1752,7 +1753,7 @@
       const f = agora => {
         const u = Math.min(1, (agora - t0) / T), nx = W(s0 + (s1 - s0) * E(u)), v = Math.abs(nx - xa) / Math.max(1, agora - ta); xa = nx; ta = agora; vmax = Math.max(vmax, v);
         poe(nx, nx, 1 + Math.min(.18, v * 40)); cruzou();
-        if (u < 1) anim = requestAnimationFrame(f); else assenta(vmax);
+        if (u < 1) anim = requestAnimationFrame(f); else { assenta(vmax); EclipseUI.som && EclipseUI.som.toca('tique'); if (toque && navigator.vibrate) try { navigator.vibrate(8); } catch {} }
       };
       anim = requestAnimationFrame(f);
     };
@@ -1760,8 +1761,8 @@
     if (rotulo.hasAttribute('data-e-tema')) { inp.checked = document.documentElement.dataset.eui !== 'claro'; x = p = inp.checked ? 1 : 0; ladoTema = x > .5; }
     poe(x, p); pronto = true;
     // arrastar: a lente segue o dedo e o desenho acompanha; ao soltar vai para o lado mais perto
-    let pega = null, arrastou = false;
-    inp.addEventListener('pointerdown', e => { if (e.button) return; cancelAnimationFrame(anim); pega = { x0: e.clientX, xi: x, larg: rotulo.offsetWidth * (4 / 7.5), t: performance.now(), ult: e.clientX }; arrastou = false; try { inp.setPointerCapture(e.pointerId); } catch {} });
+    let pega = null, arrastou = false, toque = false;
+    inp.addEventListener('pointerdown', e => { toque = e.pointerType === 'touch'; if (e.button) return; cancelAnimationFrame(anim); pega = { x0: e.clientX, xi: x, larg: rotulo.offsetWidth * (4 / 7.5), t: performance.now(), ult: e.clientX }; arrastou = false; try { inp.setPointerCapture(e.pointerId); } catch {} });
     inp.addEventListener('pointermove', e => {
       if (!pega) return; const dx = e.clientX - pega.x0; if (!arrastou && Math.abs(dx) < 4) return; arrastou = true;
       const nx = Math.min(1.06, Math.max(-.06, pega.xi + dx / pega.larg)), v = Math.abs(e.clientX - pega.ult) / Math.max(1, performance.now() - pega.t); pega.ult = e.clientX; pega.t = performance.now();
@@ -1771,6 +1772,9 @@
     inp.addEventListener('pointerup', solta); inp.addEventListener('pointercancel', solta);
     inp.addEventListener('click', e => { if (arrastou) { e.preventDefault(); arrastou = false; } });
     inp.addEventListener('change', () => vai(inp.checked));
+    inp.addEventListener('pointermove', e => { if (pega || e.pointerType === 'touch') return; const r = g.getBoundingClientRect(); rotulo.style.setProperty('--e-tv-incl', Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / r.width)).toFixed(3)); });
+    inp.addEventListener('pointerleave', () => rotulo.style.setProperty('--e-tv-incl', 0));
+    inp.addEventListener('keydown', e => { const k = { ArrowRight: true, ArrowLeft: false, End: true, Home: false }[e.key]; if (k === undefined) return; e.preventDefault(); if (inp.checked !== k) { inp.checked = k; toque = false; vai(k); } });
     requestAnimationFrame(() => { EclipseUI.liquido(b, { borda: .3, forca: .5, desfoque: .4 }); EclipseUI.liquido(g, { borda: .42, forca: 1.25, desfoque: .1 }); });
     return rotulo._eTv = { vai: escuro => { inp.checked = escuro; vai(escuro); }, _quadro: (nx, np, sx) => { cancelAnimationFrame(anim); poe(nx, np, sx); } };
   };
