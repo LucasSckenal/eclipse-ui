@@ -2106,25 +2106,19 @@ eui-lua.e-ayla{box-shadow:0 0 0 max(1.5px,calc(var(--t,40px) * .014)) rgba(255,2
    a ação de perigo (a última) se descola da barra como uma gota vermelha; tocar de novo confirma, Esc, tocar fora ou esperar devolve.
    Dispara "confirmou" na barra com o nome da ação. Precisa do eclipse-ui.js ---- */
 .e-barra-gota{--e-bg-cor:var(--eui-elevado);--e-bg-tinta:var(--eui-tinta);--e-bg-perigo:var(--eui-perigo-fundo);--e-bg-salto:62px;position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:2px;height:56px;padding:0 6px}
-.e-barra-gota>.e-bg-formas{position:absolute;inset:-30px -90px -30px -30px;z-index:-1;pointer-events:none;filter:url(#e-goo) drop-shadow(0 10px 22px rgba(0,0,0,.35)) drop-shadow(0 1px 2px rgba(0,0,0,.25))}
-[data-eui="claro"] .e-barra-gota{--e-bg-cor:#FFFFFF}
-[data-eui="claro"] .e-barra-gota>.e-bg-formas{filter:url(#e-goo) drop-shadow(0 12px 24px rgba(30,30,40,.14)) drop-shadow(0 1px 2px rgba(30,30,40,.12))}
-.e-bg-formas>i{position:absolute;display:block;background:var(--e-bg-cor)}
-.e-bg-corpo{left:30px;top:30px;height:56px;width:var(--e-bg-cheia,100px);border-radius:28px}
-.e-barra-gota.e-solta .e-bg-corpo,.e-barra-gota.e-solta>.e-bg-luz{animation:e-bg-encolhe .78s var(--eui-curva) forwards}
-.e-barra-gota.e-volta .e-bg-corpo,.e-barra-gota.e-volta>.e-bg-luz{animation:e-bg-cresce .7s var(--eui-curva) forwards}
-@keyframes e-bg-encolhe{0%,30%{width:var(--e-bg-cheia)}100%{width:var(--e-bg-curta)}}
-@keyframes e-bg-cresce{0%,40%{width:var(--e-bg-curta)}100%{width:var(--e-bg-cheia)}}
-.e-bg-gota{top:34px;width:48px;height:48px;border-radius:50%;left:calc(30px + var(--e-bg-x,0px));transition:background-color .45s var(--eui-curva),scale .3s var(--eui-mola)}
-.e-barra-gota.e-solta .e-bg-gota{background:var(--e-bg-perigo);animation:e-bg-sai .78s linear forwards}
-.e-barra-gota.e-volta .e-bg-gota{animation:e-bg-entra .7s linear forwards}
-/* a gota puxa devagar (o líquido estica), se solta de uma vez e assenta com um pulinho; na volta encosta, gruda e é engolida */
-@keyframes e-bg-sai{0%{left:calc(30px + var(--e-bg-x));animation-timing-function:cubic-bezier(.4,0,.7,.4)}42%{left:calc(30px + var(--e-bg-x) + 16px);animation-timing-function:cubic-bezier(.2,.8,.3,1)}74%{left:calc(30px + var(--e-bg-x) + var(--e-bg-salto) + 6px);animation-timing-function:ease-in-out}100%{left:calc(30px + var(--e-bg-x) + var(--e-bg-salto))}}
-@keyframes e-bg-entra{0%{left:calc(30px + var(--e-bg-x) + var(--e-bg-salto));animation-timing-function:cubic-bezier(.5,0,.8,.5)}45%{left:calc(30px + var(--e-bg-x) + 20px);animation-timing-function:cubic-bezier(.2,.7,.3,1)}100%{left:calc(30px + var(--e-bg-x))}}
-.e-barra-gota.e-foi .e-bg-gota{scale:0;transition:scale .32s cubic-bezier(.5,-.6,.6,1)}
+/* o motor da gota: as formas ficam num SVG com o filtro de líquido (funciona também no Safari) */
+.e-gota-camada{position:absolute;left:calc(-1 * var(--m));top:calc(-1 * var(--m));z-index:-1;overflow:visible;pointer-events:none}
+.e-gota-camada .e-goo{filter:url(#e-goo-e)}
+[data-eui="claro"] .e-gota-camada .e-goo{filter:url(#e-goo-c)}
+.e-bg-corpo,.e-bg-gota{fill:var(--e-bg-cor);transition:fill .45s var(--eui-curva)}
+.e-bg-gota.e-vermelha{fill:var(--e-bg-perigo)}
 /* o fio de luz por cima (fica fora do filtro para não engrossar) */
 .e-barra-gota>.e-bg-luz{position:absolute;left:0;top:0;height:56px;width:var(--e-bg-cheia,100px);border-radius:28px;pointer-events:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 .5px rgba(255,255,255,.06)}
 [data-eui="claro"] .e-barra-gota>.e-bg-luz{box-shadow:inset 0 1px 0 #fff,inset 0 0 0 .5px rgba(0,0,0,.06)}
+.e-barra-gota.e-solta>.e-bg-luz{animation:e-bg-encolhe .78s var(--eui-curva) forwards}
+.e-barra-gota.e-volta>.e-bg-luz{animation:e-bg-cresce .7s var(--eui-curva) forwards}
+@keyframes e-bg-encolhe{0%,30%{width:var(--e-bg-cheia)}100%{width:var(--e-bg-curta)}}
+@keyframes e-bg-cresce{0%,40%{width:var(--e-bg-curta)}100%{width:var(--e-bg-cheia)}}
 .e-barra-gota>button{position:relative;display:grid;place-items:center;width:48px;height:48px;flex:none;border:0;border-radius:50%;background:transparent;color:var(--e-bg-tinta);cursor:pointer;transition:background-color .2s,color .4s var(--eui-curva),scale .25s var(--eui-mola)}
 .e-barra-gota>button:hover{background:var(--eui-toque)}
 .e-barra-gota>button:active{scale:.9}

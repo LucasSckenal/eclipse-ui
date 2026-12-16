@@ -1885,26 +1885,75 @@ col+=(h(gl_FragCoord.xy+T)-.5)/255.;gl_FragColor=vec4(col,1.);}`;
     return rotulo._eTv = { vai: escuro => { saiAuto(); inp.checked = escuro; vai(escuro); }, automatico: () => entraAuto(true), get auto() { return auto; }, _quadro: (nx, np, sx) => { cancelAnimationFrame(anim); poe(nx, np, sx); } };
   };
 
+  // ---- motor da gota: formas desenhadas num SVG com o filtro de líquido (o Safari só aplica esse filtro direito dentro do SVG).
+  // const c = EclipseUI.camadaGota(el, 40); const f = c.forma('classe', {x,y,w,h,r}); c.anima(f, [[0,{x:0}],[.4,{x:16},'sai'],[1,{x:60}]], 780)
+  const bz = (x1, y1, x2, y2) => t => { if (t <= 0 || t >= 1) return t; let u = t; for (let i = 0; i < 8; i++) { const cx = 3 * x1 * u * (1 - u) ** 2 + 3 * x2 * u * u * (1 - u) + u ** 3 - t, d = 3 * x1 * (1 - u) ** 2 + 6 * (x2 - x1) * u * (1 - u) + 3 * (1 - x2) * u * u; if (Math.abs(cx) < 1e-4 || !d) break; u = Math.min(1, Math.max(0, u - cx / d)); } return 3 * y1 * u * (1 - u) ** 2 + 3 * y2 * u * u * (1 - u) + u ** 3; };
+  const CURVAS = { suave: bz(.4, 0, .2, 1), puxa: bz(.4, 0, .7, .4), solta: bz(.2, .8, .3, 1), mola: bz(.3, 1.35, .45, 1), entra: bz(.5, 0, .8, .45), linear: t => t, meio: bz(.45, 0, .55, 1) };
+  EclipseUI.curvaGota = CURVAS;
+  const filtroGota = () => {
+    if (document.getElementById('e-goo-e')) return;
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('aria-hidden', 'true'); s.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+    const f = (id, op) => `<filter id="${id}" x="-40%" y="-60%" width="180%" height="240%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10" result="g"/><feDropShadow in="g" dx="0" dy="8" stdDeviation="9" flood-color="#000" flood-opacity="${op}"/></filter>`;
+    s.innerHTML = f('e-goo-e', .38) + f('e-goo-c', .13); document.body.appendChild(s);
+  };
+  EclipseUI.camadaGota = (el, m = 40) => {
+    filtroGota();
+    const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), g = document.createElementNS(ns, 'g');
+    svg.setAttribute('class', 'e-gota-camada'); svg.setAttribute('aria-hidden', 'true'); svg.style.setProperty('--m', m + 'px'); g.setAttribute('class', 'e-goo'); svg.appendChild(g); el.prepend(svg);
+    const tam = () => { const w = el.offsetWidth + 2 * m, h = el.offsetHeight + 2 * m; svg.setAttribute('width', w); svg.setAttribute('height', h); svg.setAttribute('viewBox', `${-m} ${-m} ${w} ${h}`); };
+    tam(); new ResizeObserver(tam).observe(el);
+    const poe = (f, v) => { Object.assign(f._s, v); const s = f._s, r = s.r === undefined ? Math.min(s.w, s.h) / 2 : Math.min(s.r, s.w / 2, s.h / 2); f.setAttribute('x', s.x.toFixed(2)); f.setAttribute('y', s.y.toFixed(2)); f.setAttribute('width', Math.max(0, s.w).toFixed(2)); f.setAttribute('height', Math.max(0, s.h).toFixed(2)); f.setAttribute('rx', Math.max(0, r).toFixed(2)); };
+    const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return {
+      svg,
+      forma(cls, v) { const f = document.createElementNS(ns, 'rect'); f.setAttribute('class', cls); f._s = { x: 0, y: 0, w: 0, h: 0 }; poe(f, v); g.appendChild(f); return f; },
+      poe(f, v) { cancelAnimationFrame(f._a); poe(f, v); },
+      // quadros: [[t, {x,y,w,h,r}, curva do trecho que começa aqui], ...]; o primeiro pode ser [0, {}] para partir de onde está
+      anima(f, quadros, ms, fim) {
+        cancelAnimationFrame(f._a);
+        const de = { ...f._s }, qs = quadros.map(([t, v, c]) => [t, v, CURVAS[c] || c || CURVAS.suave]);
+        let acc = { ...de }; const abs = qs.map(([t, v, c]) => { acc = { ...acc, ...v }; return [t, { ...acc }, c]; });
+        if (quieto() || ms < 20) { poe(f, abs[abs.length - 1][1]); fim && fim(); return; }
+        const t0 = performance.now();
+        const passo = agora => {
+          const t = Math.min(1, (agora - t0) / ms); let i = 0; while (i < abs.length - 2 && t > abs[i + 1][0]) i++;
+          const [ta, a, c] = abs[i], [tb, b] = abs[i + 1] || abs[i], k = tb > ta ? c((t - ta) / (tb - ta)) : 1, v = {};
+          for (const p in b) if (typeof b[p] === 'number') v[p] = a[p] + (b[p] - a[p]) * k;
+          poe(f, v);
+          if (t < 1) f._a = requestAnimationFrame(passo); else fim && fim();
+        };
+        f._a = requestAnimationFrame(passo);
+      }
+    };
+  };
   // ---- barra de gota: a ação de perigo (a última) se descola como uma gota vermelha; tocar de novo confirma ----
   EclipseUI.barraGota = el => {
     if (el._eBg) return el._eBg;
-    if (!document.getElementById('e-goo')) { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('aria-hidden', 'true'); s.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden'; s.innerHTML = '<filter id="e-goo" x="-20%" y="-50%" width="140%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="7"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10"/></filter>'; document.body.appendChild(s); }
     const perigo = el.querySelector(':scope > button.e-perigo'); if (!perigo) return;
     el.setAttribute('role', el.getAttribute('role') || 'toolbar');
-    const formas = document.createElement('span'); formas.className = 'e-bg-formas'; formas.setAttribute('aria-hidden', 'true'); formas.innerHTML = '<i class="e-bg-corpo"></i><i class="e-bg-gota"></i>';
+    const cam = EclipseUI.camadaGota(el, 40), corpo = cam.forma('e-bg-corpo', { x: 0, y: 0, w: 10, h: 56, r: 28 }), gota = cam.forma('e-bg-gota', { x: 0, y: 4, w: 48, h: 48 });
     const luz = document.createElement('span'); luz.className = 'e-bg-luz'; luz.setAttribute('aria-hidden', 'true');
     const nome = perigo.dataset.eDica || perigo.getAttribute('aria-label') || 'Apagar';
     const dica = document.createElement('span'); dica.className = 'e-bg-dica'; dica.setAttribute('aria-hidden', 'true'); dica.textContent = el.dataset.eConfirma || 'Toque de novo';
-    el.prepend(formas, luz); el.appendChild(dica);
+    el.insertBefore(luz, cam.svg.nextSibling); el.appendChild(dica);
     if (!perigo.getAttribute('aria-label')) perigo.setAttribute('aria-label', nome);
-    let aberta = false, espera = 0;
-    const mede = () => { const w = el.offsetWidth, pl = perigo.offsetLeft; el.style.setProperty('--e-bg-x', pl + 'px'); el.style.setProperty('--e-bg-cheia', w + 'px'); el.style.setProperty('--e-bg-curta', (pl - 2) + 'px'); };
-    const volta = () => { if (!aberta) return; aberta = false; clearTimeout(espera); el.classList.add('e-volta'); el.classList.remove('e-solta'); perigo.setAttribute('aria-label', nome); mede(); setTimeout(() => el.classList.remove('e-volta'), 720); };
-    const abre = () => { aberta = true; el.classList.remove('e-volta', 'e-foi'); el.classList.add('e-solta'); perigo.setAttribute('aria-label', 'Confirmar: ' + nome); mede(); clearTimeout(espera); espera = setTimeout(volta, 4000); EclipseUI.som && EclipseUI.som.toca('pop'); };
+    let aberta = false, espera = 0, w = 0, pl = 0; const SALTO = 62;
+    const mede = () => { w = el.offsetWidth; pl = perigo.offsetLeft; el.style.setProperty('--e-bg-x', pl + 'px'); el.style.setProperty('--e-bg-cheia', w + 'px'); el.style.setProperty('--e-bg-curta', (pl - 2) + 'px'); if (!corpo._a) { cam.poe(corpo, { w: aberta ? pl - 2 : w }); cam.poe(gota, { x: aberta ? pl + SALTO : pl }); } };
+    const volta = () => { if (!aberta) return; aberta = false; clearTimeout(espera); el.classList.add('e-volta'); el.classList.remove('e-solta'); gota.classList.remove('e-vermelha'); perigo.setAttribute('aria-label', nome);
+      cam.anima(gota, [[0, { x: pl + SALTO, y: 4, w: 48, h: 48 }, 'entra'], [.45, { x: pl + 20 }, 'solta'], [1, { x: pl }]], 700, () => { gota._a = 0; });
+      cam.anima(corpo, [[0, { w: pl - 2 }, 'linear'], [.4, { w: pl - 2 }, 'suave'], [1, { w }]], 700, () => { corpo._a = 0; });
+      setTimeout(() => el.classList.remove('e-volta'), 720); };
+    const abre = () => { aberta = true; el.classList.remove('e-volta', 'e-foi'); el.classList.add('e-solta'); gota.classList.add('e-vermelha'); perigo.setAttribute('aria-label', 'Confirmar: ' + nome); clearTimeout(espera); espera = setTimeout(volta, 4000); EclipseUI.som && EclipseUI.som.toca('pop');
+      cam.anima(gota, [[0, { x: pl }, 'puxa'], [.42, { x: pl + 16 }, 'solta'], [.74, { x: pl + SALTO + 6 }, 'meio'], [1, { x: pl + SALTO }]], 780, () => { gota._a = 0; });
+      cam.anima(corpo, [[0, { w }, 'linear'], [.3, { w }, 'suave'], [1, { w: pl - 2 }]], 780, () => { corpo._a = 0; }); };
     const confirma = () => {
       clearTimeout(espera); el.classList.add('e-foi'); EclipseUI.som && EclipseUI.som.toca('sopro');
       el.dispatchEvent(new CustomEvent('confirmou', { detail: nome }));
-      setTimeout(() => { aberta = false; el.classList.add('e-volta'); el.classList.remove('e-solta', 'e-foi'); perigo.setAttribute('aria-label', nome); mede(); setTimeout(() => el.classList.remove('e-volta'), 720); }, 420);
+      cam.anima(gota, [[0, {}, 'entra'], [1, { x: pl + SALTO + 24, y: 28, w: 0, h: 0 }]], 320, () => {
+        aberta = false; el.classList.remove('e-solta', 'e-foi'); gota.classList.remove('e-vermelha'); perigo.setAttribute('aria-label', nome);
+        cam.poe(gota, { x: pl + 24, y: 28, w: 0, h: 0 }); cam.anima(gota, [[0, {}, 'mola'], [1, { x: pl, y: 4, w: 48, h: 48 }]], 420, () => { gota._a = 0; });
+        cam.anima(corpo, [[0, {}, 'suave'], [1, { w }]], 520, () => { corpo._a = 0; }); el.classList.add('e-volta'); setTimeout(() => el.classList.remove('e-volta'), 720);
+      });
     };
     perigo.addEventListener('click', e => { e.stopPropagation(); aberta ? confirma() : abre(); });
     document.addEventListener('pointerdown', e => { if (aberta && !el.contains(e.target)) volta(); });
