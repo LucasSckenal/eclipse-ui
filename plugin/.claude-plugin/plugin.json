@@ -1,7 +1,7 @@
 {
   "name": "eclipse-ui",
   "description": "Monta telas com a Eclipse UI: as regras, todas as peças com o quando usar e a lib (CSS e JS puro, sem build).",
-  "version": "0.15.0",
+  "version": "0.15.1",
   "author": {
     "name": "Lucas Sckenal"
   },
