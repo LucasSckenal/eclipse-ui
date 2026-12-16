@@ -1770,6 +1770,7 @@ col+=(h(gl_FragCoord.xy+T)-.5)/255.;gl_FragColor=vec4(col,1.);}`;
     const tr = 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
     b.innerHTML = `<svg viewBox="0 0 24 24" ${tr}><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg viewBox="0 0 24 24" ${tr}><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>`;
     g.innerHTML = `<svg viewBox="0 0 32 32"><defs><mask id="${idm}" maskUnits="userSpaceOnUse" x="-8" y="-8" width="48" height="48"><rect x="-8" y="-8" width="48" height="48" fill="#fff"/><circle class="e-tv-sombra" cx="0" cy="16" r="7" fill="#000"/></mask></defs><g class="e-tv-raios" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></g><radialGradient id="${idm}g"><stop offset=".45" stop-color="#fff" stop-opacity=".0"/><stop offset=".52" stop-color="#fff" stop-opacity=".75"/><stop offset=".62" stop-color="#BFD8FF" stop-opacity=".35"/><stop offset="1" stop-color="#BFD8FF" stop-opacity="0"/></radialGradient><circle class="e-tv-halo" cx="16" cy="16" r="14" fill="url(#${idm}g)" opacity="0"/><circle class="e-tv-nucleo" cx="16" cy="16" r="6.9" opacity="0"/><circle class="e-tv-coroa" cx="16" cy="16" r="7.6" opacity="0"/><circle class="e-tv-disco" cx="16" cy="16" r="6" fill="currentColor" mask="url(#${idm})"/><g class="e-tv-olhos" opacity="0"><rect x="-.72" y="-1.65" width="1.45" height="3.3" rx=".72" transform="translate(-1.76 0) rotate(8)"/><rect x="-.72" y="-1.65" width="1.45" height="3.3" rx=".72" transform="translate(1.55 -.48) rotate(8)"/></g><path class="e-tv-diamante" d="M1.000 -0.000 L0.975 -0.002 L0.901 -0.019 L0.789 -0.061 L0.650 -0.135 L0.499 -0.244 L0.354 -0.382 L0.226 -0.539 L0.125 -0.701 L0.056 -0.852 L0.017 -0.973 L0.002 -1.053 L0.000 -1.080 L-0.002 -1.053 L-0.017 -0.973 L-0.056 -0.852 L-0.125 -0.701 L-0.226 -0.539 L-0.354 -0.382 L-0.499 -0.244 L-0.650 -0.135 L-0.789 -0.061 L-0.901 -0.019 L-0.975 -0.002 L-1.000 -0.000 L-0.975 0.002 L-0.901 0.019 L-0.789 0.061 L-0.650 0.135 L-0.499 0.244 L-0.354 0.382 L-0.226 0.539 L-0.125 0.701 L-0.056 0.852 L-0.017 0.973 L-0.002 1.053 L-0.000 1.080 L0.002 1.053 L0.017 0.973 L0.056 0.852 L0.125 0.701 L0.226 0.539 L0.354 0.382 L0.499 0.244 L0.650 0.135 L0.789 0.061 L0.901 0.019 L0.975 0.002Z" opacity="0"/></svg>`;
+    g.insertAdjacentHTML('beforeend', '<span class="e-tv-aro"></span>');
     const noite = rotulo.closest('.e-noite');
     let vista = null;
     if (noite) {
@@ -1794,7 +1795,7 @@ col+=(h(gl_FragCoord.xy+T)-.5)/255.;gl_FragColor=vec4(col,1.);}`;
       cor.setAttribute('opacity', c.toFixed(2)); cor.setAttribute('r', (7.2 + c * .9).toFixed(2)); cor.setAttribute('stroke-width', (.4 + c * .45).toFixed(2));
       dia.setAttribute('transform', `translate(${(16 + Math.cos(-.85) * 7.6).toFixed(2)} ${(16 + Math.sin(-.85) * 7.6).toFixed(2)}) scale(${(1 + d * 2).toFixed(2)})`); dia.setAttribute('opacity', d.toFixed(2));
       halo.setAttribute('opacity', c.toFixed(2)); halo.setAttribute('r', (11 + c * 4).toFixed(2)); nuc.setAttribute('opacity', Math.min(1, c * 1.6).toFixed(2)); nuc.setAttribute('cx', ox.toFixed(2)); nuc.setAttribute('cy', oy.toFixed(2)); olh.setAttribute('opacity', Math.pow(sino(p, .5, .12), 1.5).toFixed(2)); olh.setAttribute('transform', `translate(${ox.toFixed(2)} ${oy.toFixed(2)})`);
-      rotulo.style.setProperty('--e-tv-brilho', c.toFixed(3)); rotulo.style.setProperty('--e-tv-zoom', (1 + c * .1).toFixed(3));
+      rotulo.style.setProperty('--e-tv-brilho', c.toFixed(3)); rotulo.style.setProperty('--e-tv-zoom', (1 + c * .42).toFixed(3));
     };
     let x = inp.checked ? 1 : 0, p = x, anim = 0, ladoTema = x > .5;
     // o céu (e-noite) segue a lente: --e-ceu-mao no <html> vai de 0 (dia) a 1 (noite) junto com ela
@@ -1804,10 +1805,10 @@ col+=(h(gl_FragCoord.xy+T)-.5)/255.;gl_FragColor=vec4(col,1.);}`;
     const aplicaCeu = () => {
       const r = document.documentElement;
       if (vista) rotulo.style.setProperty('--e-tv-local', (noite && noite._eCeu ? noite._eCeu.local(cs) : cs).toFixed(3));
-      if (!seguindo) { const q = g.getBoundingClientRect(); r.style.setProperty('--e-ceu-ox', (q.left + q.width / 2).toFixed(0)); r.style.setProperty('--e-ceu-oy', (q.top + q.height / 2).toFixed(0)); r.style.setProperty('--e-ceu-mao', cs.toFixed(3)); r.style.setProperty('--e-ceu-pico', sino(cs, .5, .22).toFixed(3)); }
+      if (!seguindo && !vt) { const q = g.getBoundingClientRect(); r.style.setProperty('--e-ceu-ox', (q.left + q.width / 2).toFixed(0)); r.style.setProperty('--e-ceu-oy', (q.top + q.height / 2).toFixed(0)); r.style.setProperty('--e-ceu-mao', cs.toFixed(3)); r.style.setProperty('--e-ceu-pico', sino(cs, .5, .22).toFixed(3)); }
       const lado = cs > .5; if (ladoCeu === null) ladoCeu = lado;
       // a página troca de tema quando o céu passa do meio
-      if (lado !== ladoCeu) { ladoCeu = lado; if (!seguindo) EclipseUI.tema(null, lado ? 'escuro' : 'claro', { suave: true }); }
+      if (lado !== ladoCeu) { ladoCeu = lado; if (!seguindo && !vt) EclipseUI.tema(null, lado ? 'escuro' : 'claro', { suave: true }); }
     };
     const solta_ceu = () => { if (auto) return; clearTimeout(ceuT); ceuT = setTimeout(() => { const r = document.documentElement; rotulo.style.removeProperty('--e-tv-c'); r.style.removeProperty('--e-ceu-mao'); r.style.removeProperty('--e-ceu-pico'); }, 700); };
     const passoCeu = agora => {
@@ -1828,25 +1829,45 @@ col+=(h(gl_FragCoord.xy+T)-.5)/255.;gl_FragColor=vec4(col,1.);}`;
     const diamante = () => { rotulo.classList.remove('e-tv-brilho-on'); void rotulo.offsetWidth; rotulo.classList.add('e-tv-brilho-on'); setTimeout(() => rotulo.classList.remove('e-tv-brilho-on'), 650); document.querySelectorAll('.e-ne-estrela').forEach(e => { e.classList.remove('e-ne-flash'); void e.offsetWidth; e.classList.add('e-ne-flash'); setTimeout(() => e.classList.remove('e-ne-flash'), 700); }); EclipseUI.som && EclipseUI.som.toca('brilho'); };
     const soltaEstrelas = () => { if (quieto()) return; const r = g.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; for (let k = 0; k < 9; k++) { const e = document.createElement('i'); e.className = 'e-tv-estrela'; e.setAttribute('aria-hidden', 'true'); e.style.left = cx + 'px'; e.style.top = cy + 'px'; document.body.appendChild(e); const a = -Math.PI / 2 + (Math.random() - .5) * 2.2, d = 90 + Math.random() * 220, t = 1100 + Math.random() * 700, sz = .6 + Math.random() * .9; e.animate([{ transform: 'translate(-50%,-50%) scale(.2)', opacity: 0 }, { transform: `translate(calc(-50% + ${(Math.cos(a) * d * .35).toFixed(1)}px), calc(-50% + ${(Math.sin(a) * d * .35).toFixed(1)}px)) scale(${(sz * 1.6).toFixed(2)})`, opacity: 1, offset: .25 }, { transform: `translate(calc(-50% + ${(Math.cos(a) * d).toFixed(1)}px), calc(-50% + ${(Math.sin(a) * d).toFixed(1)}px)) scale(${sz.toFixed(2)})`, opacity: 0 }], { duration: t, easing: 'cubic-bezier(.16,1,.3,1)', delay: k * 28, fill: 'backwards' }).onfinish = () => e.remove(); } };
     const pisca = () => document.querySelectorAll('.e-ne-lua').forEach(l => { l.classList.add('e-ne-piscou'); setTimeout(() => l.classList.remove('e-ne-piscou'), 170); });
-    const poe = (nx, np, sx = 1) => { x = nx; p = np; if (pronto) { ceu(nx); if (!seguindo) olha(); } if (vista) requestAnimationFrame(mira); rotulo.style.setProperty('--e-tv-x', nx.toFixed(4)); rotulo.style.setProperty('--e-tv-sx', sx.toFixed(3)); rotulo.style.setProperty('--e-tv-sy', (1 / Math.pow(sx, .7)).toFixed(3)); desenha(np); };
+    const poe = (nx, np, sx = 1) => { x = nx; p = np; if (pronto) { ceu(nx); if (!seguindo) olha(); } if (vista) requestAnimationFrame(mira); rotulo.style.setProperty('--e-tv-x', nx.toFixed(4)); rotulo.style.setProperty('--e-tv-sx', sx.toFixed(3)); rotulo.style.setProperty('--e-tv-sy', (1 / Math.pow(sx, .7)).toFixed(3)); desenha(np); pintaVT(); };
     // o tema troca quando a lente cruza o meio (no eclipse), indo ou voltando, clicando ou arrastando
     const cruzou = ev => { const lado = x > .5; if (lado === ladoTema) return; ladoTema = lado; if (rotulo.hasAttribute('data-e-tema')) { pisca(); if (!seguindo) { diamante(); if (lado) soltaEstrelas(); } if (!auto) guarda(lado ? 'escuro' : 'claro'); if (!seguindo) document.dispatchEvent(new CustomEvent('e-tema-vidro', { detail: { de: rotulo, escuro: lado } })); } rotulo.dispatchEvent(new CustomEvent('eclipse', { detail: lado ? 'escuro' : 'claro' })); };
-    // caminho contínuo: W deixa a lente devagar perto do meio (o eclipse fica à vista) sem parar de vez
-    const K = 1.5, W = s => .5 + .5 * Math.sign(2 * s - 1) * Math.pow(Math.abs(2 * s - 1), K), Winv = v => .5 + .5 * Math.sign(2 * v - 1) * Math.pow(Math.abs(2 * v - 1), 1 / K);
-    // mola de verdade: posição e velocidade, interrompível; guarda o embalo de um arraste ou de um clique no meio do caminho
-    let vs = 0; const MOLA = 110, AMORTECE = 2 * .74 * Math.sqrt(MOLA);
+    // a troca a partir do botão (View Transitions): a página nova aparece num círculo em volta da lente, do tamanho que a posição pede.
+    // Indo para a noite a noite nasce na lente; voltando, o dia. Sem suporte (ou com menos movimento), as cores trocam no meio como antes
+    let vt = null, vtAnim = null, vtDir = 0, vtOrig = null, semVT = false;
+    const podeVT = () => !semVT && document.startViewTransition && !quieto() && rotulo.hasAttribute('data-e-tema') && !seguindo && !auto && !document.hidden && rotulo.offsetWidth > 0;
+    const abreVT = alvo => {
+      if (vt || !podeVT()) return; const r = document.documentElement, novo = alvo > .5 ? 'escuro' : 'claro'; vtOrig = r.dataset.eui === 'claro' ? 'claro' : 'escuro'; if (vtOrig === novo) return;
+      vtDir = alvo > .5 ? 1 : 0; rotulo.style.viewTransitionName = 'e-tv'; r.classList.add('e-tv-troca');
+      const este = vt = document.startViewTransition(() => { r.dataset.eui = novo; r.style.setProperty('--e-ceu-mao', vtDir); r.style.removeProperty('--e-ceu-pico'); });
+      este.ready.then(() => { if (vt !== este) return; try { vtAnim = r.animate({ clipPath: ['circle(0px at 0px 0px)', 'circle(0px at 0px 0px)'] }, { duration: 1e6, fill: 'both', pseudoElement: '::view-transition-new(root)' }); vtAnim.pause(); pintaVT(); } catch { semVT = true; r.dataset.eui = vtOrig; este.skipTransition(); } }).catch(() => {});
+      este.finished.finally(() => { if (vt === este) { vt = null; vtAnim = null; } r.classList.remove('e-tv-troca'); rotulo.style.viewTransitionName = ''; });
+    };
+    const pintaVT = () => { if (!vtAnim) return; const q = vtDir ? x : 1 - x, s = g.getBoundingClientRect(), gx = s.left + s.width / 2, gy = s.top + s.height / 2, w = innerWidth, h = innerHeight,
+      longe = Math.max(Math.hypot(gx, gy), Math.hypot(w - gx, gy), Math.hypot(gx, h - gy), Math.hypot(w - gx, h - gy)) + 30, rb = s.width / 2, sv = (a, z, v) => { const t = Math.min(1, Math.max(0, (v - a) / (z - a))); return t * t * (3 - 2 * t); },
+      R = q <= 0 ? 0 : q >= 1 ? longe : rb * sv(0, .08, q) + (longe - rb) * Math.pow(sv(.02, 1, q), 1.35), cp = `circle(${R.toFixed(1)}px at ${gx.toFixed(1)}px ${gy.toFixed(1)}px)`;
+      vtAnim.effect.setKeyframes([{ clipPath: cp }, { clipPath: cp }]); };
+    const fechaVT = () => { if (!vt) return; const r = document.documentElement, chegou = Math.abs(x - vtDir) < .01; if (!chegou) { r.dataset.eui = vtOrig; r.style.setProperty('--e-ceu-mao', vtOrig === 'escuro' ? 1 : 0); } const este = vt; vt = null; vtAnim = null; este.skipTransition(); setTimeout(() => { if (!vt) r.style.removeProperty('--e-ceu-mao'); }, 50); };
+    // a curva da troca: sai devagar, desliza, desacelera no meio (o eclipse fica à vista), acelera de leve e assenta devagar. Sem tranco: é uma tabela integrada
+    const CURVA = (() => { const n = 400, a = [0]; let s = 0; for (let i = 1; i <= n; i++) { const t = (i - .5) / n; s += Math.sin(Math.PI * t) ** 2 * (1 - .68 * Math.exp(-((t - .5) ** 2) / .012)); a.push(s); } return a.map(q => q / s); })();
+    const curvaEm = t => { const f = Math.max(0, Math.min(1, t)) * (CURVA.length - 1), i = Math.floor(f); return i >= CURVA.length - 1 ? 1 : CURVA[i] + (CURVA[i + 1] - CURVA[i]) * (f - i); };
+    const DUR = 1700;
     const vai = escuro => vaiPara(escuro ? 1 : 0);
     const vaiPara = alvo => {
       cancelAnimationFrame(anim);
       if (Math.abs(alvo - x) > .3 && !seguindo && EclipseUI.som) EclipseUI.som.toca(alvo > x ? 'anoitece' : 'amanhece');
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { vs = 0; poe(alvo, alvo); cruzou(); return; }
-      let sp = Winv(Math.min(1, Math.max(0, x))), ult = performance.now(), xa = x; const sT = Winv(alvo), longe = Math.abs(sT - sp) > .05;
+      if (quieto()) { fechaVT(); poe(alvo, alvo); cruzou(); return; }
+      const x0 = Math.min(1, Math.max(0, x)), inteiro = alvo === 0 || alvo === 1;
+      if (inteiro && Math.abs(x0 - (1 - alvo)) < .001) abreVT(alvo);
+      if (Math.abs(alvo - x0) < .001) { poe(alvo, alvo, 1); fechaVT(); return; }
+      // começa no ponto da curva onde a lente já está (soltar um arrasto no meio continua dali)
+      let tIni = 0, dur = 900; if (inteiro) { const ini = alvo > x0 ? x0 : 1 - x0; let lo = 0, hi = 1; for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; curvaEm(m) < ini ? lo = m : hi = m; } tIni = lo; dur = DUR * Math.max(.35, 1 - tIni); }
+      const t0 = performance.now(), longe = Math.abs(alvo - x0) > .05; let xa = x0, ta = t0;
       const f = agora => {
-        const dt = Math.min(.032, Math.max(.001, (agora - ult) / 1000)); ult = agora;
-        for (let k = 0; k < 3; k++) { const h = dt / 3, a = -MOLA * (sp - sT) - AMORTECE * vs; vs += a * h; sp += vs * h; }
-        const nx = W(sp), vx = Math.abs(nx - xa) / dt; xa = nx;
-        poe(nx, Math.min(1, Math.max(0, nx)), 1 + Math.min(.2, vx * .055)); cruzou();
-        if (Math.abs(sp - sT) < .0015 && Math.abs(vs) < .03) { vs = 0; poe(alvo, alvo, 1); if (longe) { EclipseUI.som && EclipseUI.som.toca('tique'); if (toque && navigator.vibrate) try { navigator.vibrate(8); } catch {} } return; }
+        const u = Math.min(1, (agora - t0) / dur), nx = inteiro ? (alvo > x0 ? curvaEm(tIni + (1 - tIni) * u) : 1 - curvaEm(tIni + (1 - tIni) * u)) : x0 + (alvo - x0) * (u < .5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2);
+        const vx = Math.abs(nx - xa) / Math.max(.001, (agora - ta) / 1000); xa = nx; ta = agora;
+        poe(nx, Math.min(1, Math.max(0, nx)), 1 + Math.min(.1, vx * .03)); cruzou();
+        if (u >= 1) { poe(alvo, alvo, 1); fechaVT(); if (longe) { EclipseUI.som && EclipseUI.som.toca('tique'); if (toque && navigator.vibrate) try { navigator.vibrate(8); } catch {} } return; }
         anim = requestAnimationFrame(f);
       };
       anim = requestAnimationFrame(f);
@@ -1870,11 +1891,11 @@ col+=(h(gl_FragCoord.xy+T)-.5)/255.;gl_FragColor=vec4(col,1.);}`;
     let pega = null, arrastou = false, toque = false, segura = 0;
     inp.addEventListener('pointerdown', e => { toque = e.pointerType === 'touch'; if (e.button) return; cancelAnimationFrame(anim); pega = { x0: e.clientX, xi: x, larg: rotulo.offsetWidth * (4 / 7.5), t: performance.now(), ult: e.clientX, vx: 0 }; arrastou = false; clearTimeout(segura); segura = setTimeout(() => { if (pega && !arrastou && rotulo.hasAttribute('data-e-tema')) { pega = null; arrastou = true; entraAuto(); } }, 650); try { inp.setPointerCapture(e.pointerId); } catch {} });
     inp.addEventListener('pointermove', e => {
-      if (!pega) return; const dx = e.clientX - pega.x0; if (!arrastou && Math.abs(dx) < 4) return; if (!arrastou) { clearTimeout(segura); saiAuto(); } arrastou = true;
+      if (!pega) return; const dx = e.clientX - pega.x0; if (!arrastou && Math.abs(dx) < 4) return; if (!arrastou) { clearTimeout(segura); saiAuto(); if (x <= .001 || x >= .999) abreVT(x < .5 ? 1 : 0); } arrastou = true;
       const nx = Math.min(1.06, Math.max(-.06, pega.xi + dx / pega.larg)), dtm = Math.max(1, performance.now() - pega.t), v = Math.abs(e.clientX - pega.ult) / dtm; pega.vx = pega.vx * .6 + ((e.clientX - pega.ult) / pega.larg) / (dtm / 1000) * .4; pega.ult = e.clientX; pega.t = performance.now();
       poe(nx, Math.min(1, Math.max(0, nx)), 1 + Math.min(.22, v * .25)); cruzou(e);
     });
-    const solta = () => { clearTimeout(segura); if (!pega) return; const pv = performance.now() - pega.t < 90 ? pega.vx : 0; pega = null; if (arrastou) { vs = Math.max(-6, Math.min(6, pv)); const escuro = x + vs * .12 > .5; inp.checked = escuro; vai(escuro); } else if (x !== (inp.checked ? 1 : 0)) vai(inp.checked); };
+    const solta = () => { clearTimeout(segura); if (!pega) return; const pv = performance.now() - pega.t < 90 ? pega.vx : 0; pega = null; if (arrastou) { const escuro = x + Math.max(-6, Math.min(6, pv)) * .12 > .5; inp.checked = escuro; vai(escuro); } else if (x !== (inp.checked ? 1 : 0)) vai(inp.checked); };
     inp.addEventListener('pointerup', solta); inp.addEventListener('pointercancel', solta);
     inp.addEventListener('click', e => { if (arrastou) { e.preventDefault(); arrastou = false; } });
     inp.addEventListener('change', () => { saiAuto(); vai(inp.checked); });
@@ -1882,7 +1903,7 @@ col+=(h(gl_FragCoord.xy+T)-.5)/255.;gl_FragColor=vec4(col,1.);}`;
     inp.addEventListener('pointerleave', () => rotulo.style.setProperty('--e-tv-incl', 0));
     inp.addEventListener('keydown', e => { const k = { ArrowRight: true, ArrowLeft: false, End: true, Home: false }[e.key]; if (k === undefined) return; e.preventDefault(); saiAuto(); if (inp.checked !== k) { inp.checked = k; toque = false; vai(k); } });
     requestAnimationFrame(() => { EclipseUI.liquido(b, { borda: .3, forca: .5, desfoque: .4 }); EclipseUI.liquido(g, { borda: .42, forca: 1.25, desfoque: .1 }); });
-    return rotulo._eTv = { vai: escuro => { saiAuto(); inp.checked = escuro; vai(escuro); }, automatico: () => entraAuto(true), get auto() { return auto; }, _quadro: (nx, np, sx) => { cancelAnimationFrame(anim); poe(nx, np, sx); } };
+    return rotulo._eTv = { vai: escuro => { saiAuto(); inp.checked = escuro; vai(escuro); }, automatico: () => entraAuto(true), get auto() { return auto; }, _quadro: (nx, np, sx) => { cancelAnimationFrame(anim); poe(nx, np, sx); }, get trocando() { return !!vt; } };
   };
 
   // ---- motor da gota: formas desenhadas num SVG com o filtro de líquido (o Safari só aplica esse filtro direito dentro do SVG).

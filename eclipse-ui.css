@@ -1435,12 +1435,13 @@ eui-lua[olha] .e-lua-olho{translate:calc(var(--e-ox,0) * var(--t,40px) * .07) ca
 .e-interruptor-vidro>input:active~i{scale:1.2 .9}
 /* tema de vidro: <label class="e-tema-vidro" data-e-tema><input type="checkbox" aria-label="Modo escuro"></label>
    a lente leva o sol até a lua; no meio os dois se cruzam e o eclipse é a Ayla. Com data-e-tema, o trilho, a lente e o céu (e-noite)
-   seguem a posição da lente: --e-tv-c vai de 0 (dia) a 1 (noite). font-size muda o tamanho */
+   seguem a posição da lente: --e-tv-c vai de 0 (dia) a 1 (noite). font-size muda o tamanho.
+   A página troca a partir do botão: o tema novo nasce dentro da lente e se espalha em círculo conforme a posição dela (indo e voltando) */
 @property --e-tv-hover{syntax:"<number>";inherits:true;initial-value:1}
 @property --e-tv-incl{syntax:"<number>";inherits:true;initial-value:0}
 .e-tema-vidro{--e-tv-x:0;--e-tv-tema:1;--k:var(--e-tv-c,var(--e-tv-tema));--e-tv-mix:calc(var(--k) * 100%);position:relative;display:inline-block;width:7.5em;height:3.5em;flex:none;font-size:16px;-webkit-tap-highlight-color:transparent;transition:--e-tv-incl .35s var(--eui-curva),--e-tv-hover .35s var(--eui-mola)}
 [data-eui="claro"] .e-tema-vidro{--e-tv-tema:0}
-.e-tema-vidro>input{position:absolute;inset:-.4em;z-index:4;margin:0;opacity:0;cursor:pointer}
+.e-tema-vidro>input{position:absolute;inset:-.4em;z-index:4;margin:0;opacity:0;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
 .e-tema-vidro>b{position:absolute;inset:0;border-radius:999px;overflow:hidden;background:color-mix(in oklab,rgba(255,255,255,.42),rgba(24,24,27,.55) var(--e-tv-mix));box-shadow:inset 0 0 0 .5px color-mix(in oklab,rgba(0,0,0,.1),rgba(255,255,255,.15) var(--e-tv-mix)),inset 0 1px 2px color-mix(in oklab,rgba(0,0,0,.08),rgba(0,0,0,.38) var(--e-tv-mix)),0 1px 0 color-mix(in oklab,rgba(255,255,255,.6),rgba(255,255,255,.06) var(--e-tv-mix))}
 .e-tema-vidro>b.e-liquido{backdrop-filter:var(--e-lente,blur(12px)) saturate(calc(1.15 - var(--k) * .35)) brightness(calc(1.02 - var(--k) * .12))}
 .e-tema-vidro>b.e-liquido::before{display:none}
@@ -1448,9 +1449,9 @@ eui-lua[olha] .e-lua-olho{translate:calc(var(--e-ox,0) * var(--t,40px) * .07) ca
 .e-tema-vidro>b>svg:first-child{left:1.2em}.e-tema-vidro>b>svg:last-child{right:1.2em}
 .e-tema-vidro>input:not(:checked)~b>svg:first-child,.e-tema-vidro>input:checked~b>svg:last-child{opacity:0;scale:.5}
 .e-tema-vidro>input:focus-visible~b{outline:2px solid var(--eui-tinta);outline-offset:4px}
-.e-tema-vidro>i{position:absolute;left:-.2em;top:-.2em;z-index:2;display:grid;place-items:center;width:3.9em;height:3.9em;border-radius:50%;pointer-events:none;will-change:transform;
-  transform:translateX(calc(var(--e-tv-x) * 4em + var(--e-tv-incl) * .16em)) rotate(calc(var(--e-tv-incl) * 4deg)) scale(calc(var(--e-tv-sx,1) * var(--e-tv-hover)),calc(var(--e-tv-sy,1) * var(--e-tv-hover)));
-  box-shadow:inset 0 1px .5px color-mix(in oklab,rgba(255,255,255,.95),rgba(255,255,255,.55) var(--e-tv-mix)),inset 0 -1px 1px color-mix(in oklab,rgba(0,0,0,.06),rgba(255,255,255,.12) var(--e-tv-mix)),inset .6px 0 0 rgba(140,190,255,.22),inset -.6px 0 0 rgba(255,170,130,.18),inset 0 0 0 .5px color-mix(in oklab,rgba(0,0,0,.14),rgba(255,255,255,.28) var(--e-tv-mix)),inset 0 -.7em 1.1em -.8em color-mix(in oklab,rgba(40,30,10,.16),rgba(0,0,0,0) var(--e-tv-mix)),0 0 0 calc(var(--e-tv-brilho,0) * 1px) color-mix(in srgb,var(--eui-destaque) 45%,transparent),0 .5em 1.2em -.5em color-mix(in oklab,rgba(60,40,20,.28),rgba(0,0,0,.6) var(--e-tv-mix)),0 .1em .25em color-mix(in oklab,rgba(0,0,0,.1),rgba(0,0,0,.25) var(--e-tv-mix))}
+.e-tema-vidro>i{position:absolute;left:.24em;top:.24em;z-index:2;display:grid;place-items:center;width:3.02em;height:3.02em;border-radius:50%;pointer-events:none;will-change:transform;
+  transform:translateX(calc(var(--e-tv-x) * 4em + var(--e-tv-incl) * .12em)) rotate(calc(var(--e-tv-incl) * 4deg)) scale(calc(var(--e-tv-sx,1) * var(--e-tv-hover)),calc(var(--e-tv-sy,1) * var(--e-tv-hover)));
+  box-shadow:inset 0 1px .5px color-mix(in oklab,rgba(255,255,255,.95),rgba(255,255,255,.55) var(--e-tv-mix)),inset 0 -1px 1px color-mix(in oklab,rgba(0,0,0,.06),rgba(255,255,255,.12) var(--e-tv-mix)),inset .6px 0 0 rgba(140,190,255,.22),inset -.6px 0 0 rgba(255,170,130,.18),inset 0 0 0 .5px color-mix(in oklab,rgba(0,0,0,.14),rgba(255,255,255,.28) var(--e-tv-mix)),inset 0 -.7em 1.1em -.8em color-mix(in oklab,rgba(40,30,10,.16),rgba(0,0,0,0) var(--e-tv-mix)),0 0 calc(var(--e-tv-brilho,0) * 1.3em) calc(var(--e-tv-brilho,0) * .12em) rgba(255,176,84,calc(var(--e-tv-brilho,0) * .5)),0 .5em 1.2em -.5em color-mix(in oklab,rgba(60,40,20,.28),rgba(0,0,0,.6) var(--e-tv-mix)),0 .1em .25em color-mix(in oklab,rgba(0,0,0,.1),rgba(0,0,0,.25) var(--e-tv-mix))}
 .e-tema-vidro:hover{--e-tv-hover:1.04}
 .e-tema-vidro:active{--e-tv-hover:.97}
 .e-tema-vidro>i:not(.e-liquido){background:color-mix(in srgb,var(--eui-janela) 20%,transparent);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
@@ -1467,11 +1468,19 @@ eui-lua[olha] .e-lua-olho{translate:calc(var(--e-ox,0) * var(--t,40px) * .07) ca
 .e-tema-vidro.e-com-vista>i.e-liquido,.e-tema-vidro.e-com-vista>i{backdrop-filter:none;-webkit-backdrop-filter:none;background:transparent}
 .e-tv-estrela{position:fixed;z-index:60;width:4px;height:4px;border-radius:50%;pointer-events:none;background:#fff;box-shadow:0 0 6px 1px rgba(210,225,255,.9),0 0 14px 3px rgba(120,170,255,.35)}
 .e-tema-vidro>i::after{content:"";position:absolute;left:22%;top:3.5%;width:44%;height:11%;border-radius:50%;pointer-events:none;background:linear-gradient(color-mix(in oklab,rgba(255,255,255,.75),rgba(255,255,255,.22) var(--e-tv-mix)),transparent);filter:blur(.4px)}
-.e-tema-vidro>i>svg{width:2em;height:2em;overflow:visible;scale:var(--e-tv-zoom,1);color:color-mix(in oklab,#26221A,#FFF6E4 var(--e-tv-mix));filter:drop-shadow(0 0 calc(.1em + var(--e-tv-brilho,0) * .55em) color-mix(in oklab,rgba(255,190,90,calc(.22 + var(--e-tv-brilho,0) * .45)),rgba(255,236,200,calc(.3 + var(--e-tv-brilho,0) * .45)) var(--e-tv-mix)))}
+.e-tema-vidro>i>svg{width:1.9em;height:1.9em;position:relative;z-index:1;overflow:visible;scale:var(--e-tv-zoom,1);color:color-mix(in oklab,#26221A,#FFF6E4 var(--e-tv-mix));filter:drop-shadow(0 0 calc(.1em + var(--e-tv-brilho,0) * .55em) color-mix(in oklab,rgba(255,190,90,calc(.22 + var(--e-tv-brilho,0) * .45)),rgba(255,236,200,calc(.3 + var(--e-tv-brilho,0) * .45)) var(--e-tv-mix)))}
 .e-tema-vidro .e-tv-coroa{fill:none;stroke:color-mix(in oklab,#C98A1E,#fff var(--e-tv-mix))}
 .e-tema-vidro .e-tv-nucleo{fill:color-mix(in oklab,#1C1C1F,#05070F var(--e-tv-mix))}
 .e-tema-vidro .e-tv-olhos{fill:#F4F6FB}
 .e-tema-vidro .e-tv-diamante{fill:var(--eui-destaque);filter:drop-shadow(0 0 1.2px var(--eui-destaque))}
+/* a borda acesa da lente: luz em cima à esquerda, reflexo embaixo à direita */
+.e-tv-aro{position:absolute;inset:0;z-index:2;border-radius:50%;padding:.035em;pointer-events:none;background:conic-gradient(from 200deg,rgba(255,255,255,.95),rgba(255,255,255,.15) 18%,rgba(255,255,255,.04) 35%,rgba(255,244,228,.55) 50%,rgba(255,255,255,.06) 66%,rgba(255,255,255,.2) 85%,rgba(255,255,255,.95));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:calc(.85 - var(--k) * .3)}
+/* a troca a partir do botão: a página nova é recortada num círculo em volta da lente (o botão fica por cima, vivo) */
+html.e-tv-troca::view-transition-old(root),html.e-tv-troca::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.e-tv-troca::view-transition-new(root){z-index:2}
+html.e-tv-troca::view-transition-group(e-tv),html.e-tv-troca::view-transition-image-pair(e-tv),html.e-tv-troca::view-transition-new(e-tv){animation:none;z-index:3}
+html.e-tv-troca::view-transition-old(e-tv){display:none}
+html.e-tv-troca::view-transition{pointer-events:none}
 /* automático (segurar a lente): um fio esmeralda em volta do trilho */
 .e-tema-vidro>b::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--eui-destaque) 70%,transparent);opacity:0;transition:opacity .4s var(--eui-curva)}
 .e-tema-vidro.e-auto>b::after{opacity:1}
