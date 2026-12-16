@@ -1701,6 +1701,64 @@
   };
   // interruptor de vidro: a bolinha vira uma gota de vidro que estica enquanto aperta
   EclipseUI.interruptorVidro = rotulo => { const g = rotulo.querySelector(':scope > i'); if (g) requestAnimationFrame(() => EclipseUI.liquido(g, { borda: .45, forca: 1, desfoque: .15 })); };
+  // tema de vidro: a lente desliza do sol para a lua; no meio os dois se cruzam num eclipse (a coroa acende e a estrela da Ayla brilha).
+  // Com data-e-tema, o tema da página troca no instante do eclipse. Marcado = escuro (lua).
+  EclipseUI.temaVidro = rotulo => {
+    if (rotulo._eTv) return rotulo._eTv;
+    const inp = rotulo.querySelector('input[type=checkbox]'); if (!inp) return;
+    const ns = 'http://www.w3.org/2000/svg', idm = 'e-tv-m' + (++nLente);
+    let b = rotulo.querySelector(':scope > b'), g = rotulo.querySelector(':scope > i');
+    if (!b) { b = document.createElement('b'); rotulo.appendChild(b); }
+    if (!g) { g = document.createElement('i'); rotulo.appendChild(g); }
+    b.setAttribute('aria-hidden', 'true'); g.setAttribute('aria-hidden', 'true');
+    const tr = 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+    b.innerHTML = `<svg viewBox="0 0 24 24" ${tr}><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg viewBox="0 0 24 24" ${tr}><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>`;
+    g.innerHTML = `<svg viewBox="0 0 32 32"><defs><mask id="${idm}" maskUnits="userSpaceOnUse" x="-8" y="-8" width="48" height="48"><rect x="-8" y="-8" width="48" height="48" fill="#fff"/><circle class="e-tv-sombra" cx="0" cy="16" r="7" fill="#000"/></mask></defs><g class="e-tv-raios" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></g><radialGradient id="${idm}g"><stop offset=".45" stop-color="#fff" stop-opacity=".0"/><stop offset=".52" stop-color="#fff" stop-opacity=".75"/><stop offset=".62" stop-color="#BFD8FF" stop-opacity=".35"/><stop offset="1" stop-color="#BFD8FF" stop-opacity="0"/></radialGradient><circle class="e-tv-halo" cx="16" cy="16" r="14" fill="url(#${idm}g)" opacity="0"/><circle class="e-tv-nucleo" cx="16" cy="16" r="6.9" opacity="0"/><circle class="e-tv-coroa" cx="16" cy="16" r="7.6" opacity="0"/><circle class="e-tv-disco" cx="16" cy="16" r="6" fill="currentColor" mask="url(#${idm})"/><path class="e-tv-diamante" d="M0-1L.22-.22 1 0 .22.22 0 1-.22.22-1 0-.22-.22z" opacity="0"/></svg>`;
+    const raios = g.querySelector('.e-tv-raios'), som = g.querySelector('.e-tv-sombra'), dis = g.querySelector('.e-tv-disco'), cor = g.querySelector('.e-tv-coroa'), dia = g.querySelector('.e-tv-diamante'), halo = g.querySelector('.e-tv-halo'), nuc = g.querySelector('.e-tv-nucleo');
+    for (let k = 0; k < 16; k++) { const l = document.createElementNS(ns, 'line'); l._a = k * Math.PI / 8; l._fio = k % 2; raios.appendChild(l); }
+    const lerp = (a, z, t) => a + (z - a) * t, sino = (v, c, w) => Math.max(0, 1 - Math.abs(v - c) / w);
+    // p: 0 = sol, .5 = eclipse, 1 = lua
+    const desenha = p => {
+      const r = p < .5 ? lerp(5.4, 6.6, p * 2) : lerp(6.6, 7.2, (p - .5) * 2);
+      const ox = p < .5 ? lerp(-2.2, 16, Math.pow(p * 2, .8)) : lerp(16, 20.4, (p - .5) * 2), oy = p < .5 ? 16 : lerp(16, 12.6, (p - .5) * 2);
+      dis.setAttribute('r', r.toFixed(2)); som.setAttribute('cx', ox.toFixed(2)); som.setAttribute('cy', oy.toFixed(2)); som.setAttribute('r', (p < .5 ? 7 : lerp(7, 6.2, (p - .5) * 2)).toFixed(2));
+      const vr = Math.max(0, 1 - p / .42);
+      const c = sino(p, .5, .16), d = sino(p, .5, .12);
+      // os raios do sol viram os fios da coroa no eclipse e somem na lua
+      [...raios.children].forEach(l => { const a = l._a + p * 1.4, f = l._fio, r0 = lerp(9.6, 8.6, c), r1 = Math.max(lerp(9.8, 12.6, f ? 0 : vr), r0 + c * (f ? 3.2 : 5.4)), o = Math.max(f ? 0 : vr, c * (f ? .4 : .7)); l.setAttribute('x1', (16 + Math.cos(a) * r0).toFixed(2)); l.setAttribute('y1', (16 + Math.sin(a) * r0).toFixed(2)); l.setAttribute('x2', (16 + Math.cos(a) * r1).toFixed(2)); l.setAttribute('y2', (16 + Math.sin(a) * r1).toFixed(2)); l.setAttribute('opacity', o.toFixed(2)); l.setAttribute('stroke-width', lerp(1.9, .55, Math.min(1, c * 1.4) * (vr < c ? 1 : 0)).toFixed(2)); });
+      cor.setAttribute('opacity', c.toFixed(2)); cor.setAttribute('r', (7.2 + c * .9).toFixed(2)); cor.setAttribute('stroke-width', (.5 + c * .5).toFixed(2));
+      dia.setAttribute('transform', `translate(${(16 + Math.cos(-.85) * 7.6).toFixed(2)} ${(16 + Math.sin(-.85) * 7.6).toFixed(2)}) scale(${(1 + d * 3.4).toFixed(2)})`); dia.setAttribute('opacity', d.toFixed(2));
+      halo.setAttribute('opacity', c.toFixed(2)); halo.setAttribute('r', (11 + c * 4).toFixed(2)); nuc.setAttribute('opacity', Math.min(1, c * 1.6).toFixed(2)); nuc.setAttribute('cx', ox.toFixed(2)); nuc.setAttribute('cy', oy.toFixed(2));
+      rotulo.style.setProperty('--e-tv-brilho', c.toFixed(3)); rotulo.style.setProperty('--e-tv-zoom', (1 + c * .32).toFixed(3));
+    };
+    let x = inp.checked ? 1 : 0, p = x, anim = 0;
+    const poe = (nx, np, sx = 1) => { x = nx; p = np; rotulo.style.setProperty('--e-tv-x', nx.toFixed(4)); rotulo.style.setProperty('--e-tv-sx', sx.toFixed(3)); rotulo.style.setProperty('--e-tv-sy', (1 / Math.pow(sx, .7)).toFixed(3)); desenha(np); };
+    const suave = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, mola = t => 1 - Math.pow(1 - t, 3) * Math.cos(t * 4.2) ;
+    const vai = (escuro, ev) => {
+      cancelAnimationFrame(anim);
+      const alvo = escuro ? 1 : 0, x0 = x, p0 = p, dir = alvo > x0 ? 1 : -1, quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const tema = () => { if (rotulo.hasAttribute('data-e-tema')) { const r = g.getBoundingClientRect(); EclipseUI.tema(ev && ev.clientX ? ev : { clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }, escuro ? 'escuro' : 'claro'); } };
+      if (quieto) { poe(alvo, alvo); tema(); return; }
+      // três tempos: chega ao meio, segura o eclipse, termina com mola. Se já passou do meio, só termina.
+      const cruza = (x0 - .5) * dir < -.02, A = cruza ? 360 * Math.abs(.5 - x0) * 2 : 0, H = cruza ? 300 : 0, C = 460, T = A + H + C, t0 = performance.now();
+      let trocou = !cruza; if (!cruza) tema();
+      const passo = agora => {
+        const t = agora - t0;
+        if (t < A) { const k = suave(t / A), v = Math.sin(Math.PI * t / A); poe(lerp(x0, .5, k), lerp(p0, .5, k), 1 + .26 * v); }
+        else if (t < A + H) { const k = (t - A) / H; if (!trocou) { trocou = true; tema(); } poe(.5 + dir * .015 * k, .5, 1 + .04 * Math.sin(Math.PI * k)); }
+        else if (t < T) { const k = (t - A - H) / C, xs = cruza ? .5 + dir * .015 : x0, ps = cruza ? .5 : p0; poe(lerp(xs, alvo, mola(k)), lerp(ps, alvo, Math.min(1, suave(Math.min(1, k * 1.35)))), 1 + .22 * Math.sin(Math.PI * Math.min(1, k * 1.6)) * (1 - k)); }
+        else { poe(alvo, alvo); return; }
+        anim = requestAnimationFrame(passo);
+      };
+      anim = requestAnimationFrame(passo);
+    };
+    if (rotulo.hasAttribute('data-e-tema')) { inp.checked = document.documentElement.dataset.eui !== 'claro'; x = p = inp.checked ? 1 : 0; }
+    poe(x, p);
+    let ultimo = null; rotulo.addEventListener('pointerdown', e => { ultimo = e; });
+    inp.addEventListener('change', () => { vai(inp.checked, ultimo); ultimo = null; });
+    requestAnimationFrame(() => { EclipseUI.liquido(b, { borda: .3, forca: .5, desfoque: .4 }); EclipseUI.liquido(g, { borda: .42, forca: 1.25, desfoque: .1 }); });
+    return rotulo._eTv = { vai: escuro => { inp.checked = escuro; vai(escuro); }, _quadro: (nx, np, sx) => { cancelAnimationFrame(anim); poe(nx, np, sx); } };
+  };
 
   // ---- revelar ao rolar: data-e-revela="sobe|palavras|cortina|inclina|filhos" (data-e-revela-sempre repete ao voltar) ----
   // e data-e-rola, que escreve --e-rola (0 quando entra embaixo, 1 quando sai em cima) para efeitos presos à rolagem
@@ -1806,7 +1864,7 @@
     document.querySelectorAll('.e-alttab').forEach(EclipseUI.alttab);
     document.querySelectorAll('.e-bolha-tempo').forEach(EclipseUI.bolhaTempo);
     document.querySelectorAll('.e-indice').forEach(EclipseUI.indice);
-    document.querySelectorAll('[data-e-tema]').forEach(b => b.addEventListener('click', e => EclipseUI.tema(e)));
+    document.querySelectorAll('[data-e-tema]:not(.e-tema-vidro)').forEach(b => b.addEventListener('click', e => EclipseUI.tema(e)));
     if (document.querySelector('[data-e-revela],[data-e-rola]')) EclipseUI.revela();
     // data-e-desfoque, data-e-borda e data-e-forca ajustam o vidro sem JS (desfoque em px: suba em barras com texto por baixo)
     const num = v => v == null || v === '' ? undefined : +v;
@@ -1815,6 +1873,7 @@
     document.querySelectorAll('.e-lente').forEach(EclipseUI.lente);
     document.querySelectorAll('.e-desliza-vidro').forEach(EclipseUI.deslizanteVidro);
     document.querySelectorAll('.e-interruptor-vidro').forEach(EclipseUI.interruptorVidro);
+    document.querySelectorAll('.e-tema-vidro').forEach(EclipseUI.temaVidro);
     // botão só de ícone com dica e sem nome: a dica vira o nome para o leitor de tela
     document.querySelectorAll('button[data-e-dica]:not([aria-label]):not([aria-labelledby])').forEach(b => { if (!b.textContent.trim()) b.setAttribute('aria-label', b.dataset.eDica); });
   };

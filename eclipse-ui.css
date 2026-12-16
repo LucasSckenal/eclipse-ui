@@ -1433,6 +1433,31 @@ eui-lua[olha] .e-lua-olho{translate:calc(var(--e-ox,0) * var(--t,40px) * .07) ca
 .e-interruptor-vidro>i{position:absolute;left:-3px;top:-6px;z-index:2;width:44px;height:42px;border-radius:999px;transition:transform .55s var(--eui-mola),scale .3s var(--eui-mola)}
 .e-interruptor-vidro>input:checked~i{transform:translateX(25px)}
 .e-interruptor-vidro>input:active~i{scale:1.2 .9}
+/* tema de vidro: <label class="e-tema-vidro" data-e-tema><input type="checkbox" aria-label="Modo escuro"></label>
+   a lente de vidro desliza do sol para a lua e, no meio do caminho, os dois se cruzam num eclipse (font-size muda o tamanho) */
+.e-tema-vidro{--e-tv-x:0;position:relative;display:inline-block;width:7em;height:3.25em;flex:none;font-size:16px;-webkit-tap-highlight-color:transparent}
+.e-tema-vidro>input{position:absolute;inset:-.4em;z-index:4;margin:0;opacity:0;cursor:pointer}
+.e-tema-vidro>b{position:absolute;inset:0;border-radius:999px;overflow:hidden}
+.e-tema-vidro>b:not(.e-liquido){background:color-mix(in srgb,var(--eui-tinta) 10%,transparent);box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--eui-tinta) 22%,transparent)}
+.e-tema-vidro>b>svg{position:absolute;top:50%;width:1.15em;height:1.15em;translate:0 -50%;color:var(--eui-tinta);opacity:.55;transition:opacity .4s,scale .5s var(--eui-mola)}
+.e-tema-vidro>b>svg:first-child{left:1.1em}.e-tema-vidro>b>svg:last-child{right:1.1em}
+.e-tema-vidro>input:not(:checked)~b>svg:first-child,.e-tema-vidro>input:checked~b>svg:last-child{opacity:0;scale:.6}
+.e-tema-vidro>input:focus-visible~b{outline:2px solid var(--eui-tinta);outline-offset:4px}
+.e-tema-vidro>i{position:absolute;left:-.3em;top:-.375em;z-index:2;display:grid;place-items:center;width:4em;height:4em;border-radius:50%;pointer-events:none;transform:translateX(calc(var(--e-tv-x) * 3.6em)) scale(var(--e-tv-sx,1),var(--e-tv-sy,1));will-change:transform}
+.e-tema-vidro>i:not(.e-liquido){background:color-mix(in srgb,var(--eui-janela) 30%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 26px -10px rgba(0,0,0,.6)}
+.e-tema-vidro>i::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(60% 40% at 35% 18%,rgba(255,255,255,.32),transparent 70%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.35),inset 0 -.5em 1em -.6em rgba(255,255,255,.18)}
+.e-tema-vidro>i>svg{width:2em;height:2em;overflow:visible;scale:var(--e-tv-zoom,1);color:#FFF6E4;filter:drop-shadow(0 0 calc(.15em + var(--e-tv-brilho,0) * .7em) rgba(255,236,200,calc(.35 + var(--e-tv-brilho,0) * .5)))}
+.e-tema-vidro>input:active~i{--e-tv-aperta:1}
+.e-tema-vidro .e-tv-coroa{fill:none;stroke:#fff;stroke-width:1.1}
+.e-tema-vidro .e-tv-diamante{fill:var(--eui-destaque)}
+.e-tema-vidro .e-tv-nucleo{fill:#04060E}
+.e-tema-vidro .e-tv-diamante{filter:drop-shadow(0 0 1.2px var(--eui-destaque))}
+.e-tema-vidro>i.e-liquido{background:transparent;backdrop-filter:var(--e-lente,blur(6px)) brightness(1.12) contrast(1.04)}
+[data-eui="claro"] .e-tema-vidro>i.e-liquido{background:transparent;backdrop-filter:var(--e-lente,blur(6px)) brightness(.98) contrast(1.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 .5px rgba(0,0,0,.1),0 10px 24px -12px rgba(0,0,0,.3)}
+.e-tema-vidro>b.e-liquido{backdrop-filter:var(--e-lente,blur(10px)) saturate(1.2) brightness(1.08)}
+[data-eui="claro"] .e-tema-vidro>i>svg{color:#2A2416;filter:drop-shadow(0 0 calc(.1em + var(--e-tv-brilho,0) * .6em) rgba(255,190,90,calc(.25 + var(--e-tv-brilho,0) * .5)))}
+[data-eui="claro"] .e-tema-vidro .e-tv-coroa{stroke:#C98A1E}
+[data-eui="claro"] .e-tema-vidro .e-tv-nucleo{fill:#2A2416}
 /* deslizante de vidro: <label class="e-desliza-vidro"><input type="range"></label> */
 .e-desliza-vidro{--e-v:.5;position:relative;display:block;height:40px;min-width:160px}
 .e-desliza-vidro>input{position:absolute;inset:0;z-index:3;width:100%;margin:0;opacity:0;cursor:pointer}

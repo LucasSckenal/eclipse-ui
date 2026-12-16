@@ -282,6 +282,8 @@ export interface EclipseUI {
   deslizanteVidro(rotulo: HTMLElement): void;
   /** Liga o .e-interruptor-vidro (a bolinha vira gota de vidro). */
   interruptorVidro(rotulo: HTMLElement): void;
+  /** Tema de vidro: a lente leva o sol até a lua passando por um eclipse. Com data-e-tema troca o tema da página no eclipse. */
+  temaVidro(rotulo: HTMLElement): { vai(escuro: boolean): void } | undefined;
   /** Liga data-e-revela e data-e-rola dentro da raiz (padrão: o documento). */
   revela(raiz?: ParentNode): void;
 }

@@ -1,4 +1,4 @@
-# As 136 peças da Eclipse UI
+# As 137 peças da Eclipse UI
 
 Gerado por `node skill/gerar.mjs` a partir da vitrine. Não edite à mão: mude `index.html` ou `skill/quando.json` e gere de novo.
 
@@ -1375,7 +1375,7 @@ Na vitrine: a linha pequena. Precisa do `eclipse-ui.js`.
 
 ## Vidro líquido
 
-Lente · Abas de vidro · Interruptor e deslizante de vidro · Aviso de vidro · Tocando no vidro
+Lente · Abas de vidro · Interruptor e deslizante de vidro · Tema de vidro · Aviso de vidro · Tocando no vidro
 
 ### Lente
 
@@ -1410,6 +1410,16 @@ Controles de um painel rápido (Wi-Fi, volume, brilho) sobre fundo vivo: a bolin
 ```html
 <label class="e-interruptor-vidro"><input type="checkbox"><b></b><i></i></label>
 <label class="e-desliza-vidro"><input type="range"></label>
+```
+
+### Tema de vidro
+
+O botão de claro e escuro que vale a pena mostrar (cabeçalho de site, Ajustes): a lente de vidro leva o sol até a lua passando por um eclipse. Com data-e-tema troca o tema da página no meio do caminho. Ponha sobre fundo vivo (e-noite) e mude o tamanho com font-size.
+
+Na vitrine: o sol vira eclipse e depois lua.
+
+```html
+<label class="e-tema-vidro" data-e-tema><input type="checkbox" aria-label="Modo escuro"></label>
 ```
 
 ### Aviso de vidro
