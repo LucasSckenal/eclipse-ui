@@ -1082,7 +1082,58 @@
     const e = document.createElement('i'); e.className = 'e-noite-eclipse'; e.setAttribute('aria-hidden', 'true');
     const st = document.createElement('i'); st.className = 'e-ne-estrelas'; st.setAttribute('aria-hidden', 'true'); el.prepend(st);
     e.innerHTML = '<b class="e-ne-coroa"></b><b class="e-ne-coroa"></b><b class="e-ne-lua"><i></i><i></i></b><b class="e-ne-estrela"></b>';
-    el.prepend(e); return el;
+    el.prepend(e); ceuGL(el); return el;
+  };
+  // o céu em WebGL: a noite chega como uma onda de seda a partir da lente do tema de vidro, com um brilho de pôr do sol na frente,
+  // e o céu respira devagar quando parado. Sem WebGL fica o degradê do CSS.
+  const ceuGL = el => {
+    if (el._eCeu || matchMedia('(prefers-reduced-transparency: reduce)').matches) return;
+    const cv = document.createElement('canvas'); cv.className = 'e-ceu-gl'; cv.setAttribute('aria-hidden', 'true');
+    const gl = cv.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false, powerPreference: 'low-power' }); if (!gl) return;
+    const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    const fs = `precision mediump float;uniform vec2 R,O,L;uniform float T,C;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){float s=0.,a=.5;for(int k=0;k<4;k++){s+=a*n(p);p*=2.03;a*=.5;}return s;}
+vec3 g(vec3 a,vec3 b,vec3 c,vec3 d,float t){t=clamp(t,0.,1.);return t<.3?mix(a,b,t/.3):t<.62?mix(b,c,(t-.3)/.32):mix(c,d,(t-.62)/.38);}
+void main(){vec2 u=gl_FragCoord.xy/R;u.y=1.-u.y;float as=R.x/R.y;
+float fl=fb(u*2.2+vec2(T*.018,-T*.012));float tg=length((u-L)/vec2(1.2,.9))+(fl-.5)*.08;
+vec3 dia=g(vec3(1.,.957,.886),vec3(.984,.851,.769),vec3(.788,.851,.949),vec3(.933,.949,.976),tg);
+vec3 noi=g(vec3(.106,.165,.322),vec3(.055,.094,.22),vec3(.024,.039,.094),vec3(.016,.024,.055),tg);
+vec2 q=(u-O)*vec2(as,1.);float d=length(q),mx=length(vec2(max(O.x,1.-O.x)*as,max(O.y,1.-O.y)))+.1;
+float r=mix(-.35,mx+.5,C);vec2 dr=q/max(d,.001);
+float w=(fb(dr*1.1+vec2(T*.04,-T*.03)+d*.35)-.5)*.2+(fb(dr*2.4+vec2(-T*.06,T*.05)+d*.9)-.5)*.05;
+float e=r-d+w;float m=smoothstep(-.26,.26,e);vec3 col=mix(dia,noi,m);
+float sc=sin(clamp(C,0.,1.)*3.14159);float bd=exp(-pow(e/.17,2.))*sc;
+vec3 sd=mix(vec3(1.,.7,.5),vec3(.58,.6,.95),smoothstep(-.18,.18,e));col=mix(col,col+sd*.42,bd);
+col+=(h(gl_FragCoord.xy+T)-.5)/255.;gl_FragColor=vec4(col,1.);}`;
+    const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; };
+    const a = sh(gl.VERTEX_SHADER, vs), b = sh(gl.FRAGMENT_SHADER, fs); if (!a || !b) return;
+    const pr = gl.createProgram(); gl.attachShader(pr, a); gl.attachShader(pr, b); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return; gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const lp = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
+    const U = k => gl.getUniformLocation(pr, k), uR = U('R'), uO = U('O'), uL = U('L'), uT = U('T'), uC = U('C');
+    el.prepend(cv); el.classList.add('e-com-gl');
+    let vis = true, ult = 0, ox = .5, oy = .5, mx = 1, ultC = -1; const t0 = performance.now(), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(el);
+    const tam = () => { const k = Math.min(devicePixelRatio || 1, 1.5) * .6, w = Math.max(1, Math.round(el.clientWidth * k)), hh = Math.max(1, Math.round(el.clientHeight * k)); if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; gl.viewport(0, 0, w, hh); } };
+    const lC = () => { const v = parseFloat(getComputedStyle(el).getPropertyValue('--c')); return isNaN(v) ? 1 : v; };
+    el._eCeu = { local: c => { const r = -.35 + (mx + .5 + .35) * c; return Math.min(1, Math.max(0, (r + .26) / .52)); } };
+    const desenha = agora => {
+      requestAnimationFrame(desenha);
+      if (!vis || document.hidden) return;
+      const c = lC(), mexe = Math.abs(c - ultC) > .0005; if (!mexe && agora - ult < (quieto ? 1e9 : 50)) return; ult = agora; ultC = c;
+      tam(); const rs = getComputedStyle(document.documentElement), r = el.getBoundingClientRect(), px = parseFloat(rs.getPropertyValue('--e-ceu-ox')), py = parseFloat(rs.getPropertyValue('--e-ceu-oy'));
+      if (!isNaN(px) && r.width) { ox = (px - r.left) / r.width; oy = (py - r.top) / r.height; }
+      const as = r.width / Math.max(1, r.height); mx = Math.hypot(Math.max(ox, 1 - ox) * as, Math.max(oy, 1 - oy)) + .1;
+      const cs = getComputedStyle(el), lx = parseFloat(cs.getPropertyValue('--e-lua-x')) / 100, ly = parseFloat(cs.getPropertyValue('--e-lua-y')) / 100;
+      gl.uniform2f(uR, cv.width, cv.height); gl.uniform2f(uO, ox, oy); gl.uniform2f(uL, isNaN(lx) ? .78 : lx, isNaN(ly) ? .22 : ly); gl.uniform1f(uT, quieto ? 0 : (agora - t0) / 1000); gl.uniform1f(uC, c);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      // a lua da Ayla e a coroa seguem a onda no lugar onde estão
+      const lxx = isNaN(lx) ? .78 : lx, lyy = isNaN(ly) ? .22 : ly, rr = -.35 + (mx + .85) * c, el2 = rr - Math.hypot((lxx - ox) * as, lyy - oy), ml = Math.min(1, Math.max(0, (el2 + .26) / .52)), sm = ml * ml * (3 - 2 * ml);
+      el.style.setProperty('--e-ceu-lua', (c <= .001 || c >= .999 ? c : sm).toFixed(3));
+    };
+    requestAnimationFrame(desenha);
   };
   // ---- pilha de avisos: juntos num maço, abrem com o mouse, o foco ou um toque; data-e-tira tira um ----
   EclipseUI.pilha = el => {
@@ -1747,7 +1798,7 @@
     };
     let x = inp.checked ? 1 : 0, p = x, anim = 0, ladoTema = x > .5;
     // o céu (e-noite) segue a lente: --e-ceu-mao no <html> vai de 0 (dia) a 1 (noite) junto com ela
-    let ceuT = 0; const ceu = v => { if (!rotulo.hasAttribute('data-e-tema')) return; const r = document.documentElement, c = Math.min(1, Math.max(0, v)); clearTimeout(ceuT); rotulo.style.setProperty('--e-tv-c', c.toFixed(3)); if (!seguindo) { r.style.setProperty('--e-ceu-mao', c.toFixed(3)); r.style.setProperty('--e-ceu-pico', sino(c, .5, .22).toFixed(3)); } if (!auto) ceuT = setTimeout(() => { rotulo.style.removeProperty('--e-tv-c'); r.style.removeProperty('--e-ceu-mao'); r.style.removeProperty('--e-ceu-pico'); }, 700); };
+    let ceuT = 0; const ceu = v => { if (!rotulo.hasAttribute('data-e-tema')) return; const r = document.documentElement, c = Math.min(1, Math.max(0, v)); clearTimeout(ceuT); rotulo.style.setProperty('--e-tv-c', c.toFixed(3)); if (vista) rotulo.style.setProperty('--e-tv-local', (noite && noite._eCeu ? noite._eCeu.local(c) : c).toFixed(3)); if (!seguindo) { const q = g.getBoundingClientRect(); r.style.setProperty('--e-ceu-ox', (q.left + q.width / 2).toFixed(0)); r.style.setProperty('--e-ceu-oy', (q.top + q.height / 2).toFixed(0)); r.style.setProperty('--e-ceu-mao', c.toFixed(3)); r.style.setProperty('--e-ceu-pico', sino(c, .5, .22).toFixed(3)); } if (!auto) ceuT = setTimeout(() => { rotulo.style.removeProperty('--e-tv-c'); r.style.removeProperty('--e-ceu-mao'); r.style.removeProperty('--e-ceu-pico'); }, 700); };
     const olha = () => { if (!rotulo.hasAttribute('data-e-tema')) return; const r = g.getBoundingClientRect(), lx = r.left + r.width / 2, ly = r.top + r.height / 2; document.querySelectorAll('.e-ne-lua').forEach(l => { const q = l.getBoundingClientRect(); if (!q.width) return; const dx = lx - (q.left + q.width / 2), dy = ly - (q.top + q.height / 2), n = Math.hypot(dx, dy) || 1, m = q.width * .055; l.querySelectorAll(':scope > i').forEach(o => { o.style.translate = `${(dx / n * m).toFixed(1)}px ${(dy / n * m * .7).toFixed(1)}px`; }); }); };
     const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
     const diamante = () => { rotulo.classList.remove('e-tv-brilho-on'); void rotulo.offsetWidth; rotulo.classList.add('e-tv-brilho-on'); setTimeout(() => rotulo.classList.remove('e-tv-brilho-on'), 650); document.querySelectorAll('.e-ne-estrela').forEach(e => { e.classList.remove('e-ne-flash'); void e.offsetWidth; e.classList.add('e-ne-flash'); setTimeout(() => e.classList.remove('e-ne-flash'), 700); }); EclipseUI.som && EclipseUI.som.toca('brilho'); };
@@ -1758,19 +1809,21 @@
     const cruzou = ev => { const lado = x > .5; if (lado === ladoTema) return; ladoTema = lado; if (rotulo.hasAttribute('data-e-tema')) { EclipseUI.tema(ev, lado ? 'escuro' : 'claro', { suave: true }); pisca(); if (!seguindo) { diamante(); if (lado) soltaEstrelas(); } if (!auto) guarda(lado ? 'escuro' : 'claro'); if (!seguindo) document.dispatchEvent(new CustomEvent('e-tema-vidro', { detail: { de: rotulo, escuro: lado } })); } rotulo.dispatchEvent(new CustomEvent('eclipse', { detail: lado ? 'escuro' : 'claro' })); };
     // caminho contínuo: W deixa a lente devagar perto do meio (o eclipse fica à vista) sem parar de vez
     const K = 1.5, W = s => .5 + .5 * Math.sign(2 * s - 1) * Math.pow(Math.abs(2 * s - 1), K), Winv = v => .5 + .5 * Math.sign(2 * v - 1) * Math.pow(Math.abs(2 * v - 1), 1 / K);
-    const E = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
-    const assenta = (v0 = 0) => { const t0 = performance.now(), A = Math.min(.05, .015 + v0 * 10); const f = agora => { const t = (agora - t0) / 300; if (t >= 1) { poe(x, p, 1); return; } poe(x, p, 1 + A * Math.sin(t * Math.PI * 3) * Math.pow(1 - t, 2)); anim = requestAnimationFrame(f); }; anim = requestAnimationFrame(f); };
+    // mola de verdade: posição e velocidade, interrompível; guarda o embalo de um arraste ou de um clique no meio do caminho
+    let vs = 0; const MOLA = 110, AMORTECE = 2 * .74 * Math.sqrt(MOLA);
     const vai = escuro => vaiPara(escuro ? 1 : 0);
     const vaiPara = alvo => {
       cancelAnimationFrame(anim);
       if (Math.abs(alvo - x) > .3 && !seguindo && EclipseUI.som) EclipseUI.som.toca(alvo > x ? 'anoitece' : 'amanhece');
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { poe(alvo, alvo); cruzou(); return; }
-      const s0 = Winv(Math.min(1, Math.max(0, x))), s1 = Winv(alvo), T = 300 + 560 * Math.abs(s1 - s0), t0 = performance.now();
-      let xa = x, ta = t0, vmax = 0;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { vs = 0; poe(alvo, alvo); cruzou(); return; }
+      let sp = Winv(Math.min(1, Math.max(0, x))), ult = performance.now(), xa = x; const sT = Winv(alvo), longe = Math.abs(sT - sp) > .05;
       const f = agora => {
-        const u = Math.min(1, (agora - t0) / T), nx = W(s0 + (s1 - s0) * E(u)), v = Math.abs(nx - xa) / Math.max(1, agora - ta); xa = nx; ta = agora; vmax = Math.max(vmax, v);
-        poe(nx, nx, 1 + Math.min(.18, v * 40)); cruzou();
-        if (u < 1) anim = requestAnimationFrame(f); else { assenta(vmax); if (Math.abs(s1 - s0) > .05) EclipseUI.som && EclipseUI.som.toca('tique'); if (toque && navigator.vibrate) try { navigator.vibrate(8); } catch {} }
+        const dt = Math.min(.032, Math.max(.001, (agora - ult) / 1000)); ult = agora;
+        for (let k = 0; k < 3; k++) { const h = dt / 3, a = -MOLA * (sp - sT) - AMORTECE * vs; vs += a * h; sp += vs * h; }
+        const nx = W(sp), vx = Math.abs(nx - xa) / dt; xa = nx;
+        poe(nx, Math.min(1, Math.max(0, nx)), 1 + Math.min(.2, vx * .055)); cruzou();
+        if (Math.abs(sp - sT) < .0015 && Math.abs(vs) < .03) { vs = 0; poe(alvo, alvo, 1); if (longe) { EclipseUI.som && EclipseUI.som.toca('tique'); if (toque && navigator.vibrate) try { navigator.vibrate(8); } catch {} } return; }
+        anim = requestAnimationFrame(f);
       };
       anim = requestAnimationFrame(f);
     };
@@ -1791,13 +1844,13 @@
     if (lido === 'auto') requestAnimationFrame(() => entraAuto(true));
     // arrastar: a lente segue o dedo e o desenho acompanha; ao soltar vai para o lado mais perto
     let pega = null, arrastou = false, toque = false, segura = 0;
-    inp.addEventListener('pointerdown', e => { toque = e.pointerType === 'touch'; if (e.button) return; cancelAnimationFrame(anim); pega = { x0: e.clientX, xi: x, larg: rotulo.offsetWidth * (4 / 7.5), t: performance.now(), ult: e.clientX }; arrastou = false; clearTimeout(segura); segura = setTimeout(() => { if (pega && !arrastou && rotulo.hasAttribute('data-e-tema')) { pega = null; arrastou = true; entraAuto(); } }, 650); try { inp.setPointerCapture(e.pointerId); } catch {} });
+    inp.addEventListener('pointerdown', e => { toque = e.pointerType === 'touch'; if (e.button) return; cancelAnimationFrame(anim); pega = { x0: e.clientX, xi: x, larg: rotulo.offsetWidth * (4 / 7.5), t: performance.now(), ult: e.clientX, vx: 0 }; arrastou = false; clearTimeout(segura); segura = setTimeout(() => { if (pega && !arrastou && rotulo.hasAttribute('data-e-tema')) { pega = null; arrastou = true; entraAuto(); } }, 650); try { inp.setPointerCapture(e.pointerId); } catch {} });
     inp.addEventListener('pointermove', e => {
       if (!pega) return; const dx = e.clientX - pega.x0; if (!arrastou && Math.abs(dx) < 4) return; if (!arrastou) { clearTimeout(segura); saiAuto(); } arrastou = true;
-      const nx = Math.min(1.06, Math.max(-.06, pega.xi + dx / pega.larg)), v = Math.abs(e.clientX - pega.ult) / Math.max(1, performance.now() - pega.t); pega.ult = e.clientX; pega.t = performance.now();
+      const nx = Math.min(1.06, Math.max(-.06, pega.xi + dx / pega.larg)), dtm = Math.max(1, performance.now() - pega.t), v = Math.abs(e.clientX - pega.ult) / dtm; pega.vx = pega.vx * .6 + ((e.clientX - pega.ult) / pega.larg) / (dtm / 1000) * .4; pega.ult = e.clientX; pega.t = performance.now();
       poe(nx, Math.min(1, Math.max(0, nx)), 1 + Math.min(.22, v * .25)); cruzou(e);
     });
-    const solta = () => { clearTimeout(segura); if (!pega) return; pega = null; if (arrastou) { const escuro = x > .5; inp.checked = escuro; vai(escuro); } else if (x !== (inp.checked ? 1 : 0)) vai(inp.checked); };
+    const solta = () => { clearTimeout(segura); if (!pega) return; const pv = performance.now() - pega.t < 90 ? pega.vx : 0; pega = null; if (arrastou) { vs = Math.max(-6, Math.min(6, pv)); const escuro = x + vs * .12 > .5; inp.checked = escuro; vai(escuro); } else if (x !== (inp.checked ? 1 : 0)) vai(inp.checked); };
     inp.addEventListener('pointerup', solta); inp.addEventListener('pointercancel', solta);
     inp.addEventListener('click', e => { if (arrastou) { e.preventDefault(); arrastou = false; } });
     inp.addEventListener('change', () => { saiAuto(); vai(inp.checked); });
