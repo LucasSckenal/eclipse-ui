@@ -2101,3 +2101,43 @@ eui-carrega eui-lua{filter:drop-shadow(0 0 14px rgba(200,215,255,.25))}
 eui-lua,.e-lua{border-radius:50%;box-shadow:0 calc(var(--t,40px)*.08) calc(var(--t,40px)*.25) -6px rgba(0,0,0,.45)}
 [data-eui="claro"] eui-lua,[data-eui="claro"] .e-lua{box-shadow:0 0 0 1px rgba(0,0,0,.14),0 calc(var(--t,40px)*.08) calc(var(--t,40px)*.25) -6px rgba(0,0,0,.3)}
 eui-lua.e-ayla{box-shadow:0 0 0 max(1.5px,calc(var(--t,40px) * .014)) rgba(255,214,140,.55),0 0 calc(var(--t,40px) * .12) calc(var(--t,40px) * .03) rgba(255,200,120,.4)}
+
+/* ---- barra de gota: <div class="e-barra-gota"><button data-e-dica="Arquivar">…</button>…<button class="e-perigo" data-e-dica="Apagar">…</button></div>
+   a ação de perigo (a última) se descola da barra como uma gota vermelha; tocar de novo confirma, Esc, tocar fora ou esperar devolve.
+   Dispara "confirmou" na barra com o nome da ação. Precisa do eclipse-ui.js ---- */
+.e-barra-gota{--e-bg-cor:var(--eui-elevado);--e-bg-tinta:var(--eui-tinta);--e-bg-perigo:var(--eui-perigo-fundo);--e-bg-salto:62px;position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:2px;height:56px;padding:0 6px}
+.e-barra-gota>.e-bg-formas{position:absolute;inset:-30px -90px -30px -30px;z-index:-1;pointer-events:none;filter:url(#e-goo) drop-shadow(0 10px 22px rgba(0,0,0,.35)) drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+[data-eui="claro"] .e-barra-gota{--e-bg-cor:#FFFFFF}
+[data-eui="claro"] .e-barra-gota>.e-bg-formas{filter:url(#e-goo) drop-shadow(0 12px 24px rgba(30,30,40,.14)) drop-shadow(0 1px 2px rgba(30,30,40,.12))}
+.e-bg-formas>i{position:absolute;display:block;background:var(--e-bg-cor)}
+.e-bg-corpo{left:30px;top:30px;height:56px;width:var(--e-bg-cheia,100px);border-radius:28px}
+.e-barra-gota.e-solta .e-bg-corpo,.e-barra-gota.e-solta>.e-bg-luz{animation:e-bg-encolhe .78s var(--eui-curva) forwards}
+.e-barra-gota.e-volta .e-bg-corpo,.e-barra-gota.e-volta>.e-bg-luz{animation:e-bg-cresce .7s var(--eui-curva) forwards}
+@keyframes e-bg-encolhe{0%,30%{width:var(--e-bg-cheia)}100%{width:var(--e-bg-curta)}}
+@keyframes e-bg-cresce{0%,40%{width:var(--e-bg-curta)}100%{width:var(--e-bg-cheia)}}
+.e-bg-gota{top:34px;width:48px;height:48px;border-radius:50%;left:calc(30px + var(--e-bg-x,0px));transition:background-color .45s var(--eui-curva),scale .3s var(--eui-mola)}
+.e-barra-gota.e-solta .e-bg-gota{background:var(--e-bg-perigo);animation:e-bg-sai .78s linear forwards}
+.e-barra-gota.e-volta .e-bg-gota{animation:e-bg-entra .7s linear forwards}
+/* a gota puxa devagar (o líquido estica), se solta de uma vez e assenta com um pulinho; na volta encosta, gruda e é engolida */
+@keyframes e-bg-sai{0%{left:calc(30px + var(--e-bg-x));animation-timing-function:cubic-bezier(.4,0,.7,.4)}42%{left:calc(30px + var(--e-bg-x) + 16px);animation-timing-function:cubic-bezier(.2,.8,.3,1)}74%{left:calc(30px + var(--e-bg-x) + var(--e-bg-salto) + 6px);animation-timing-function:ease-in-out}100%{left:calc(30px + var(--e-bg-x) + var(--e-bg-salto))}}
+@keyframes e-bg-entra{0%{left:calc(30px + var(--e-bg-x) + var(--e-bg-salto));animation-timing-function:cubic-bezier(.5,0,.8,.5)}45%{left:calc(30px + var(--e-bg-x) + 20px);animation-timing-function:cubic-bezier(.2,.7,.3,1)}100%{left:calc(30px + var(--e-bg-x))}}
+.e-barra-gota.e-foi .e-bg-gota{scale:0;transition:scale .32s cubic-bezier(.5,-.6,.6,1)}
+/* o fio de luz por cima (fica fora do filtro para não engrossar) */
+.e-barra-gota>.e-bg-luz{position:absolute;left:0;top:0;height:56px;width:var(--e-bg-cheia,100px);border-radius:28px;pointer-events:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 .5px rgba(255,255,255,.06)}
+[data-eui="claro"] .e-barra-gota>.e-bg-luz{box-shadow:inset 0 1px 0 #fff,inset 0 0 0 .5px rgba(0,0,0,.06)}
+.e-barra-gota>button{position:relative;display:grid;place-items:center;width:48px;height:48px;flex:none;border:0;border-radius:50%;background:transparent;color:var(--e-bg-tinta);cursor:pointer;transition:background-color .2s,color .4s var(--eui-curva),scale .25s var(--eui-mola)}
+.e-barra-gota>button:hover{background:var(--eui-toque)}
+.e-barra-gota>button:active{scale:.9}
+.e-barra-gota>button:focus-visible{outline:2px solid var(--eui-tinta);outline-offset:2px}
+.e-barra-gota>button>svg{width:21px;height:21px}
+.e-barra-gota.e-solta>button.e-perigo{color:#fff;background:transparent;animation:e-bg-sai-bt .78s linear forwards}
+.e-barra-gota.e-volta>button.e-perigo{animation:e-bg-entra-bt .7s linear forwards}
+@keyframes e-bg-sai-bt{0%{translate:0;animation-timing-function:cubic-bezier(.4,0,.7,.4)}42%{translate:16px 0;animation-timing-function:cubic-bezier(.2,.8,.3,1)}74%{translate:calc(var(--e-bg-salto) + 6px) 0;animation-timing-function:ease-in-out}100%{translate:var(--e-bg-salto) 0}}
+@keyframes e-bg-entra-bt{0%{translate:var(--e-bg-salto) 0;animation-timing-function:cubic-bezier(.5,0,.8,.5)}45%{translate:20px 0;animation-timing-function:cubic-bezier(.2,.7,.3,1)}100%{translate:0}}
+.e-barra-gota.e-foi>button.e-perigo{scale:0;transition:scale .32s cubic-bezier(.5,-.6,.6,1)}
+.e-barra-gota>button.e-perigo::after{content:"";position:absolute;inset:-4px;border-radius:50%;box-shadow:0 0 0 0 color-mix(in srgb,var(--e-bg-perigo) 50%,transparent);opacity:0}
+.e-barra-gota.e-solta>button.e-perigo::after{animation:e-bg-pulso 1.4s var(--eui-curva) .8s infinite}
+@keyframes e-bg-pulso{0%{opacity:1;box-shadow:0 0 0 0 color-mix(in srgb,var(--e-bg-perigo) 45%,transparent)}100%{opacity:0;box-shadow:0 0 0 14px color-mix(in srgb,var(--e-bg-perigo) 0%,transparent)}}
+.e-barra-gota>.e-bg-dica{position:absolute;left:calc(var(--e-bg-x,0px) + var(--e-bg-salto) + 30px);top:-30px;translate:-50% 6px;padding:5px 10px;border-radius:999px;background:var(--eui-tinta);color:var(--eui-fundo);font:600 12px/1 var(--eui-fonte);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .25s var(--eui-curva),translate .35s var(--eui-mola)}
+.e-barra-gota.e-solta>.e-bg-dica{opacity:1;translate:-50% 0;transition-delay:.6s}
+@media (prefers-reduced-motion:reduce){.e-barra-gota *{transition-duration:.01s!important;animation:none!important}}

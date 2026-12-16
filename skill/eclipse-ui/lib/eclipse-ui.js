@@ -1885,6 +1885,34 @@ col+=(h(gl_FragCoord.xy+T)-.5)/255.;gl_FragColor=vec4(col,1.);}`;
     return rotulo._eTv = { vai: escuro => { saiAuto(); inp.checked = escuro; vai(escuro); }, automatico: () => entraAuto(true), get auto() { return auto; }, _quadro: (nx, np, sx) => { cancelAnimationFrame(anim); poe(nx, np, sx); } };
   };
 
+  // ---- barra de gota: a ação de perigo (a última) se descola como uma gota vermelha; tocar de novo confirma ----
+  EclipseUI.barraGota = el => {
+    if (el._eBg) return el._eBg;
+    if (!document.getElementById('e-goo')) { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('aria-hidden', 'true'); s.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden'; s.innerHTML = '<filter id="e-goo" x="-20%" y="-50%" width="140%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="7"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10"/></filter>'; document.body.appendChild(s); }
+    const perigo = el.querySelector(':scope > button.e-perigo'); if (!perigo) return;
+    el.setAttribute('role', el.getAttribute('role') || 'toolbar');
+    const formas = document.createElement('span'); formas.className = 'e-bg-formas'; formas.setAttribute('aria-hidden', 'true'); formas.innerHTML = '<i class="e-bg-corpo"></i><i class="e-bg-gota"></i>';
+    const luz = document.createElement('span'); luz.className = 'e-bg-luz'; luz.setAttribute('aria-hidden', 'true');
+    const nome = perigo.dataset.eDica || perigo.getAttribute('aria-label') || 'Apagar';
+    const dica = document.createElement('span'); dica.className = 'e-bg-dica'; dica.setAttribute('aria-hidden', 'true'); dica.textContent = el.dataset.eConfirma || 'Toque de novo';
+    el.prepend(formas, luz); el.appendChild(dica);
+    if (!perigo.getAttribute('aria-label')) perigo.setAttribute('aria-label', nome);
+    let aberta = false, espera = 0;
+    const mede = () => { const w = el.offsetWidth, pl = perigo.offsetLeft; el.style.setProperty('--e-bg-x', pl + 'px'); el.style.setProperty('--e-bg-cheia', w + 'px'); el.style.setProperty('--e-bg-curta', (pl - 2) + 'px'); };
+    const volta = () => { if (!aberta) return; aberta = false; clearTimeout(espera); el.classList.add('e-volta'); el.classList.remove('e-solta'); perigo.setAttribute('aria-label', nome); mede(); setTimeout(() => el.classList.remove('e-volta'), 720); };
+    const abre = () => { aberta = true; el.classList.remove('e-volta', 'e-foi'); el.classList.add('e-solta'); perigo.setAttribute('aria-label', 'Confirmar: ' + nome); mede(); clearTimeout(espera); espera = setTimeout(volta, 4000); EclipseUI.som && EclipseUI.som.toca('pop'); };
+    const confirma = () => {
+      clearTimeout(espera); el.classList.add('e-foi'); EclipseUI.som && EclipseUI.som.toca('sopro');
+      el.dispatchEvent(new CustomEvent('confirmou', { detail: nome }));
+      setTimeout(() => { aberta = false; el.classList.add('e-volta'); el.classList.remove('e-solta', 'e-foi'); perigo.setAttribute('aria-label', nome); mede(); setTimeout(() => el.classList.remove('e-volta'), 720); }, 420);
+    };
+    perigo.addEventListener('click', e => { e.stopPropagation(); aberta ? confirma() : abre(); });
+    document.addEventListener('pointerdown', e => { if (aberta && !el.contains(e.target)) volta(); });
+    el.addEventListener('keydown', e => { if (e.key === 'Escape' && aberta) { e.stopPropagation(); volta(); } });
+    new ResizeObserver(mede).observe(el); mede();
+    return el._eBg = { abre, volta, confirma };
+  };
+
   // ---- revelar ao rolar: data-e-revela="sobe|palavras|cortina|inclina|filhos" (data-e-revela-sempre repete ao voltar) ----
   // e data-e-rola, que escreve --e-rola (0 quando entra embaixo, 1 quando sai em cima) para efeitos presos à rolagem
   let olhoRevela = null; const rolam = new Set(); let rolaPend = false;
@@ -1999,6 +2027,7 @@ col+=(h(gl_FragCoord.xy+T)-.5)/255.;gl_FragColor=vec4(col,1.);}`;
     document.querySelectorAll('.e-desliza-vidro').forEach(EclipseUI.deslizanteVidro);
     document.querySelectorAll('.e-interruptor-vidro').forEach(EclipseUI.interruptorVidro);
     document.querySelectorAll('.e-tema-vidro').forEach(EclipseUI.temaVidro);
+    document.querySelectorAll('.e-barra-gota').forEach(EclipseUI.barraGota);
     // botão só de ícone com dica e sem nome: a dica vira o nome para o leitor de tela
     document.querySelectorAll('button[data-e-dica]:not([aria-label]):not([aria-labelledby])').forEach(b => { if (!b.textContent.trim()) b.setAttribute('aria-label', b.dataset.eDica); });
   };

@@ -1,4 +1,4 @@
-# As 137 peças da Eclipse UI
+# As 138 peças da Eclipse UI
 
 Gerado por `node skill/gerar.mjs` a partir da vitrine. Não edite à mão: mude `index.html` ou `skill/quando.json` e gere de novo.
 
@@ -575,7 +575,20 @@ Na vitrine: para começar.
 
 ## Área de trabalho
 
-Dock · Aura da Ayla · Centro de Controle · Portal · Camadas em 3D · Galáxia do Cérebro · Alt+Tab · Bolha do timer · Kanban · Gaveta · Seletor 2D · Integração · Sino e avisos · Segurar para apagar · Lanterna · Estrelas · Carregando com a Ayla
+Barra de gota · Dock · Aura da Ayla · Centro de Controle · Portal · Camadas em 3D · Galáxia do Cérebro · Alt+Tab · Bolha do timer · Kanban · Gaveta · Seletor 2D · Integração · Sino e avisos · Segurar para apagar · Lanterna · Estrelas · Carregando com a Ayla
+
+### Barra de gota
+
+Barra de ações com uma ação de perigo (a última, .e-perigo): ela se solta como gota vermelha e pede um segundo toque, sem diálogo. Volta sozinha em 4 s, com Esc ou tocando fora. Escute o evento confirmou na barra.
+
+Na vitrine: apagar se solta como gota.
+
+```html
+<div class="e-barra-gota">
+  <button data-e-dica="Arquivar">…</button>
+  <button class="e-perigo" data-e-dica="Apagar">…</button>
+</div>
+```
 
 ### Dock
 
