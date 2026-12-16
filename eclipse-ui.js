@@ -1894,12 +1894,14 @@ col+=(h(gl_FragCoord.xy+T)-.5)/255.;gl_FragColor=vec4(col,1.);}`;
     if (document.getElementById('e-goo-e')) return;
     const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('aria-hidden', 'true'); s.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
     const f = (id, op) => `<filter id="${id}" x="-40%" y="-60%" width="180%" height="240%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10" result="g"/><feDropShadow in="g" dx="0" dy="8" stdDeviation="9" flood-color="#000" flood-opacity="${op}"/></filter>`;
-    s.innerHTML = f('e-goo-e', .38) + f('e-goo-c', .13); document.body.appendChild(s);
+    // vidro: o corpo é transparente (deixa ver o que está atrás), com a borda acesa, um brilho em cima e a sombra só do lado de fora
+    const v = (id, corpo, borda, sombra) => `<filter id="${id}" x="-40%" y="-60%" width="180%" height="240%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feColorMatrix in="b" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 24 -10" result="m"/><feFlood flood-color="#fff" flood-opacity="${corpo}"/><feComposite in2="m" operator="in" result="corpo"/><feMorphology in="m" operator="erode" radius="1.4" result="e"/><feComposite in="m" in2="e" operator="out" result="aro"/><feFlood flood-color="#fff" flood-opacity="${borda}"/><feComposite in2="aro" operator="in" result="luz"/><feOffset in="m" dy="-4" result="mo"/><feMorphology in="mo" operator="erode" radius="5" result="me"/><feGaussianBlur in="me" stdDeviation="3" result="mb"/><feComposite in="mb" in2="mo" operator="out" result="t"/><feComposite in="t" in2="m" operator="in" result="topo"/><feFlood flood-color="#fff" flood-opacity=".22"/><feComposite in2="topo" operator="in" result="brilho"/><feGaussianBlur in="m" stdDeviation="8" result="sb"/><feOffset in="sb" dy="8" result="so"/><feFlood flood-color="#000" flood-opacity="${sombra}"/><feComposite in2="so" operator="in" result="sc"/><feComposite in="sc" in2="m" operator="out" result="sombra"/><feMerge><feMergeNode in="sombra"/><feMergeNode in="corpo"/><feMergeNode in="brilho"/><feMergeNode in="luz"/></feMerge></filter>`;
+    s.innerHTML = f('e-goo-e', .38) + f('e-goo-c', .13) + v('e-goo-ve', .1, .6, .35) + v('e-goo-vc', .35, .95, .14); document.body.appendChild(s);
   };
-  EclipseUI.camadaGota = (el, m = 40) => {
+  EclipseUI.camadaGota = (el, m = 40, o = {}) => {
     filtroGota();
     const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), g = document.createElementNS(ns, 'g');
-    svg.setAttribute('class', 'e-gota-camada'); svg.setAttribute('aria-hidden', 'true'); svg.style.setProperty('--m', m + 'px'); g.setAttribute('class', 'e-goo'); svg.appendChild(g); el.prepend(svg);
+    svg.setAttribute('class', 'e-gota-camada'); svg.setAttribute('aria-hidden', 'true'); svg.style.setProperty('--m', m + 'px'); g.setAttribute('class', o.vidro ? 'e-goo e-goo-vidro' : 'e-goo'); svg.appendChild(g); el.prepend(svg);
     const tam = () => { const w = el.offsetWidth + 2 * m, h = el.offsetHeight + 2 * m; svg.setAttribute('width', w); svg.setAttribute('height', h); svg.setAttribute('viewBox', `${-m} ${-m} ${w} ${h}`); };
     tam(); new ResizeObserver(tam).observe(el);
     const poe = (f, v) => { Object.assign(f._s, v); const s = f._s, r = s.r === undefined ? Math.min(s.w, s.h) / 2 : Math.min(s.r, s.w / 2, s.h / 2); f.setAttribute('x', s.x.toFixed(2)); f.setAttribute('y', s.y.toFixed(2)); f.setAttribute('width', Math.max(0, s.w).toFixed(2)); f.setAttribute('height', Math.max(0, s.h).toFixed(2)); f.setAttribute('rx', Math.max(0, r).toFixed(2)); };
@@ -1908,6 +1910,8 @@ col+=(h(gl_FragCoord.xy+T)-.5)/255.;gl_FragColor=vec4(col,1.);}`;
       svg,
       forma(cls, v) { const f = document.createElementNS(ns, 'rect'); f.setAttribute('class', cls); f._s = { x: 0, y: 0, w: 0, h: 0 }; poe(f, v); g.appendChild(f); return f; },
       poe(f, v) { cancelAnimationFrame(f._a); poe(f, v); },
+      // tremor de gelatina: a forma balança no lugar e para (amp ~.12; as pequenas tremem mais rápido)
+      treme(f, amp = .12, ms = 520) { const s0 = { ...f._s }, cx = s0.x + s0.w / 2, cy = s0.y + s0.h / 2, fr = 3.2 * Math.max(.6, Math.min(1.6, 60 / Math.max(10, s0.w))), t0 = performance.now(); cancelAnimationFrame(f._a); if (quieto()) return; const p = agora => { const t = Math.min(1, (agora - t0) / ms), k = amp * Math.sin(t * Math.PI * fr) * (1 - t) ** 2, w = s0.w * (1 + k), h = s0.h * (1 - k); poe(f, { x: cx - w / 2, y: cy - h / 2, w, h }); if (t < 1) f._a = requestAnimationFrame(p); else { poe(f, s0); f._a = 0; } }; f._a = requestAnimationFrame(p); },
       // quadros: [[t, {x,y,w,h,r}, curva do trecho que começa aqui], ...]; o primeiro pode ser [0, {}] para partir de onde está
       anima(f, quadros, ms, fim) {
         cancelAnimationFrame(f._a);
@@ -1926,7 +1930,7 @@ col+=(h(gl_FragCoord.xy+T)-.5)/255.;gl_FragColor=vec4(col,1.);}`;
       }
     };
   };
-  // ---- barra de gota: a ação de perigo (a última) se descola como uma gota vermelha; tocar de novo confirma ----
+  // ---- barra de gota: a ação de perigo (a última) se descola como uma gota vermelha e confirma num toque só (data-e-perguntar pede o segundo toque) ----
   EclipseUI.barraGota = el => {
     if (el._eBg) return el._eBg;
     const perigo = el.querySelector(':scope > button.e-perigo'); if (!perigo) return;
@@ -1955,7 +1959,9 @@ col+=(h(gl_FragCoord.xy+T)-.5)/255.;gl_FragColor=vec4(col,1.);}`;
         cam.anima(corpo, [[0, {}, 'suave'], [1, { w }]], 520, () => { corpo._a = 0; }); el.classList.add('e-volta'); setTimeout(() => el.classList.remove('e-volta'), 720);
       });
     };
-    perigo.addEventListener('click', e => { e.stopPropagation(); aberta ? confirma() : abre(); });
+    // padrão: um toque só (a gota se solta e já confirma; quem usa dá o Desfazer). data-e-perguntar: pede o segundo toque
+    const pergunta = el.hasAttribute('data-e-perguntar');
+    perigo.addEventListener('click', e => { e.stopPropagation(); if (!pergunta) { if (!aberta) { abre(); clearTimeout(espera); espera = setTimeout(confirma, 520); } return; } aberta ? confirma() : abre(); });
     document.addEventListener('pointerdown', e => { if (aberta && !el.contains(e.target)) volta(); });
     el.addEventListener('keydown', e => { if (e.key === 'Escape' && aberta) { e.stopPropagation(); volta(); } });
     new ResizeObserver(mede).observe(el); mede();

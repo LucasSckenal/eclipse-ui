@@ -579,9 +579,9 @@ Barra de gota · Dock · Aura da Ayla · Centro de Controle · Portal · Camadas
 
 ### Barra de gota
 
-Barra de ações com uma ação de perigo (a última, .e-perigo): ela se solta como gota vermelha e pede um segundo toque, sem diálogo. Volta sozinha em 4 s, com Esc ou tocando fora. Escute o evento confirmou na barra.
+Barra de ações com uma ação de perigo (a última, .e-perigo): num toque ela se solta como gota vermelha e confirma (dispara confirmou); dê o Desfazer num aviso. Só para o que não volta atrás use data-e-perguntar, que pede um segundo toque.
 
-Na vitrine: apagar se solta como gota.
+Na vitrine: apagar se solta como gota, num toque.
 
 ```html
 <div class="e-barra-gota">

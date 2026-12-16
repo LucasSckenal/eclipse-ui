@@ -283,7 +283,7 @@ export interface EclipseUI {
   deslizanteVidro(rotulo: HTMLElement): void;
   /** Liga o .e-interruptor-vidro (a bolinha vira gota de vidro). */
   interruptorVidro(rotulo: HTMLElement): void;
-  /** Barra de gota: a ação de perigo (a última, .e-perigo) se descola como gota; tocar de novo confirma (evento "confirmou"). */
+  /** Barra de gota: a ação de perigo (a última, .e-perigo) se descola como gota e confirma num toque (evento "confirmou"); data-e-perguntar pede um segundo toque. */
   barraGota(el: HTMLElement): { abre(): void; volta(): void; confirma(): void; readonly aberta: boolean; camada: unknown } | undefined;
   /** Tema de vidro: a lente leva o sol até a lua passando por um eclipse. Com data-e-tema troca o tema da página no eclipse (suave). Dá para arrastar a lente; dispara "eclipse" ao cruzar o meio. data-e-ceu="lento" deixa o céu mais devagar (~2 s). */
   temaVidro(rotulo: HTMLElement): { vai(escuro: boolean): void; automatico(): void; readonly auto: boolean } | undefined;
