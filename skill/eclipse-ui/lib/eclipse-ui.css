@@ -1455,7 +1455,17 @@ eui-lua[olha] .e-lua-olho{translate:calc(var(--e-ox,0) * var(--t,40px) * .07) ca
 .e-tema-vidro:active{--e-tv-hover:.97}
 .e-tema-vidro>i:not(.e-liquido){background:color-mix(in srgb,var(--eui-janela) 20%,transparent);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .e-tema-vidro>i.e-liquido{background:transparent;backdrop-filter:var(--e-lente,blur(4px)) brightness(calc(1.01 + var(--k) * .09)) contrast(1.06) saturate(calc(1.3 - var(--k) * .2))}
-.e-tema-vidro>i.e-liquido::before{display:none}
+.e-tema-vidro>i.e-liquido::before,.e-tema-vidro>i::before{content:"";display:block;position:absolute;inset:0;z-index:1;border-radius:50%;pointer-events:none;background:linear-gradient(112deg,transparent 38%,rgba(255,255,255,.85) 48%,rgba(220,255,240,.4) 52%,transparent 62%);background-size:260% 100%;background-position:130% 0;opacity:0}
+.e-tv-brilho-on>i::before{animation:e-tv-brilho .6s var(--eui-curva)}
+@keyframes e-tv-brilho{0%{opacity:0;background-position:130% 0}20%{opacity:1}100%{opacity:0;background-position:-40% 0}}
+/* a vista: o céu de trás visto pela lente, ampliado (funciona em qualquer navegador; dispensa a refração do Chrome) */
+.e-tv-vista{position:absolute;inset:0;z-index:-1;border-radius:50%;overflow:hidden;pointer-events:none}
+.e-tv-vista>u{position:absolute;inset:0;transform:scale(1.18);background-repeat:no-repeat}
+.e-tv-vista>u:first-child{background:radial-gradient(120% 90% at var(--e-lua-x) var(--e-lua-y),var(--e-n1) 0%,var(--e-n2) 30%,var(--e-n3) 62%,var(--e-n4) 100%) no-repeat;background-size:var(--vw) var(--vh);background-position:var(--vx) var(--vy);filter:saturate(1.15) brightness(1.06)}
+.e-tv-vista>u:nth-child(2){background-position:var(--vx) var(--vy);background-repeat:repeat;opacity:clamp(0,calc((var(--c) - .28) * 2.6),1)}
+.e-tv-vista>u:last-child{transform:none;background:color-mix(in oklab,rgba(255,255,255,.3),rgba(24,24,27,.3) var(--e-tv-mix))}
+.e-tema-vidro.e-com-vista>i.e-liquido,.e-tema-vidro.e-com-vista>i{backdrop-filter:none;-webkit-backdrop-filter:none;background:transparent}
+.e-tv-estrela{position:fixed;z-index:60;width:4px;height:4px;border-radius:50%;pointer-events:none;background:#fff;box-shadow:0 0 6px 1px rgba(210,225,255,.9),0 0 14px 3px rgba(120,170,255,.35)}
 .e-tema-vidro>i::after{content:"";position:absolute;left:22%;top:3.5%;width:44%;height:11%;border-radius:50%;pointer-events:none;background:linear-gradient(color-mix(in oklab,rgba(255,255,255,.75),rgba(255,255,255,.22) var(--e-tv-mix)),transparent);filter:blur(.4px)}
 .e-tema-vidro>i>svg{width:2em;height:2em;overflow:visible;scale:var(--e-tv-zoom,1);color:color-mix(in oklab,#26221A,#FFF6E4 var(--e-tv-mix));filter:drop-shadow(0 0 calc(.1em + var(--e-tv-brilho,0) * .55em) color-mix(in oklab,rgba(255,190,90,calc(.22 + var(--e-tv-brilho,0) * .45)),rgba(255,236,200,calc(.3 + var(--e-tv-brilho,0) * .45)) var(--e-tv-mix)))}
 .e-tema-vidro .e-tv-coroa{fill:none;stroke:color-mix(in oklab,#C98A1E,#fff var(--e-tv-mix))}
@@ -1689,6 +1699,11 @@ a.e-bt{text-decoration:none}
 .e-ne-coroa{opacity:min(1,calc(var(--c) + var(--e-ceu-pico,0) * .7))}.e-ne-coroa+.e-ne-coroa{opacity:min(.9,calc(.7 * var(--c) + var(--e-ceu-pico,0) * .6))}
 .e-noite-eclipse::before{transform:scale(calc(1 + var(--e-ceu-pico,0) * .18));filter:brightness(calc(1 + var(--e-ceu-pico,0) * .25))}
 .e-ne-estrela{transform:scale(calc(1 + var(--e-ceu-pico,0) * .45)) rotate(calc(var(--e-ceu-pico,0) * 30deg))}
+.e-ne-estrela.e-ne-flash{animation:e-ne-flash .7s var(--eui-curva)}
+@keyframes e-ne-flash{0%{scale:1}25%{scale:2.1;filter:drop-shadow(0 0 10px rgba(233,255,246,1)) drop-shadow(0 0 28px rgba(61,220,151,.9)) brightness(1.6)}100%{scale:1}}
+/* a luz do céu: com class="e-luz-do-ceu" num container, as sombras dos cartões seguem o sol (curtas ao meio-dia, longas no entardecer, fracas à noite) */
+:root{--e-luz-c:var(--e-ceu-mao,1)}[data-eui="claro"]{--e-luz-c:var(--e-ceu-mao,0)}
+.e-luz-do-ceu :is(.e-cartao,.e-janela,.e-sombra-viva){--e-luz-s:sin(calc(var(--e-luz-c) * 180deg));filter:drop-shadow(calc(var(--e-luz-s) * 22px) calc(4px + (1 - var(--e-luz-s)) * 10px) calc(14px + var(--e-luz-s) * 14px) rgb(0 0 0 / calc(.3 - var(--e-luz-c) * .2)))}
 [data-eui="claro"] .e-ne-lua{box-shadow:0 0 0 1px rgba(0,0,0,.12),0 18px 40px -16px rgba(80,60,40,.4)}
 [data-eui="claro"] .e-ne-estrela{filter:drop-shadow(0 0 6px rgba(61,220,151,.5))}
 .e-ne-estrela{transition:filter .55s var(--eui-curva)}.e-ne-estrela::after{opacity:calc(.55 * var(--c))}
